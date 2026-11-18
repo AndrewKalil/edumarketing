@@ -1,0 +1,11 @@
+.root {
+  @apply flex flex-col items-center gap-3 text-center;
+}
+
+.iconWrapper {
+  @apply flex h-12 w-12 items-center justify-center rounded-full bg-gray-100;
+}
+
+.title {
+  @apply text-xl font-semibold;
+}
