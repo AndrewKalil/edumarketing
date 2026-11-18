@@ -11,5 +11,9 @@
 - [ ] An invalid date shows an inline error and nothing is sent
 - [ ] Two fast edits to the same field end with the last value live in the draft
 - [ ] Three failed retries shows "Couldn't save. Retry" and Retry works
+- [ ] Creating a row and editing it immediately saves both, create first (check `seq` order in `draft_changes`)
+- [ ] Clearing a text field that was already empty on the server sends nothing
+- [ ] An edit queued offline is discarded (with a notice) if the draft was published before reconnecting
+- [ ] A school admin never sees another person's pending changes in their own overlay or "Review changes (N)" count
 - [ ] No Save button exists on any autosaved screen
 - [ ] The live site is unchanged after any number of autosaves (public site and `public_api`)

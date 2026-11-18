@@ -31,12 +31,14 @@ Tickets 00–03; backend 18 (`record_change`, `record_changes`); `packages/domai
 
 **Idempotent blur.** Blurring without changing sends nothing; the server also ignores no-ops.
 
-**Order matters.** Saves for one `(table, row, field)` are serialised; a slow request cannot overtake a newer one.
+**Order matters.** All saves for a school go through one FIFO queue, so a slow request cannot overtake a newer one and a new row is always created before its first edit. Queued edits to the same field coalesce to the latest value.
 
-**Offline.** Failed network saves are kept in an in-memory queue mirrored to `localStorage` (per user/school) and replayed in order when connectivity returns or after re-login; the top bar shows "Offline: changes will sync".
+**Offline.** Failed network saves stay at the head of that queue, mirrored to `localStorage` (per user/school), and replay in order when connectivity returns or after re-login, but only if the user's open draft is still the one they were written against. The top bar shows "Offline: changes will sync".
 
 ## Affected files
-`src/hooks/useAutosaveField/*`, `src/hooks/useAutosaveRow/*`, `src/hooks/useAutosaveList/*`, `src/providers/DraftProvider/*` (draft, overlay, status store), `src/components/fields/{TextField,TextAreaField,MarkdownField,SelectField,SwitchField,DateField,TimeField,NumberField}/*`, `src/services/drafts/*`
+`src/hooks/useAutosaveField/*`, `src/hooks/useAutosaveRow/*`, `src/hooks/useAutosaveList/*`, `src/providers/DraftProvider/*` (draft query, overlay, status store, `SaveQueue/`), `src/components/fields/{TextField,TextAreaField,MarkdownField,SelectField,SwitchField,DateField,TimeField,NumberField}/*`, `src/services/drafts/*`, `src/constants/storage.ts`
+
+See `technical-implementation.md` → "Reality checks" for where the real DB and domain code changed the original plan (typed RPC errors, one FIFO queue per school, owner-filtered draft read, shallow snake_case for create rows).
 
 ## References
 - `docs/schema.md` §2.11 (autosave sequence)
