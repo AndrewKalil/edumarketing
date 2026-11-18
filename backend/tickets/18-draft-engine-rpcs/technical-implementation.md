@@ -30,6 +30,11 @@ Backend tickets 07-16 are not built, so the engine runs on the registry seeded i
 6. Undefined helpers are written explicitly (below).
 7. The `app.publishing` setting is dropped: live tables have no client write policies, so nothing reads it.
 8. JSON `null` is normalised to SQL `NULL` in `record_change`, `live_value` and `effective_value`, so a blur on an empty field compares equal.
+9. `live_value(school, table, row, field)` is school-scoped (`school_id = p_school`), so a draft can never read another school's value into `old_value`/`base_value`.
+10. `apply_change` `create` inserts only the keys present in the value (denylisted keys stripped, `id`/`school_id` forced from the draft). The original `insert … select * from jsonb_populate_record` wrote explicit NULLs over column defaults, and let a client smuggle `created_by`.
+11. `assert_can_change` allows only `update` on singleton tables (`key_column = 'school_id'`) and `any_editor` tables (media), and requires a singleton's `row_id` to equal the school.
+12. `merge_open_drafts(school, published_draft)` is split into `live_row_exists` and `merge_decision`; a decision applies to every pending change of the same field and row in that draft. `resolve_conflict` likewise resolves the whole group.
+13. `delete` is applied only to an archived live row. A row created and deleted inside the same draft is not special-cased yet.
 
 ## 1. Lock
 
