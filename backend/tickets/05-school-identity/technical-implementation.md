@@ -105,3 +105,8 @@ The en-dash in labels matches the seed (`2026–27`). Keep the character consist
 - Bad hex colour rejected; `theme_tokens` as an array rejected
 - `school_year_label_for('2026-08-01')` = `2026–27`; `('2027-07-31')` = `2026–27`; `('2027-08-01')` = `2027–28`
 - Member of A cannot read school B's profile/branding; anon cannot read any of the three tables
+
+## Implementation notes
+- File: `20260101000600_school_identity.sql`. Needs the media table, so media (ticket 06) is migration `000500`, before this one.
+- `apply_singleton_policies` also attaches the singleton activity trigger (see ticket 04 notes).
+- `assert_same_school_media` triggers are attached to `school_branding` (crest, share image) and `school_years` (hero).
