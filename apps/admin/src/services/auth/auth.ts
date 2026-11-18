@@ -16,7 +16,7 @@ export const signInWithPassword = async (
 export const sendMagicLink = async (email: string): Promise<void> => {
   const { error } = await supabase.auth.signInWithOtp({
     email,
-    options: { shouldCreateUser: false, emailRedirectTo: `${APP_URL}${AppRoute.Dashboard}` },
+    options: { shouldCreateUser: false, emailRedirectTo: `${APP_URL}${AppRoute.Root}` },
   });
   if (error && !isUnknownAccountError(error)) throw toAuthServiceError(error);
 };
