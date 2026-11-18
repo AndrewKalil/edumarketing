@@ -1,0 +1,2380 @@
+{
+  "$schema_note": "Shape: SchoolContentBundle in content-model.ts. IDs are stable UUIDv5 values so re-imports are idempotent. Image paths assume design-reference/assets/img/* copied to public/media/sunland/. Keys starting with '_' are notes for developers; strip them on import.",
+  "school": {
+    "id": "1acfb7a3-d57c-5aef-a166-f9f037a03830",
+    "name": "Sunland Baptist Academy",
+    "short_name": "Sunland",
+    "slug": "sunland",
+    "plan": "tier1",
+    "primary_domain": "[domain to confirm]",
+    "timezone": "America/Nassau",
+    "current_school_year": "2026-27",
+    "motto": "Discipline, Christian values, knowledge",
+    "watchword": "Soaring to excellence",
+    "athletics_name": "Sunland Stingers",
+    "facebook_url": "[Facebook page URL]",
+    "address": "[Street address], Freeport, Grand Bahama",
+    "phone": "[242-XXX-XXXX]",
+    "email": "[office@email]",
+    "office_hours": "Monday to Friday, [7:30 am to 3:30 pm]",
+    "map_embed_url": null,
+    "theme_year": "2026–27",
+    "theme_text": "Equipped for every good work.",
+    "theme_reference": "2 Timothy 3:17",
+    "hero_image_path": "/media/sunland/hero-ggya.jpg",
+    "hero_image_alt": "Sunland students smiling together in Governor General's Youth Award shirts",
+    "hero_image_position": "center 30%",
+    "default_og_image_path": "/media/sunland/hero-ggya.jpg",
+    "brand_primary": "#173F2A",
+    "brand_accent": "#B8892B",
+    "theme_overrides": {
+      "--color-primary": "#173F2A",
+      "--color-primary-hover": "#0E2A1B",
+      "--color-primary-deep": "#0E2A1B",
+      "--color-accent": "#B8892B",
+      "--color-accent-light": "#D9C08A",
+      "--color-accent-dark": "#6B5A2E",
+      "--color-tint-1": "#E3EFE6",
+      "--color-tint-1-border": "#CFE0D4",
+      "--color-tint-2": "#F3F5F4",
+      "--color-ink": "#1A1F1C",
+      "--color-ink-2": "#3A4540",
+      "--color-muted": "#5A6560",
+      "--color-line": "#DCE3DE",
+      "--color-placeholder-bg": "#EEF0EF",
+      "--color-placeholder-border": "#A9B6AE",
+      "--color-on-primary-soft": "#E3EFE6",
+      "--color-footer-text": "#D3E2D8",
+      "--color-footer-base": "#B5CABC"
+    },
+    "theme_tokens": {},
+    "crest_path": "/media/sunland/crest.png",
+    "crest_alt": "",
+    "wordmark_line1": "SUNLAND",
+    "wordmark_line2": "BAPTIST ACADEMY"
+  },
+  "events": [
+    {
+      "id": "6668107a-c39d-53bd-a98b-abed66e0b27b",
+      "status": "published",
+      "sort_order": 0,
+      "title": "Parent–teacher conferences",
+      "category": "school",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": false,
+      "starts_at": "2026-11-12T15:00:00-05:00",
+      "ends_at": "2026-11-12T18:00:00-05:00"
+    },
+    {
+      "id": "ecda15a7-b801-5825-8a74-ebe5e68cdf3a",
+      "status": "published",
+      "sort_order": 1,
+      "title": "Report cards go home",
+      "category": "school",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": "2026-11-20T00:00:00-05:00",
+      "ends_at": null
+    },
+    {
+      "id": "2bb00352-bd6f-5532-812a-5a207b62259b",
+      "status": "published",
+      "sort_order": 2,
+      "title": "Junior high science fair",
+      "category": "school",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": "2026-11-27T00:00:00-05:00",
+      "ends_at": null
+    },
+    {
+      "id": "bb85740a-be55-52ae-9b36-601735e7c418",
+      "status": "published",
+      "sort_order": 3,
+      "title": "Christmas programme",
+      "category": "school",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": false,
+      "starts_at": "2026-12-10T18:30:00-05:00",
+      "ends_at": null
+    },
+    {
+      "id": "fd526a82-f530-56e8-bfa3-55f2ba6c589c",
+      "status": "published",
+      "sort_order": 4,
+      "title": "Term one ends at noon",
+      "category": "school",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": false,
+      "starts_at": "2026-12-18T12:00:00-05:00",
+      "ends_at": null
+    },
+    {
+      "id": "c82357dc-8ecf-5e51-96a3-6e42528b55c7",
+      "status": "published",
+      "sort_order": 5,
+      "title": "Term two begins",
+      "category": "school",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": "2027-01-12T00:00:00-05:00",
+      "ends_at": null
+    },
+    {
+      "id": "787dd4d6-1ad1-5f67-b698-0a300fc6d32e",
+      "status": "published",
+      "sort_order": 6,
+      "title": "Grade 12 college fair",
+      "category": "school",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": null,
+      "ends_at": null,
+      "date_tbc": true,
+      "date_text": "[Date]",
+      "month_hint": "2027-01"
+    },
+    {
+      "id": "2f515db8-42ea-5b1f-9977-4a86f075b345",
+      "status": "published",
+      "sort_order": 7,
+      "title": "Hugh Campbell Basketball Classic, Nassau",
+      "category": "athletics",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": null,
+      "ends_at": null,
+      "date_tbc": true,
+      "date_text": "[Date]",
+      "month_hint": "2027-02"
+    },
+    {
+      "id": "7a808e76-ba32-50b3-bb7d-47b2be22a84b",
+      "status": "published",
+      "sort_order": 8,
+      "title": "Spiritual emphasis week",
+      "category": "chapel",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": null,
+      "ends_at": null,
+      "date_tbc": true,
+      "date_text": "[Date]",
+      "month_hint": "2027-02"
+    },
+    {
+      "id": "c6b46155-1d1b-56cf-9857-eb0807bc4931",
+      "status": "published",
+      "sort_order": 9,
+      "title": "Sports day",
+      "category": "athletics",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": null,
+      "ends_at": null,
+      "date_tbc": true,
+      "date_text": "[Date]",
+      "month_hint": "2027-03"
+    },
+    {
+      "id": "156c2f91-b061-5256-9c14-b2f8a77aabe4",
+      "status": "published",
+      "sort_order": 10,
+      "title": "Term two ends",
+      "category": "school",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": "2027-03-25T00:00:00-04:00",
+      "ends_at": null
+    },
+    {
+      "id": "541d2833-c062-5de2-b1c2-b9e6e4d3b3aa",
+      "status": "published",
+      "sort_order": 11,
+      "title": "BJC and BGCSE exams",
+      "category": "exam",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": null,
+      "ends_at": null,
+      "date_tbc": true,
+      "date_text": "[Dates]",
+      "month_hint": "2027-04"
+    },
+    {
+      "id": "8c8cc4cb-392d-5b84-a26a-45fefe3a4ead",
+      "status": "published",
+      "sort_order": 12,
+      "title": "Awards day",
+      "category": "school",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": null,
+      "ends_at": null,
+      "date_tbc": true,
+      "date_text": "[Date]",
+      "month_hint": "2027-06"
+    },
+    {
+      "id": "87b13e23-2970-5cae-8b9a-0da4e749cfd7",
+      "status": "published",
+      "sort_order": 13,
+      "title": "Graduation, class of 2027",
+      "category": "school",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": null,
+      "ends_at": null,
+      "date_tbc": true,
+      "date_text": "[Date]",
+      "month_hint": "2027-06"
+    },
+    {
+      "id": "ba774887-38db-5b16-b41c-e7392bdcb358",
+      "status": "published",
+      "sort_order": 14,
+      "title": "National Heroes' Day",
+      "category": "holiday",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": "2026-10-12T00:00:00-04:00",
+      "ends_at": null
+    },
+    {
+      "id": "099335a1-868a-5075-8f72-3c1f76de5235",
+      "status": "published",
+      "sort_order": 15,
+      "title": "Christmas Day",
+      "category": "holiday",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": "2026-12-25T00:00:00-05:00",
+      "ends_at": null
+    },
+    {
+      "id": "10ea0d36-1045-5388-9963-760dd621e594",
+      "status": "published",
+      "sort_order": 16,
+      "title": "Boxing Day",
+      "category": "holiday",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": "2026-12-26T00:00:00-05:00",
+      "ends_at": null
+    },
+    {
+      "id": "1ddd11d1-16b1-5f64-87c1-8672c28acea1",
+      "status": "published",
+      "sort_order": 17,
+      "title": "New Year's Day",
+      "category": "holiday",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": "2027-01-01T00:00:00-05:00",
+      "ends_at": null
+    },
+    {
+      "id": "d1af9068-205f-5317-95c9-ea5094151eb3",
+      "status": "published",
+      "sort_order": 18,
+      "title": "Majority Rule Day (observed)",
+      "category": "holiday",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": "2027-01-11T00:00:00-05:00",
+      "ends_at": null
+    },
+    {
+      "id": "bb645d46-ee70-5bef-bac1-4e4a1344f1e1",
+      "status": "published",
+      "sort_order": 19,
+      "title": "Good Friday",
+      "category": "holiday",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": "2027-03-26T00:00:00-04:00",
+      "ends_at": null
+    },
+    {
+      "id": "4c69928f-5cae-5ebf-a30d-5744ac706dcc",
+      "status": "published",
+      "sort_order": 20,
+      "title": "Easter Monday",
+      "category": "holiday",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": "2027-03-29T00:00:00-04:00",
+      "ends_at": null
+    },
+    {
+      "id": "cb56f60d-b4fc-55a6-b0f2-a0a81cb1658e",
+      "status": "published",
+      "sort_order": 21,
+      "title": "Whit Monday",
+      "category": "holiday",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": "2027-05-17T00:00:00-04:00",
+      "ends_at": null
+    },
+    {
+      "id": "c984f0ce-9885-59b4-9b9e-9e73eef5358f",
+      "status": "published",
+      "sort_order": 22,
+      "title": "Randol Fawkes Labour Day",
+      "category": "holiday",
+      "hidden": false,
+      "place": null,
+      "description_md": null,
+      "all_day": true,
+      "starts_at": "2027-06-04T00:00:00-04:00",
+      "ends_at": null
+    }
+  ],
+  "terms": [
+    {
+      "id": "979d5812-2675-51e8-82e0-f20332f5d54b",
+      "status": "published",
+      "sort_order": 0,
+      "school_year": "2026-27",
+      "name": "One",
+      "starts_on": "2026-08-31",
+      "ends_on": "2026-12-18",
+      "midterm_note": "[Dates]"
+    },
+    {
+      "id": "5df7d999-16d5-5c3e-9f2c-9ef78d5cef0f",
+      "status": "published",
+      "sort_order": 1,
+      "school_year": "2026-27",
+      "name": "Two",
+      "starts_on": "2027-01-12",
+      "ends_on": "2027-03-25",
+      "midterm_note": "[Dates]"
+    },
+    {
+      "id": "8cc552a7-def0-5583-a31f-21231562663d",
+      "status": "published",
+      "sort_order": 2,
+      "school_year": "2026-27",
+      "name": "Three",
+      "starts_on": "2027-04-05",
+      "ends_on": "2027-06-18",
+      "midterm_note": "[Dates]"
+    }
+  ],
+  "announcements": [],
+  "lunch_weeks": [
+    {
+      "id": "d7a431bb-629a-54aa-b127-6b635b939361",
+      "status": "published",
+      "sort_order": 0,
+      "week_start": "2026-11-16",
+      "title": null,
+      "notes_md": null,
+      "copied_from_week_id": null,
+      "days": [
+        {
+          "id": "e952dcea-4dac-5bac-bb6e-82a8d78fb2f9",
+          "weekday": 1,
+          "no_lunch": false,
+          "note": null,
+          "items": [
+            {
+              "id": "a6b6c466-0c89-59fe-95d6-549babbb7bc4",
+              "name": "Baked chicken",
+              "description": null,
+              "kind": "main",
+              "is_special": false,
+              "price": null,
+              "dietary_tags": [],
+              "sort_order": 0
+            },
+            {
+              "id": "8e146bf4-8ec8-58fd-8520-2af98a5ad280",
+              "name": "peas 'n' rice",
+              "description": null,
+              "kind": "side",
+              "is_special": false,
+              "price": null,
+              "dietary_tags": [],
+              "sort_order": 1
+            }
+          ]
+        },
+        {
+          "id": "ec2f4d49-99af-52b5-b3b8-5e16637366c4",
+          "weekday": 2,
+          "no_lunch": false,
+          "note": null,
+          "items": [
+            {
+              "id": "73ec205e-7ae7-5823-990b-950f3f25ee9a",
+              "name": "Macaroni and cheese",
+              "description": null,
+              "kind": "main",
+              "is_special": false,
+              "price": null,
+              "dietary_tags": [],
+              "sort_order": 0
+            },
+            {
+              "id": "9665c517-0dfc-5ddf-948b-9eaee5e7eed7",
+              "name": "vegetables",
+              "description": null,
+              "kind": "side",
+              "is_special": false,
+              "price": null,
+              "dietary_tags": [],
+              "sort_order": 1
+            }
+          ]
+        },
+        {
+          "id": "1a894ff0-2bda-586c-982e-623d7d5a0693",
+          "weekday": 3,
+          "no_lunch": false,
+          "note": null,
+          "items": [
+            {
+              "id": "81fc1dea-650c-5090-89a2-2ef98addcf03",
+              "name": "Stew fish",
+              "description": null,
+              "kind": "main",
+              "is_special": false,
+              "price": null,
+              "dietary_tags": [],
+              "sort_order": 0
+            },
+            {
+              "id": "70b12d4a-4b47-51b8-882e-619f7e380977",
+              "name": "rice",
+              "description": null,
+              "kind": "side",
+              "is_special": false,
+              "price": null,
+              "dietary_tags": [],
+              "sort_order": 1
+            },
+            {
+              "id": "9f3dfd2a-e6de-5db8-b287-a4c1c6402b1f",
+              "name": "plantain",
+              "description": null,
+              "kind": "side",
+              "is_special": false,
+              "price": null,
+              "dietary_tags": [],
+              "sort_order": 2
+            }
+          ]
+        },
+        {
+          "id": "a7417678-c7ad-5dea-9edb-6446905191ed",
+          "weekday": 4,
+          "no_lunch": false,
+          "note": null,
+          "items": [
+            {
+              "id": "3c417de6-9bce-527a-bb02-9aa6817cfdec",
+              "name": "Spaghetti",
+              "description": null,
+              "kind": "main",
+              "is_special": false,
+              "price": null,
+              "dietary_tags": [],
+              "sort_order": 0
+            },
+            {
+              "id": "6ff814e2-b79a-57ab-b36f-6b98a9c8a253",
+              "name": "garden salad",
+              "description": null,
+              "kind": "side",
+              "is_special": false,
+              "price": null,
+              "dietary_tags": [],
+              "sort_order": 1
+            }
+          ]
+        },
+        {
+          "id": "3cc1073a-51b3-578c-9004-d948d8e1fc04",
+          "weekday": 5,
+          "no_lunch": false,
+          "note": null,
+          "items": [
+            {
+              "id": "ee438f56-bc9e-5b66-af09-ddd44a4c1981",
+              "name": "Fried chicken",
+              "description": null,
+              "kind": "main",
+              "is_special": false,
+              "price": null,
+              "dietary_tags": [],
+              "sort_order": 0
+            },
+            {
+              "id": "b53d3594-e582-50ab-9202-a651d6bc762a",
+              "name": "potato salad",
+              "description": null,
+              "kind": "side",
+              "is_special": false,
+              "price": null,
+              "dietary_tags": [],
+              "sort_order": 1
+            }
+          ]
+        }
+      ],
+      "_note": "Sample week from the design. Menu items are illustrative until the canteen confirms them."
+    }
+  ],
+  "documents": [
+    {
+      "id": "837a6adb-12a4-54c9-a6fe-93ef9919336c",
+      "status": "published",
+      "sort_order": 0,
+      "name": "School calendar 2026–27",
+      "type": "calendar",
+      "grade": null,
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "b0f97e06-4737-5795-9fd7-7eae07010467",
+      "status": "published",
+      "sort_order": 1,
+      "name": "Full uniform guide",
+      "type": "uniform_guide",
+      "grade": null,
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "8a700345-5f79-5ca0-be31-e5b38eff4ab7",
+      "status": "published",
+      "sort_order": 2,
+      "name": "Pre-K",
+      "type": "book_list",
+      "grade": "Pre-K",
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "0e08d079-8268-54b9-995f-0232049f3cc4",
+      "status": "published",
+      "sort_order": 3,
+      "name": "Grade 1",
+      "type": "book_list",
+      "grade": "Grade 1",
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "4bd8cd51-6dca-5811-b660-01acd8097984",
+      "status": "published",
+      "sort_order": 4,
+      "name": "Grade 2",
+      "type": "book_list",
+      "grade": "Grade 2",
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "b4ad1a19-43f9-570b-bafc-fab6b82abc43",
+      "status": "published",
+      "sort_order": 5,
+      "name": "Grade 3",
+      "type": "book_list",
+      "grade": "Grade 3",
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "ae50f906-fa5e-55de-86c9-2d6570a80359",
+      "status": "published",
+      "sort_order": 6,
+      "name": "Grade 4",
+      "type": "book_list",
+      "grade": "Grade 4",
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "c1c63df0-3478-54aa-897b-28b53aeb155b",
+      "status": "published",
+      "sort_order": 7,
+      "name": "Grade 5",
+      "type": "book_list",
+      "grade": "Grade 5",
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "afbda53f-40ee-5e03-abf1-9aa866b3de9e",
+      "status": "published",
+      "sort_order": 8,
+      "name": "Grade 6",
+      "type": "book_list",
+      "grade": "Grade 6",
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "c05ef982-3fef-54e2-9fd3-54bf0453952d",
+      "status": "published",
+      "sort_order": 9,
+      "name": "Grade 7",
+      "type": "book_list",
+      "grade": "Grade 7",
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "4f61cce2-4e50-51cb-b38f-a4cf30cc1f25",
+      "status": "published",
+      "sort_order": 10,
+      "name": "Grade 8",
+      "type": "book_list",
+      "grade": "Grade 8",
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "f39660c4-0149-5d6d-8596-fd06a45099ad",
+      "status": "published",
+      "sort_order": 11,
+      "name": "Grade 9",
+      "type": "book_list",
+      "grade": "Grade 9",
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "e80308b0-5545-5d16-95c1-8f128e763f1b",
+      "status": "published",
+      "sort_order": 12,
+      "name": "Grade 10",
+      "type": "book_list",
+      "grade": "Grade 10",
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "1b2e216c-2846-54d2-a00d-0ec68152d94c",
+      "status": "published",
+      "sort_order": 13,
+      "name": "Grade 11",
+      "type": "book_list",
+      "grade": "Grade 11",
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "9230ef0e-f85c-5a4e-b1de-7043e4ad6073",
+      "status": "published",
+      "sort_order": 14,
+      "name": "Grade 12",
+      "type": "book_list",
+      "grade": "Grade 12",
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "0010cd7a-96ef-512d-bff5-39d4628de680",
+      "status": "published",
+      "sort_order": 15,
+      "name": "Term one lunch menu",
+      "type": "lunch_menu",
+      "grade": null,
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "9f821f28-aef3-50ba-a482-dfe0b0a9fb2f",
+      "status": "published",
+      "sort_order": 16,
+      "name": "Application form",
+      "type": "application_form",
+      "grade": null,
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "cbc1e4b0-d454-5755-9a02-61a6fb713f5b",
+      "status": "published",
+      "sort_order": 17,
+      "name": "Medical form",
+      "type": "medical_form",
+      "grade": null,
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "18f46c1d-feb1-5290-8517-a1ef0f296fb3",
+      "status": "published",
+      "sort_order": 18,
+      "name": "Field trip permission slip",
+      "type": "permission_form",
+      "grade": null,
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "e46b4e23-b5d0-5131-8dd6-228cddf6932b",
+      "status": "published",
+      "sort_order": 19,
+      "name": "Athletics permission form",
+      "type": "athletics_form",
+      "grade": null,
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    },
+    {
+      "id": "fb2c475d-5332-5032-8c0a-99a699e9b341",
+      "status": "published",
+      "sort_order": 20,
+      "name": "Parent and student handbook",
+      "type": "handbook",
+      "grade": null,
+      "school_year": "2026-27",
+      "description": null,
+      "file_path": null,
+      "file_size": null,
+      "mime_type": "application/pdf"
+    }
+  ],
+  "people": [
+    {
+      "id": "c4a946ce-a460-5ca8-be1b-d544855eb4d1",
+      "status": "published",
+      "sort_order": 0,
+      "category": "staff",
+      "role": "principal",
+      "display_title": null,
+      "honorific": "Ms.",
+      "name": "Kellie Brown",
+      "division": "whole_school",
+      "gender": "female",
+      "image_path": "/media/sunland/kellie.jpg",
+      "image_alt": "Ms. Kellie Brown",
+      "image_position": "center 20%",
+      "profile_url": null,
+      "school_year": null,
+      "consent_recorded": false,
+      "show_on_site": true
+    },
+    {
+      "id": "9b41d2be-c689-50d3-82ba-f798a1623dc2",
+      "status": "published",
+      "sort_order": 1,
+      "category": "staff",
+      "role": "senior_master",
+      "display_title": "Senior mistress, high school",
+      "honorific": "Mrs.",
+      "name": "Anithra Cartwright-Smith",
+      "division": "high_school",
+      "gender": "female",
+      "image_path": "/media/sunland/anithra.jpg",
+      "image_alt": "Mrs. Anithra Cartwright-Smith",
+      "image_position": "center 20%",
+      "profile_url": null,
+      "school_year": null,
+      "consent_recorded": false,
+      "show_on_site": true
+    },
+    {
+      "id": "526d2847-cf39-554d-b692-4060f8a1ac2d",
+      "status": "published",
+      "sort_order": 2,
+      "category": "staff",
+      "role": "senior_master",
+      "display_title": "Senior mistress, elementary school",
+      "honorific": "Mrs.",
+      "name": "Chantal Williams",
+      "division": "lower_school",
+      "gender": "female",
+      "image_path": "/media/sunland/chantal.jpg",
+      "image_alt": "Mrs. Chantal Williams",
+      "image_position": "center 20%",
+      "profile_url": null,
+      "school_year": null,
+      "consent_recorded": false,
+      "show_on_site": true
+    },
+    {
+      "id": "a5b9a922-b92b-5a70-9fe9-2e3a57440304",
+      "status": "published",
+      "sort_order": 3,
+      "category": "staff",
+      "role": "lead_teacher",
+      "display_title": "Lead teacher, Grades 10 to 12",
+      "honorific": "Mrs.",
+      "name": "Ashleigh Petterson",
+      "division": "high_school",
+      "gender": "female",
+      "image_path": "/media/sunland/ashleigh.jpg",
+      "image_alt": "Mrs. Ashleigh Petterson",
+      "image_position": "center 20%",
+      "profile_url": null,
+      "school_year": null,
+      "consent_recorded": false,
+      "show_on_site": true
+    },
+    {
+      "id": "4b93a9e3-d23e-522e-ae43-f294b165ac9b",
+      "status": "published",
+      "sort_order": 4,
+      "category": "staff",
+      "role": "lead_teacher",
+      "display_title": "Teacher lead, Grades 7 to 9",
+      "honorific": "Ms.",
+      "name": "Esther Sinclair",
+      "division": "high_school",
+      "gender": "female",
+      "image_path": "/media/sunland/esther.jpg",
+      "image_alt": "Ms. Esther Sinclair",
+      "image_position": "center 20%",
+      "profile_url": null,
+      "school_year": null,
+      "consent_recorded": false,
+      "show_on_site": true
+    },
+    {
+      "id": "c0fdf3c1-74ab-5374-a367-548facdaad88",
+      "status": "published",
+      "sort_order": 5,
+      "category": "staff",
+      "role": "lead_teacher",
+      "display_title": "Lead teacher, Grades 4 to 6",
+      "honorific": "Mrs.",
+      "name": "Errisa Saunders",
+      "division": "lower_school",
+      "gender": "female",
+      "image_path": "/media/sunland/errisa.jpg",
+      "image_alt": "Mrs. Errisa Saunders",
+      "image_position": "center 20%",
+      "profile_url": null,
+      "school_year": null,
+      "consent_recorded": false,
+      "show_on_site": true
+    },
+    {
+      "id": "8dd94776-e011-51cc-80ad-fffb2e7ed99e",
+      "status": "published",
+      "sort_order": 6,
+      "category": "staff",
+      "role": "lead_teacher",
+      "display_title": "Lead teacher, pre-K to Grade 3",
+      "honorific": "Mrs.",
+      "name": "Charlyne Prince",
+      "division": "lower_school",
+      "gender": "female",
+      "image_path": "/media/sunland/charlyne.jpg",
+      "image_alt": "Mrs. Charlyne Prince",
+      "image_position": "center 20%",
+      "profile_url": null,
+      "school_year": null,
+      "consent_recorded": false,
+      "show_on_site": true
+    },
+    {
+      "id": "742687ba-2352-580f-a993-51f5da6749da",
+      "status": "draft",
+      "sort_order": 7,
+      "category": "student",
+      "role": "head_prefect",
+      "display_title": null,
+      "honorific": null,
+      "name": "Raia Cargill",
+      "division": null,
+      "gender": "female",
+      "image_path": "/media/sunland/raia.jpg",
+      "image_alt": "Raia Cargill",
+      "image_position": "center 20%",
+      "profile_url": null,
+      "school_year": "2026-27",
+      "consent_recorded": false,
+      "show_on_site": true,
+      "_note": "Draft until the school confirms parental consent is recorded (see docs/06). Then set consent_recorded=true and status=published."
+    },
+    {
+      "id": "f265adcc-b321-556e-ab60-781d006111fb",
+      "status": "draft",
+      "sort_order": 8,
+      "category": "student",
+      "role": "head_prefect",
+      "display_title": null,
+      "honorific": null,
+      "name": "Jordan Nixon",
+      "division": null,
+      "gender": "male",
+      "image_path": "/media/sunland/jordan.jpg",
+      "image_alt": "Jordan Nixon",
+      "image_position": "center 15%",
+      "profile_url": null,
+      "school_year": "2026-27",
+      "consent_recorded": false,
+      "show_on_site": true,
+      "_note": "Draft until the school confirms parental consent is recorded (see docs/06). Then set consent_recorded=true and status=published."
+    },
+    {
+      "id": "55e8bc5a-1656-5e79-9e7b-118987665625",
+      "status": "draft",
+      "sort_order": 9,
+      "category": "student",
+      "role": "deputy_head_prefect",
+      "display_title": null,
+      "honorific": null,
+      "name": "Amaya Flowers",
+      "division": null,
+      "gender": "female",
+      "image_path": "/media/sunland/amaya.jpg",
+      "image_alt": "Amaya Flowers",
+      "image_position": "center 20%",
+      "profile_url": null,
+      "school_year": "2026-27",
+      "consent_recorded": false,
+      "show_on_site": true,
+      "_note": "Draft until the school confirms parental consent is recorded (see docs/06). Then set consent_recorded=true and status=published."
+    },
+    {
+      "id": "12a6e6cc-bf44-5b04-9cee-b3aad2943723",
+      "status": "draft",
+      "sort_order": 10,
+      "category": "student",
+      "role": "deputy_head_prefect",
+      "display_title": null,
+      "honorific": null,
+      "name": "Robertos Karageorgiou",
+      "division": null,
+      "gender": "male",
+      "image_path": "/media/sunland/robertos.jpg",
+      "image_alt": "Robertos Karageorgiou",
+      "image_position": "center 15%",
+      "profile_url": null,
+      "school_year": "2026-27",
+      "consent_recorded": false,
+      "show_on_site": true,
+      "_note": "Draft until the school confirms parental consent is recorded (see docs/06). Then set consent_recorded=true and status=published."
+    }
+  ],
+  "teams": [
+    {
+      "id": "a56bb5a6-1ee1-5876-8734-05b734d463fa",
+      "status": "published",
+      "sort_order": 0,
+      "name": "Basketball",
+      "groups_text": "Junior and senior, boys and girls",
+      "coach_name": "[name]",
+      "coach_person_id": null,
+      "image_path": "/media/sunland/basketball.jpg",
+      "image_alt": "",
+      "image_position": "center 45%"
+    },
+    {
+      "id": "a3d8f32c-e16a-5eab-9464-69935877ea35",
+      "status": "published",
+      "sort_order": 1,
+      "name": "Volleyball",
+      "groups_text": "Junior and senior, boys and girls",
+      "coach_name": "[name]",
+      "coach_person_id": null,
+      "image_path": "/media/sunland/volleyball.jpg",
+      "image_alt": "",
+      "image_position": "center 45%"
+    },
+    {
+      "id": "a306ae91-e6c2-5a2c-95a3-33b63309f169",
+      "status": "published",
+      "sort_order": 2,
+      "name": "Track and field",
+      "groups_text": "Elementary and high school",
+      "coach_name": "[name]",
+      "coach_person_id": null,
+      "image_path": "/media/sunland/track.jpg",
+      "image_alt": "",
+      "image_position": "center 45%"
+    },
+    {
+      "id": "35857e06-5897-5552-a960-f646516c18d8",
+      "status": "published",
+      "sort_order": 3,
+      "name": "Softball",
+      "groups_text": "Junior and senior",
+      "coach_name": "[name]",
+      "coach_person_id": null,
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "e9a38988-7406-53ea-9626-bae9dee0e16f",
+      "status": "published",
+      "sort_order": 4,
+      "name": "Soccer",
+      "groups_text": "Junior and senior",
+      "coach_name": "[name]",
+      "coach_person_id": null,
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "b414a476-2c0a-557e-8e7c-b0b50b035db9",
+      "status": "published",
+      "sort_order": 5,
+      "name": "Sports day",
+      "groups_text": "Every student competes for their house.",
+      "coach_name": null,
+      "coach_person_id": null,
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    }
+  ],
+  "honours": [
+    {
+      "id": "038d9a13-284d-5e79-846d-22588bfee2fe",
+      "status": "published",
+      "sort_order": 0,
+      "year_label": "2026",
+      "title": "Zion Bradford, 1st in the 200m and 2nd in the 400m, Devine Charlton Invitational"
+    },
+    {
+      "id": "9571405e-912e-5356-8333-e6305a20715e",
+      "status": "published",
+      "sort_order": 1,
+      "year_label": "2023",
+      "title": "Hugh Campbell Basketball Classic champions, senior boys"
+    },
+    {
+      "id": "3dab93ba-6d18-5671-b91d-8c9fe4bdd2e6",
+      "status": "published",
+      "sort_order": 2,
+      "year_label": "2022",
+      "title": "Grand Bahama senior boys basketball champions"
+    },
+    {
+      "id": "950afd96-92b3-5637-bdec-296b855ee7e8",
+      "status": "published",
+      "sort_order": 3,
+      "year_label": "2020",
+      "title": "Hugh Campbell Basketball Classic champions, senior boys"
+    },
+    {
+      "id": "4e5601a2-84d6-5d4d-8ac7-e3e8fceef740",
+      "status": "published",
+      "sort_order": 4,
+      "year_label": "[Year]",
+      "title": "[Girls volleyball title and other honours]"
+    }
+  ],
+  "uniform_groups": [
+    {
+      "id": "d0b0f8a3-5521-5ec8-9381-acc80f840556",
+      "status": "published",
+      "sort_order": 0,
+      "label": "Pre-K to Grade 3",
+      "rules_md": "- **Girls:** white polo shirt with a skort, or a hunter green plaid tunic with the traditional shirt.\n- **Boys:** hunter green pants with the white polo shirt or the traditional shirt.",
+      "options": [
+        {
+          "id": "25c68139-f9d8-5715-bb0b-92d29855af8f",
+          "caption": "White polo with skort",
+          "image_path": "/media/sunland/uniform-k3-girl-polo.jpg",
+          "image_alt": "Girl in a white polo shirt and hunter green skort",
+          "sort_order": 0
+        },
+        {
+          "id": "25ccf6cd-0fc8-5ca8-8f51-0cf9e32da730",
+          "caption": "Plaid tunic with traditional shirt",
+          "image_path": "/media/sunland/uniform-k3-girl-tunic.jpg",
+          "image_alt": "Girl in a plaid tunic over a white shirt",
+          "sort_order": 1
+        },
+        {
+          "id": "a1db35e7-a692-5b04-990e-1315f9c1c8f8",
+          "caption": "White polo with green pants",
+          "image_path": "/media/sunland/uniform-k3-boy-polo.jpg",
+          "image_alt": "Boy in a white polo shirt and hunter green pants",
+          "sort_order": 2
+        },
+        {
+          "id": "039c4966-a6c4-513b-9400-768867cb2d46",
+          "caption": "Traditional shirt with green pants",
+          "image_path": "/media/sunland/uniform-k3-boy-trad.jpg",
+          "image_alt": "Boy in a traditional white shirt and hunter green pants",
+          "sort_order": 3
+        }
+      ]
+    },
+    {
+      "id": "8579adb1-b439-5997-8959-6b4924dfde79",
+      "status": "published",
+      "sort_order": 1,
+      "label": "Grades 4 to 9",
+      "rules_md": "- **Girls:** white polo shirt or traditional shirt with a hunter green plaid skirt.\n- **Boys:** hunter green pants with the white polo shirt or the traditional shirt.\n- **Prefects** may wear the traditional shirt with a green ribbon around the sleeves.",
+      "options": [
+        {
+          "id": "b49cf5db-162f-5b31-adfa-d042ba346cd8",
+          "caption": "White polo with plaid skirt",
+          "image_path": "/media/sunland/uniform-g49-girl-polo.jpg",
+          "image_alt": "Girl in a white polo shirt and plaid skirt",
+          "sort_order": 0
+        },
+        {
+          "id": "c286c164-06d9-5ea0-99c4-b734de326a03",
+          "caption": "Traditional shirt with plaid skirt",
+          "image_path": "/media/sunland/uniform-g49-girl-tunic.jpg",
+          "image_alt": "Girl in a traditional white shirt and plaid skirt",
+          "sort_order": 1
+        },
+        {
+          "id": "14707c8f-99a7-5ec8-a565-c1710cc121bc",
+          "caption": "White polo with green pants",
+          "image_path": "/media/sunland/uniform-g49-boy-polo.jpg",
+          "image_alt": "Boy in a white polo shirt and hunter green pants",
+          "sort_order": 2
+        },
+        {
+          "id": "d7fc15b5-ed16-5cb5-a0b5-8596f8c4c890",
+          "caption": "Traditional shirt with green pants",
+          "image_path": "/media/sunland/uniform-g49-boy-trad.jpg",
+          "image_alt": "Boy in a traditional white shirt and hunter green pants",
+          "sort_order": 3
+        }
+      ]
+    },
+    {
+      "id": "38832936-524a-5811-864b-8dedbcc2c267",
+      "status": "published",
+      "sort_order": 2,
+      "label": "Grades 10 to 12",
+      "rules_md": "- **Girls:** polo shirt with a pleated hunter green skirt, or the pleated skirt and hunter green vest with the short-sleeved white shirt and tie.\n- **Boys:** hunter green long pants with the polo shirt, or the short-sleeved white shirt and tie.\n- **Grade 11 prefects:** white shirt with green ribbon trim. **Grade 12 prefects:** mint green shirt with green ribbon trim. **Grade 12:** grey Oxford shirt with green tie.",
+      "options": [
+        {
+          "id": "5302f694-336d-5773-bbc3-40cb6cc0ad7d",
+          "caption": "Girls",
+          "image_path": "/media/sunland/uniform-g12-girls.jpg",
+          "image_alt": "Two girls, one in a polo and pleated skirt, one in a vest, shirt and tie",
+          "sort_order": 0
+        },
+        {
+          "id": "ebfac477-5d73-504f-b8d9-c57a09866819",
+          "caption": "Boys",
+          "image_path": "/media/sunland/uniform-g12-boys.jpg",
+          "image_alt": "Two boys, one in a polo, one in a white shirt and tie, both in green pants",
+          "sort_order": 1
+        },
+        {
+          "id": "b1586831-a556-5e40-b4ed-6bb6dcdc57cc",
+          "caption": "Grade 11 prefects",
+          "image_path": "/media/sunland/uniform-g12-pref11.jpg",
+          "image_alt": "Grade 11 prefects in white shirts with green ribbon trim",
+          "sort_order": 2
+        },
+        {
+          "id": "57a5b7ca-ade9-5f63-8a7d-5a49ec9c363d",
+          "caption": "Grade 12 prefects",
+          "image_path": "/media/sunland/uniform-g12-pref12.jpg",
+          "image_alt": "Grade 12 prefects in mint green shirts with green ribbon trim",
+          "sort_order": 3
+        },
+        {
+          "id": "d3c261ab-904f-51bd-86c7-53d224993d56",
+          "caption": "Grade 12",
+          "image_path": "/media/sunland/uniform-g12-oxford.jpg",
+          "image_alt": "Grade 12 students in grey Oxford shirts and green ties",
+          "sort_order": 4
+        }
+      ]
+    }
+  ],
+  "admissions": {
+    "steps": [
+      {
+        "id": "da1079fb-8a5c-54cb-bbd8-1cf91bc6f66b",
+        "status": "published",
+        "sort_order": 0,
+        "title": "Visit the school",
+        "body_md": "Call the office to arrange a tour and meet the principal."
+      },
+      {
+        "id": "51f56a2d-9e4a-5e9c-8a79-35203bc3f3ad",
+        "status": "published",
+        "sort_order": 1,
+        "title": "Return the application form",
+        "body_md": "Download it above or collect a copy from the office, and bring the documents listed below."
+      },
+      {
+        "id": "0db9a90b-86f1-582d-b845-96ae33fccdb5",
+        "status": "published",
+        "sort_order": 2,
+        "title": "Pay the application fee",
+        "body_md": "[$ amount], paid at the school office. The fee is not refundable."
+      },
+      {
+        "id": "6ed03d16-5232-56d6-a4e0-fd648a3fc4c0",
+        "status": "published",
+        "sort_order": 3,
+        "title": "Entrance assessment",
+        "body_md": "A short assessment in English and maths helps us place your child. Pre-K children have an informal meeting instead."
+      },
+      {
+        "id": "01a43c68-0ddc-59f6-891d-5099c876565a",
+        "status": "published",
+        "sort_order": 4,
+        "title": "Enrol",
+        "body_md": "If a place is offered, pay the registration fee and collect the book list and uniform guide."
+      }
+    ],
+    "dates": [
+      {
+        "id": "53f61e75-bf17-5d3c-9e64-a57d44a4660c",
+        "status": "published",
+        "sort_order": 0,
+        "label": "Applications open",
+        "date_text": "[Date]"
+      },
+      {
+        "id": "87912031-6f5e-5af3-8923-8c2416b20096",
+        "status": "published",
+        "sort_order": 1,
+        "label": "Open house",
+        "date_text": "[Date]"
+      },
+      {
+        "id": "0316e547-70e1-5f13-bb76-1a8d00d66753",
+        "status": "published",
+        "sort_order": 2,
+        "label": "Assessments",
+        "date_text": "[Date]"
+      },
+      {
+        "id": "7c3e96ad-c4f8-517f-accb-e9971b03874e",
+        "status": "published",
+        "sort_order": 3,
+        "label": "First day of school",
+        "date_text": "[Date]"
+      }
+    ],
+    "fees": [
+      {
+        "id": "726683a6-81b1-5b9d-b3ca-f6b9e36a475e",
+        "status": "published",
+        "sort_order": 0,
+        "level": "Pre-K to Grade 3",
+        "amount_text": "[$]",
+        "note": null
+      },
+      {
+        "id": "fe2031a0-b615-56b9-8685-ad22bbdcb624",
+        "status": "published",
+        "sort_order": 1,
+        "level": "Grades 4 to 6",
+        "amount_text": "[$]",
+        "note": null
+      },
+      {
+        "id": "d52a3284-8a4b-5c69-b04c-85c6caef4673",
+        "status": "published",
+        "sort_order": 2,
+        "level": "Grades 7 to 9",
+        "amount_text": "[$]",
+        "note": null
+      },
+      {
+        "id": "204763b3-f88a-582b-a6f0-d3dcaba16b42",
+        "status": "published",
+        "sort_order": 3,
+        "level": "Grades 10 to 12",
+        "amount_text": "[$]",
+        "note": null
+      },
+      {
+        "id": "3b0b9c75-ffe8-5cbf-9920-36a83cee5f66",
+        "status": "published",
+        "sort_order": 4,
+        "level": "Application and registration",
+        "amount_text": "[$]",
+        "note": null
+      }
+    ],
+    "required_documents": [
+      {
+        "id": "8697bfab-6952-5be5-bb4b-ea0a800edae1",
+        "status": "published",
+        "sort_order": 0,
+        "label": "Completed application form",
+        "note": null
+      },
+      {
+        "id": "2fedbd33-8c77-55da-804f-d3ea68d4cda7",
+        "status": "published",
+        "sort_order": 1,
+        "label": "Birth certificate, original and a copy",
+        "note": null
+      },
+      {
+        "id": "242a25ac-51bb-5c95-98d1-e505aed3ce66",
+        "status": "published",
+        "sort_order": 2,
+        "label": "Latest report card and test results",
+        "note": null
+      },
+      {
+        "id": "33566dd6-79aa-5fef-8569-4b5f62dd7f9e",
+        "status": "published",
+        "sort_order": 3,
+        "label": "Immunisation record",
+        "note": null
+      },
+      {
+        "id": "517d1600-25d6-53f0-829c-415121236d12",
+        "status": "published",
+        "sort_order": 4,
+        "label": "Two passport-sized photographs",
+        "note": null
+      },
+      {
+        "id": "5e229315-049c-577f-9601-b1fe5c9322fa",
+        "status": "published",
+        "sort_order": 5,
+        "label": "Recommendation letter from a previous school or pastor (Grades 7 to 12)",
+        "note": null
+      }
+    ]
+  },
+  "courses": {
+    "columns": [
+      {
+        "id": "b723c726-0184-5fa7-94f2-a382ca3e8b86",
+        "heading": "Elementary",
+        "sort_order": 0
+      },
+      {
+        "id": "f0ba1520-c56a-54ee-9d8c-d0bd064147c9",
+        "heading": "Grades 7 to 9 (BJC)",
+        "sort_order": 1
+      },
+      {
+        "id": "b626a476-3e9c-5674-a257-9ef5f3961da4",
+        "heading": "Grades 10 to 12 (BGCSE)",
+        "sort_order": 2
+      }
+    ],
+    "rows": [
+      {
+        "id": "a0aa851e-08d0-50dc-a672-587da8bcb0fb",
+        "status": "published",
+        "sort_order": 0,
+        "cells": [
+          "English language",
+          "English language",
+          "English language"
+        ]
+      },
+      {
+        "id": "e7679941-ccf3-5a03-8284-d76cc8123f5f",
+        "status": "published",
+        "sort_order": 1,
+        "cells": [
+          "Mathematics",
+          "Mathematics",
+          "Mathematics"
+        ]
+      },
+      {
+        "id": "52929710-b4f9-52b3-b646-00e0a0a2bb7e",
+        "status": "published",
+        "sort_order": 2,
+        "cells": [
+          "Science",
+          "General science",
+          "Biology, chemistry, physics"
+        ]
+      },
+      {
+        "id": "68bec2a3-fbb7-5001-acaa-cfa3e4419e6a",
+        "status": "published",
+        "sort_order": 3,
+        "cells": [
+          "Social studies",
+          "Social studies",
+          "History, geography"
+        ]
+      },
+      {
+        "id": "a82b83cd-090e-53cd-b754-24b7b703b4cb",
+        "status": "published",
+        "sort_order": 4,
+        "cells": [
+          "Religious knowledge",
+          "Religious studies",
+          "Religious studies"
+        ]
+      },
+      {
+        "id": "409bb4b1-6c1d-5a38-87fa-05b9ee0030a7",
+        "status": "published",
+        "sort_order": 5,
+        "cells": [
+          "Art and music",
+          "Art, Spanish",
+          "Art and design, Spanish"
+        ]
+      },
+      {
+        "id": "034166ff-d579-59c1-8155-e6f17947db7d",
+        "status": "published",
+        "sort_order": 6,
+        "cells": [
+          "Physical education",
+          "Health science",
+          "Commerce, economics"
+        ]
+      },
+      {
+        "id": "0fc55923-bc25-5aa2-a122-77c89c1f031d",
+        "status": "published",
+        "sort_order": 7,
+        "cells": [
+          "Computer studies",
+          "Information technology",
+          "Bookkeeping and accounts, IT"
+        ]
+      }
+    ]
+  },
+  "timetable": [
+    {
+      "id": "f181673b-6fe2-5330-a0eb-fc8e3e5ab577",
+      "status": "published",
+      "sort_order": 0,
+      "time_text": "7:45 am",
+      "activity": "Gates open"
+    },
+    {
+      "id": "0b11671d-ea86-5641-ba41-f8b9289660f6",
+      "status": "published",
+      "sort_order": 1,
+      "time_text": "8:00 am",
+      "activity": "Devotions and assembly"
+    },
+    {
+      "id": "4d4ff04c-669e-5840-8ecb-015b71fcb78f",
+      "status": "published",
+      "sort_order": 2,
+      "time_text": "8:20 am",
+      "activity": "Classes begin"
+    },
+    {
+      "id": "4c69856c-4258-52d9-9a45-d9c25ed82e50",
+      "status": "published",
+      "sort_order": 3,
+      "time_text": "12:00 pm",
+      "activity": "Lunch"
+    },
+    {
+      "id": "f88911a7-25dd-5250-ae3b-3676c603f9d8",
+      "status": "published",
+      "sort_order": 4,
+      "time_text": "3:00 pm",
+      "activity": "Dismissal"
+    }
+  ],
+  "about": {
+    "reasons": [
+      {
+        "id": "e74c837f-826b-5989-b54c-3420cc94cb5d",
+        "status": "published",
+        "sort_order": 0,
+        "title": "One school from pre-K to Grade 12",
+        "body_md": "Brothers and sisters attend the same school, and children grow up with the same teachers and friends."
+      },
+      {
+        "id": "93189514-41db-5815-a803-3f898f62397f",
+        "status": "published",
+        "sort_order": 1,
+        "title": "Faith at the centre",
+        "body_md": "Every day begins with devotions. Students attend chapel and study the Bible as part of the timetable."
+      },
+      {
+        "id": "82bf88cd-63dd-512c-8b79-e2a34a06ed88",
+        "status": "published",
+        "sort_order": 2,
+        "title": "High standards",
+        "body_md": "A smart uniform, clear rules and respect for others are part of daily life at Sunland."
+      },
+      {
+        "id": "d94727ef-3105-5217-bc5d-54b726d2f44b",
+        "status": "published",
+        "sort_order": 3,
+        "title": "Leaders in every year group",
+        "body_md": "Prefects, a head boy and a head girl give students real responsibility before they graduate."
+      },
+      {
+        "id": "10dd3a67-eac8-5279-b8ef-c80880156cb7",
+        "status": "published",
+        "sort_order": 4,
+        "title": "Stinger Nation",
+        "body_md": "Our athletics teams are known across The Bahamas, and many of our players have earned college scholarships."
+      }
+    ],
+    "history": [
+      {
+        "id": "07fe95f9-a941-51f3-9723-5497e1ded754",
+        "status": "published",
+        "sort_order": 0,
+        "year_label": "[Year]",
+        "body_md": "Sunland Baptist Academy opens as a ministry of [church name]."
+      },
+      {
+        "id": "00f8d238-26c6-5928-90a0-1ed2345698fa",
+        "status": "published",
+        "sort_order": 1,
+        "year_label": "[Year]",
+        "body_md": "The high school opens and the first class graduates."
+      },
+      {
+        "id": "667e3b5f-39f0-5341-98d6-bdddfffb03b2",
+        "status": "published",
+        "sort_order": 2,
+        "year_label": "2019",
+        "body_md": "Hurricane Dorian strikes Grand Bahama. [How the school recovered.]"
+      },
+      {
+        "id": "b3c69a1d-9f5b-509a-ab65-1fdea91342e5",
+        "status": "published",
+        "sort_order": 3,
+        "year_label": "2020",
+        "body_md": "The Stingers win the Hugh Campbell Basketball Classic for the first time."
+      },
+      {
+        "id": "8520511a-ea20-5e3e-a0ad-5660ef5a2b88",
+        "status": "published",
+        "sort_order": 4,
+        "year_label": "2026",
+        "body_md": "Ms. Kellie Brown becomes principal."
+      }
+    ],
+    "principles": [
+      {
+        "id": "de2a8fb8-9659-575b-b38f-8855ec15335d",
+        "status": "published",
+        "sort_order": 0,
+        "title": "Discipline",
+        "body_md": "Students arrive on time, in full uniform and ready to learn. Rules are clear and applied fairly, and parents are kept informed."
+      },
+      {
+        "id": "0af60048-fd75-5060-8b6f-be727d07a9b7",
+        "status": "published",
+        "sort_order": 1,
+        "title": "Christian values",
+        "body_md": "We teach honesty, kindness, service and respect, and we model them. Chapel, devotions and Bible class help students build a faith of their own."
+      },
+      {
+        "id": "d0bddc4d-41b6-5a51-9c9b-f9d708eccbc3",
+        "status": "published",
+        "sort_order": 2,
+        "title": "Knowledge",
+        "body_md": "A demanding curriculum prepares students for the BJC and BGCSE examinations, and for college and work after Sunland."
+      }
+    ]
+  },
+  "page_content": [
+    {
+      "id": "66274cb1-edef-5939-bb09-1ba01891ac19",
+      "status": "published",
+      "sort_order": 0,
+      "page_key": "home",
+      "section_key": "quick_links",
+      "heading": null,
+      "body_md": null,
+      "data": {
+        "links": [
+          {
+            "label": "Admissions",
+            "sub": "Places for 2027–28",
+            "href": "/admissions"
+          },
+          {
+            "label": "Calendar",
+            "sub": "Term dates and events",
+            "href": "/calendar"
+          },
+          {
+            "label": "Uniforms",
+            "sub": "What to wear, by grade",
+            "href": "/resources#uniforms"
+          },
+          {
+            "label": "Stingers",
+            "sub": "Teams and honours",
+            "href": "/athletics"
+          }
+        ]
+      },
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "9852dde9-8dbc-5596-b4ec-b4a480998542",
+      "status": "published",
+      "sort_order": 1,
+      "page_key": "home",
+      "section_key": "hero",
+      "heading": null,
+      "body_md": "Our theme for the 2026–27 school year, from 2 Timothy 3:17.",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "349c902a-bc2d-5444-9735-7ca0d27a0ec0",
+      "status": "published",
+      "sort_order": 2,
+      "page_key": "home",
+      "section_key": "intro",
+      "heading": "A Baptist school for Freeport families, from pre-K to Grade 12",
+      "body_md": "Sunland Baptist Academy teaches discipline, Christian values and knowledge, the three words on our crest. Children can start with us in pre-K and stay until they graduate.\n\nOur elementary school covers pre-K to Grade 6, and our high school Grades 7 to 12. Every school day begins with devotions, and every student is known by name.",
+      "data": {
+        "lede_paragraphs": 1,
+        "buttons": [
+          {
+            "label": "About Sunland",
+            "href": "/about",
+            "variant": "primary"
+          },
+          {
+            "label": "Arrange a visit",
+            "href": "/contact",
+            "variant": "secondary"
+          }
+        ]
+      },
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "5583edb3-f860-565f-bc12-5c6e4aad5c35",
+      "status": "published",
+      "sort_order": 3,
+      "page_key": "home",
+      "section_key": "leadership",
+      "heading": "Student leadership 2026–27",
+      "body_md": "Our head boy, head girl and deputies represent Sunland at school events and in the community.",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "7f9bb43f-d4df-5b5b-a755-86882d56db28",
+      "status": "published",
+      "sort_order": 4,
+      "page_key": "home",
+      "section_key": "welcome",
+      "heading": "Welcome, Ms. Kellie Brown",
+      "body_md": "Sunland welcomes Ms. Kellie Brown as our new principal for the 2026–27 school year.\n\nMs. Brown brings vision, dedication and wide experience in education leadership, and a commitment to helping every student grow in spirit, mind and purpose.\n\n[A short welcome message from Ms. Brown to families, in her own words.]",
+      "data": {
+        "lede_paragraphs": 1,
+        "link": {
+          "label": "Meet our leadership team",
+          "href": "/about#leadership"
+        }
+      },
+      "image_path": "/media/sunland/kellie.jpg",
+      "image_alt": "Ms. Kellie Brown, principal",
+      "image_position": "center 20%"
+    },
+    {
+      "id": "51917a5f-560a-5cd9-9936-78efff8ad5f4",
+      "status": "published",
+      "sort_order": 5,
+      "page_key": "home",
+      "section_key": "mosaic",
+      "heading": "Life at Sunland",
+      "body_md": null,
+      "data": {
+        "images": [
+          {
+            "image_path": "/media/sunland/track.jpg",
+            "image_alt": "The Sunland track and field team on the field at night, with Bahamian flags",
+            "caption_title": "Track and field.",
+            "caption": "The Stingers team at a night meet."
+          },
+          {
+            "image_path": "/media/sunland/science.jpg",
+            "image_alt": "A teacher helping students with a science experiment in class",
+            "image_position": "center 40%",
+            "caption_title": "In class.",
+            "caption": "A hands-on science lesson."
+          },
+          {
+            "image_path": "/media/sunland/volleyball.jpg",
+            "image_alt": "Girls volleyball team holding a trophy and medals",
+            "caption_title": "Stinger Nation.",
+            "caption": "Girls volleyball with their trophy."
+          },
+          {
+            "image_path": "/media/sunland/beach.jpg",
+            "image_alt": "Students and staff after a beach clean-up",
+            "caption_title": "Service.",
+            "caption": "A beach clean-up."
+          },
+          {
+            "image_path": "/media/sunland/playground.jpg",
+            "image_alt": "Two students sharing lunch outdoors",
+            "caption": "Lunchtime on the school grounds."
+          }
+        ]
+      },
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "d1958be6-b099-57e2-ae4b-1a68c50f77ca",
+      "status": "published",
+      "sort_order": 6,
+      "page_key": "home",
+      "section_key": "admissions_teaser",
+      "heading": "Admissions for 2027–28",
+      "body_md": "Visit the school, return the application form and your child will sit a short entrance assessment in English and maths.",
+      "data": {
+        "link": {
+          "label": "How to apply",
+          "href": "/admissions"
+        }
+      },
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "1d9cd953-5da9-5dc2-bf1e-dbfcbbb5513d",
+      "status": "published",
+      "sort_order": 7,
+      "page_key": "about",
+      "section_key": "head",
+      "heading": "About Sunland",
+      "body_md": "A Baptist school in Freeport, Grand Bahama, teaching children from pre-K to Grade 12 to work hard, live honestly and follow Christ.",
+      "data": {
+        "quote": "Soaring to excellence.",
+        "quote_source": "A watchword of the Sunland family"
+      },
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "a94086e3-2111-533c-be30-d1091a09c297",
+      "status": "published",
+      "sort_order": 8,
+      "page_key": "about",
+      "section_key": "photo",
+      "heading": null,
+      "body_md": null,
+      "data": {},
+      "image_path": "/media/sunland/beach.jpg",
+      "image_alt": "Sunland students and staff gathered by the sea after a beach clean-up",
+      "image_position": "center 55%"
+    },
+    {
+      "id": "9075677d-4124-5e33-ad17-95dd94f056de",
+      "status": "published",
+      "sort_order": 9,
+      "page_key": "about",
+      "section_key": "reasons",
+      "heading": "Why families choose Sunland",
+      "body_md": null,
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "a6ec69f5-7637-594f-8c2d-0a5eeccb2b12",
+      "status": "published",
+      "sort_order": 10,
+      "page_key": "about",
+      "section_key": "leadership",
+      "heading": "Leadership",
+      "body_md": "The people responsible for each part of the school in 2026–27.",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "35d649db-25bb-5ee9-ba69-b22d9b9eb067",
+      "status": "published",
+      "sort_order": 11,
+      "page_key": "about",
+      "section_key": "history",
+      "heading": "Our history",
+      "body_md": "[The school office should supply founding details and milestones.]",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "b0a8f112-8c44-51f1-8289-54da929db170",
+      "status": "published",
+      "sort_order": 12,
+      "page_key": "about",
+      "section_key": "principles",
+      "heading": "Principles",
+      "body_md": "The three words on our crest shape how we teach and what we expect of every student.",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "765addab-3875-5e41-8154-65a41ffdb3f4",
+      "status": "published",
+      "sort_order": 13,
+      "page_key": "academics",
+      "section_key": "head",
+      "heading": "Academics",
+      "body_md": "Sunland is two schools on one campus: an elementary school from pre-K to Grade 6, and a high school from Grade 7 to Grade 12.",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "f4561cf0-6585-53b6-aed7-f90b8b8bd785",
+      "status": "published",
+      "sort_order": 14,
+      "page_key": "academics",
+      "section_key": "elementary",
+      "heading": "Elementary school",
+      "body_md": "Children learn to read, write and work with numbers confidently, alongside science, social studies, religious knowledge, art, music and physical education. Students sit the national GLAT exams in Grades 3 and 6.",
+      "data": {
+        "subline": "Pre-K to Grade 6. Senior mistress: Mrs. Chantal Williams",
+        "caption": "A hands-on science lesson in the elementary school.",
+        "groups": [
+          {
+            "label": "Pre-K to Grade 3",
+            "lead": "Lead teacher: Mrs. Charlyne Prince"
+          },
+          {
+            "label": "Grades 4 to 6",
+            "lead": "Lead teacher: Mrs. Errisa Saunders"
+          }
+        ]
+      },
+      "image_path": "/media/sunland/science.jpg",
+      "image_alt": "A teacher and elementary students testing a science experiment",
+      "image_position": "center 35%"
+    },
+    {
+      "id": "82c60fce-7a98-543e-926f-3735c4302ccc",
+      "status": "published",
+      "sort_order": 15,
+      "page_key": "academics",
+      "section_key": "high",
+      "heading": "High school",
+      "body_md": "Students are taught by subject specialists and sit the Bahamas Junior Certificate (BJC) at the end of Grade 9. In Grades 10 to 12 they prepare for the BGCSE, with careers guidance and help with college and scholarship applications.",
+      "data": {
+        "subline": "Grades 7 to 12. Senior mistress: Mrs. Anithra Cartwright-Smith",
+        "caption": "Raia Cargill, head girl 2026–27, in the high school vest and tie.",
+        "groups": [
+          {
+            "label": "Grades 7 to 9",
+            "lead": "Teacher lead: Ms. Esther Sinclair"
+          },
+          {
+            "label": "Grades 10 to 12",
+            "lead": "Lead teacher: Mrs. Ashleigh Petterson"
+          }
+        ],
+        "_note": "Photo shows a student: show only once consent is confirmed (docs/06)."
+      },
+      "image_path": "/media/sunland/raia.jpg",
+      "image_alt": "Raia Cargill, head girl, in the Sunland high school uniform",
+      "image_position": "center 20%"
+    },
+    {
+      "id": "c1b6b113-ac65-57c8-8b03-52a742b10490",
+      "status": "published",
+      "sort_order": 16,
+      "page_key": "academics",
+      "section_key": "courses",
+      "heading": "Courses",
+      "body_md": "Subjects offered at each level. [The school should confirm this list.]",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "c2c7edd2-c324-5436-b65a-2dad4764c8be",
+      "status": "published",
+      "sort_order": 17,
+      "page_key": "academics",
+      "section_key": "day",
+      "heading": "The school day",
+      "body_md": "Monday to Friday. [Confirm times.]",
+      "data": {
+        "notes_md": "Chapel is held every [day] for the whole school. Students arriving after 8:20 am sign in at the school office.\n\nExams: GLAT in Grades 3 and 6, BJC in Grade 9, BGCSE in Grade 12."
+      },
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "95412d50-9b69-55f3-8912-35ae07ca05fe",
+      "status": "published",
+      "sort_order": 18,
+      "page_key": "admissions",
+      "section_key": "head",
+      "heading": "Admissions",
+      "body_md": "We welcome families who want a Christian education for their children. Applications for 2027–28 open on [date].",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "2863f5ed-1c60-5419-b46e-2f949b167cdd",
+      "status": "published",
+      "sort_order": 19,
+      "page_key": "admissions",
+      "section_key": "steps",
+      "heading": "How to apply",
+      "body_md": null,
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "cfa630b8-59cb-550b-935d-c7bd717ce206",
+      "status": "published",
+      "sort_order": 20,
+      "page_key": "admissions",
+      "section_key": "dates",
+      "heading": "Key dates, 2027–28",
+      "body_md": null,
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "29f243a9-83bf-5323-97e9-c4a4af08351e",
+      "status": "published",
+      "sort_order": 21,
+      "page_key": "admissions",
+      "section_key": "bring",
+      "heading": "What to bring",
+      "body_md": null,
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "2e9b8dce-0c6b-590d-9256-e2970549e92a",
+      "status": "published",
+      "sort_order": 22,
+      "page_key": "admissions",
+      "section_key": "fees",
+      "heading": "Fees",
+      "body_md": null,
+      "data": {
+        "note": "Books, uniforms and exam fees are extra.",
+        "link": {
+          "label": "How to pay",
+          "href": "/resources#fees"
+        }
+      },
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "9a430719-a1ec-58b3-8852-bec8989a1595",
+      "status": "published",
+      "sort_order": 23,
+      "page_key": "admissions",
+      "section_key": "questions",
+      "heading": "Questions about admissions?",
+      "body_md": "Call the school office on [242-XXX-XXXX] or email [admissions@email].",
+      "data": {
+        "link": {
+          "label": "Contact us",
+          "href": "/contact"
+        }
+      },
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "6c5a0e30-e1e2-5a26-bf6f-9f38412b0929",
+      "status": "published",
+      "sort_order": 24,
+      "page_key": "athletics",
+      "section_key": "head",
+      "heading": "Sunland Stingers",
+      "body_md": "Welcome to Stinger Nation. Our teams compete across Grand Bahama and The Bahamas, and play with discipline and pride.",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "67232310-1f6a-537e-8315-4a80eb594884",
+      "status": "published",
+      "sort_order": 25,
+      "page_key": "athletics",
+      "section_key": "hero",
+      "heading": null,
+      "body_md": null,
+      "data": {
+        "caption": "Girls volleyball with their trophy and medals."
+      },
+      "image_path": "/media/sunland/volleyball.jpg",
+      "image_alt": "Sunland girls volleyball team holding a trophy and medals in a gymnasium",
+      "image_position": "center 55%"
+    },
+    {
+      "id": "9b41d9ab-81fa-5cce-9486-36b53efbaeea",
+      "status": "published",
+      "sort_order": 26,
+      "page_key": "athletics",
+      "section_key": "honours",
+      "heading": "Honours",
+      "body_md": "Many Stingers have gone on to play college basketball on athletic scholarships.",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "2a0a179d-4aaf-5ef8-9858-974721f9de38",
+      "status": "published",
+      "sort_order": 27,
+      "page_key": "athletics",
+      "section_key": "teams",
+      "heading": "Teams",
+      "body_md": null,
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "4cc3140b-73b5-5f8d-8aeb-af438c596f97",
+      "status": "published",
+      "sort_order": 28,
+      "page_key": "athletics",
+      "section_key": "join",
+      "heading": "Joining a team",
+      "body_md": "To play for the Stingers, students need a [C] average or better, a signed permission form and a current medical form. Tryouts are announced at the start of each season.\n\nGame schedules go home with players and are posted on the school's social media.",
+      "data": {
+        "caption": "Zion Bradford won the 200m in 22.50 seconds and placed second in the 400m at the Devine Charlton Invitational, February 2026.",
+        "_note": "Photo shows a student: confirm consent (docs/06)."
+      },
+      "image_path": "/media/sunland/zion.jpg",
+      "image_alt": "Zion Bradford sprinting out of the blocks",
+      "image_position": "center 30%"
+    },
+    {
+      "id": "5fecb23a-4722-5ce2-b15a-367d96b166c0",
+      "status": "published",
+      "sort_order": 29,
+      "page_key": "calendar",
+      "section_key": "head",
+      "heading": "Calendar 2026–27",
+      "body_md": "Term dates, public holidays and the main events of the year.",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "9740d33a-74f8-58bb-8aa6-102883633014",
+      "status": "published",
+      "sort_order": 30,
+      "page_key": "calendar",
+      "section_key": "terms",
+      "heading": "Term dates",
+      "body_md": "[The school office should confirm these dates.]",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "6772a4f8-1b22-5fbc-8d2d-d646c2ed3979",
+      "status": "published",
+      "sort_order": 31,
+      "page_key": "calendar",
+      "section_key": "events",
+      "heading": "Events",
+      "body_md": null,
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "5308c232-31e0-523a-8439-fd99dcdf3130",
+      "status": "published",
+      "sort_order": 32,
+      "page_key": "calendar",
+      "section_key": "holidays",
+      "heading": "Public holidays",
+      "body_md": "The school is closed on these days.",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "cb681087-05fd-56eb-b47d-8de5c68ac3b8",
+      "status": "published",
+      "sort_order": 33,
+      "page_key": "resources",
+      "section_key": "head",
+      "heading": "Parent resources",
+      "body_md": "Uniforms, book lists, lunch, fees and forms. Documents are updated at the start of each term.",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "0ffc37da-9b1d-50eb-b5b3-d31ed0a592b8",
+      "status": "published",
+      "sort_order": 34,
+      "page_key": "resources",
+      "section_key": "uniforms",
+      "heading": "Uniforms for 2026–27",
+      "body_md": "Worn on non-PE days. Each grade group has two options to choose from.",
+      "data": {
+        "supplier_note": "Uniforms are sold at [store name and address], Freeport. Name labels should be sewn into every item."
+      },
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "49682731-f97c-5ea3-bf3a-3ae311883027",
+      "status": "published",
+      "sort_order": 35,
+      "page_key": "resources",
+      "section_key": "books",
+      "heading": "Book lists",
+      "body_md": "2026–27, by grade. Available from [bookstores] in Freeport.",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "e7be5b30-0dcc-50dd-b555-06c8d9d5f9a3",
+      "status": "published",
+      "sort_order": 36,
+      "page_key": "resources",
+      "section_key": "lunch",
+      "heading": "Lunch",
+      "body_md": "Hot lunch is served every school day.",
+      "data": {
+        "price_md": "Lunch costs [$] a day or [$] a week, paid at the canteen. Please tell the office in writing about allergies."
+      },
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "48becb25-2875-525a-b5e7-8b90ff05509a",
+      "status": "published",
+      "sort_order": 37,
+      "page_key": "resources",
+      "section_key": "payment",
+      "heading": "Fees and payment",
+      "body_md": "Tuition is due on the first day of each term.",
+      "data": {
+        "methods": [
+          {
+            "title": "At the school office",
+            "body": "Cash, cheque or debit card, [hours]."
+          },
+          {
+            "title": "Bank transfer",
+            "body": "[Bank], account [number]. Use your child's name and grade as the reference."
+          },
+          {
+            "title": "Payment plans",
+            "body": "Speak to the bursar on [242-XXX-XXXX]."
+          }
+        ]
+      },
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "dfc9f720-0ef1-5936-9846-528222427e5a",
+      "status": "published",
+      "sort_order": 38,
+      "page_key": "resources",
+      "section_key": "forms",
+      "heading": "Forms",
+      "body_md": null,
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "4fa9924e-1625-56f8-9cba-b94d2269c47c",
+      "status": "published",
+      "sort_order": 39,
+      "page_key": "contact",
+      "section_key": "head",
+      "heading": "Contact us",
+      "body_md": "Call, email or visit the school office. We reply to messages within two school days.",
+      "data": {},
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    },
+    {
+      "id": "7b4f044e-0ca2-5c28-8dca-ddc1bee1abcc",
+      "status": "published",
+      "sort_order": 40,
+      "page_key": "contact",
+      "section_key": "form",
+      "heading": "Send a message",
+      "body_md": null,
+      "data": {
+        "topics": [
+          "Admissions",
+          "Fees and payment",
+          "Athletics",
+          "Something else"
+        ],
+        "facebook_text": "Follow Sunland on Facebook for school announcements.",
+        "map_placeholder": "Map showing the school's location in Freeport."
+      },
+      "image_path": null,
+      "image_alt": null,
+      "image_position": null
+    }
+  ]
+}
