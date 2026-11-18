@@ -8,3 +8,17 @@ export enum LoginReason {
   Deactivated = "deactivated",
   Expired = "expired",
 }
+
+export const PASSWORD_STRONG_LENGTH = 14;
+
+export enum PasswordStrength {
+  Weak = "weak",
+  Fair = "fair",
+  Strong = "strong",
+}
+
+export const PASSWORD_STRENGTH_LABELS: Record<PasswordStrength, string> = {
+  [PasswordStrength.Weak]: "Weak",
+  [PasswordStrength.Fair]: "Fair",
+  [PasswordStrength.Strong]: "Strong",
+};
