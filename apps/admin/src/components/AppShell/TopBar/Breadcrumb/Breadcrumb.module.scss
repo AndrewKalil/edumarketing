@@ -1,0 +1,22 @@
+.crumbs {
+  @apply flex min-w-0 items-center gap-2 text-sm text-[color:var(--color-muted)];
+}
+
+.parent {
+  @apply text-[color:var(--color-muted)] no-underline hover:underline;
+
+  // On phones only the current title shows, truncated.
+  @media (max-width: 960px) {
+    @apply hidden;
+  }
+}
+
+.separator {
+  @media (max-width: 960px) {
+    @apply hidden;
+  }
+}
+
+.current {
+  @apply truncate font-semibold text-[color:var(--color-ink)];
+}

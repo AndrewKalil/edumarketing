@@ -1,0 +1,16 @@
+.status {
+  @apply flex items-center gap-2 text-sm font-medium text-[color:var(--color-ink-2)] transition-colors duration-300;
+
+  @media (prefers-reduced-motion: reduce) {
+    @apply transition-none;
+  }
+}
+
+.muted {
+  @apply font-normal text-[color:var(--color-muted)];
+}
+
+.retry {
+  @apply cursor-pointer border-0 bg-transparent p-0 text-sm font-semibold underline;
+  @apply text-[color:var(--color-primary)];
+}
