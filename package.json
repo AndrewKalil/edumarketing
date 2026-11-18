@@ -8,6 +8,7 @@
     "db:stop": "pnpm --filter @edumarketing/backend db:stop",
     "db:reset": "pnpm --filter @edumarketing/backend db:reset",
     "db:test": "pnpm --filter @edumarketing/backend db:test",
-    "db:types": "pnpm --filter @edumarketing/backend db:types"
+    "db:types": "pnpm --filter @edumarketing/backend db:types",
+    "check:draft-constants": "node scripts/ci/check-draft-constants.ts"
   }
 }

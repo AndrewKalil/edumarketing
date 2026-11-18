@@ -1,0 +1,8 @@
+{
+  "EDIT_LOCK_TTL_MINUTES": { "value": 15, "sqlFunction": "edit_lock_ttl_minutes" },
+  "ANNOUNCEMENT_DEFAULT_EXPIRY_DAYS": { "value": 30, "sqlFunction": "announcement_default_expiry_days", "pending": true },
+  "REBUILD_QUIET_PERIOD_MINUTES": { "value": 5, "sqlFunction": null, "pending": true },
+  "MESSAGE_RETENTION_MONTHS": { "value": 12, "sqlFunction": null, "pending": true },
+  "CONTACT_RATE_LIMIT_PER_HOUR": { "value": 5, "sqlFunction": null, "pending": true },
+  "INVITE_VALID_HOURS": { "value": 24, "sqlFunction": null, "pending": true }
+}

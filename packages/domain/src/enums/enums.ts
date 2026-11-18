@@ -32,3 +32,27 @@ export enum DocumentType {
   AnnouncementAttachment = "announcement_attachment",
   Other = "other",
 }
+
+export enum ChangeOp {
+  Create = "create",
+  Update = "update",
+  Archive = "archive",
+  Restore = "restore",
+  Delete = "delete",
+}
+
+export enum ChangeState {
+  Pending = "pending",
+  Published = "published",
+  Undone = "undone",
+  Conflicted = "conflicted",
+  Dropped = "dropped",
+}
+
+export enum DraftStatus {
+  Open = "open",
+  Submitted = "submitted",
+  Published = "published",
+  Conflicted = "conflicted",
+  Discarded = "discarded",
+}
