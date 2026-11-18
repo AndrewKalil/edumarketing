@@ -10,7 +10,7 @@ Only one person edits a school at a time. Everyone else must see, immediately an
 `EditLockProvider` + `useEditLock()`; banners for the four situations (free, mine, held by someone else, lost); read-only mode applied to all inputs; **Done editing**; admin **Take over** with confirmation; countdown in the last 3 minutes.
 
 ## What this builds on
-Tickets 03, 08; backend 18 (`get_lock_status`, `take_over_lock`, `release_lock`).
+Tickets 03, 08; backend 18 (`get_lock_status`, `take_over_lock`, `release_lock`) and backend 33 (`acquire_lock`, used by Continue editing, Undo and Restore).
 
 ## Key concepts
 **Read-only is a context, not per-screen code.** `useIsReadOnly()` is true when someone else holds an active lock (or the draft is submitted/conflicted); every field wrapper reads it and renders as read-only text/disabled; list actions and "Add" buttons disappear or disable with the reason beside them.
@@ -24,7 +24,7 @@ Tickets 03, 08; backend 18 (`get_lock_status`, `take_over_lock`, `release_lock`)
 **Polling.** `get_lock_status` every 30 s, on window focus and right after any save error; optional Supabase Realtime on `edit_locks` later.
 
 ## Affected files
-`src/providers/EditLockProvider/*`, `src/components/{LockBanner,LostLockModal,TakeOverModal}/*`, `src/hooks/useIsReadOnly.ts`, field wrappers (read-only support)
+`src/providers/EditLockProvider/*` (including `useIsReadOnly`, `useReadOnlyReason`), `src/components/{DraftBanners,LockBanner,LostLockModal,TakeOverModal}/*`, `src/providers/DraftProvider/*` and `src/services/drafts/*` (expose the owner's draft status), field wrappers (read-only support), `AppShell` (mounts `DraftBanners`)
 
 ## References
 - `docs/schema.md` §2.11 ("How it feels in the admin")

@@ -6,6 +6,9 @@
 ## Why this ticket exists
 When one draft is published while another is open and they touched the same field differently, the database marks the second draft **conflicted**. The owner must be told plainly, and an admin needs a tool to resolve it; otherwise the only options are "ask an admin" or "start from scratch".
 
+## Scope note (decided while planning 09–11)
+The owner-side **conflict banner** with **Start from scratch** and the read-only state are built in ticket 11 (`ConflictBanner`), because a conflicted draft must not look editable. This ticket is left with the admin **Resolve conflicts** view and the "already published" note; skip the owner banner below.
+
 ## What you will have at the end
 - The conflicted state for the draft owner: banner "This draft clashes with changes published on {date}. Ask a school admin for help, or start from scratch." with **Start from scratch** (discard)
 - For admins: a **Resolve conflicts** view listing each clashing field with "Published" vs "Draft" values and a choice per field
