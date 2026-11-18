@@ -63,3 +63,6 @@ rollback;
 ```bash
 pnpm db:reset && pnpm db:test
 ```
+
+## Implementation notes
+- Migration file is `backend/supabase/migrations/20260101000100_enums.sql`. The CLI requires a timestamp prefix, so `0001_` numbering in this doc maps to `2026010100NN00_` filenames (0001 to 0006 map to 000100 to 000600).
