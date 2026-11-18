@@ -9,6 +9,7 @@ import { RequireAuth } from "../RequireAuth";
 import { RequireMembership } from "../RequireMembership";
 import { SchoolResolverRoute } from "../SchoolResolverRoute";
 import { SchoolRoute } from "../SchoolRoute";
+import { SCHOOL_PLACEHOLDER_SCREENS } from "./AppRoutes.constants";
 
 const DashboardPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.DashboardPage })),
@@ -31,6 +32,9 @@ const NoAccessPage = lazy(() =>
 const SchoolPickerPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.SchoolPickerPage })),
 );
+const PlaceholderPage = lazy(() =>
+  import("~pages").then((module) => ({ default: module.PlaceholderPage })),
+);
 
 export const AppRoutes = () => (
   <Suspense fallback={<Spin fullscreen />}>
@@ -49,6 +53,13 @@ export const AppRoutes = () => (
           <Route path={AppRoute.School} element={<SchoolRoute />}>
             <Route index element={<Navigate to={SchoolRoutePath.Dashboard} replace />} />
             <Route path={SchoolRoutePath.Dashboard} element={<DashboardPage />} />
+            {SCHOOL_PLACEHOLDER_SCREENS.map((screen) => (
+              <Route
+                key={screen.path}
+                path={screen.path}
+                element={<PlaceholderPage title={screen.title} />}
+              />
+            ))}
           </Route>
         </Route>
       </Route>

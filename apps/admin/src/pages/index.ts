@@ -4,5 +4,6 @@ export * from "./ForbiddenPage";
 export * from "./ForgotPasswordPage";
 export * from "./LoginPage";
 export * from "./NoAccessPage";
+export * from "./PlaceholderPage";
 export * from "./ResetPasswordPage";
 export * from "./SchoolPickerPage";

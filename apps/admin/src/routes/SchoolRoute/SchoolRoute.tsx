@@ -1,14 +1,16 @@
 import { useEffect } from "react";
+import { PageTitleProvider } from "@kalortech/shared-components";
 import { Outlet, useParams } from "react-router-dom";
 
+import { AppShell } from "~components";
 import { SCHOOL_SLUG_PARAM } from "~constants";
 import { useMembershipsQuery } from "~hooks";
 import { ForbiddenPage } from "~pages";
-import { MembershipProvider, SchoolTenantProvider, useSession } from "~providers";
+import { DraftProvider, MembershipProvider, SchoolTenantProvider, useSession } from "~providers";
 import { saveRememberedSchool } from "~utils";
 
 // Guards /s/:schoolSlug/*: a slug the user cannot reach is Forbidden; otherwise the
-// school becomes the current tenant and is remembered for next time.
+// school becomes the current tenant, is remembered for next time, and every screen renders inside the shell.
 export const SchoolRoute = () => {
   const params = useParams();
   const schoolSlug = params[SCHOOL_SLUG_PARAM] ?? "";
@@ -28,7 +30,13 @@ export const SchoolRoute = () => {
   return (
     <SchoolTenantProvider schoolSlug={schoolSlug}>
       <MembershipProvider membership={schoolAccess.membership}>
-        <Outlet />
+        <PageTitleProvider>
+          <DraftProvider>
+            <AppShell>
+              <Outlet />
+            </AppShell>
+          </DraftProvider>
+        </PageTitleProvider>
       </MembershipProvider>
     </SchoolTenantProvider>
   );
