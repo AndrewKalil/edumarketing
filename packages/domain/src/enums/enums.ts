@@ -1,0 +1,34 @@
+export enum SectionKey {
+  Announcements = "announcements",
+  Events = "events",
+  Terms = "terms",
+  Lunch = "lunch",
+  Documents = "documents",
+  People = "people",
+  Athletics = "athletics",
+  Uniforms = "uniforms",
+  Admissions = "admissions",
+  Academics = "academics",
+  About = "about",
+  Pages = "pages",
+}
+
+export enum MemberRole {
+  SchoolAdmin = "school_admin",
+  Editor = "editor",
+  SectionEditor = "section_editor",
+}
+
+export enum DocumentType {
+  BookList = "book_list",
+  UniformGuide = "uniform_guide",
+  ApplicationForm = "application_form",
+  MedicalForm = "medical_form",
+  PermissionForm = "permission_form",
+  AthleticsForm = "athletics_form",
+  LunchMenu = "lunch_menu",
+  Calendar = "calendar",
+  Handbook = "handbook",
+  AnnouncementAttachment = "announcement_attachment",
+  Other = "other",
+}
