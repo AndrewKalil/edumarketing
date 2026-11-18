@@ -1,0 +1,34 @@
+# Ticket 07 — First-run checklist
+
+## Parent
+`tickets/06-admin-foundation/context.md`
+
+## Why this ticket exists
+A brand-new school has an empty dashboard. A "Getting started" checklist replaces it until the school has set itself up, ticking items off automatically as data appears.
+
+## What you will have at the end
+The 7-item checklist with progress bar ("3 of 7 done"), automatic ticking, deep links, and "Hide checklist" (per user, per school).
+
+## What this builds on
+Tickets 06; the screens it links to (tickets 16–27).
+
+## Key concepts
+**Automatic ticking from data** (design §9.5):
+1. School details: profile has address and phone or email
+2. Theme of the year: current year has `themeText`
+3. Term dates: at least one term with dates
+4. Add staff: at least one staff person
+5. This week's lunch: a live or pending week for the current Monday
+6. Upload book lists: at least one `book_list` document
+7. Invite your team: at least one other member or invitation
+
+Items count **draft** data too (pending changes), so the admin sees the tick as soon as they enter it.
+
+**Hide** is a per-viewer convenience: stored in `localStorage` keyed by user and school, with a way to bring the checklist back from the dashboard footer.
+
+## Affected files
+`src/pages/DashboardPage/FirstRunChecklist/*`, `src/services/firstRun/*`
+
+## References
+- `sunland-website-project/docs/07_DESIGN_SYSTEM.md` §9.5 (Empty school, first run)
+- `sunland-design-pdfs/03_admin/07_dashboard-first-run.pdf`
