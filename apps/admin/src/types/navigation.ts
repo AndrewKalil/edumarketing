@@ -1,15 +1,18 @@
+import type {
+  NavigationGroup,
+  NavigationItem as DomainNavigationItem,
+} from "@edumarketing/domain";
 import type { LucideIcon } from "lucide-react";
 
-import type { NavigationGroup , AppRoute, SchoolRoutePath } from "~constants";
+import type { AppRoute, SchoolRoutePath } from "~constants";
 
-export interface NavigationItem {
+export interface NavigationItemMeta {
   // Relative to the school for school screens; absolute for platform screens.
   path: SchoolRoutePath | AppRoute;
-  label: string;
-  group: NavigationGroup;
   icon: LucideIcon;
-  isPlatformOnly?: boolean;
 }
+
+export interface NavigationItem extends DomainNavigationItem, NavigationItemMeta {}
 
 export interface NavigationGroupView {
   group: NavigationGroup;

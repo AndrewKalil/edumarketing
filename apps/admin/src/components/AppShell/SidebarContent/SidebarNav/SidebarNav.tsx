@@ -10,7 +10,7 @@ import type { SidebarNavProps } from "./SidebarNav.types";
 
 export const SidebarNav = (props: SidebarNavProps) => {
   const { onNavigate } = props;
-  const { groups, badges } = useNavigation();
+  const { groups, isFlat, badges } = useNavigation();
   const { scrollRef, hasTopShadow, hasBottomShadow, onScrollHandler } = useScrollShadows();
   useActiveItemIntoView(scrollRef);
 
@@ -29,10 +29,12 @@ export const SidebarNav = (props: SidebarNavProps) => {
         onScroll={onScrollHandler}
       >
         {groups.map((group) => (
-          <div key={group.group} role="group" aria-label={group.label}>
-            <p className={styles.groupLabel} aria-hidden>
-              {group.label}
-            </p>
+          <div key={group.group} role="group" aria-label={isFlat ? NAVIGATION_ARIA_LABEL : group.label}>
+            {!isFlat && (
+              <p className={styles.groupLabel} aria-hidden>
+                {group.label}
+              </p>
+            )}
             {group.items.map((item) => (
               <SidebarNavItem
                 key={item.path}

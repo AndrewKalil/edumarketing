@@ -1,31 +1,28 @@
 import { useMemo } from "react";
+import { getLandingRoute, getNavigation } from "@edumarketing/domain";
 
-import { NAVIGATION_GROUP_LABELS, NAVIGATION_ITEMS } from "~constants";
+import { NAVIGATION_ITEM_META } from "~constants";
 import { useMembership } from "~providers";
 import type { NavigationBadges, NavigationGroupView } from "~types";
 
-// Stub until the role-nav and messages tickets: no badges yet, no per-section filtering.
+// No badges until the messages ticket supplies counts.
 const NO_BADGES: NavigationBadges = {};
 
 export const useNavigation = () => {
   const { membership } = useMembership();
-  const { isPlatformAdmin } = membership;
 
-  const groups = useMemo(() => {
-    const visibleItems = NAVIGATION_ITEMS.filter((item) => !item.isPlatformOnly || isPlatformAdmin);
-    const groupViews: NavigationGroupView[] = [];
+  return useMemo(() => {
+    const { groups, isFlat } = getNavigation(membership);
+    const groupViews: NavigationGroupView[] = groups.map((group) => ({
+      ...group,
+      items: group.items.map((item) => ({ ...item, ...NAVIGATION_ITEM_META[item.key] })),
+    }));
 
-    visibleItems.forEach((item) => {
-      const existingGroup = groupViews.find((groupView) => groupView.group === item.group);
-      if (existingGroup) {
-        existingGroup.items.push(item);
-        return;
-      }
-      groupViews.push({ group: item.group, label: NAVIGATION_GROUP_LABELS[item.group], items: [item] });
-    });
-
-    return groupViews;
-  }, [isPlatformAdmin]);
-
-  return { groups, badges: NO_BADGES };
+    return {
+      groups: groupViews,
+      isFlat,
+      badges: NO_BADGES,
+      landingPath: NAVIGATION_ITEM_META[getLandingRoute(membership)].path,
+    };
+  }, [membership]);
 };

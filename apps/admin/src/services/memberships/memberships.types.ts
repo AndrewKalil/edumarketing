@@ -1,18 +1,13 @@
 import type { Database } from "@edumarketing/backend/types";
+import type { Membership } from "@edumarketing/domain";
 
 import type { SchoolSummary } from "~services";
 
 export type MemberRole = Database["public"]["Enums"]["member_role"];
 export type SectionKey = Database["public"]["Enums"]["section_key"];
 
-// Shape consumed by the permission map (packages/domain, once it lands).
-// `role` is null for a platform admin who is not a member of the school.
-export interface Membership {
-  role: MemberRole | null;
-  sections: SectionKey[];
-  isActive: boolean;
-  isPlatformAdmin: boolean;
-}
+// The shape the permission map in @edumarketing/domain reads. `role` is null for a platform admin who is not a member of the school.
+export type { Membership } from "@edumarketing/domain";
 
 export interface MembershipRow {
   id: string;
