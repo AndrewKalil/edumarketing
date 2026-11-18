@@ -8,11 +8,30 @@ export enum AppRoute {
   PickSchool = "/pick-school",
   School = "/s/:schoolSlug",
   SchoolDashboard = "/s/:schoolSlug/dashboard",
+  PlatformSchools = "/platform/schools",
 }
 
 // Child paths under AppRoute.School (relative, as react-router nests them).
 export enum SchoolRoutePath {
   Dashboard = "dashboard",
+  Announcements = "announcements",
+  Events = "events",
+  TermDates = "term-dates",
+  Lunch = "lunch",
+  Documents = "documents",
+  Uniforms = "uniforms",
+  People = "people",
+  Athletics = "athletics",
+  Admissions = "admissions",
+  Academics = "academics",
+  About = "about",
+  PageText = "page-text",
+  Messages = "messages",
+  Users = "users",
+  Settings = "settings",
+  Activity = "activity",
+  Profile = "profile",
+  Review = "review",
 }
 
 export const SCHOOL_SLUG_PARAM = "schoolSlug";
