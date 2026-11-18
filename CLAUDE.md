@@ -1,0 +1,111 @@
+# EduMarketing — Claude Code Standards
+
+Multi-tenant school marketing website platform. First tenant: Sunland Baptist Academy. Staff edit content in an admin panel; the public site is each school's single source of truth.
+
+Global standards in `~/.claude/CLAUDE.md` and `~/.claude/knowledge_center/` apply to all frontend code. This file adds project rules and **overrides** them where stated.
+
+## Read first
+
+| File | What it holds |
+|---|---|
+| `docs/architecture.md` | Repo layout, the "three doors" into the backend, why no Express |
+| `docs/schema.md` | Full database design: ER diagrams, permissions, draft/publish engine, flows |
+| `sunland-website-project/` | **Reference only** (design spec, design system, seed data, original schema). When it conflicts with `docs/`, `docs/` wins |
+| `sunland-design-pdfs/` | Visual reference for every screen (public, states, admin, theming) |
+
+## Key paths
+
+| Path | Purpose |
+|---|---|
+| `apps/web/` | Public site. Vite + React 19 + react-router-dom v7, pre-rendered |
+| `apps/admin/` | Admin SPA. Vite + antd v6 + `@kalortech/shared-components` + `@kalortech/shared-logic` |
+| `backend/` | The one Supabase project both apps use (`backend/supabase/{migrations,functions,tests,seed.sql}`) |
+| `packages/domain/` | Pure TypeScript shared by both apps: types, visibility rules, `deriveTheme`, dates, labels, permission map |
+| `tickets/` | Parent tickets |
+| `apps/web/tickets/`, `apps/admin/tickets/`, `backend/tickets/`, `packages/domain/tickets/` | Child tickets |
+
+## Ticket workflow (mandatory for every feature/fix)
+
+Every piece of work starts with a ticket. Do not write implementation code until the tickets are reviewed and approved.
+
+```
+edumarketing/
+  tickets/<NN>-<slug>/context.md              # Parent: summary, goals, scope, links to children
+  <apps/web|apps/admin|backend|packages/domain>/tickets/<NN>-<slug>/
+    context.md                                # ## Parent link, why, end state, builds on, references
+    technical-implementation.md               # Exact code: SQL, signatures, file lists, commands
+    qa.md                                     # Checklist; every box is one observable behaviour
+```
+
+1. Create the parent first, then children. A change that touches one area has one child.
+2. Each child `context.md` starts with `## Parent` pointing to the parent path. Each parent lists every child with its path.
+3. Numbers start at `00` and are independent per folder.
+4. Tickets reference files by path (design docs, schema sections, existing code).
+
+## Backend rules (the clean part)
+
+1. **Rules live in the database**: constraints, RLS, RPCs. Tests prove them. The apps never re-implement a rule the DB enforces; they only mirror it for UX.
+2. **One concern per migration file**, numbered, never edited after merge. Fix forward with a new migration.
+3. **No dynamic-SQL generators for policies.** Every content table calls `apply_content_policies('<table>', '<section>')` explicitly in its own migration.
+4. **Live tables are written only by `publish_changes()`.** The admin writes drafts through `record_change()`. See `docs/schema.md` §2.11.
+5. **Every RPC and policy ships with pgTAP tests** in `backend/supabase/tests/`. No test, no merge.
+6. **Edge Functions are thin**: parse → guard → call → respond. Shared code in `functions/_shared/` with file separation. The service-role key exists only there.
+7. Never edit `backend/types/database.types.ts` by hand; run `pnpm db:types`.
+8. Named constants for every number and string that carries meaning (`EDIT_LOCK_TTL_MINUTES`, `ANNOUNCEMENT_DEFAULT_EXPIRY_DAYS`). SQL and `packages/domain` mirror each other, and a test asserts they match.
+
+## Testing: paused
+
+**No tests for now** (unit, pgTAP, Playwright). This overrides the global testing standard and backend rule 5 above, to save agent tokens early on. Skip test files, test config and test QA items in tickets. Owner will say when tests resume.
+
+## Frontend rules (project-specific)
+
+- Both apps follow the global knowledge-center rules (file separation, named exports, `on[Action]Handler`, shared-components first, `useFormik`, services layer). `@kalortech/eslint-config` is enforced: `npx eslint --fix <file>`, zero warnings.
+- **No Save buttons.** Admin fields autosave through `useAutosaveField` (blur / drop / confirm). See `apps/admin/tickets/08-use-autosave-field`.
+- **No brand colours in code.** Every colour comes from the school's theme tokens (`deriveTheme`). Lint enforces no hex literals outside theme files.
+- **No school-specific values in components.** Names, labels, contact details and copy come from data.
+- **Never invent facts.** Text in `[square brackets]` in the seed is a placeholder the school must confirm.
+- Apps import server data only through their `~services` layer; no component or page talks to Supabase directly.
+- Typecheck with `pnpm -r typecheck` (per app: `tsc -p tsconfig.app.json --noEmit`).
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `pnpm install` | Install the workspace |
+| `pnpm db:start` / `pnpm db:stop` | Local Supabase stack (Docker) |
+| `pnpm db:reset` | Re-apply all migrations + seed locally |
+| `pnpm db:test` | Run pgTAP tests |
+| `pnpm db:types` | Regenerate `backend/types/database.types.ts` |
+| `pnpm --filter web dev` / `pnpm --filter admin dev` | Run an app |
+| `pnpm -r typecheck` / `pnpm -r lint` / `pnpm -r test` | Quality gates; zero errors and zero warnings |
+
+## Where this project overrides the handoff design docs
+
+`sunland-website-project/` is reference only. These owner decisions supersede it:
+
+| Handoff says | This project does |
+|---|---|
+| Plain React, no Payload, Supabase for Phase 2 | Same stack, but **no Phase 1**: DB-backed from day one. Payload may be reconsidered when several schools need it |
+| Single `schema.sql`, repeated image columns, `text[]` sections, `jsonb data` | The redesigned schema in `docs/schema.md` |
+| Edit in place, Save draft / Publish buttons, "Leave without saving?" dialog, localStorage autosave | **Autosave** (blur/drop/confirm) into a per-user **draft** with history; **Review & publish** screen with Undo and Restore |
+| Anyone who can edit a section can publish | **Only school admins and platform admins publish.** Everyone else submits for approval |
+| Settings go live immediately | Settings are drafts too (admin-only) |
+| Replacing a file keeps the same link | Files are immutable; Replace uploads a new file and re-points the row (applies on publish) |
+| Concurrent editing unspecified | **One editor per school**, 15-minute inactivity lock, admin take-over, three-way merge or "conflicted" draft |
+| Announcement expiry optional, no default | Optional, **defaults to publish date + 30 days** when left empty |
+| Lunch week days auto-created by trigger | Created explicitly in the draft; completeness checked at publish (deferred constraint) |
+| "Items missing photo descriptions" dashboard item | Dropped: alt text is required when the media row is created |
+| Invites last 7 days | **24 hours** (Supabase email-link maximum); Resend always works |
+
+## Commit convention
+
+```
+feat - <description> (<child-ticket-folder-name>)
+fix - <description> (<child-ticket-folder-name>)
+```
+
+No brackets, no timestamp (project override of the global format). Use `git rebase`, never merge. At most 15 files per commit.
+
+## Environments
+
+Local (`supabase start`) → staging (own Supabase project + Cloudflare preview) → prod (manual promotion after staging passes). See `tickets/10-ops-environments`.
