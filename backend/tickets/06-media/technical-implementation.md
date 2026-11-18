@@ -99,3 +99,7 @@ $$;
 - `lunch_a` (section editor) can insert media for school A, `outsider` cannot
 - No role can `update` or `delete` media directly
 - `school_storage_usage` sums only the caller's school
+
+## Implementation notes
+- File: `20260101000500_media.sql`. `touch_updated_at()` is defined before the table trigger that uses it.
+- `can_edit_any` and `school_storage_usage` have execute revoked from public and granted to authenticated.
