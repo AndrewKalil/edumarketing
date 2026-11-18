@@ -104,3 +104,7 @@ Matrix over fixtures from ticket 22 (`school_a`, `school_b`; users `pa`, `admin_
 | `can_publish(b)` | t | f | f | f | t |
 
 Plus: deactivated member → every helper false; authenticated user cannot insert into `platform_admins`; editor cannot insert into `school_members`.
+
+## Implementation notes
+- File: `20260101000300_access_helpers.sql`.
+- `member_sections_write` ships with a `with check` that repeats the `using` clause, not `true`.
