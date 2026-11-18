@@ -11,7 +11,7 @@ export const NeedsAttention = () => {
   const { school, getSchoolPath } = useCurrentSchool();
   const { items, isLoading } = useNeedsAttention({
     schoolId: school?.id ?? null,
-    timeZone: school?.timezone ?? "",
+    timeZone: school?.timezone ?? null,
   });
 
   return (

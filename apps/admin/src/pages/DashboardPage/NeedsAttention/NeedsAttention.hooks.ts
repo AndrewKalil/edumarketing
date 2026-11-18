@@ -41,11 +41,13 @@ export const useNeedsAttention = (options: UseNeedsAttentionOptions) => {
     queryFn: schoolId ? () => getStorageUsage(schoolId) : skipToken,
   });
 
-  const isLoading = submitted.isLoading || stale.isLoading || currentYear.isLoading || storage.isLoading;
+  const isLoading = timeZone === null || submitted.isLoading || stale.isLoading || currentYear.isLoading || storage.isLoading;
 
   const items = useMemo<NeedsAttentionItem[]>(
     () =>
-      getNeedsAttention(
+      timeZone === null
+        ? []
+        : getNeedsAttention(
         {
           submittedDraftCount: submitted.data ?? null,
           staleDraftCount: stale.data ?? null,

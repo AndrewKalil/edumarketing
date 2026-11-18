@@ -28,5 +28,6 @@ export interface NeedsAttentionItem {
 
 export interface UseNeedsAttentionOptions {
   schoolId: string | null;
-  timeZone: string;
+  // Null until the school has loaded.
+  timeZone: string | null;
 }
