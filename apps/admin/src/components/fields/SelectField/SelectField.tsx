@@ -1,0 +1,30 @@
+import { FormControlLabel, Select } from "@kalortech/shared-components";
+
+import { AutosaveMode, useAutosaveField } from "~hooks";
+
+import type { SelectFieldProps } from "./SelectField.types";
+
+export const SelectField = <TValue extends string | number>(props: SelectFieldProps<TValue>) => {
+  const { label, tableName, rowId, field, effectiveValue, options, isReadOnly, isRequired, placeholder } = props;
+  const { value, error, onChange } = useAutosaveField<TValue | null>({
+    tableName,
+    rowId,
+    field,
+    effectiveValue,
+    mode: AutosaveMode.Change,
+  });
+
+  return (
+    <FormControlLabel label={label} name={field} required={isRequired}>
+      <Select<TValue | null>
+        name={field}
+        value={value}
+        options={options}
+        error={error}
+        isReadonly={isReadOnly}
+        placeholder={placeholder}
+        onChange={onChange}
+      />
+    </FormControlLabel>
+  );
+};
