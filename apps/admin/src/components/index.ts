@@ -4,5 +4,6 @@ export * from "./AuthNotice";
 export * from "./LinkExpiredForm";
 export * from "./LoginForm";
 export * from "./MagicLinkSent";
+export * from "./pagePatterns";
 export * from "./ReloginModal";
 export * from "./SchoolSwitcher";
