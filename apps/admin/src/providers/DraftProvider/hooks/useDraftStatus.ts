@@ -1,7 +1,7 @@
 import { useContext } from "react";
 
-import { DraftContext } from "./DraftProvider.constants";
-import type { DraftContextValue } from "./DraftProvider.types";
+import { DraftContext } from "../DraftProvider.constants";
+import type { DraftContextValue } from "../DraftProvider.types";
 
 export const useDraftStatus = (): DraftContextValue => {
   const context = useContext(DraftContext);
