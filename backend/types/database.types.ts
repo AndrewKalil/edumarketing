@@ -25,6 +25,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"change_dependencies": {
+                  Row: {
+                    "change_id": string,"depends_on_change_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "change_id": string,"depends_on_change_id": string
+                  }
+                  Update: {
+                    "change_id"?: string,"depends_on_change_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "change_dependencies_change_id_fkey"
+      columns: ["change_id"]
+isOneToOne: false
+      referencedRelation: "draft_changes"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "change_dependencies_depends_on_change_id_fkey"
+      columns: ["depends_on_change_id"]
+isOneToOne: false
+      referencedRelation: "draft_changes"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"document_type_sections": {
                   Row: {
                     "section": Database["public"]['Enums']["section_key"],"type": Database["public"]['Enums']["document_type"]
@@ -35,6 +61,118 @@ isOneToOne: false
                   }
                   Update: {
                     "section"?: Database["public"]['Enums']["section_key"],"type"?: Database["public"]['Enums']["document_type"]
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"draft_changes": {
+                  Row: {
+                    "base_value": Json | null,"created_at": string,"created_by": string,"draft_id": string,"field": string | null,"id": string,"new_value": Json | null,"old_value": Json | null,"op": Database["public"]['Enums']["change_op"],"published_in": number | null,"row_id": string,"school_id": string,"seq": number,"state": Database["public"]['Enums']["change_state"],"table_name": string,"apply_change": undefined | null,"merge_decision": string | null
+                  }
+                  ComputedFields: "apply_change" | "merge_decision"
+                  Insert: {
+                    "base_value"?: Json | null,"created_at"?: string,"created_by": string,"draft_id": string,"field"?: string | null,"id"?: string,"new_value"?: Json | null,"old_value"?: Json | null,"op": Database["public"]['Enums']["change_op"],"published_in"?: number | null,"row_id": string,"school_id": string,"seq": number,"state"?: Database["public"]['Enums']["change_state"],"table_name": string
+                  }
+                  Update: {
+                    "base_value"?: Json | null,"created_at"?: string,"created_by"?: string,"draft_id"?: string,"field"?: string | null,"id"?: string,"new_value"?: Json | null,"old_value"?: Json | null,"op"?: Database["public"]['Enums']["change_op"],"published_in"?: number | null,"row_id"?: string,"school_id"?: string,"seq"?: number,"state"?: Database["public"]['Enums']["change_state"],"table_name"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "draft_changes_draft_id_fkey"
+      columns: ["draft_id"]
+isOneToOne: false
+      referencedRelation: "drafts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "draft_changes_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "draft_changes_table_name_fkey"
+      columns: ["table_name"]
+isOneToOne: false
+      referencedRelation: "editable_tables"
+      referencedColumns: ["table_name"]
+    }
+                  ]
+                },"drafts": {
+                  Row: {
+                    "base_version": number,"created_at": string,"id": string,"lock_lost_reason": string | null,"number": number,"owner_id": string,"review_note": string | null,"school_id": string,"status": Database["public"]['Enums']["draft_status"],"submitted_at": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "base_version"?: number,"created_at"?: string,"id"?: string,"lock_lost_reason"?: string | null,"number": number,"owner_id": string,"review_note"?: string | null,"school_id": string,"status"?: Database["public"]['Enums']["draft_status"],"submitted_at"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "base_version"?: number,"created_at"?: string,"id"?: string,"lock_lost_reason"?: string | null,"number"?: number,"owner_id"?: string,"review_note"?: string | null,"school_id"?: string,"status"?: Database["public"]['Enums']["draft_status"],"submitted_at"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "drafts_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"edit_locks": {
+                  Row: {
+                    "acquired_at": string,"draft_id": string,"last_activity_at": string,"school_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "acquired_at"?: string,"draft_id": string,"last_activity_at"?: string,"school_id": string,"user_id": string
+                  }
+                  Update: {
+                    "acquired_at"?: string,"draft_id"?: string,"last_activity_at"?: string,"school_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "edit_locks_draft_id_fkey"
+      columns: ["draft_id"]
+isOneToOne: false
+      referencedRelation: "drafts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "edit_locks_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: true
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"editable_field_overrides": {
+                  Row: {
+                    "field": string,"platform_only": boolean,"table_name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "field": string,"platform_only"?: boolean,"table_name": string
+                  }
+                  Update: {
+                    "field"?: string,"platform_only"?: boolean,"table_name"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "editable_field_overrides_table_name_fkey"
+      columns: ["table_name"]
+isOneToOne: false
+      referencedRelation: "editable_tables"
+      referencedColumns: ["table_name"]
+    }
+                  ]
+                },"editable_tables": {
+                  Row: {
+                    "has_archive": boolean,"is_child": boolean,"key_column": string,"permission": Database["public"]['Enums']["permission_kind"],"section": Database["public"]['Enums']["section_key"] | null,"table_name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "has_archive"?: boolean,"is_child"?: boolean,"key_column"?: string,"permission": Database["public"]['Enums']["permission_kind"],"section"?: Database["public"]['Enums']["section_key"] | null,"table_name": string
+                  }
+                  Update: {
+                    "has_archive"?: boolean,"is_child"?: boolean,"key_column"?: string,"permission"?: Database["public"]['Enums']["permission_kind"],"section"?: Database["public"]['Enums']["section_key"] | null,"table_name"?: string
                   }
                   Relationships: [
                     
@@ -259,6 +397,32 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"site_versions": {
+                  Row: {
+                    "change_count": number,"draft_id": string,"published_at": string,"published_by": string,"school_id": string,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "change_count": number,"draft_id": string,"published_at"?: string,"published_by": string,"school_id": string,"version": number
+                  }
+                  Update: {
+                    "change_count"?: number,"draft_id"?: string,"published_at"?: string,"published_by"?: string,"school_id"?: string,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "site_versions_draft_id_fkey"
+      columns: ["draft_id"]
+isOneToOne: false
+      referencedRelation: "drafts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "site_versions_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -291,7 +455,13 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "apply_child_policies":
+            "acquire_edit_lock":
+{ Args: { "p_draft": string,"p_school": string }; Returns: undefined
+                           },
+"apply_change":
+{ Args: { "c": Omit<Database["public"]['Tables']["draft_changes"]['Row'], Database["public"]['Tables']["draft_changes"]['ComputedFields']> }; Returns: undefined
+                           },
+"apply_child_policies":
 { Args: { "p_section": Database["public"]['Enums']["section_key"],"p_table": unknown }; Returns: undefined
                            },
 "apply_content_policies":
@@ -299,6 +469,15 @@ isOneToOne: false
                            },
 "apply_singleton_policies":
 { Args: { "p_section"?: Database["public"]['Enums']["section_key"],"p_table": unknown }; Returns: undefined
+                           },
+"assert_can_change":
+{ Args: { "p_field": string,"p_op": Database["public"]['Enums']["change_op"],"p_row_id": string,"p_school": string,"p_table": string }; Returns: undefined
+                           },
+"assert_owner_holds_lock":
+{ Args: { "p_draft": string }; Returns: undefined
+                           },
+"assert_value_castable":
+{ Args: { "p_field": string,"p_op": Database["public"]['Enums']["change_op"],"p_table": string,"p_value": Json }; Returns: undefined
                            },
 "can_edit":
 { Args: { "p_school": string,"p_section": Database["public"]['Enums']["section_key"] }; Returns: boolean
@@ -309,8 +488,26 @@ isOneToOne: false
 "can_publish":
 { Args: { "p_school": string }; Returns: boolean
                            },
+"column_exists":
+{ Args: { "p_column": string,"p_table": string }; Returns: boolean
+                           },
 "current_actor":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"denylisted_fields":
+{ Args: { "p_table": string }; Returns: (string)[]
+                           },
+"discard_draft":
+{ Args: { "p_draft": string }; Returns: undefined
+                           },
+"edit_lock_ttl_minutes":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"effective_value":
+{ Args: { "p_draft": string,"p_field": string,"p_row_id": string,"p_table": string }; Returns: Json
+                           },
+"get_lock_status":
+{ Args: { "p_school": string }; Returns: Json
                            },
 "has_role":
 { Args: { "p_roles": (Database["public"]['Enums']["member_role"])[],"p_school": string }; Returns: boolean
@@ -321,6 +518,51 @@ isOneToOne: false
 "is_platform_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"link_dependencies":
+{ Args: { "p_change": string }; Returns: undefined
+                           },
+"live_row_exists":
+{ Args: { "p_row_id": string,"p_school": string,"p_table": string }; Returns: boolean
+                           },
+"live_value":
+{ Args: { "p_field": string,"p_row_id": string,"p_school": string,"p_table": string }; Returns: Json
+                           },
+"merge_decision":
+{ Args: { "p_change": Omit<Database["public"]['Tables']["draft_changes"]['Row'], Database["public"]['Tables']["draft_changes"]['ComputedFields']> }; Returns: string
+                           },
+"merge_open_drafts":
+{ Args: { "p_published_draft": string,"p_school": string }; Returns: Json
+                           },
+"next_seq":
+{ Args: { "p_draft": string }; Returns: number
+                           },
+"open_draft_for_caller":
+{ Args: { "p_school": string }; Returns: string
+                           },
+"publish_changes":
+{ Args: { "p_change_ids": (string)[],"p_draft": string,"p_dry_run"?: boolean }; Returns: Json
+                           },
+"recall_draft":
+{ Args: { "p_draft": string }; Returns: undefined
+                           },
+"record_change":
+{ Args: { "p_field"?: string,"p_op": Database["public"]['Enums']["change_op"],"p_row_id": string,"p_school": string,"p_table": string,"p_value"?: Json }; Returns: string
+                           },
+"record_changes":
+{ Args: { "p_changes": Json,"p_school": string }; Returns: (string)[]
+                           },
+"release_lock":
+{ Args: { "p_school": string }; Returns: undefined
+                           },
+"resolve_conflict":
+{ Args: { "p_change": string,"p_choice": string }; Returns: undefined
+                           },
+"resolve_target_section":
+{ Args: { "p_field": string,"p_row_id": string,"p_school": string,"p_table": string }; Returns: Database["public"]['Enums']["section_key"]
+                           },
+"restore_to_change":
+{ Args: { "p_change": string }; Returns: (string)[]
+                           },
 "school_storage_usage":
 { Args: { "p_school": string }; Returns: {
               "bytes_limit": number,"bytes_used": number
@@ -328,10 +570,25 @@ isOneToOne: false
                            },
 "school_year_label_for":
 { Args: { "p_date": string }; Returns: string
+                           },
+"send_back_draft":
+{ Args: { "p_draft": string,"p_note"?: string }; Returns: undefined
+                           },
+"submit_draft":
+{ Args: { "p_draft": string }; Returns: undefined
+                           },
+"take_over_lock":
+{ Args: { "p_school": string }; Returns: string
+                           },
+"undo_change":
+{ Args: { "p_change": string }; Returns: undefined
+                           },
+"validate_publish":
+{ Args: { "p_change_ids": (string)[],"p_draft": string }; Returns: Json
                            }
           }
           Enums: {
-            "activity_action": "create"|"update"|"publish"|"unpublish"|"archive"|"delete","document_type": "book_list"|"uniform_guide"|"application_form"|"medical_form"|"permission_form"|"athletics_form"|"lunch_menu"|"calendar"|"handbook"|"announcement_attachment"|"other","event_category": "school"|"athletics"|"chapel"|"holiday"|"exam"|"other","lunch_item_kind": "main"|"side"|"drink"|"dessert"|"snack","media_bucket": "images"|"documents","member_role": "school_admin"|"editor"|"section_editor","page_key": "home"|"about"|"academics"|"admissions"|"athletics"|"calendar"|"resources"|"contact","person_category": "staff"|"student","person_division": "high_school"|"lower_school"|"whole_school","person_gender": "female"|"male"|"unspecified","person_role": "principal"|"vice_principal"|"senior_master"|"lead_teacher"|"teacher"|"coach"|"office"|"other"|"head_prefect"|"deputy_head_prefect"|"prefect","school_plan": "tier1"|"tier2","section_key": "announcements"|"events"|"terms"|"lunch"|"documents"|"people"|"athletics"|"uniforms"|"admissions"|"academics"|"about"|"pages"
+            "activity_action": "create"|"update"|"publish"|"unpublish"|"archive"|"delete","change_op": "create"|"update"|"archive"|"restore"|"delete","change_state": "pending"|"published"|"undone"|"conflicted"|"dropped","document_type": "book_list"|"uniform_guide"|"application_form"|"medical_form"|"permission_form"|"athletics_form"|"lunch_menu"|"calendar"|"handbook"|"announcement_attachment"|"other","draft_status": "open"|"submitted"|"published"|"conflicted"|"discarded","event_category": "school"|"athletics"|"chapel"|"holiday"|"exam"|"other","lunch_item_kind": "main"|"side"|"drink"|"dessert"|"snack","media_bucket": "images"|"documents","member_role": "school_admin"|"editor"|"section_editor","page_key": "home"|"about"|"academics"|"admissions"|"athletics"|"calendar"|"resources"|"contact","permission_kind": "section"|"admin"|"any_editor","person_category": "staff"|"student","person_division": "high_school"|"lower_school"|"whole_school","person_gender": "female"|"male"|"unspecified","person_role": "principal"|"vice_principal"|"senior_master"|"lead_teacher"|"teacher"|"coach"|"office"|"other"|"head_prefect"|"deputy_head_prefect"|"prefect","school_plan": "tier1"|"tier2","section_key": "announcements"|"events"|"terms"|"lunch"|"documents"|"people"|"athletics"|"uniforms"|"admissions"|"academics"|"about"|"pages"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -463,7 +720,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "activity_action": ["create", "update", "publish", "unpublish", "archive", "delete"],"document_type": ["book_list", "uniform_guide", "application_form", "medical_form", "permission_form", "athletics_form", "lunch_menu", "calendar", "handbook", "announcement_attachment", "other"],"event_category": ["school", "athletics", "chapel", "holiday", "exam", "other"],"lunch_item_kind": ["main", "side", "drink", "dessert", "snack"],"media_bucket": ["images", "documents"],"member_role": ["school_admin", "editor", "section_editor"],"page_key": ["home", "about", "academics", "admissions", "athletics", "calendar", "resources", "contact"],"person_category": ["staff", "student"],"person_division": ["high_school", "lower_school", "whole_school"],"person_gender": ["female", "male", "unspecified"],"person_role": ["principal", "vice_principal", "senior_master", "lead_teacher", "teacher", "coach", "office", "other", "head_prefect", "deputy_head_prefect", "prefect"],"school_plan": ["tier1", "tier2"],"section_key": ["announcements", "events", "terms", "lunch", "documents", "people", "athletics", "uniforms", "admissions", "academics", "about", "pages"]
+            "activity_action": ["create", "update", "publish", "unpublish", "archive", "delete"],"change_op": ["create", "update", "archive", "restore", "delete"],"change_state": ["pending", "published", "undone", "conflicted", "dropped"],"document_type": ["book_list", "uniform_guide", "application_form", "medical_form", "permission_form", "athletics_form", "lunch_menu", "calendar", "handbook", "announcement_attachment", "other"],"draft_status": ["open", "submitted", "published", "conflicted", "discarded"],"event_category": ["school", "athletics", "chapel", "holiday", "exam", "other"],"lunch_item_kind": ["main", "side", "drink", "dessert", "snack"],"media_bucket": ["images", "documents"],"member_role": ["school_admin", "editor", "section_editor"],"page_key": ["home", "about", "academics", "admissions", "athletics", "calendar", "resources", "contact"],"permission_kind": ["section", "admin", "any_editor"],"person_category": ["staff", "student"],"person_division": ["high_school", "lower_school", "whole_school"],"person_gender": ["female", "male", "unspecified"],"person_role": ["principal", "vice_principal", "senior_master", "lead_teacher", "teacher", "coach", "office", "other", "head_prefect", "deputy_head_prefect", "prefect"],"school_plan": ["tier1", "tier2"],"section_key": ["announcements", "events", "terms", "lunch", "documents", "people", "athletics", "uniforms", "admissions", "academics", "about", "pages"]
           }
         },"public_api": {
           Enums: {
