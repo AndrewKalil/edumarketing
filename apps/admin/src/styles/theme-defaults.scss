@@ -1,0 +1,20 @@
+// Default school theme (Sunland), copied from sunland-website-project/design-reference/assets/theme-default.css.
+// Stand-in until the theming ticket writes each school's derived tokens onto :root at runtime.
+:root {
+  --color-primary: #173f2a;
+  --color-primary-hover: #0e2a1b;
+  --color-primary-deep: #0e2a1b;
+  --color-primary-rgb: 23 63 42;
+  --color-primary-deep-rgb: 14 42 27;
+  --color-on-primary: #ffffff;
+  --color-accent: #b8892b;
+  --color-accent-dark: #6b5a2e;
+  --color-tint-1: #e3efe6;
+  --color-tint-hover: #f4f9f6;
+  --color-tint-2: #f3f5f4;
+  --color-ink: #1a1f1c;
+  --color-ink-2: #3a4540;
+  --color-muted: #5a6560;
+  --color-line: #dce3de;
+  --color-white: #ffffff;
+}

@@ -1,0 +1,22 @@
+.item {
+  @apply relative flex h-10 items-center gap-2.5 rounded px-2.5 text-sm font-medium no-underline;
+  @apply text-[color:var(--color-ink)] hover:bg-[color:var(--color-tint-hover)];
+  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--color-primary)];
+
+  @media (max-width: 960px) {
+    @apply h-11;
+  }
+}
+
+.active {
+  @apply bg-[color:var(--color-tint-1)] font-semibold text-[color:var(--color-primary)];
+
+  &::before {
+    content: "";
+    @apply absolute -left-2.5 bottom-2 top-2 w-[3px] rounded-r-sm bg-[color:var(--color-accent)];
+  }
+}
+
+.badge {
+  @apply ml-auto rounded-full bg-[color:var(--color-accent)] px-2 py-px text-xs font-bold text-[color:var(--color-white)];
+}

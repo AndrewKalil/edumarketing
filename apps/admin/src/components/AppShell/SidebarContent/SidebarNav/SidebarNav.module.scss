@@ -1,0 +1,37 @@
+// The only scrolling region of the sidebar. The wrapper clips two zero-height shadow casters at its edges.
+.wrapper {
+  @apply relative min-h-0 overflow-hidden;
+
+  &::before,
+  &::after {
+    content: "";
+    @apply pointer-events-none absolute inset-x-0 z-10 h-0 opacity-0 transition-opacity duration-150;
+    box-shadow: 0 0 8px 4px rgb(var(--color-primary-deep-rgb) / 0.12);
+
+    @media (prefers-reduced-motion: reduce) {
+      @apply transition-none;
+    }
+  }
+
+  &::before {
+    @apply top-0;
+  }
+
+  &::after {
+    @apply bottom-0;
+  }
+}
+
+.shadowTop::before,
+.shadowBottom::after {
+  @apply opacity-100;
+}
+
+.nav {
+  @apply h-full overflow-y-auto overscroll-contain px-2.5 py-2;
+  scrollbar-width: thin;
+}
+
+.groupLabel {
+  @apply m-0 px-2.5 pb-1 pt-3.5 text-xs text-[color:var(--color-muted)];
+}
