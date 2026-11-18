@@ -1,6 +1,6 @@
 # Ticket 17 — Technical implementation
 
-## `0017_drafts.sql`
+## `20260101000800_drafts.sql`
 
 ```sql
 create type draft_status as enum ('open', 'submitted', 'published', 'conflicted', 'discarded');
@@ -117,49 +117,59 @@ create policy versions_read on site_versions for select to authenticated using (
 ```
 
 ## Registry seed (explicit rows, one per table; no loops)
+Only the four tables that exist today are seeded. Later tickets add their own rows (see "Rows added by later tickets").
 ```sql
 insert into editable_tables (table_name, permission, section, key_column, is_child, has_archive) values
-  ('school_profiles', 'admin',      null,           'school_id', false, false),
-  ('school_branding', 'admin',      null,           'school_id', false, false),
-  ('school_years',    'admin',      null,           'id',        false, true),
-  ('media',           'any_editor', null,           'id',        false, false),
-  ('terms',           'section',    'terms',        'id',        false, true),
-  ('events',          'section',    'events',       'id',        false, true),
-  ('documents',       'section',    'documents',    'id',        false, true),   -- + resolver, see ticket 18
-  ('announcements',   'section',    'announcements','id',        false, true),
-  ('lunch_weeks',     'section',    'lunch',        'id',        false, true),
-  ('lunch_days',      'section',    'lunch',        'id',        true,  false),
-  ('lunch_items',     'section',    'lunch',        'id',        true,  false),
-  ('people',          'section',    'people',       'id',        false, true),
-  ('teams',           'section',    'athletics',    'id',        false, true),
-  ('honours',         'section',    'athletics',    'id',        false, true),
-  ('uniform_groups',  'section',    'uniforms',     'id',        false, true),
-  ('uniform_options', 'section',    'uniforms',     'id',        true,  false),
-  ('admission_steps', 'section',    'admissions',   'id',        false, true),
-  ('admission_dates', 'section',    'admissions',   'id',        false, true),
-  ('fees',            'section',    'admissions',   'id',        false, true),
-  ('required_documents','section',  'admissions',   'id',        false, true),
-  ('course_levels',   'section',    'academics',    'id',        false, true),
-  ('course_subjects', 'section',    'academics',    'id',        false, true),
-  ('course_cells',    'section',    'academics',    'id',        true,  false),
-  ('timetable_slots', 'section',    'academics',    'id',        false, true),
-  ('about_reasons',   'section',    'about',        'id',        false, true),
-  ('history_items',   'section',    'about',        'id',        false, true),
-  ('principles',      'section',    'about',        'id',        false, true),
-  ('page_sections',   'section',    'pages',        'id',        false, true),
-  ('page_section_items','section',  'pages',        'id',        true,  false);
+  ('school_profiles', 'admin',      null, 'school_id', false, false),
+  ('school_branding', 'admin',      null, 'school_id', false, false),
+  ('school_years',    'admin',      null, 'id',        false, true),
+  ('media',           'any_editor', null, 'id',        false, false);
 
 insert into editable_field_overrides values ('school_branding', 'theme_overrides', true);
+```
+
+### Rows added by later tickets
+Each ticket adds its rows in its own migration, as explicit inserts:
+```sql
+-- 07-calendar
+('terms',               'section', 'terms',         'id', false, true),
+('events',              'section', 'events',        'id', false, true),
+-- 08-announcements-documents (documents section resolved by resolve_target_section, see ticket 18)
+('documents',           'section', 'documents',     'id', false, true),
+('announcements',       'section', 'announcements', 'id', false, true),
+-- 09-lunch
+('lunch_weeks',         'section', 'lunch',         'id', false, true),
+('lunch_days',          'section', 'lunch',         'id', true,  false),
+('lunch_items',         'section', 'lunch',         'id', true,  false),
+-- 10-people-athletics
+('people',              'section', 'people',        'id', false, true),
+('teams',               'section', 'athletics',     'id', false, true),
+('honours',             'section', 'athletics',     'id', false, true),
+-- 11-uniforms
+('uniform_groups',      'section', 'uniforms',      'id', false, true),
+('uniform_options',     'section', 'uniforms',      'id', true,  false),
+-- 12-admissions
+('admission_steps',     'section', 'admissions',    'id', false, true),
+('admission_dates',     'section', 'admissions',    'id', false, true),
+('fees',                'section', 'admissions',    'id', false, true),
+('required_documents',  'section', 'admissions',    'id', false, true),
+-- 13-academics
+('course_levels',       'section', 'academics',     'id', false, true),
+('course_subjects',     'section', 'academics',     'id', false, true),
+('course_cells',        'section', 'academics',     'id', true,  false),
+('timetable_slots',     'section', 'academics',     'id', false, true),
+-- 14-about
+('about_reasons',       'section', 'about',         'id', false, true),
+('history_items',       'section', 'about',         'id', false, true),
+('principles',          'section', 'about',         'id', false, true),
+-- 15-page-sections
+('page_sections',       'section', 'pages',         'id', false, true),
+('page_section_items',  'section', 'pages',         'id', true,  false)
 ```
 `media` is `has_archive = false`: media rows are never archived through drafts; alt text, `is_decorative` and `focal_point` are the editable fields. Orphan cleanup is a job (ticket 28).
 
 ## Denylist (hard-coded in the engine, ticket 18)
 `id, school_id, created_at, created_by, updated_at, updated_by, published_at, archived_at` for every table, plus `uploaded_by, path, bucket, mime_type, size_bytes, width, height` for `media`. Changing a file means a new media row, never editing the old one.
 
-## Tests (`0017_drafts.test.sql`)
-- Registry completeness: every table that has the `stamp` or `stamp` singleton trigger appears in `editable_tables` (query `pg_trigger`); fails with the missing table name
-- Second open draft for the same user and school rejected; after `discarded`/`published` a new one is allowed
-- `field_for_update`: update without field rejected; create with a field rejected
-- `change_dependencies` self-reference rejected
-- RLS: `lunch_a` reads own drafts only; `admin_a` reads all of school A's drafts; `admin_b` none; direct insert/update/delete on all five tables denied for every role
-- `edit_lock_ttl_minutes()` = 15 (and the TS constant matches)
+## Tests
+Paused (project `CLAUDE.md`). No pgTAP file. Checked by the smoke script in ticket 18 `qa.md`: second open draft per user rejected, `field_for_update` check, self-dependency rejected, RLS reads, direct writes denied, `edit_lock_ttl_minutes() = 15`.
