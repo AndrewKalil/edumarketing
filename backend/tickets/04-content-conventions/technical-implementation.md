@@ -101,3 +101,8 @@ create table _conv (id uuid primary key default gen_random_uuid(), school_id uui
 select apply_content_policies('_conv', 'events');
 ```
 Assert: member can select own school's row, not other school's; authenticated insert is denied (no write policy); insert as `postgres` with `app.actor_id` set stamps `created_by` with that actor; an activity row is written with `section = 'events'` and the right action; archiving writes `archive`.
+
+## Implementation notes
+- File: `20260101000400_content_conventions.sql`, plus fix `20260101000700_activity_cascade_fix.sql`.
+- Added `log_singleton_activity()` (row_id = school_id, section null) for singleton tables, used by `apply_singleton_policies` in ticket 05.
+- Fix: deleting a school cascaded into the activity triggers, which then inserted `activity_log` rows for a school that no longer existed (FK violation). Both log functions now skip logging on DELETE when the school row is already gone.
