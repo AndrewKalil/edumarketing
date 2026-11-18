@@ -1,3 +1,4 @@
+export * from "./useCurrentSchool";
 export * from "./useCurrentSchoolQuery";
 export * from "./useMembershipsQuery";
 export * from "./useNavigation";
