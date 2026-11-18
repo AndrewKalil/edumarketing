@@ -1,0 +1,28 @@
+.header {
+  @apply flex flex-col items-start gap-3 border-b border-solid border-[color:var(--color-line)] px-4 py-4;
+}
+
+.brand {
+  @apply flex w-full items-center gap-2.5;
+}
+
+.crest {
+  @apply flex h-8 w-8 shrink-0 items-center justify-center rounded text-base font-bold;
+  @apply bg-[color:var(--color-primary)] text-[color:var(--color-on-primary)];
+}
+
+.names {
+  @apply flex min-w-0 flex-col leading-tight;
+}
+
+.name {
+  @apply truncate text-base font-bold text-[color:var(--color-primary)];
+}
+
+.subtitle {
+  @apply text-xs text-[color:var(--color-muted)];
+}
+
+.close {
+  @apply ml-auto;
+}
