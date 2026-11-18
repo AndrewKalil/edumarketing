@@ -1,0 +1,13 @@
+{
+  "name": "edumarketing",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "db:start": "pnpm --filter @edumarketing/backend db:start",
+    "db:stop": "pnpm --filter @edumarketing/backend db:stop",
+    "db:reset": "pnpm --filter @edumarketing/backend db:reset",
+    "db:test": "pnpm --filter @edumarketing/backend db:test",
+    "db:types": "pnpm --filter @edumarketing/backend db:types"
+  }
+}

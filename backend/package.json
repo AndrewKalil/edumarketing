@@ -1,0 +1,21 @@
+{
+  "name": "@edumarketing/backend",
+  "private": true,
+  "version": "0.0.0",
+  "exports": {
+    "./types": "./types/database.types.ts"
+  },
+  "scripts": {
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:lint": "supabase db lint --level warning",
+    "db:types": "supabase gen types typescript --local --schema public,public_api > types/database.types.ts",
+    "db:diff": "supabase db diff",
+    "functions:serve": "supabase functions serve --env-file ./supabase/.env.local"
+  },
+  "devDependencies": {
+    "supabase": "^2.0.0"
+  }
+}
