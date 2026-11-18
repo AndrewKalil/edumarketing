@@ -1,0 +1,4 @@
+// antd draws the drawer body with its own padding; the sidebar regions manage their own.
+.drawer :global(.ant-drawer-body) {
+  @apply p-0;
+}
