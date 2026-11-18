@@ -4,6 +4,9 @@ import type { NavigationItem } from "./permissions.types";
 
 export const SECTION_KEYS: SectionKey[] = Object.values(SectionKey);
 
+// Design system §9.5: a section editor with exactly these sections gets the coach dashboard.
+export const COACH_SECTIONS: SectionKey[] = [SectionKey.Athletics, SectionKey.Events];
+
 // Design system §7.3: fewer items than this renders one flat list with no group labels.
 export const FLAT_NAVIGATION_THRESHOLD = 4;
 

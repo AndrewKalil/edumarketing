@@ -66,3 +66,10 @@ export interface Navigation {
 }
 
 export type LandingTarget = SectionKey | NavigationScreen.Dashboard;
+
+export enum DashboardVariant {
+  SchoolAdmin = "school-admin",
+  Editor = "editor",
+  Coach = "coach",
+  SectionTiles = "section-tiles",
+}

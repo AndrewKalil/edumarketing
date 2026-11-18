@@ -10,7 +10,7 @@ Each role starts somewhere different (design §9.5): the platform admin sees pla
 Dashboard variants selected by role and sections: Platform card, Needs attention list, Quick actions, Coming up, On the website now, Recent activity; section-editor dashboards (canteen, coach, generic tiles); mobile tiles for the user's sections.
 
 ## What this builds on
-Tickets 03, 04; backend 07, 09, 16, 17, 18 (approvals), 26 (`platform_health`), 28 (storage and backup status), 06 (storage usage).
+Tickets 03, 04, 08; backend 17, 18 (drafts), 06 (storage usage), 05 (school years). Not built yet, so their parts are dormant: backend 07, 09, 10, 16, 26, 28.
 
 ## Key concepts
 **Needs attention (school admin; max 5, each with a link).** Rules live in `DashboardPage.utils.ts` as pure functions with tests:
@@ -27,7 +27,9 @@ The handoff also lists "items missing photo descriptions"; the media table makes
 
 **Platform card.** Schools count and plans, storage per school, last backup status, health ping (via `platform_health()` RPC, never the service key).
 
-**Single section → straight to that section** (the dashboard remains in the menu).
+**Single section → straight to that section.** Section editors have no Dashboard menu entry (domain `getLandingRoute` / `getNavigation`, ticket 04). Only multi-section editors see a dashboard.
+
+**Dormant rules.** Rules whose table does not exist yet (messages, lunch weeks, students, platform health) are written as pure functions but stay off until their backend ticket lands. See `technical-implementation.md` "Reality checks".
 
 ## Affected files
 `src/pages/DashboardPage/*` and subcomponents `PlatformCard/`, `NeedsAttention/`, `QuickActions/`, `ComingUp/`, `OnTheWebsiteNow/`, `RecentActivity/`, `CanteenDashboard/`, `CoachDashboard/`, `SectionTiles/`; services `dashboard`, `activity`

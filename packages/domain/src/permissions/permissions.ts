@@ -1,11 +1,12 @@
 import { MemberRole, SectionKey } from "../enums";
 import {
   DOCUMENT_TYPE_SECTIONS,
+  COACH_SECTIONS,
   FLAT_NAVIGATION_THRESHOLD,
   NAVIGATION_ITEMS,
   SECTION_KEYS,
 } from "./permissions.constants";
-import { Capability, NavigationScreen } from "./permissions.types";
+import { Capability, DashboardVariant, NavigationScreen } from "./permissions.types";
 import { groupNavigationItems, hasRole, isSectionEditor } from "./permissions.utils";
 import type { DocumentType } from "../enums";
 import type { CapabilityRequest, LandingTarget, Membership, Navigation, NavigationItem } from "./permissions.types";
@@ -102,4 +103,16 @@ export const getLandingRoute = (membership: Membership): LandingTarget => {
   const [onlySection, ...otherSections] = getAllowedSections(membership);
   if (onlySection !== undefined && otherSections.length === 0) return onlySection;
   return NavigationScreen.Dashboard;
+};
+
+// Which dashboard a person gets. Platform admins get the school-admin one (plus the platform card, which the app adds).
+// Coach = exactly athletics + events. One-section editors never reach a dashboard (getLandingRoute), so they fall in tiles.
+export const getDashboardVariant = (membership: Membership): DashboardVariant => {
+  if (!isSectionEditor(membership)) {
+    return hasSchoolAdminPower(membership) ? DashboardVariant.SchoolAdmin : DashboardVariant.Editor;
+  }
+  const sections = getAllowedSections(membership);
+  const isCoach =
+    sections.length === COACH_SECTIONS.length && COACH_SECTIONS.every((section) => sections.includes(section));
+  return isCoach ? DashboardVariant.Coach : DashboardVariant.SectionTiles;
 };
