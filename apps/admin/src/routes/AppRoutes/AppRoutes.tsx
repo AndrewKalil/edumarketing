@@ -1,15 +1,17 @@
 import { lazy, Suspense } from "react";
 import { Spin } from "antd";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 
 import { AppRoute, SchoolRoutePath } from "~constants";
 
 import { PublicOnlyRoute } from "../PublicOnlyRoute";
 import { RequireAuth } from "../RequireAuth";
 import { RequireMembership } from "../RequireMembership";
+import { RequireScreen } from "../RequireScreen";
+import { SchoolIndexRedirect } from "../SchoolIndexRedirect";
 import { SchoolResolverRoute } from "../SchoolResolverRoute";
 import { SchoolRoute } from "../SchoolRoute";
-import { SCHOOL_PLACEHOLDER_SCREENS } from "./AppRoutes.constants";
+import { SCHOOL_SCREEN_ROUTES } from "./AppRoutes.constants";
 
 const DashboardPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.DashboardPage })),
@@ -32,6 +34,9 @@ const NoAccessPage = lazy(() =>
 const SchoolPickerPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.SchoolPickerPage })),
 );
+const NotFoundPage = lazy(() =>
+  import("~pages").then((module) => ({ default: module.NotFoundPage })),
+);
 const PlaceholderPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.PlaceholderPage })),
 );
@@ -51,16 +56,22 @@ export const AppRoutes = () => (
           <Route path={AppRoute.Root} element={<SchoolResolverRoute />} />
           <Route path={AppRoute.PickSchool} element={<SchoolPickerPage />} />
           <Route path={AppRoute.School} element={<SchoolRoute />}>
-            <Route index element={<Navigate to={SchoolRoutePath.Dashboard} replace />} />
+            <Route index element={<SchoolIndexRedirect />} />
             <Route path={SchoolRoutePath.Dashboard} element={<DashboardPage />} />
-            {SCHOOL_PLACEHOLDER_SCREENS.map((screen) => (
+            {SCHOOL_SCREEN_ROUTES.map((screen) => (
               <Route
                 key={screen.path}
                 path={screen.path}
-                element={<PlaceholderPage title={screen.title} />}
+                element={
+                  <RequireScreen section={screen.section} capability={screen.capability}>
+                    <PlaceholderPage title={screen.title} />
+                  </RequireScreen>
+                }
               />
             ))}
+            <Route path="*" element={<NotFoundPage />} />
           </Route>
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Route>
     </Routes>

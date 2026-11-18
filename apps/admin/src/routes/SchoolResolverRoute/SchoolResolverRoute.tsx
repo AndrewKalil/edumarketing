@@ -23,7 +23,7 @@ export const SchoolResolverRoute = () => {
   if (landing.destination === LandingDestination.School) {
     return (
       <Navigate
-        to={generatePath(AppRoute.SchoolDashboard, {
+        to={generatePath(AppRoute.School, {
           [SCHOOL_SLUG_PARAM]: landing.schoolSlug,
         })}
         replace
