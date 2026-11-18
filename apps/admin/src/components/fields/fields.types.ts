@@ -1,0 +1,11 @@
+// Props every autosaved field shares: what to bind (table/row/column) and how to label it.
+export interface AutosaveFieldBaseProps {
+  label: string;
+  tableName: string;
+  // Singleton tables (school_profiles, school_branding) use the school id as the row id.
+  rowId: string;
+  // snake_case column name; also the input's `name`.
+  field: string;
+  isReadOnly?: boolean;
+  isRequired?: boolean;
+}

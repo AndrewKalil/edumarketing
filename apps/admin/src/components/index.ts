@@ -9,3 +9,4 @@ export * from "./MagicLinkSent";
 export * from "./pagePatterns";
 export * from "./ReloginModal";
 export * from "./SchoolSwitcher";
+export * from "./fields";

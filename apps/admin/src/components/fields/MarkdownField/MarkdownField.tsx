@@ -1,0 +1,32 @@
+import { FormControlLabel, MdEditor } from "@kalortech/shared-components";
+
+import { AutosaveMode, emptyToNull, useAutosaveField } from "~hooks";
+
+import type { MarkdownFieldProps } from "./MarkdownField.types";
+
+export const MarkdownField = (props: MarkdownFieldProps) => {
+  const { label, tableName, rowId, field, effectiveValue, isReadOnly, isRequired, placeholder, rows } = props;
+  const { value, error, onChange, onBlur } = useAutosaveField<string | null>({
+    tableName,
+    rowId,
+    field,
+    effectiveValue,
+    mode: AutosaveMode.Blur,
+    normalize: emptyToNull,
+  });
+
+  return (
+    <FormControlLabel label={label} name={field} required={isRequired}>
+      <MdEditor
+        name={field}
+        value={value ?? ""}
+        error={error}
+        isReadonly={isReadOnly}
+        placeholder={placeholder}
+        rows={rows}
+        onChange={onChange}
+        onBlur={onBlur}
+      />
+    </FormControlLabel>
+  );
+};
