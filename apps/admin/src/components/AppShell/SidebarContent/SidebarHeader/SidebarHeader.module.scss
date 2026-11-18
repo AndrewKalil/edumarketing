@@ -1,9 +1,15 @@
+// The brand row is exactly the top bar's height (h-16) so the two bottom borders line up across the page.
 .header {
-  @apply flex flex-col items-start gap-3 border-b border-solid border-[color:var(--color-line)] px-4 py-4;
+  @apply flex flex-col;
 }
 
 .brand {
-  @apply flex w-full items-center gap-2.5;
+  @apply flex h-16 w-full items-center gap-2.5 border-b border-solid border-[color:var(--color-line)] px-4;
+}
+
+// Multi-school users get the switcher under the aligned row; empty (single school) it takes no space.
+.switcher {
+  @apply px-4 py-2 empty:hidden;
 }
 
 .crest {

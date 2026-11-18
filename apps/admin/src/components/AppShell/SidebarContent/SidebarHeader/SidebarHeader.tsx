@@ -32,7 +32,9 @@ export const SidebarHeader = (props: SidebarHeaderProps) => {
           />
         ) : null}
       </div>
-      <SchoolSwitcher />
+      <div className={styles.switcher}>
+        <SchoolSwitcher />
+      </div>
     </header>
   );
 };
