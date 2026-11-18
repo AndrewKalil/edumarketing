@@ -16,6 +16,7 @@ Verified against `20260101001200_draft_lifecycle.sql`, `…001300_draft_publish.
 9. **Reading other people's drafts is allowed for school admins** (`drafts_read`, `changes_read`), and `profiles_read` lets them read co-members' names. `owner_id` points to `auth.users`, so names come from a second `profiles` query.
 10. **A merge can turn a submitted draft `conflicted` after another publish.** The owner then sees the conflict banner (below) and the draft leaves the approvals list.
 11. **Open drafts of other people cannot be published by an admin** (only `submitted` ones). The approvals page lists open drafts older than 7 days as information only (matches the dashboard item), with no review link.
+12. **Conflicted drafts of others also appear on the approvals page**, tagged "Clash", so an admin can find them. Their **Resolve** link points to ticket 12's route and is not rendered until that route exists.
 
 ## Service additions (`~services/drafts/`)
 ```
@@ -23,7 +24,7 @@ drafts.ts            + submitDraft, recallDraft, sendBackDraft, discardDraft, di
 drafts.constants.ts  + DraftRpc.SubmitDraft | RecallDraft | SendBackDraft | DiscardDraft | DismissReviewNote; DRAFT_QUERY_KEYS.approvals(schoolId)
 drafts.types.ts      + ApprovalDraft ({ id, ownerId, ownerName, status, submittedAt, createdAt, note, changeCount, areas })
 ```
-RPCs use `supabase.rpc` and throw `DraftRpcError`. `getApprovalDrafts(schoolId)`: `drafts where school_id and owner_id <> me and status in (submitted, open)` with embedded pending `draft_changes(table_name, state)` (counts and areas computed in `drafts.utils.ts`), plus the `profiles` read. `useSubmittedDrafts()` keeps its name and returns `ApprovalDraft[]` filtered to `submitted`, for admins only (`enabled: can.publish()`), `refetchInterval` 30 s, focus refetch. `~types/drafts.ts` `SubmittedDraft` is replaced by the service type.
+RPCs use `supabase.rpc` and throw `DraftRpcError`. `getApprovalDrafts(schoolId)`: `drafts where school_id and owner_id <> me and status in (submitted, open, conflicted)` with embedded pending `draft_changes(table_name, state)` (counts and areas computed in `drafts.utils.ts`), plus the `profiles` read. `useSubmittedDrafts()` keeps its name and returns `ApprovalDraft[]` filtered to `submitted`, for admins only (`enabled: can.publish()`), `refetchInterval` 30 s, focus refetch. `~types/drafts.ts` `SubmittedDraft` is replaced by the service type.
 
 ## Submit flow
 `SubmitModal` (antd `Modal`, `destroyOnHidden`, shared `Input` as textarea, optional note, max length constant) opened from the `PublishBar` for non-admins. Confirm → `submitDraft(draftId, note)` → toast "Sent for approval." → invalidate `DRAFT_QUERY_KEYS.all`, approvals, dashboard. The provider then reports `draftStatus === Submitted` and the screens go read-only.

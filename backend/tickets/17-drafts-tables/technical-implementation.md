@@ -40,6 +40,7 @@ create table drafts (
   status            draft_status not null default 'open',
   submitted_at      timestamptz,
   review_note       text,
+  -- submit_note text is added by backend ticket 33
   lock_lost_reason  text check (lock_lost_reason in ('taken_over', 'expired')),
   base_version      int not null default 0,
   created_at        timestamptz not null default now(),

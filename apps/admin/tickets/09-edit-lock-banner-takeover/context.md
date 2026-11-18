@@ -30,3 +30,4 @@ Tickets 03, 08; backend 18 (`get_lock_status`, `take_over_lock`, `release_lock`)
 - `docs/schema.md` §2.11 ("How it feels in the admin")
 - `sunland-website-project/docs/07_DESIGN_SYSTEM.md` §12.3 (conflict copy style), §8.13 (banners)
 - Backend `18-draft-engine-rpcs`
+- `tickets/07-admin-draft-workflow/context.md` "Shared decisions" (wins over anything in this ticket that disagrees)

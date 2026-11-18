@@ -464,13 +464,13 @@ erDiagram
 ### How it feels in the admin
 - **No Save button.** Each value saves itself on **blur** (text), **drop** (reorder, image) or **confirm** (selects, dialogs, toggles). Each save is one **change** in your **draft**.
 - **One editor at a time per school.** You get the lock with your first change. Others see the admin read-only, with a banner: *"{name} is editing. Editing unlocks when they finish or after 15 minutes without changes."* (The banner uses no pronoun for the person.)
-- The lock frees when you click **Done editing**, or after **15 minutes without a change**. Your draft is kept either way.
+- The lock frees when you click **Done editing**, or after **15 minutes without a change**. Your draft is kept either way. You take the lock again with your next change, or with **Continue editing** / Undo / Restore (`acquire_lock`).
 - **Admins can take over** an active lock, after a confirmation modal. The other person's draft is kept untouched, and they see *"An admin took over editing."*
 - **Review & publish screen:** lists the draft's changes, grouped by item. Each row shows what changed, old → new, who and when. Actions:
   - **Restore to here:** discards every change after this one. A warning modal lists exactly what will be lost.
   - **Undo this change:** puts the field back to its original value. Only enabled when no later change depends on it; otherwise disabled with *"2 later changes depend on this. Undo them first, or use Restore."*
   - **Checkboxes** (all checked by default) choose what to publish. Dependencies are enforced: you can't publish a lunch item without the new week it belongs to.
-- **Who publishes:** school admins and platform admins press **Publish**. Editors and section editors press **Submit for approval**. Their draft appears in the admin's "Needs attention" list, and the admin opens it on the same review screen.
+- **Who publishes:** school admins and platform admins press **Publish**. Editors and section editors press **Submit for approval**. Their draft appears in the admin's "Needs attention" list and on the **Approvals** page, and the admin opens it on the same review screen (reviewer mode: publish a selection, send back with a note, or discard).
 - **Preview** shows the site as it would look with this draft applied.
 
 ### Tables
@@ -499,7 +499,8 @@ erDiagram
     draft_status status "open | submitted | published | conflicted | discarded"
     int base_version "site version it started from"
     timestamptz submitted_at
-    text review_note "admin note when sent back"
+    text review_note "admin note when sent back; cleared on resubmit or dismiss"
+    text submit_note "optional note from the owner when submitting"
     text lock_lost_reason "taken_over | expired"
     timestamptz created_at
   }
@@ -550,7 +551,7 @@ stateDiagram-v2
   open --> submitted: Submit for approval (editor, section editor)
   open --> published: Publish (school / platform admin)
   submitted --> published: Admin publishes
-  submitted --> open: Admin sends back / owner edits again
+  submitted --> open: Admin sends back / owner recalls
   open --> conflicted: another draft published, unsafe merge
   submitted --> conflicted: another draft published, unsafe merge
   conflicted --> open: admin resolves conflicts

@@ -18,7 +18,7 @@ export const AppShell = (props: AppShellProps) => {
 ```
 `SCSS` for the sidebar: `display: grid; grid-template-rows: auto 1fr auto; height: 100dvh;` with the nav `overflow-y: auto; overscroll-behavior: contain;`. Edge shadows via two pseudo-elements toggled by a scroll listener hook (`useScrollShadows`, `.hooks.ts`), never by hard-coded colours (shadow uses `--color-primary-deep-rgb`).
 
-`SaveStatus` reads the autosave store (ticket 08): states `idle | saving | saved | offline | error`. After "Saved" it fades to a muted "All changes saved" after 3 seconds. `ReviewChangesButton` shows the pending count from `useDraft()`; hidden when 0.
+`SaveStatus` reads the autosave store (ticket 08): states `idle | saving | saved | offline | error`. After "Saved" it fades to a muted "All changes saved" after 3 seconds. `ReviewChangesButton` shows the pending count from `useDraftStatus()` (`DraftProvider`); hidden when 0.
 
 `usePageTitle` from shared-components sets the document title to `"<page> | <school short name> admin"`.
 

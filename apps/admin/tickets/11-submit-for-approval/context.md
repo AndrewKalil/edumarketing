@@ -30,3 +30,4 @@ Tickets 03, 09, 10; backend 18 (`send_back_draft`, `discard_draft`, `recall_draf
 - `docs/schema.md` §2.11 (draft lifecycle diagram)
 - `sunland-website-project/docs/07_DESIGN_SYSTEM.md` §9.1 (no approver role in the original scope; this project adds admin-only publish by the owner's decision), §10
 - Backend `18-draft-engine-rpcs`
+- `tickets/07-admin-draft-workflow/context.md` "Shared decisions" (wins over anything in this ticket that disagrees)

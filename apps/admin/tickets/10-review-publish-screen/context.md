@@ -33,3 +33,4 @@ Tickets 03, 08, 09; backend 18 and 33 (`acquire_lock`, needed because Undo/Resto
 - `sunland-website-project/docs/07_DESIGN_SYSTEM.md` §8.5 (error summary), §8.15 (dialogs), §10.2–10.3, §12.5 (confirmations), §12.6 (success feedback)
 - `sunland-design-pdfs/03_admin/11_event-edit-validation-errors.pdf`, `09_announcement-edit.pdf`
 - Backend `18-draft-engine-rpcs`
+- `tickets/07-admin-draft-workflow/context.md` "Shared decisions" (wins over anything in this ticket that disagrees)
