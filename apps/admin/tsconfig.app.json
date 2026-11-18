@@ -1,0 +1,32 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "~/*": ["src/*"],
+      "~components": ["src/components"],
+      "~components/*": ["src/components/*"],
+      "~hooks": ["src/hooks"],
+      "~hooks/*": ["src/hooks/*"],
+      "~utils": ["src/utils"],
+      "~utils/*": ["src/utils/*"],
+      "~constants": ["src/constants"],
+      "~constants/*": ["src/constants/*"],
+      "~pages": ["src/pages"],
+      "~pages/*": ["src/pages/*"],
+      "~providers": ["src/providers"],
+      "~providers/*": ["src/providers/*"],
+      "~integrations": ["src/integrations"],
+      "~integrations/*": ["src/integrations/*"],
+      "~services": ["src/services"],
+      "~services/*": ["src/services/*"],
+      "~types": ["src/types"],
+      "~types/*": ["src/types/*"],
+      "~routes": ["src/routes"],
+      "~routes/*": ["src/routes/*"]
+    }
+  },
+  "include": ["src"]
+}
