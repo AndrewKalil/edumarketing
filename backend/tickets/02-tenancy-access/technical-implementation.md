@@ -140,3 +140,8 @@ Policies are in ticket 03 so they can use the helper functions. Until then, RLS-
 
 ## Tests
 `0002_tenancy_access.test.sql` covers: profile auto-created on user insert; unique primary domain; `section_editor` without sections fails at commit; `editor` with a section fails; demoting the last admin fails; invitation constraint; one pending invitation per email.
+
+## Implementation notes
+- File: `20260101000200_tenancy_access.sql`.
+- `assert_member_sections()` resolves the member id per table (`tg_table_name`) instead of `coalesce(new.id, new.member_id)`, which errors because each row type lacks the other field.
+- `protect_last_school_admin()` returns early for cascade deletes (`tg_op = 'DELETE' and pg_trigger_depth() > 1`) so deleting a school or a user succeeds. Verified locally.
