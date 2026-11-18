@@ -38,3 +38,11 @@ export const AUTH_COPY = {
   noAccessBody: (email: string) =>
     `Your account (${email}) isn't linked to a school. Ask your school admin to invite you.`,
 } as const;
+
+export const AUTH_ERROR_MESSAGES: Record<AuthErrorCode, string> = {
+  [AuthErrorCode.InvalidCredentials]: AUTH_COPY.wrongCredentials,
+  [AuthErrorCode.RateLimited]: AUTH_COPY.rateLimited,
+  [AuthErrorCode.LinkExpired]: AUTH_COPY.linkExpired,
+  [AuthErrorCode.WeakPassword]: AUTH_COPY.weakPassword,
+  [AuthErrorCode.Unknown]: AUTH_COPY.unknownError,
+};
