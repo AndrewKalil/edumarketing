@@ -20,6 +20,7 @@ Tickets 01 and 02.
 - `backend/tickets/17-drafts-tables`
 - `backend/tickets/18-draft-engine-rpcs`
 - `backend/tickets/29-year-rollover-rpc`
+- `backend/tickets/33-draft-lock-and-note-rpcs` (acquire lock, submit note, dismiss review note)
 - `packages/domain/tickets/07-draft-constants` (constants + `applyDraftChanges`)
 
 ## References

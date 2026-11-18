@@ -15,7 +15,7 @@ Six migrations (`20260101000900_draft_lock` … `20260101001400_draft_merge`, li
 | `undo_change` | draft owner holding the lock | Put one field back, only if nothing depends on it |
 | `restore_to_change` | draft owner holding the lock | Discard every change after a point |
 | `submit_draft` | draft owner | Send for approval |
-| `recall_draft` | draft owner | Pull a submitted draft back to `open` (re-acquires the lock if free) |
+| `recall_draft` | draft owner | Pull a submitted draft back to `open` (does not take the lock; the next `record_change`, or `acquire_lock` from ticket 33, does) |
 | `send_back_draft` | school admin | Return a submitted draft with a note |
 | `discard_draft` | owner or admin | Throw the draft away |
 | `publish_changes(draft, change_ids, dry_run)` | school admin / platform admin | Apply selected changes live, atomically |

@@ -99,14 +99,14 @@ isOneToOne: false
                   ]
                 },"drafts": {
                   Row: {
-                    "base_version": number,"created_at": string,"id": string,"lock_lost_reason": string | null,"number": number,"owner_id": string,"review_note": string | null,"school_id": string,"status": Database["public"]['Enums']["draft_status"],"submitted_at": string | null,"updated_at": string
+                    "base_version": number,"created_at": string,"id": string,"lock_lost_reason": string | null,"number": number,"owner_id": string,"review_note": string | null,"school_id": string,"status": Database["public"]['Enums']["draft_status"],"submit_note": string | null,"submitted_at": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "base_version"?: number,"created_at"?: string,"id"?: string,"lock_lost_reason"?: string | null,"number": number,"owner_id": string,"review_note"?: string | null,"school_id": string,"status"?: Database["public"]['Enums']["draft_status"],"submitted_at"?: string | null,"updated_at"?: string
+                    "base_version"?: number,"created_at"?: string,"id"?: string,"lock_lost_reason"?: string | null,"number": number,"owner_id": string,"review_note"?: string | null,"school_id": string,"status"?: Database["public"]['Enums']["draft_status"],"submit_note"?: string | null,"submitted_at"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "base_version"?: number,"created_at"?: string,"id"?: string,"lock_lost_reason"?: string | null,"number"?: number,"owner_id"?: string,"review_note"?: string | null,"school_id"?: string,"status"?: Database["public"]['Enums']["draft_status"],"submitted_at"?: string | null,"updated_at"?: string
+                    "base_version"?: number,"created_at"?: string,"id"?: string,"lock_lost_reason"?: string | null,"number"?: number,"owner_id"?: string,"review_note"?: string | null,"school_id"?: string,"status"?: Database["public"]['Enums']["draft_status"],"submit_note"?: string | null,"submitted_at"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -458,6 +458,9 @@ isOneToOne: false
             "acquire_edit_lock":
 { Args: { "p_draft": string,"p_school": string }; Returns: undefined
                            },
+"acquire_lock":
+{ Args: { "p_school": string }; Returns: string
+                           },
 "apply_change":
 { Args: { "c": Omit<Database["public"]['Tables']["draft_changes"]['Row'], Database["public"]['Tables']["draft_changes"]['ComputedFields']> }; Returns: undefined
                            },
@@ -498,6 +501,9 @@ isOneToOne: false
 { Args: { "p_table": string }; Returns: (string)[]
                            },
 "discard_draft":
+{ Args: { "p_draft": string }; Returns: undefined
+                           },
+"dismiss_review_note":
 { Args: { "p_draft": string }; Returns: undefined
                            },
 "edit_lock_ttl_minutes":
@@ -575,7 +581,7 @@ isOneToOne: false
 { Args: { "p_draft": string,"p_note"?: string }; Returns: undefined
                            },
 "submit_draft":
-{ Args: { "p_draft": string }; Returns: undefined
+{ Args: { "p_draft": string,"p_note"?: string }; Returns: undefined
                            },
 "take_over_lock":
 { Args: { "p_school": string }; Returns: string
