@@ -110,3 +110,7 @@ Monday of the current week in the school's timezone; on Saturday/Sunday prefer n
 - Day or item pointing across schools → rejected
 - Negative price rejected
 - Constraint triggers are deferred: inserting week, then days, then item in one transaction succeeds
+
+## Draft engine hooks (deferred from ticket 18)
+- Register the tables: `lunch_weeks` (section `lunch`, has_archive true), `lunch_days` and `lunch_items` (section `lunch`, is_child true, has_archive false), each with `key_column = 'id'`, as explicit inserts into `editable_tables`.
+- `copy_lunch_week_to_draft(p_source uuid, p_target_monday date) returns uuid` (security definer, `search_path = public`, granted to `authenticated`). Requires `can_edit(school, 'lunch')`. Reads the source week, its 5 days and their items, then records, as the caller via `record_changes`, a `create` for a new week (`copied_from_week_id = p_source`), 5 `create` days (`is_no_lunch`, `note` copied) and a `create` per item, all with fresh uuids. Fails with "A menu already exists for that week" if the target Monday exists live or in the caller's pending creates. The new week appears as a draft the editor can inspect, edit, undo or restore.

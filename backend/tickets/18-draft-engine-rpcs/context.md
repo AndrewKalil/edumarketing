@@ -7,7 +7,7 @@
 This is the behaviour the owner asked for, implemented once, in the database: autosave on blur/drop/confirm, a history with **restore** and **undo**, a school-wide editing lock, admin-only publish, submit-for-approval, and safe merging when two drafts overlap. The admin app only calls these functions; it never writes content tables.
 
 ## What you will have at the end
-Migration `0018_draft_engine.sql` with these functions (all `security definer`, `search_path = public`, execute granted to `authenticated` only):
+Six migrations (`20260101000900_draft_lock` … `20260101001400_draft_merge`, listed in `technical-implementation.md`) with these functions (all `security definer`, `search_path = public`, execute granted to `authenticated` only for the public ones):
 
 | Function | Who | What |
 |---|---|---|
@@ -21,12 +21,14 @@ Migration `0018_draft_engine.sql` with these functions (all `security definer`, 
 | `publish_changes(draft, change_ids, dry_run)` | school admin / platform admin | Apply selected changes live, atomically |
 | `resolve_conflict` | school admin | Pick published value or the draft value for a clashing change |
 | `take_over_lock` / `release_lock` / `get_lock_status` | admin takes over; owner releases; members read | Editing lock |
-| `copy_lunch_week_to_draft` | `lunch` editors | Copy a week into the caller's draft |
+| `validate_publish(draft, change_ids)` | school admin / platform admin | Dry run: lists every error, changes nothing |
 
-Internal helpers: `acquire_edit_lock`, `effective_value`, `apply_change`, `merge_open_drafts`, `validate_change_target`.
+Internal helpers: `open_draft_for_caller`, `acquire_edit_lock`, `assert_can_change`, `resolve_target_section`, `effective_value`, `live_value`, `apply_change`, `merge_open_drafts`, and the small checks listed in the technical doc.
+
+**Not in this ticket (deferred, owner decision):** `copy_lunch_week_to_draft` goes with ticket 09-lunch; the announcement `expires_at` default in `record_change` and the documents case of `resolve_target_section` go with ticket 08-announcements-documents. The registry only holds the 4 live tables for now (ticket 17), so the engine is exercised on `school_profiles`, `school_branding`, `school_years` and `media`.
 
 ## What this builds on
-Tickets 02–17. Needs `current_actor()` (04), `can_edit`, `can_publish` (03), the registry (17).
+Tickets 02–06 and 17. Needs `current_actor()` (04), `can_edit`, `can_publish` (03), `can_edit_any` (06), the registry (17).
 
 ## Key concepts
 **Autosave = one row in `draft_changes`.** Nothing touches live tables. The overlay (live + pending changes) is computed in the apps by `applyDraftChanges()` in `packages/domain` (ticket `packages/domain/07-draft-constants`), not in SQL, so the logic is written and tested once in TypeScript.
@@ -42,8 +44,9 @@ Tickets 02–17. Needs `current_actor()` (04), `can_edit`, `can_publish` (03), t
 **The lock.** One `edit_locks` row per school. Held by the first person to record a change; expires after 15 minutes without a recorded change; released by "Done editing", by submit, by discard, or taken over by an admin. The displaced owner's draft is kept and flagged `lock_lost_reason`.
 
 ## Affected files
-- `backend/supabase/migrations/0018_draft_engine.sql` (split further if it grows past ~600 lines: `0018_…_lock`, `0018_…_record`, `0018_…_publish`, `0018_…_merge`)
-- `backend/supabase/tests/database/0018_*.test.sql` (one file per area, listed in the technical doc)
+- `backend/supabase/migrations/20260101000900_draft_lock.sql`, `…001000_draft_record.sql`, `…001100_draft_undo.sql`, `…001200_draft_lifecycle.sql`, `…001300_draft_publish.sql`, `…001400_draft_merge.sql`
+- No pgTAP files while tests are paused (project `CLAUDE.md`)
+- `backend/types/database.types.ts` regenerated with `pnpm db:types`
 
 ## References
 - `docs/schema.md` §2.11 (all diagrams), §2.3 (role table)

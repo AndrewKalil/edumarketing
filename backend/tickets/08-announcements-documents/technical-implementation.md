@@ -107,3 +107,10 @@ create trigger documents_file_is_pdf before insert or update on documents
 - Duplicate slug in one school rejected, allowed across schools
 - Document pointing at an image-bucket media rejected; at another school's media rejected
 - Announcement attaching school B's document rejected
+
+## Draft engine hooks (deferred from ticket 18)
+Ticket 17 seeds only the four live tables, so this ticket's migration must also:
+- Register the tables: `insert into editable_tables (table_name, permission, section, key_column, is_child, has_archive) values ('documents', 'section', 'documents', 'id', false, true), ('announcements', 'section', 'announcements', 'id', false, true);`
+- `create or replace function resolve_target_section(p_school uuid, p_table text, p_row_id uuid, p_field text) returns section_key` with the documents case: the effective `type` (pending `type` value in the caller's draft via `effective_value`, else the live row's, else the type in the pending `create`) mapped through `document_type_sections`; every other table keeps `select section from editable_tables`. `assert_can_change` also lets `can_edit(school, 'documents')` through for documents.
+- `create or replace function record_change(...)` with the announcement branch: when the field is `publish_at` and the draft has no pending or live `expires_at`, record a second change `expires_at = publish_at + announcement_default_expiry_days()` as an explicit second insert. Copy the body from migration `20260101001000_draft_record.sql` and add the branch.
+- Delete rule: `delete` requires the row archived in the effective view or created in this draft.

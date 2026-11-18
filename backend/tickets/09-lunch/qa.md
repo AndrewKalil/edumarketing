@@ -13,3 +13,7 @@
 - [ ] Authenticated users cannot write any of the three tables directly
 - [ ] Member of A cannot read B's lunch rows
 - [ ] `pnpm db:test` passes
+- [ ] `editable_tables` has rows for `lunch_weeks`, `lunch_days`, `lunch_items`
+- [ ] A lunch-section editor can record lunch changes but not events changes
+- [ ] `copy_lunch_week_to_draft` adds 1 week + 5 days + items to the caller's draft; a target week that exists is rejected; publishing the copy yields a valid, complete week
+- [ ] A lunch week with four days fails at the deferred check during publish and rolls back

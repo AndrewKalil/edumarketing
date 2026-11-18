@@ -14,3 +14,6 @@
 - [ ] Authenticated users cannot write to either table directly
 - [ ] The number 30 is identical in SQL and `packages/domain` (`ANNOUNCEMENT_DEFAULT_EXPIRY_DAYS`)
 - [ ] `pnpm db:test` passes
+- [ ] `editable_tables` has rows for `documents` and `announcements`
+- [ ] A section editor can create an `athletics_form` document and cannot create a `book_list` (`resolve_target_section`)
+- [ ] Recording `publish_at` on an announcement also records the 30-day `expires_at` default

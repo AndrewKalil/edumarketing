@@ -2,6 +2,35 @@
 
 Structure: many small functions, each doing one thing, composed by the public RPCs. No function over about 60 lines; if one grows, split it.
 
+## Migration map (one concern per file, never edited after merge)
+
+| File | Functions |
+|---|---|
+| `20260101000900_draft_lock.sql` | `open_draft_for_caller`, `acquire_edit_lock`, `take_over_lock`, `release_lock`, `get_lock_status` |
+| `20260101001000_draft_record.sql` | `denylisted_fields`, `column_exists`, `resolve_target_section`, `assert_can_change`, `assert_value_castable`, `next_seq`, `live_value`, `effective_value`, `link_dependencies`, `record_change`, `record_changes` |
+| `20260101001100_draft_undo.sql` | `assert_owner_holds_lock`, `undo_change`, `restore_to_change` |
+| `20260101001200_draft_lifecycle.sql` | `submit_draft`, `recall_draft`, `send_back_draft`, `discard_draft` |
+| `20260101001300_draft_publish.sql` | `apply_change`, `publish_changes`, `validate_publish` |
+| `20260101001400_draft_merge.sql` | `merge_open_drafts`, `resolve_conflict` (called by `publish_changes`; plpgsql resolves calls at run time, so file order is safe) |
+
+Public RPCs get `grant execute ... to authenticated`. Internal helpers (`open_draft_for_caller`, `acquire_edit_lock`, `assert_*`, `apply_change`, `merge_open_drafts`, `link_dependencies`, `next_seq`, `live_value`, `effective_value`, `denylisted_fields`, `column_exists`, `resolve_target_section`) are `revoke all ... from public` and not granted. Every function is `security definer set search_path = public`.
+
+## Scope for now (owner decision)
+Backend tickets 07-16 are not built, so the engine runs on the registry seeded in ticket 17 (`school_profiles`, `school_branding`, `school_years`, `media`). Deferred to the content tickets:
+- `copy_lunch_week_to_draft` -> ticket 09-lunch (section 8 below)
+- announcement `expires_at` default in `record_change` -> ticket 08-announcements-documents
+- documents section resolution -> ticket 08 replaces `resolve_target_section` with `create or replace`
+
+## Fixes applied to the original SQL
+1. `apply_change` `update` template: `where %I = $2 and school_id = $3`, three `using` args.
+2. `EXECUTE` does not set `FOUND`: use `get diagnostics v_rows = row_count`.
+3. `publish_changes` runs `set constraints all deferred` before applying, then `set constraints all immediate` for the catchable check.
+4. `apply_change` resets `app.actor_id` to `''` after each write so later statements use `auth.uid()`.
+5. Dry run: `publish_changes(..., true)` never returns normally; it raises `P0DRY` with the result JSON as message. `validate_publish` catches it and returns the JSON, so every write rolls back (and a direct call with `p_dry_run = true` cannot leak writes into the caller's transaction).
+6. Undefined helpers are written explicitly (below).
+7. The `app.publishing` setting is dropped: live tables have no client write policies, so nothing reads it.
+8. JSON `null` is normalised to SQL `NULL` in `record_change`, `live_value` and `effective_value`, so a blur on an empty field compares equal.
+
 ## 1. Lock
 
 ```sql
@@ -60,7 +89,26 @@ language sql stable security definer set search_path = public as $$
   where is_member(p_school);
 $$;
 ```
-`open_draft_for_caller(school)` returns the caller's open draft, creating one (`number = coalesce(max,0)+1`, `base_version` = latest `site_versions.version`) if none. It also refuses callers with no active membership.
+```sql
+create function open_draft_for_caller(p_school uuid) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare v_id uuid;
+begin
+  if not can_edit_any(p_school) then raise exception 'FORBIDDEN' using errcode = '42501'; end if;
+  select id into v_id from drafts
+   where school_id = p_school and owner_id = auth.uid() and status = 'open';
+  if v_id is not null then return v_id; end if;
+  perform 1 from schools where id = p_school for update;          -- serialises numbering
+  insert into drafts (school_id, number, owner_id, base_version)
+  values (p_school,
+          (select coalesce(max(number), 0) + 1 from drafts where school_id = p_school),
+          auth.uid(),
+          (select coalesce(max(version), 0) from site_versions where school_id = p_school))
+  returning id into v_id;
+  return v_id;
+end $$;
+```
+Callers with no active membership are refused (`can_edit_any`). A user whose draft is `submitted` or `conflicted` hits the one-open-draft unique index and must recall, discard or resolve it first.
 
 ## 2. Authorising a target (one place for every permission rule)
 
@@ -86,17 +134,16 @@ begin
     when 'admin'      then if not can_publish(p_school) then raise exception 'FORBIDDEN' using errcode = '42501'; end if;
     when 'any_editor' then if not can_edit_any(p_school) then raise exception 'FORBIDDEN' using errcode = '42501'; end if;
     when 'section'    then
-      v_section := case when p_table = 'documents'
-                        then document_target_section(p_school, p_row_id, p_field)   -- see below
-                        else t.section end;
-      if not can_edit(p_school, v_section)
-         and not (p_table = 'documents' and can_edit(p_school, 'documents')) then
+      v_section := resolve_target_section(p_school, p_table, p_row_id, p_field);
+      if not can_edit(p_school, v_section) then
         raise exception 'FORBIDDEN' using errcode = '42501';
       end if;
   end case;
 end $$;
 ```
-**Documents** are the one table whose section depends on a value. `document_target_section` resolves the effective `type` (the pending `type` value in the caller's draft, else the live row's, else the type being created) and maps it through `document_type_sections` (ticket 06). A coach may create `athletics_form` documents; changing the type to `book_list` then requires the `documents` section. `delete` also requires the row to be archived in the effective view or created in this draft ("Archive before deleting").
+`resolve_target_section(school, table, row, field) returns section_key` is `select section from editable_tables where table_name = p_table` for now. **Ticket 08 replaces it with `create or replace`** to add the documents case below. Not built in this ticket.
+
+**Documents** (ticket 08) are the one table whose section depends on a value. The documents branch of `resolve_target_section` resolves the effective `type` (the pending `type` value in the caller's draft, else the live row's, else the type being created) and maps it through `document_type_sections` (ticket 06). A coach may create `athletics_form` documents; changing the type to `book_list` then requires the `documents` section. `delete` also requires the row to be archived in the effective view or created in this draft ("Archive before deleting").
 
 ## 3. record_change
 
@@ -109,6 +156,7 @@ begin
   perform assert_can_change(p_school, p_table, p_row_id, p_field, p_op);
   v_draft := open_draft_for_caller(p_school);
   perform acquire_edit_lock(p_school, v_draft);            -- raises LOCKED when someone else is editing
+  p_value := nullif(p_value, 'null'::jsonb);                        -- JSON null = SQL NULL
   perform assert_value_castable(p_table, p_field, p_value, p_op);   -- jsonb_populate_record cast check, no NOT NULL / CHECK
 
   v_current := effective_value(v_draft, p_table, p_row_id, p_field);
@@ -122,7 +170,7 @@ begin
   insert into draft_changes (draft_id, school_id, seq, op, table_name, row_id, field,
                              old_value, base_value, new_value, created_by)
   values (v_draft, p_school, next_seq(v_draft), p_op, p_table, p_row_id, p_field,
-          v_current, v_base, announcement_expiry_default(p_table, p_field, p_value, v_draft, p_row_id), auth.uid())
+          v_current, v_base, p_value, auth.uid())
   returning id into v_id;
 
   perform link_dependencies(v_id);
@@ -131,8 +179,15 @@ begin
 end $$;
 ```
 - `next_seq(draft)` = `coalesce(max(seq),0)+1` taken **after** locking the draft row (`select … from drafts where id = … for update`) so concurrent calls cannot collide on `unique (draft_id, seq)`.
-- `announcement_expiry_default(...)`: when the field is `publish_at` on `announcements` and the draft has no pending/live `expires_at`, record a second change for `expires_at = publish_at + announcement_default_expiry_days()`, so the form shows the default immediately (ticket 08). It is implemented as an explicit second `insert` inside `record_change`, not a hidden side effect in a helper; the name above is a placeholder for that branch.
-- `record_changes(p_school, p_changes jsonb)` loops over an array of `{op, table, row_id, field, value}` inside one transaction (all-or-nothing). Used for: creating a row with its initial fields, the brand colour triple (`brand_primary`, `brand_accent`, `theme_tokens`), and drag-reorder (many `sort_order` updates).
+- **Deferred to ticket 08:** when the field is `publish_at` on `announcements` and the draft has no pending/live `expires_at`, `record_change` records a second change for `expires_at = publish_at + announcement_default_expiry_days()` as an explicit second `insert`. Ticket 08 adds it with `create or replace`.
+- Helpers (all internal):
+  - `denylisted_fields(table) returns text[]`: `id, school_id, created_at, created_by, updated_at, updated_by, published_at, archived_at`, plus `uploaded_by, path, bucket, mime_type, size_bytes, width, height` for `media`.
+  - `column_exists(table, column) returns boolean`: `information_schema.columns` in schema `public`.
+  - `assert_value_castable(table, field, value, op)`: for `update` runs `jsonb_populate_record(null::<table>, jsonb_build_object(field, value))`, for `create` the whole object (cast errors surface; NOT NULL and CHECK are not applied); other ops do nothing.
+  - `live_value(table, row, field)`: `to_jsonb(t) -> field` from the live row (key column from the registry), `NULL` when the row or field is absent; JSON null normalised to SQL NULL.
+  - `effective_value(draft, table, row, field)`: `new_value` of the latest `pending` change of that field in the draft, else `live_value`.
+  - `next_seq(draft)`: `select ... from drafts where id = p_draft for update`, then `coalesce(max(seq), 0) + 1`.
+- `record_changes(p_school, p_changes jsonb) returns uuid[]` loops over an array of `{op, table, row_id, field, value}` inside one transaction (all-or-nothing). Used for: creating a row with its initial fields, the brand colour triple (`brand_primary`, `brand_accent`, `theme_tokens`), and drag-reorder (many `sort_order` updates).
 
 ### link_dependencies
 ```sql
@@ -192,6 +247,8 @@ end $$;
 ```
 "Restore" keeps the removed changes as `undone` (hidden by default, available under "show undone") instead of hard-deleting them, so the audit trail survives. A nightly job (ticket 28) hard-deletes `undone` changes of finished drafts after 30 days. The warning modal lists the pending changes with `seq > target`, which the client already has.
 
+`assert_owner_holds_lock(draft)`: `FORBIDDEN` unless the caller owns the draft; `LOCKED` unless `edit_locks` holds the school for the caller with `last_activity_at` inside the TTL.
+
 ## 5. Submit, send back, discard
 `submit_draft(draft)`: owner only; status `open → submitted`; sets `submitted_at`; releases the owner's lock. Refuses empty drafts and drafts with a `conflicted` change. `send_back_draft(draft, note)`: `can_publish`; `submitted → open`, stores `review_note`. `recall_draft(draft)`: owner only; `submitted → open`, clears `submitted_at`; refused if the draft is `conflicted`; the owner re-acquires the lock on their next change (or immediately if free). pgTAP: owner can recall, another editor cannot, recalled draft accepts new changes, admin sees it leave the Approvals list. `discard_draft(draft)`: owner or `can_publish`; all pending changes → `undone`, status `discarded`, lock released.
 
@@ -209,19 +266,24 @@ begin
     raise exception 'Draft cannot be published in state %', d.status using errcode = '22023';
   end if;
 
+  select coalesce(array_agg(id), '{}') into v_sel from draft_changes
+   where id = any (p_change_ids) and draft_id = p_draft and state = 'pending';
+  if cardinality(v_sel) = 0 then
+    raise exception 'Nothing selected to publish' using errcode = '22023';
+  end if;
+
   -- 1. selection must be closed under dependencies
   select array_agg(distinct dep) into v_missing from (
     select cd.depends_on_change_id dep from change_dependencies cd
     join draft_changes x on x.id = cd.depends_on_change_id
-    where cd.change_id = any (p_change_ids) and x.state = 'pending' and x.id <> all (p_change_ids)) q;
+    where cd.change_id = any (v_sel) and x.state = 'pending' and x.id <> all (v_sel)) q;
   if v_missing is not null then
     raise exception 'DEPENDENCY_MISSING' using errcode = 'P0001', detail = to_jsonb(v_missing)::text;
   end if;
 
   -- 2. apply in order (own subtransaction per change when dry-running, to collect every error)
-  perform set_config('app.publishing', 'true', true);
-  for c in select * from draft_changes where id = any (p_change_ids) and draft_id = p_draft
-           and state = 'pending' order by seq loop
+  set constraints all deferred;
+  for c in select * from draft_changes where id = any (v_sel) order by seq loop
     begin
       perform apply_change(c);
     exception when others then
@@ -240,37 +302,42 @@ begin
   end;
 
   if p_dry_run then
-    return jsonb_build_object('ok', jsonb_array_length(v_errors) = 0, 'errors', v_errors);   -- caller wraps in a rolled-back txn
+    -- never returns: P0DRY rolls back every write; validate_publish turns the message into the result
+    raise exception using errcode = 'P0DRY',
+      message = jsonb_build_object('ok', jsonb_array_length(v_errors) = 0, 'errors', v_errors)::text;
   end if;
-  ...
 ```
-**Dry run must not persist anything.** Implement the dry-run entry point as a separate wrapper `validate_publish(draft, ids)` that calls `publish_changes(..., true)` inside a `begin … raise exception 'DRY_RUN_ROLLBACK'; exception when sqlstate 'P0DRY' then return …` block, so the subtransaction rolls back all applied writes and only the returned JSON survives. Test that no live row changed after a dry run.
+**Dry run must not persist anything.** `validate_publish(draft, ids) returns jsonb` calls `publish_changes(..., true)` inside `begin ... exception when sqlstate 'P0DRY' then return sqlerrm::jsonb; end`. The exception block's subtransaction rolls back all applied writes and only the JSON survives. Check that no live row changed after a dry run.
 
 Continuing a real publish after step 3:
 ```sql
   select coalesce(max(version), 0) + 1 into v_version from site_versions where school_id = d.school_id;
   insert into site_versions (school_id, version, draft_id, published_by, change_count)
-  values (d.school_id, v_version, p_draft, auth.uid(), cardinality(p_change_ids));
+  values (d.school_id, v_version, p_draft, auth.uid(), cardinality(v_sel));
   update draft_changes set state = 'published', published_in = v_version
-   where id = any (p_change_ids) and draft_id = p_draft and state = 'pending';
+   where id = any (v_sel);
   update drafts set status = case when exists (select 1 from draft_changes
                                   where draft_id = p_draft and state = 'pending')
                                   then d.status else 'published' end,
          updated_at = now() where id = p_draft;
+  delete from edit_locks where draft_id = p_draft
+    and not exists (select 1 from drafts where id = p_draft and status in ('open', 'submitted'));
   insert into activity_log (school_id, user_id, action, table_name, summary)
   values (d.school_id, auth.uid(), 'publish', 'drafts',
-          format('Published %s changes (version %s)', cardinality(p_change_ids), v_version));
-  return jsonb_build_object('version', v_version, 'published', cardinality(p_change_ids),
-                            'merge', merge_open_drafts(d.school_id, p_draft, v_version));
+          format('Published %s changes (version %s)', cardinality(v_sel), v_version));
+  return jsonb_build_object('version', v_version, 'published', cardinality(v_sel),
+                            'merge', merge_open_drafts(d.school_id, p_draft));
 end $$;
 ```
+Dry run vs real publish: in a real publish a failing change re-raises and rolls back everything; in a dry run each change runs in its own subtransaction so every error is collected. `merge_open_drafts` takes `(school, published_draft)`; the version argument in the original was unused. When the draft ends `published`, its lock is released.
+
 A `delete` is only applied when the live row is archived (or was created in the same publish), enforcing "archive before delete" server-side as well.
 
 ### apply_change (one place that writes live tables)
 ```sql
 create function apply_change(c draft_changes) returns void
 language plpgsql security definer set search_path = public as $$
-declare t editable_tables; v_key text;
+declare t editable_tables; v_key text; v_rows int;
 begin
   select * into t from editable_tables where table_name = c.table_name;
   perform set_config('app.actor_id', c.created_by::text, true);    -- audit columns record the editor, not the publisher
@@ -290,12 +357,14 @@ begin
     when 'delete'  then execute format('delete from %I where %I = $1 and school_id = $2 and %s', c.table_name, v_key,
                           case when t.has_archive then 'archived_at is not null' else 'true' end) using c.row_id, c.school_id;
   end case;
-  if not found and c.op <> 'create' then
+  get diagnostics v_rows = row_count;                               -- EXECUTE does not set FOUND
+  perform set_config('app.actor_id', '', true);                     -- later statements use auth.uid() again
+  if v_rows = 0 and c.op <> 'create' then
     raise exception 'Row % in % no longer exists', c.row_id, c.table_name using errcode = 'P0002';
   end if;
 end $$;
 ```
-Fix the placeholder `$3` in the `update` template while implementing (the `where` clause uses `$2` for the row id and `$3` for the school id; pass three parameters). Properties that make this safe: table and column names come only from the registry and are quoted with `%I`; `school_id` is overwritten from the draft, so a client cannot create or edit rows in another school; values are cast by Postgres through `jsonb_populate_record`.
+The `update` template's `where` clause uses `$2` for the row id and `$3` for the school id, with three `using` arguments (fixed from the original, which used `$3` for the key column). Properties that make this safe: table and column names come only from the registry and are quoted with `%I`; `school_id` is overwritten from the draft, so a client cannot create or edit rows in another school; values are cast by Postgres through `jsonb_populate_record`.
 
 ## 7. merge_open_drafts (three-way, per field)
 
@@ -316,21 +385,7 @@ Returns `{checked, dropped, conflicted_drafts: [draft ids]}`. Conflicting drafts
 `can_publish` only. `'keep_mine'`: sets the change's `base_value` to the current live value and `state = 'pending'` (it will overwrite on publish); not allowed when the row no longer exists. `'use_published'`: `state = 'dropped'`. When a draft has no `conflicted` changes left, its status returns to `submitted` if `submitted_at is not null`, else `open`.
 
 ## 8. copy_lunch_week_to_draft
-```sql
-create function copy_lunch_week_to_draft(p_source uuid, p_target_monday date) returns uuid
-```
-Requires `can_edit(school, 'lunch')`. Reads the source week, its 5 days and their items, then records (as the caller, via `record_changes`) a `create` for a new week (`copied_from_week_id = p_source`), 5 `create` days (`is_no_lunch`, `note` copied), and a `create` per item, all with fresh uuids. Fails with "A menu already exists for that week" if the target Monday exists live or in the caller's pending creates. The new week appears as a draft the editor can inspect, edit, undo or restore.
+**Moved to ticket 09-lunch** (needs the lunch tables). Signature and behaviour unchanged: `copy_lunch_week_to_draft(p_source uuid, p_target_monday date) returns uuid`, requires `can_edit(school, 'lunch')`, records a week, 5 days and their items as `create` changes through `record_changes`, and fails with "A menu already exists for that week".
 
-## 9. Tests (pgTAP, one file per area)
-
-**`0018_lock.test.sql`**: first change takes the lock; second user's change raises `LOCKED` with `expires_at`; after faking time (`update edit_locks set last_activity_at = now() - interval '16 minutes'`) the second user acquires it and the first draft gets `lock_lost_reason = 'expired'`; `release_lock` frees it; admin `take_over_lock` works and flags the displaced draft `taken_over`; editor `take_over_lock` is forbidden; `get_lock_status` shape.
-
-**`0018_record.test.sql`**: section matrix (`lunch_a` may record lunch, not events; `editor_a` all sections; `outsider` none); `school_branding` needs `can_publish`; `theme_overrides` platform only; media alt edit by any member; unknown table/field and denylisted field (`school_id`, `id`, `created_by`) rejected; uncastable value (`starts_at = 'banana'`) rejected; no-op blur returns null and writes nothing; `base_value` is the live value at first touch and stays fixed across later changes; documents: `coach_a` can create `athletics_form` and cannot create `book_list`; delete of a live non-archived row rejected; announcement `publish_at` records the default `expires_at` change.
-
-**`0018_dependencies.test.sql`**: item created under a newly created week depends on the week create; later field edit depends on the earlier edit; undo of an edit with a later edit → `HAS_DEPENDENTS` with count; undo of the latest edit works and `effective_value` returns the earlier value; undo of a `create` with a pending child → blocked; `restore_to_change` marks only `seq > target` undone, returns their ids, leaves earlier ones pending, is blocked for someone without the lock.
-
-**`0018_publish.test.sql`**: `editor_a` cannot publish; `admin_a` can publish own open draft and a submitted draft, not another user's open draft; selection missing a dependency → `DEPENDENCY_MISSING`; partial publish leaves unselected changes `pending` and draft not `published`; full publish sets draft `published`, bumps `site_versions` (1, 2, …), stamps `created_by` with the editor (not the admin), writes one `publish` activity row; a failing constraint (student without consent) rolls back **every** change and reports the change id; lunch week with four days fails at the deferred check and rolls back; `school_id` smuggled inside a `create` value is overwritten with the draft's school; `validate_publish` returns all attributable errors and leaves live tables untouched.
-
-**`0018_merge.test.sql`**: drafts A and B both edit different fields of one event → publishing A leaves B pending; both edit the same field to different values → B `conflicted`, A published; both set the same value → B's change `dropped`; A archives+deletes a row that B edited → B `conflicted`; `submit_draft` on a conflicted draft refused; `resolve_conflict('use_published')` drops the change and returns the draft to `open`/`submitted`; `resolve_conflict('keep_mine')` makes the next publish overwrite; `keep_mine` on a deleted row refused.
-
-**`0018_lunch_copy.test.sql`**: copy produces creates for 1 week + 5 days + N items in the caller's draft; target week that exists → error; publishing the copy yields a valid, complete week.
+## 9. Verification (tests paused)
+Project `CLAUDE.md` pauses tests: no pgTAP files. Verify with a throwaway SQL smoke script (not committed) run as the `*@dev.local` seed users, covering every group in `qa.md`. The pgTAP areas from the original ticket (lock, record, dependencies, publish, merge) return when tests resume; the content tickets add the documents, announcement-default and lunch-copy cases.
