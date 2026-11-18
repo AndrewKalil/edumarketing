@@ -4,4 +4,5 @@ export interface AuthCardProps {
   children: ReactNode;
   schoolName?: string;
   crestUrl?: string;
+  subtitle?: string;
 }
