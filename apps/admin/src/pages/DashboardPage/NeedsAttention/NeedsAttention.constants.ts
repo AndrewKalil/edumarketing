@@ -1,0 +1,67 @@
+import { SchoolRoutePath } from "~constants";
+
+export enum NeedsAttentionKey {
+  SubmittedDrafts = "submitted-drafts",
+  StaleDrafts = "stale-drafts",
+  LunchNextWeek = "lunch-next-week",
+  StudentsConsent = "students-consent",
+  UnreadMessages = "unread-messages",
+  Storage = "storage",
+  YearRollover = "year-rollover",
+}
+
+export const NEEDS_ATTENTION_MAX = 5;
+export const STALE_DRAFT_DAYS = 7;
+export const STORAGE_WARNING_RATIO = 0.8;
+export const PERCENT_FACTOR = 100;
+export const MS_PER_DAY = 86_400_000;
+
+// Monday = 1 … Sunday = 7. From Thursday on, next week's lunch menu is expected.
+export const LUNCH_REMINDER_FIRST_WEEKDAY = 4;
+
+export const WEEKDAY_NUMBERS: Record<string, number> = {
+  Mon: 1,
+  Tue: 2,
+  Wed: 3,
+  Thu: 4,
+  Fri: 5,
+  Sat: 6,
+  Sun: 7,
+};
+
+export const SCHOOL_DATE_LOCALE = "en-CA";
+export const SCHOOL_WEEKDAY_LOCALE = "en-US";
+
+// Order here is the display order and the tie-break when the list is capped.
+export const NEEDS_ATTENTION_ORDER: NeedsAttentionKey[] = [
+  NeedsAttentionKey.SubmittedDrafts,
+  NeedsAttentionKey.StaleDrafts,
+  NeedsAttentionKey.LunchNextWeek,
+  NeedsAttentionKey.StudentsConsent,
+  NeedsAttentionKey.UnreadMessages,
+  NeedsAttentionKey.Storage,
+  NeedsAttentionKey.YearRollover,
+];
+
+export const NEEDS_ATTENTION_LABELS: Record<NeedsAttentionKey, string> = {
+  [NeedsAttentionKey.SubmittedDrafts]: "Drafts waiting for approval",
+  [NeedsAttentionKey.StaleDrafts]: "Drafts older than 7 days",
+  [NeedsAttentionKey.LunchNextWeek]: "Next week's lunch menu is not posted",
+  [NeedsAttentionKey.StudentsConsent]: "Students needing consent",
+  [NeedsAttentionKey.UnreadMessages]: "Unread messages",
+  [NeedsAttentionKey.Storage]: "Storage is almost full",
+  [NeedsAttentionKey.YearRollover]: "School year rollover is due",
+};
+
+export const NEEDS_ATTENTION_PATHS: Record<NeedsAttentionKey, SchoolRoutePath> = {
+  [NeedsAttentionKey.SubmittedDrafts]: SchoolRoutePath.Review,
+  [NeedsAttentionKey.StaleDrafts]: SchoolRoutePath.Review,
+  [NeedsAttentionKey.LunchNextWeek]: SchoolRoutePath.Lunch,
+  [NeedsAttentionKey.StudentsConsent]: SchoolRoutePath.People,
+  [NeedsAttentionKey.UnreadMessages]: SchoolRoutePath.Messages,
+  [NeedsAttentionKey.Storage]: SchoolRoutePath.Settings,
+  [NeedsAttentionKey.YearRollover]: SchoolRoutePath.Settings,
+};
+
+export const NEEDS_ATTENTION_TITLE = "Needs attention";
+export const NEEDS_ATTENTION_EMPTY = "Nothing needs attention right now.";
