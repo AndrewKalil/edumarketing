@@ -29,7 +29,7 @@ export const useAcceptInvitePage = () => {
           password: formValues.password,
           fullName: formValues.fullName.trim(),
         });
-        navigate(AppRoute.Dashboard, { replace: true });
+        navigate(AppRoute.Root, { replace: true });
       } catch (error) {
         setFormError(getAuthErrorMessage(error));
       }

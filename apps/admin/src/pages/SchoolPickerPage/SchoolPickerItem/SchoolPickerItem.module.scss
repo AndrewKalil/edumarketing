@@ -1,0 +1,11 @@
+.content {
+  @apply flex w-full items-center justify-between gap-2;
+}
+
+.name {
+  @apply truncate;
+}
+
+.tags {
+  @apply flex shrink-0 items-center gap-1;
+}

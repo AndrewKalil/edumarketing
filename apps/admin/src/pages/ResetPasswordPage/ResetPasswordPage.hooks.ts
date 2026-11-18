@@ -27,7 +27,7 @@ export const useResetPasswordPage = () => {
       try {
         await setPassword({ password: formValues.password });
         message.success(AUTH_COPY.passwordUpdated);
-        navigate(AppRoute.Dashboard, { replace: true });
+        navigate(AppRoute.Root, { replace: true });
       } catch (error) {
         setFormError(getAuthErrorMessage(error));
       }
