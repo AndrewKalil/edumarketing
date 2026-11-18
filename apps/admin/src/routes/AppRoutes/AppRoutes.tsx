@@ -1,11 +1,14 @@
 import { lazy, Suspense } from "react";
 import { Spin } from "antd";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 
-import { AppRoute } from "~constants";
+import { AppRoute, SchoolRoutePath } from "~constants";
 
 import { PublicOnlyRoute } from "../PublicOnlyRoute";
 import { RequireAuth } from "../RequireAuth";
+import { RequireMembership } from "../RequireMembership";
+import { SchoolResolverRoute } from "../SchoolResolverRoute";
+import { SchoolRoute } from "../SchoolRoute";
 
 const DashboardPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.DashboardPage })),
@@ -25,6 +28,9 @@ const ResetPasswordPage = lazy(() =>
 const NoAccessPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.NoAccessPage })),
 );
+const SchoolPickerPage = lazy(() =>
+  import("~pages").then((module) => ({ default: module.SchoolPickerPage })),
+);
 
 export const AppRoutes = () => (
   <Suspense fallback={<Spin fullscreen />}>
@@ -36,8 +42,15 @@ export const AppRoutes = () => (
       <Route path={AppRoute.AcceptInvite} element={<AcceptInvitePage />} />
       <Route path={AppRoute.ResetPassword} element={<ResetPasswordPage />} />
       <Route element={<RequireAuth />}>
-        <Route path={AppRoute.Dashboard} element={<DashboardPage />} />
         <Route path={AppRoute.NoAccess} element={<NoAccessPage />} />
+        <Route element={<RequireMembership />}>
+          <Route path={AppRoute.Root} element={<SchoolResolverRoute />} />
+          <Route path={AppRoute.PickSchool} element={<SchoolPickerPage />} />
+          <Route path={AppRoute.School} element={<SchoolRoute />}>
+            <Route index element={<Navigate to={SchoolRoutePath.Dashboard} replace />} />
+            <Route path={SchoolRoutePath.Dashboard} element={<DashboardPage />} />
+          </Route>
+        </Route>
       </Route>
     </Routes>
   </Suspense>

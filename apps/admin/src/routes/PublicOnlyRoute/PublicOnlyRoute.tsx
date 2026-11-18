@@ -12,7 +12,7 @@ export const PublicOnlyRoute = () => {
 
   const next = searchParams.get(NEXT_PARAM);
   const isSafeNext = next !== null && next.startsWith("/") && !next.startsWith("//");
-  const redirectPath = isSafeNext ? next : AppRoute.Dashboard;
+  const redirectPath = isSafeNext ? next : AppRoute.Root;
 
   return session ? <Navigate to={redirectPath} replace /> : <Outlet />;
 };
