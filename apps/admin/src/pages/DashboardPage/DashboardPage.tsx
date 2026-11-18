@@ -1,19 +1,21 @@
 import { useTenant } from "@kalortech/shared-components";
-import { Typography } from "antd";
 
+import { PageHeader } from "~components";
 import { useSetPageTitle } from "~hooks";
 
+import { DashboardBody } from "./DashboardBody";
 import { DASHBOARD_TITLE } from "./DashboardPage.constants";
+import { useDashboard } from "./DashboardPage.hooks";
 
-// Placeholder until the dashboards ticket.
 export const DashboardPage = () => {
   const { tenant } = useTenant();
+  const dashboard = useDashboard();
   useSetPageTitle(DASHBOARD_TITLE);
 
   return (
-    <div className="flex flex-col items-start gap-3">
-      <Typography.Title level={3}>{tenant?.name}</Typography.Title>
-      <Typography.Text>Setup complete.</Typography.Text>
+    <div className="flex flex-col gap-4">
+      <PageHeader title={tenant?.name ?? DASHBOARD_TITLE} />
+      <DashboardBody {...dashboard} />
     </div>
   );
 };
