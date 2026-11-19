@@ -56,3 +56,8 @@ export enum DraftStatus {
   Conflicted = "conflicted",
   Discarded = "discarded",
 }
+
+export enum MediaBucket {
+  Images = "images",
+  Documents = "documents",
+}

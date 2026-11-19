@@ -11,3 +11,4 @@ export * from "./useAutosaveList";
 export * from "./useAutosaveRow";
 export * from "./useDraftActions";
 export * from "./useInvalidateDraftData";
+export * from "./useImageUpload";

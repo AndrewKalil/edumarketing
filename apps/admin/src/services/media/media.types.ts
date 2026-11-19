@@ -1,0 +1,36 @@
+import type { Database } from "@edumarketing/backend/types";
+import type { MediaBucket } from "@edumarketing/domain";
+
+export interface Media {
+  id: string;
+  schoolId: string;
+  bucket: MediaBucket;
+  path: string;
+  mimeType: string;
+  sizeBytes: number;
+  width: number | null;
+  height: number | null;
+  altText: string | null;
+  isDecorative: boolean;
+  focalPoint: string | null;
+}
+
+export interface MediaInsert {
+  schoolId: string;
+  bucket: MediaBucket;
+  path: string;
+  mimeType: string;
+  sizeBytes: number;
+  width?: number | null;
+  height?: number | null;
+  altText?: string | null;
+  isDecorative?: boolean;
+}
+
+export interface UploadMediaFileOptions {
+  bucket: MediaBucket;
+  path: string;
+  blob: Blob;
+}
+
+export type MediaInsertRow = Database["public"]["Tables"]["media"]["Insert"];
