@@ -7,7 +7,7 @@ import { validateDate } from "./DateField.utils";
 import type { DateFieldProps } from "./DateField.types";
 
 export const DateField = (props: DateFieldProps) => {
-  const { label, tableName, rowId, field, effectiveValue, isReadOnly, isRequired } = props;
+  const { label, tableName, rowId, field, inputId = field, effectiveValue, isReadOnly, isRequired } = props;
   const isContextReadOnly = useIsReadOnly();
   const { value, error, onChange } = useAutosaveField<string | null>({
     tableName,
@@ -19,8 +19,8 @@ export const DateField = (props: DateFieldProps) => {
   });
 
   return (
-    <FormControlLabel label={label} name={field} required={isRequired}>
-      <DatePicker id={field} name={field} value={value} error={error} isReadonly={isReadOnly || isContextReadOnly} onChange={onChange} />
+    <FormControlLabel label={label} name={inputId} required={isRequired}>
+      <DatePicker id={inputId} name={inputId} value={value} error={error} isReadonly={isReadOnly || isContextReadOnly} onChange={onChange} />
     </FormControlLabel>
   );
 };

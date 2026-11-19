@@ -6,7 +6,7 @@ import { useIsReadOnly } from "~providers";
 import type { TextFieldProps } from "./TextField.types";
 
 export const TextField = (props: TextFieldProps) => {
-  const { label, tableName, rowId, field, effectiveValue, isReadOnly, isRequired, placeholder } = props;
+  const { label, tableName, rowId, field, inputId = field, effectiveValue, isReadOnly, isRequired, placeholder } = props;
   const isContextReadOnly = useIsReadOnly();
   const { value, error, onChange, onBlur } = useAutosaveField<string | null>({
     tableName,
@@ -18,10 +18,10 @@ export const TextField = (props: TextFieldProps) => {
   });
 
   return (
-    <FormControlLabel label={label} name={field} required={isRequired}>
+    <FormControlLabel label={label} name={inputId} required={isRequired}>
       <Input
-        id={field}
-        name={field}
+        id={inputId}
+        name={inputId}
         value={value ?? ""}
         error={error}
         isReadOnly={isReadOnly || isContextReadOnly}

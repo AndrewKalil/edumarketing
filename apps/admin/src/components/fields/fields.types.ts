@@ -6,6 +6,8 @@ export interface AutosaveFieldBaseProps {
   rowId: string;
   // snake_case column name; also the input's `name`.
   field: string;
+  // Unique id for the input and its label when the same column appears on many rows of one page. Defaults to `field`.
+  inputId?: string;
   isReadOnly?: boolean;
   isRequired?: boolean;
 }
