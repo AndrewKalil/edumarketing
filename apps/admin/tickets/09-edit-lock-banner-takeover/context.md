@@ -15,11 +15,11 @@ Tickets 03, 08; backend 18 (`get_lock_status`, `take_over_lock`, `release_lock`)
 ## Key concepts
 **Read-only is a context, not per-screen code.** `useIsReadOnly()` is true when someone else holds an active lock (or the draft is submitted/conflicted); every field wrapper reads it and renders as read-only text/disabled; list actions and "Add" buttons disappear or disable with the reason beside them.
 
-**Banner copy** (no pronouns): "{name} is editing. Editing unlocks when they finish or after 15 minutes without changes (about 9 minutes left)." For the holder: "You're editing" with **Done editing**; the last 3 minutes: "Your editing session ends in 2 minutes without changes."
+**Banner copy** (no pronouns): "{name} is editing. Editing unlocks when the session ends or after 15 minutes without changes (about 9 minutes left)." For the holder: "You're editing" with **Done editing**; the last 3 minutes: "Your editing session ends in 2 minutes without changes."
 
 **Losing the lock.** Reasons `expired` or `taken_over` (from `get_lock_status`): a modal explains ("An admin took over editing" / "Your editing session ended after 15 minutes without changes"), confirms the draft is kept, and offers **Continue editing** (re-acquire if free) or **Review my changes**.
 
-**Take over** (school admin/platform admin only): confirmation modal naming the other person and stating their draft is kept.
+**Take over** (school admin/platform admin only): confirmation modal naming the other person and stating that the changes made so far are kept as a draft.
 
 **Polling.** `get_lock_status` every 30 s, on window focus and right after any save error; optional Supabase Realtime on `edit_locks` later.
 

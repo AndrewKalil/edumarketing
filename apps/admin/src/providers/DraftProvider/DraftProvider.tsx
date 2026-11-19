@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { DraftStatus } from "@edumarketing/domain";
 import { useTenant } from "@kalortech/shared-components";
 import { skipToken, useQuery } from "@tanstack/react-query";
 
@@ -45,10 +46,16 @@ export const DraftProvider = (props: DraftProviderProps) => {
   useEffect(() => {
     if (!queue || !currentDraft || restoredQueueRef.current === queue) return;
     restoredQueueRef.current = queue;
-    queue.restore(currentDraft.draftId);
+    queue.restore(currentDraft.status === DraftStatus.Open ? currentDraft.draftId : null);
   }, [queue, currentDraft]);
 
   const draftId = currentDraft?.draftId ?? null;
+  const draftStatus = currentDraft?.status ?? null;
+  const reviewNote = currentDraft?.reviewNote ?? null;
+  const submitNote = currentDraft?.submitNote ?? null;
+  const updatedAt = currentDraft?.updatedAt ?? null;
+  // Only an open draft takes new edits; any other state is read-only, so queued entries never target it.
+  const openDraftId = draftStatus === DraftStatus.Open ? draftId : null;
   const serverChanges = currentDraft?.changes;
   const { overlayEntries, status, notice } = snapshot;
 
@@ -61,9 +68,9 @@ export const DraftProvider = (props: DraftProviderProps) => {
 
   const enqueue = useCallback(
     (options: DraftEnqueueOptions) => {
-      queue?.enqueue({ ...options, draftId });
+      queue?.enqueue({ ...options, draftId: openDraftId });
     },
-    [queue, draftId],
+    [queue, openDraftId],
   );
 
   const onRetryHandler = useCallback(() => queue?.retry(), [queue]);
@@ -72,6 +79,11 @@ export const DraftProvider = (props: DraftProviderProps) => {
   const value = useMemo(
     () => ({
       status,
+      draftId,
+      draftStatus,
+      reviewNote,
+      submitNote,
+      updatedAt,
       pendingCount: overlayChanges.length,
       onRetryHandler,
       notice,
@@ -79,7 +91,19 @@ export const DraftProvider = (props: DraftProviderProps) => {
       overlayChanges,
       enqueue,
     }),
-    [status, overlayChanges, onRetryHandler, notice, onDismissNoticeHandler, enqueue],
+    [
+      status,
+      draftId,
+      draftStatus,
+      reviewNote,
+      submitNote,
+      updatedAt,
+      overlayChanges,
+      onRetryHandler,
+      notice,
+      onDismissNoticeHandler,
+      enqueue,
+    ],
   );
 
   return <DraftContext.Provider value={value}>{children}</DraftContext.Provider>;

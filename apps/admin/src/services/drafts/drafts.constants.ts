@@ -1,4 +1,4 @@
-import { ChangeOp } from "@edumarketing/domain";
+import { ChangeOp, DraftStatus } from "@edumarketing/domain";
 import type { Database } from "@edumarketing/backend/types";
 
 export const DRAFTS_TABLE = "drafts";
@@ -8,6 +8,9 @@ export enum DraftRpc {
   RecordChange = "record_change",
   RecordChanges = "record_changes",
   GetLockStatus = "get_lock_status",
+  AcquireLock = "acquire_lock",
+  ReleaseLock = "release_lock",
+  TakeOverLock = "take_over_lock",
 }
 
 export const DRAFT_QUERY_KEYS = {
@@ -27,3 +30,10 @@ export const CHANGE_OP_TO_DB: Record<ChangeOp, Database["public"]["Enums"]["chan
 
 // PostgREST error codes: a failed fetch comes back with an empty code.
 export const NETWORK_ERROR_CODE = "";
+
+// The statuses in which a draft still belongs to its owner (matches the unique index).
+export const OWNER_DRAFT_STATUSES: `${DraftStatus}`[] = [
+  `${DraftStatus.Open}`,
+  `${DraftStatus.Submitted}`,
+  `${DraftStatus.Conflicted}`,
+];

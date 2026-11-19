@@ -1,4 +1,4 @@
-import type { JsonValue , ChangeOp, DraftChange } from "@edumarketing/domain";
+import type { ChangeOp, DraftChange, DraftStatus, JsonValue } from "@edumarketing/domain";
 
 
 // One change as the app describes it. `field` is the snake_case column; `value` is the DB-shaped jsonb value.
@@ -29,9 +29,29 @@ export type RecordChangesPayloadEntry = {
   value: JsonValue | null;
 };
 
+// Mirrors drafts.lock_lost_reason: set when someone else took the lock from the owner.
+export enum LockLostReason {
+  TakenOver = "taken_over",
+  Expired = "expired",
+}
+
+// The owner's draft in open | submitted | conflicted, with its pending changes.
 export interface CurrentDraft {
   draftId: string | null;
+  status: DraftStatus | null;
+  reviewNote: string | null;
+  submitNote: string | null;
+  updatedAt: string | null;
   changes: DraftChange[];
+}
+
+// The draft row as read from the table (camelized).
+export interface CurrentDraftRow {
+  id: string;
+  status: DraftStatus;
+  reviewNote: string | null;
+  submitNote: string | null;
+  updatedAt: string;
 }
 
 export interface GetCurrentDraftOptions {
@@ -45,7 +65,7 @@ export interface LockStatus {
   expiresAt: string | null;
   isActive: boolean | null;
   isMine: boolean | null;
-  lostReason: string | null;
+  lostReason: LockLostReason | null;
 }
 
 export interface DraftRpcErrorSource {

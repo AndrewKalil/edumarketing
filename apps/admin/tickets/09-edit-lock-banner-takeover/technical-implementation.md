@@ -44,9 +44,9 @@ export const getLockState = (status: LockStatus | null): LockState => { ... };  
 ## Components (`~components/`)
 Each one folder with `.types.ts`/`.constants.ts` per file-separation. Copy lives in `.constants.ts`.
 - `DraftBanners` — mounted once in `AppShell` above the page content; picks **one** banner by priority: Conflicted > Submitted (ticket 11) > Other > Mine (shows the countdown only in the last 3 minutes) > SentBack (ticket 11). Uses a `Record<BannerKey, Component>` map (lint: no JSX outside `return`).
-- `LockBanner` (variants `OtherLockBanner`, `MineLockBanner`) with `role="status"`; copy: "{name} is editing. Editing unlocks when they finish or after 15 minutes without changes (about {n} minutes left)." / "You're editing" + **Done editing** / "Your editing session ends in {n} minutes without changes." No pronouns for any person.
+- `LockBanner` (variants `OtherLockBanner`, `MineLockBanner`) with `role="status"`; copy: "{name} is editing. Editing unlocks when the session ends or after 15 minutes without changes (about {n} minutes left)." / "You're editing" + **Done editing** / "Your editing session ends in {n} minutes without changes." No pronouns for any person.
 - `LostLockModal` — "An admin took over editing." / "Your editing session ended after 15 minutes without changes." plus "Your changes are kept as a draft."
-- `TakeOverModal` — antd `Modal`, `destroyOnHidden`: "Take over editing from {name}? Their changes are kept as a draft. They'll see that an admin took over." Trigger button rendered only when `can.takeOverLock()`.
+- `TakeOverModal` — antd `Modal`, `destroyOnHidden`: "Take over editing from {name}?" + "The changes made so far are kept as a draft, and the editor is told that an admin took over." Trigger button rendered only when `can.takeOverLock()`.
 
 ## Field wrappers
 Each wrapper in `~components/fields/*`: `const isReadOnly = props.isReadOnly || useIsReadOnly()`-equivalent (call the hook first, then `||`). Nothing else changes.

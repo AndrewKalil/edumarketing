@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { ApplyDraftChangesOptions, DraftChange } from "@edumarketing/domain";
+import type { ApplyDraftChangesOptions, DraftChange, DraftStatus } from "@edumarketing/domain";
 
 import type { DraftChangeInput } from "~services";
 
@@ -10,6 +10,14 @@ export type DraftEnqueueOptions = Omit<EnqueueOptions, "draftId">;
 
 export interface DraftContextValue {
   status: SaveStatusState;
+  // My draft (open | submitted | conflicted); all null when I have none yet.
+  draftId: string | null;
+  draftStatus: DraftStatus | null;
+  // The admin's note from "Send back"; the note I wrote when submitting.
+  reviewNote: string | null;
+  submitNote: string | null;
+  // Last change to the draft row (the merge sets it when a draft turns conflicted).
+  updatedAt: string | null;
   // Changes in my open draft, including the ones still being sent; drives "Review changes (N)".
   pendingCount: number;
   onRetryHandler: () => void;
