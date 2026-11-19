@@ -1,4 +1,6 @@
-import { Button, Card } from "antd";
+import { Button } from "antd";
+
+import { CardSection } from "~components";
 
 import { SHARE_CARD_COPY } from "./ShareCard.constants";
 import { useShareCard } from "./ShareCard.hooks";
@@ -9,12 +11,12 @@ export const ShareCard = (props: ShareCardProps) => {
   const { isShareable, isPopupBlocked, copyStatus, onShareHandler, onCopyHandler } = useShareCard(props);
 
   return (
-    <Card title={SHARE_CARD_COPY.title}>
+    <CardSection title={SHARE_CARD_COPY.title}>
       <div className="flex flex-col items-start gap-2">
         <Button disabled={!isShareable} onClick={onShareHandler}>
           {SHARE_CARD_COPY.facebook}
         </Button>
-        {!isShareable && <p className="m-0 text-sm">{SHARE_CARD_COPY.disabledReason}</p>}
+        {!isShareable && <p className="m-0 text-sm text-[color:var(--color-muted)]">{SHARE_CARD_COPY.disabledReason}</p>}
         {isPopupBlocked && (
           <div role="alert" className="flex flex-col items-start gap-2">
             <p className="m-0 text-sm">{SHARE_CARD_COPY.popupBlocked}</p>
@@ -23,6 +25,6 @@ export const ShareCard = (props: ShareCardProps) => {
         )}
         {copyStatus && <p role="status" className="m-0 text-sm">{copyStatus}</p>}
       </div>
-    </Card>
+    </CardSection>
   );
 };

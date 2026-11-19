@@ -1,6 +1,4 @@
-import { Card } from "antd";
-
-import { ImageAspectRatio, ImageField } from "~components";
+import { CardSection, ImageAspectRatio, ImageField } from "~components";
 import { EVENTS_TABLE, EventField } from "~services";
 
 import { PHOTO_CARD_COPY } from "./PhotoCard.constants";
@@ -11,7 +9,7 @@ export const PhotoCard = (props: PhotoCardProps) => {
   const { id, imageMediaId } = event;
 
   return (
-    <Card title={PHOTO_CARD_COPY.title}>
+    <CardSection title={PHOTO_CARD_COPY.title}>
       <ImageField
         label={PHOTO_CARD_COPY.imageLabel}
         tableName={EVENTS_TABLE}
@@ -20,6 +18,6 @@ export const PhotoCard = (props: PhotoCardProps) => {
         effectiveValue={imageMediaId}
         aspectRatio={ImageAspectRatio.Wide}
       />
-    </Card>
+    </CardSection>
   );
 };

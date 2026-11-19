@@ -1,6 +1,4 @@
-import { Card } from "antd";
-
-import { SwitchField } from "~components";
+import { CardSection, SwitchField } from "~components";
 import { EVENTS_TABLE, EventField } from "~services";
 
 import { VISIBILITY_CARD_COPY } from "./VisibilityCard.constants";
@@ -11,7 +9,7 @@ export const VisibilityCard = (props: VisibilityCardProps) => {
   const { id, isHidden } = event;
 
   return (
-    <Card title={VISIBILITY_CARD_COPY.title}>
+    <CardSection title={VISIBILITY_CARD_COPY.title}>
       <div className="flex flex-col gap-1">
         <SwitchField
           label={VISIBILITY_CARD_COPY.hideLabel}
@@ -20,8 +18,8 @@ export const VisibilityCard = (props: VisibilityCardProps) => {
           field={EventField.IsHidden}
           effectiveValue={isHidden}
         />
-        <p className="m-0 text-sm">{VISIBILITY_CARD_COPY.hideHelp}</p>
+        <p className="m-0 text-sm text-[color:var(--color-muted)]">{VISIBILITY_CARD_COPY.hideHelp}</p>
       </div>
-    </Card>
+    </CardSection>
   );
 };

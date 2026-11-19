@@ -1,6 +1,6 @@
-import { Alert, Card } from "antd";
+import { Alert } from "antd";
 
-import { DateTimeField, SwitchField } from "~components";
+import { CardSection, DateTimeField, SwitchField } from "~components";
 import { ANNOUNCEMENTS_TABLE, AnnouncementField } from "~services";
 
 import { SCHEDULE_CARD_COPY } from "./ScheduleCard.constants";
@@ -11,35 +11,33 @@ export const ScheduleCard = (props: ScheduleCardProps) => {
   const { id, publishAt, expiresAt, isPinned } = announcement;
 
   return (
-    <Card title={SCHEDULE_CARD_COPY.title}>
-      <div className="flex flex-col gap-4">
+    <CardSection title={SCHEDULE_CARD_COPY.title}>
+      <DateTimeField
+        label={SCHEDULE_CARD_COPY.publishAtLabel}
+        tableName={ANNOUNCEMENTS_TABLE}
+        rowId={id}
+        field={AnnouncementField.PublishAt}
+        effectiveValue={publishAt}
+        isRequired
+      />
+      <div className="flex flex-col gap-1">
         <DateTimeField
-          label={SCHEDULE_CARD_COPY.publishAtLabel}
+          label={SCHEDULE_CARD_COPY.expiresAtLabel}
           tableName={ANNOUNCEMENTS_TABLE}
           rowId={id}
-          field={AnnouncementField.PublishAt}
-          effectiveValue={publishAt}
-          isRequired
+          field={AnnouncementField.ExpiresAt}
+          effectiveValue={expiresAt}
         />
-        <div className="flex flex-col gap-1">
-          <DateTimeField
-            label={SCHEDULE_CARD_COPY.expiresAtLabel}
-            tableName={ANNOUNCEMENTS_TABLE}
-            rowId={id}
-            field={AnnouncementField.ExpiresAt}
-            effectiveValue={expiresAt}
-          />
-          <p className="m-0 text-sm">{SCHEDULE_CARD_COPY.expiresHelp}</p>
-        </div>
-        <SwitchField
-          label={SCHEDULE_CARD_COPY.pinLabel}
-          tableName={ANNOUNCEMENTS_TABLE}
-          rowId={id}
-          field={AnnouncementField.IsPinned}
-          effectiveValue={isPinned}
-        />
-        {isPinned && hasOtherLivePinned && <Alert type="warning" showIcon title={SCHEDULE_CARD_COPY.pinWarning} />}
+        <p className="m-0 text-sm text-[color:var(--color-muted)]">{SCHEDULE_CARD_COPY.expiresHelp}</p>
       </div>
-    </Card>
+      <SwitchField
+        label={SCHEDULE_CARD_COPY.pinLabel}
+        tableName={ANNOUNCEMENTS_TABLE}
+        rowId={id}
+        field={AnnouncementField.IsPinned}
+        effectiveValue={isPinned}
+      />
+      {isPinned && hasOtherLivePinned && <Alert type="warning" showIcon title={SCHEDULE_CARD_COPY.pinWarning} />}
+    </CardSection>
   );
 };
