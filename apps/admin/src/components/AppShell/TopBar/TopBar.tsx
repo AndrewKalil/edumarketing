@@ -3,10 +3,12 @@ import { Menu } from "lucide-react";
 
 import { ApprovalsButton } from "./ApprovalsButton";
 import { Breadcrumb } from "./Breadcrumb";
+import { LockIndicator } from "./LockIndicator";
 import { ReviewChangesButton } from "./ReviewChangesButton";
 import { SaveStatus } from "./SaveStatus";
 import { OPEN_MENU_LABEL, TOP_BAR_ICON_SIZE } from "./TopBar.constants";
 import styles from "./TopBar.module.scss";
+import { TopBarActionsSlot } from "./TopBarActionsSlot";
 import type { TopBarProps } from "./TopBar.types";
 
 export const TopBar = (props: TopBarProps) => {
@@ -23,6 +25,8 @@ export const TopBar = (props: TopBarProps) => {
       />
       <Breadcrumb />
       <div className={styles.actions}>
+        <TopBarActionsSlot />
+        <LockIndicator />
         <SaveStatus />
         <ReviewChangesButton />
         <ApprovalsButton />

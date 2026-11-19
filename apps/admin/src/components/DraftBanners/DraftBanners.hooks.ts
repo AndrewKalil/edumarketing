@@ -1,10 +1,9 @@
-import { useDraftStatus, useEditLock } from "~providers";
+import { useDraftStatus } from "~providers";
 
 import { getBannerKey } from "./DraftBanners.utils";
 
 export const useDraftBanners = () => {
-  const { lockState } = useEditLock();
   const { draftStatus, reviewNote } = useDraftStatus();
 
-  return { bannerKey: getBannerKey({ lockState, draftStatus, reviewNote }) };
+  return { bannerKey: getBannerKey({ draftStatus, reviewNote }) };
 };
