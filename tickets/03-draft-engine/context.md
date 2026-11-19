@@ -21,6 +21,7 @@ Tickets 01 and 02.
 - `backend/tickets/18-draft-engine-rpcs`
 - `backend/tickets/29-year-rollover-rpc`
 - `backend/tickets/33-draft-lock-and-note-rpcs` (acquire lock, submit note, dismiss review note)
+- `backend/tickets/34-publish-fold-create` (creates carry their later edits; superseded edits are skipped)
 - `packages/domain/tickets/07-draft-constants` (constants + `applyDraftChanges`)
 
 ## References
