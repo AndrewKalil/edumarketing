@@ -1,0 +1,15 @@
+// Review-screen query param naming the draft to look at (an admin reviewing someone else's submission).
+export const REVIEW_DRAFT_QUERY_PARAM = "draft";
+
+// Human names for the tables the draft engine can write. Each content ticket adds its own tables.
+export const CHANGE_TABLE_LABELS: Record<string, string> = {
+  school_profiles: "School profile",
+  school_branding: "Branding",
+  school_years: "School year",
+  media: "Media",
+};
+
+export const DEFAULT_TABLE_LABEL = "Item";
+
+// Fields that hold a readable name for a newly created row, first match wins.
+export const ROW_TITLE_FIELDS = ["title", "name", "label"] as const;

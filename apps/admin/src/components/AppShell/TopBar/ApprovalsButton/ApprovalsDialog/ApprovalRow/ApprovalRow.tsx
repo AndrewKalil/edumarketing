@@ -1,10 +1,10 @@
 import { formatDateTime } from "@kalortech/shared-logic";
 import { Link } from "react-router-dom";
 
-import { SchoolRoutePath } from "~constants";
+import { REVIEW_DRAFT_QUERY_PARAM, SchoolRoutePath } from "~constants";
 import { SECTION_LABELS } from "~services";
 
-import { DRAFT_QUERY_PARAM, REVIEW_LINK_COPY } from "./ApprovalRow.constants";
+import { REVIEW_LINK_COPY } from "./ApprovalRow.constants";
 import styles from "./ApprovalRow.module.scss";
 import type { ApprovalRowProps } from "./ApprovalRow.types";
 
@@ -22,7 +22,7 @@ export const ApprovalRow = (props: ApprovalRowProps) => {
       </div>
       <Link
         className={styles.link}
-        to={`${SchoolRoutePath.Review}?${DRAFT_QUERY_PARAM}=${id}`}
+        to={`${SchoolRoutePath.Review}?${REVIEW_DRAFT_QUERY_PARAM}=${id}`}
         onClick={onReview}
       >
         {REVIEW_LINK_COPY}

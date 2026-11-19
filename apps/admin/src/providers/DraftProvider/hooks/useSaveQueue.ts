@@ -16,8 +16,11 @@ export const useSaveQueue = (schoolId: string | null, userId: string | null): Sa
   const queue = useMemo(() => {
     if (!schoolId || !userId) return null;
 
-    const onSettledHandler = () =>
-      queryClient.invalidateQueries({ queryKey: DRAFT_QUERY_KEYS.current(schoolId) });
+    // The review screen lists the same draft, so it refreshes when the queue drains.
+    const onSettledHandler = async () => {
+      void queryClient.invalidateQueries({ queryKey: DRAFT_QUERY_KEYS.reviews });
+      await queryClient.invalidateQueries({ queryKey: DRAFT_QUERY_KEYS.current(schoolId) });
+    };
 
     const onRejectedHandler = (reason: RejectionReason) => {
       if (reason === RejectionReason.Locked) {

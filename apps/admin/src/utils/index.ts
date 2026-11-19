@@ -1,4 +1,5 @@
 export * from "./formatBytes";
+export * from "./getChangeRowLabel";
 export * from "./getAuthLinkError";
 export * from "./getAuthErrorMessage";
 export * from "./getPasswordStrength";
