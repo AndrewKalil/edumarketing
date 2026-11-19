@@ -1,0 +1,26 @@
+import type { DraftChange } from "@edumarketing/domain";
+
+import type { PendingUnselect } from "../ReviewPage.types";
+
+// What every row of the list shares; passed down once instead of per row.
+export interface ChangeRowShared {
+  pendingChanges: DraftChange[];
+  authorLabel: string;
+  selectedIds: string[];
+  canEditDraft: boolean;
+  isBusy: boolean;
+  pendingUnselect: PendingUnselect | null;
+  errorMessagesByChange: Record<string, string[]>;
+  onToggleSelection: (changeId: string) => void;
+  onConfirmUnselect: () => void;
+  onCancelUnselect: () => void;
+  onUndo: (changeId: string) => void;
+  onRestore: (change: DraftChange) => void;
+}
+
+export interface ChangeRowProps {
+  change: DraftChange;
+  shared: ChangeRowShared;
+  // Undone rows are muted, have no checkbox and no actions.
+  isUndone?: boolean;
+}

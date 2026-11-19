@@ -1,0 +1,43 @@
+.row {
+  @apply flex items-start gap-3 border-0 border-b border-solid border-[color:var(--color-line)] px-4 py-3 outline-none;
+
+  &:last-child {
+    @apply border-b-0;
+  }
+
+  &:focus-visible {
+    @apply ring-2 ring-[color:var(--color-primary)];
+  }
+
+  @media (max-width: 640px) {
+    @apply flex-wrap;
+  }
+}
+
+.undone {
+  @apply opacity-60;
+}
+
+.failed {
+  @apply border-l-4 border-l-red-600;
+}
+
+.body {
+  @apply flex min-w-0 flex-1 flex-col gap-1;
+}
+
+.title {
+  @apply flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[color:var(--color-ink)];
+}
+
+.values {
+  @apply flex min-w-0 flex-wrap items-center gap-2 text-[color:var(--color-ink-2)];
+}
+
+.meta {
+  @apply text-sm text-[color:var(--color-muted)];
+}
+
+.error {
+  @apply m-0 text-sm font-medium text-red-700;
+}
