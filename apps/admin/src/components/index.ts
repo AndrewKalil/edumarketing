@@ -21,3 +21,4 @@ export * from "./ReloginModal";
 export * from "./SchoolSwitcher";
 export * from "./TakeOverModal";
 export * from "./fields";
+export * from "./ImageField";
