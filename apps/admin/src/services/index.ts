@@ -7,3 +7,6 @@ export * from "./activity";
 export * from "./media";
 export * from "./announcements";
 export * from "./documents";
+export * from "./schoolYears";
+export * from "./events";
+export * from "./terms";

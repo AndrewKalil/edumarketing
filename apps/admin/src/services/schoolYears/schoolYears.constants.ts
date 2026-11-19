@@ -1,0 +1,6 @@
+export const SCHOOL_YEARS_TABLE = "school_years";
+
+export const SCHOOL_YEARS_QUERY_KEYS = {
+  all: ["content", "schoolYears"],
+  list: (schoolId: string) => ["content", "schoolYears", "list", schoolId],
+};
