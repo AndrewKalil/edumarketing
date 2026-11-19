@@ -1,0 +1,1 @@
+export const SORTABLE_HANDLE_ICON_SIZE = 16;

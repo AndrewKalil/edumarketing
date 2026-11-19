@@ -1,0 +1,38 @@
+import { useCallback } from "react";
+import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors } from "@dnd-kit/core";
+import { SortableContext, arrayMove, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import type { DragEndEvent } from "@dnd-kit/core";
+
+import { SortableItem } from "./SortableItem";
+import type { SortableListItem, SortableListProps } from "./SortableList.types";
+
+// A vertical list that reorders by dragging a row's handle or with the keyboard (focus the handle, Space, arrows, Space).
+export const SortableList = <TItem extends SortableListItem>(props: SortableListProps<TItem>) => {
+  const { items, renderItem, getHandleLabel, onReorder, isDisabled = false } = props;
+  const sensors = useSensors(useSensor(PointerSensor), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }));
+
+  const onDragEndHandler = useCallback(
+    (event: DragEndEvent) => {
+      const { active, over } = event;
+      if (!over || active.id === over.id) return;
+      const oldIndex = items.findIndex((item) => item.id === String(active.id));
+      const newIndex = items.findIndex((item) => item.id === String(over.id));
+      onReorder(arrayMove(items, oldIndex, newIndex));
+    },
+    [items, onReorder],
+  );
+
+  return (
+    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEndHandler}>
+      <SortableContext items={items.map((item) => item.id)} strategy={verticalListSortingStrategy}>
+        <div className="flex flex-col gap-2">
+          {items.map((item) => (
+            <SortableItem key={item.id} id={item.id} handleLabel={getHandleLabel(item)} isDisabled={isDisabled}>
+              {renderItem(item)}
+            </SortableItem>
+          ))}
+        </div>
+      </SortableContext>
+    </DndContext>
+  );
+};
