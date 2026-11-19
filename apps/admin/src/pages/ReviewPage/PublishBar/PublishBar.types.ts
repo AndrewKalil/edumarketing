@@ -4,12 +4,16 @@ export interface PublishBarProps {
   publishLabel: string;
   // Admins publish; everyone else submits for approval.
   canPublish: boolean;
-  // Why the actions are disabled right now; null when they are available.
+  // Why the main actions are disabled right now; null when they are available.
   blockedReason: string | null;
   isChecking: boolean;
   isPublishing: boolean;
+  // Submit, send back or discard is in flight.
+  isLifecyclePending: boolean;
   onValidate: () => void;
   onPublish: () => void;
-  // Wired by the submit-for-approval ticket; the button stays disabled until then.
   onSubmit?: () => void;
+  // Reviewer mode only: present means the button is shown.
+  onSendBack?: () => void;
+  onDiscard?: () => void;
 }
