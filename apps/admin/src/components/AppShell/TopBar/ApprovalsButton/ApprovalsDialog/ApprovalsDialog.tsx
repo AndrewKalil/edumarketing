@@ -1,4 +1,7 @@
 import { Modal } from "antd";
+import { Link } from "react-router-dom";
+
+import { SchoolRoutePath } from "~constants";
 
 import { ApprovalRow } from "./ApprovalRow";
 import { APPROVALS_DIALOG_COPY } from "./ApprovalsDialog.constants";
@@ -23,6 +26,9 @@ export const ApprovalsDialog = (props: ApprovalsDialogProps) => {
           <ApprovalRow key={draft.id} draft={draft} onReview={onClose} />
         ))}
       </ul>
+      <Link to={SchoolRoutePath.Approvals} onClick={onClose}>
+        {APPROVALS_DIALOG_COPY.seeAll}
+      </Link>
     </Modal>
   );
 };

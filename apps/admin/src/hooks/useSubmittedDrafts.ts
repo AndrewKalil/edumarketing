@@ -1,7 +1,12 @@
-import type { SubmittedDraft } from "~types";
+import { useMemo } from "react";
+import { DraftStatus } from "@edumarketing/domain";
 
-// Stable reference for "none yet" so consumers do not re-render on every read.
-const NO_SUBMITTED_DRAFTS: SubmittedDraft[] = [];
+import type { ApprovalDraft } from "~services";
 
-// Stub until the submit-for-approval ticket: no drafts are ever awaiting approval.
-export const useSubmittedDrafts = (): SubmittedDraft[] => NO_SUBMITTED_DRAFTS;
+import { useApprovalDrafts } from "./useApprovalDrafts";
+
+// Drafts waiting for the admin's approval (a subset of the Approvals page). Empty for non-admins.
+export const useSubmittedDrafts = (): ApprovalDraft[] => {
+  const { data } = useApprovalDrafts();
+  return useMemo(() => (data ?? []).filter((draft) => draft.status === DraftStatus.Submitted), [data]);
+};

@@ -1,7 +1,7 @@
-import type { SubmittedDraft } from "~types";
+import type { ApprovalDraft } from "~services";
 
 export interface ApprovalsDialogProps {
   isOpen: boolean;
-  drafts: SubmittedDraft[];
+  drafts: ApprovalDraft[];
   onClose: () => void;
 }
