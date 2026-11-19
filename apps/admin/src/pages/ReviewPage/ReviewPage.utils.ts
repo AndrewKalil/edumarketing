@@ -1,9 +1,10 @@
-import { REBUILD_QUIET_PERIOD_MINUTES, getDependents } from "@edumarketing/domain";
+import { DraftStatus, REBUILD_QUIET_PERIOD_MINUTES, getDependents } from "@edumarketing/domain";
 import type { DraftChange } from "@edumarketing/domain";
 
 import { getChangeRowLabel } from "~utils";
 
 import { getFieldLabel } from "./ChangeRow/ChangeRow.utils";
+import { REVIEW_COPY } from "./ReviewPage.constants";
 import { ReviewStatusKind } from "./ReviewPage.types";
 import type {
   FormatPublishedMessageOptions,
@@ -72,5 +73,13 @@ export const toSummaryItems = (options: ToSummaryItemsOptions): SummaryItem[] =>
 export const getReviewStatusKind = (options: GetReviewStatusKindOptions): ReviewStatusKind | null => {
   if (options.isLoading) return ReviewStatusKind.Loading;
   if (options.isError) return ReviewStatusKind.Failed;
+  if (options.isNotWaiting) return ReviewStatusKind.NotWaiting;
   return options.isEmpty ? ReviewStatusKind.Empty : null;
+};
+
+// Submitting needs an open draft; a draft that is waiting or in a clash cannot be sent again.
+export const getSubmitBlockedReason = (draftStatus: DraftStatus | null): string | null => {
+  if (draftStatus === DraftStatus.Submitted) return REVIEW_COPY.alreadySubmitted;
+  if (draftStatus === DraftStatus.Conflicted) return REVIEW_COPY.conflicted;
+  return null;
 };

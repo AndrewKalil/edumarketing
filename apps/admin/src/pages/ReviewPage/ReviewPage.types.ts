@@ -45,10 +45,18 @@ export enum ReviewStatusKind {
   Loading = "loading",
   Failed = "failed",
   Empty = "empty",
+  NotWaiting = "not-waiting",
 }
 
 export interface GetReviewStatusKindOptions {
   isLoading: boolean;
   isError: boolean;
   isEmpty: boolean;
+  // Reviewing a draft that is no longer waiting for approval.
+  isNotWaiting: boolean;
+}
+
+export interface UseReviewLifecycleOptions {
+  review: ReviewDraft | null;
+  isReviewer: boolean;
 }

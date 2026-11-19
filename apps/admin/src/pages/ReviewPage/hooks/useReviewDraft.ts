@@ -44,6 +44,7 @@ export const useReviewDraft = () => {
     undoneChanges,
     isReviewer,
     isOwner: !isReviewer,
+    isNotWaiting: isReviewer && review !== undefined && review.status !== DraftStatus.Submitted,
     // Undo and Restore are the owner's tools, and only while the draft is open for editing.
     canEditDraft: !isReviewer && draftStatus === DraftStatus.Open,
     canPublish: can.publish(),

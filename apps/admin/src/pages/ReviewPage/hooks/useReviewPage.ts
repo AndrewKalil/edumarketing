@@ -4,9 +4,10 @@ import { useSetPageTitle } from "~hooks";
 import { SaveStatusState, useDraftStatus } from "~providers";
 
 import { REVIEW_COPY } from "../ReviewPage.constants";
-import { formatPublishLabel, formatSelectionSummary } from "../ReviewPage.utils";
+import { formatPublishLabel, formatSelectionSummary, getSubmitBlockedReason } from "../ReviewPage.utils";
 import { useReviewActions } from "./useReviewActions";
 import { useReviewDraft } from "./useReviewDraft";
+import { useReviewLifecycle } from "./useReviewLifecycle";
 import { useReviewSelection } from "./useReviewSelection";
 import type { ChangeRowShared } from "../ChangeRow";
 
@@ -15,9 +16,9 @@ const QUEUE_BUSY_STATES: SaveStatusState[] = [SaveStatusState.Saving, SaveStatus
 // Everything the review screen needs: which draft, the selection, the actions, and the props the rows share.
 export const useReviewPage = () => {
   useSetPageTitle(REVIEW_COPY.title);
-  const { status } = useDraftStatus();
+  const { status, draftStatus } = useDraftStatus();
   const draft = useReviewDraft();
-  const { review, pendingChanges, undoneChanges, isOwner, isReviewer, canEditDraft } = draft;
+  const { review, pendingChanges, undoneChanges, isOwner, isReviewer, canEditDraft, canPublish } = draft;
   const [isUndoneShown, setIsUndoneShown] = useState(false);
 
   const selection = useReviewSelection({ pendingChanges });
@@ -35,8 +36,11 @@ export const useReviewPage = () => {
   const isQueueBusy = isOwner && QUEUE_BUSY_STATES.includes(status);
   const blockedReason = useMemo(() => {
     if (isQueueBusy) return REVIEW_COPY.waitingForSave;
+    // Admins publish the selection; everyone else submits the whole draft.
+    if (!canPublish) return getSubmitBlockedReason(draftStatus);
     return selectedIds.length === 0 ? REVIEW_COPY.selectAtLeastOne : null;
-  }, [isQueueBusy, selectedIds.length]);
+  }, [isQueueBusy, canPublish, draftStatus, selectedIds.length]);
+  const lifecycle = useReviewLifecycle({ review, isReviewer });
 
   const shared: ChangeRowShared = {
     pendingChanges,
@@ -57,6 +61,7 @@ export const useReviewPage = () => {
     ...draft,
     ...selection,
     ...actions,
+    ...lifecycle,
     shared,
     isUndoneShown,
     onToggleUndoneHandler,

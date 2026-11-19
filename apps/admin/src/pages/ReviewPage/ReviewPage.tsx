@@ -1,21 +1,27 @@
 import { groupChangesByItem } from "@edumarketing/domain";
 import { Button } from "antd";
 
+import { DiscardDraftModal, SendBackModal, SubmitModal } from "~components";
+
 import { ChangeGroup } from "./ChangeGroup";
 import { ChangeRow } from "./ChangeRow";
 import { useReviewPage } from "./hooks";
 import { PublishBar } from "./PublishBar";
 import { RestoreModal, RESTORE_MODAL_MAX_LINES, getRestoreLines } from "./RestoreModal";
-import { REVIEW_COPY, REVIEW_STATUS_COMPONENTS } from "./ReviewPage.constants";
+import { ReviewerHeader } from "./ReviewerHeader";
+import { DISCARD_REVIEW_COPY, REVIEW_COPY, REVIEW_STATUS_COMPONENTS } from "./ReviewPage.constants";
 import styles from "./ReviewPage.module.scss";
-import { formatAlsoIncluding, getReviewStatusKind } from "./ReviewPage.utils";
+import { formatAlsoIncluding, formatChangeCount, getReviewStatusKind } from "./ReviewPage.utils";
 import { ValidationSummary } from "./ValidationSummary";
 
 // Everything that changed, grouped by item, before anything goes live. Admins publish the selection; others submit it.
 export const ReviewPage = () => {
   const {
+    review,
     isLoading,
     isError,
+    isReviewer,
+    isNotWaiting,
     pendingChanges,
     undoneChanges,
     shared,
@@ -38,18 +44,38 @@ export const ReviewPage = () => {
     onValidateHandler,
     onPublishHandler,
     onGoToChangeHandler,
+    isLifecyclePending,
+    isSubmitOpen,
+    isSendBackOpen,
+    isDiscardOpen,
+    onSubmitOpenHandler,
+    onSubmitCancelHandler,
+    onSubmitConfirmHandler,
+    onSendBackOpenHandler,
+    onSendBackCancelHandler,
+    onSendBackConfirmHandler,
+    onDiscardOpenHandler,
+    onDiscardCancelHandler,
+    onDiscardConfirmHandler,
   } = useReviewPage();
 
-  const statusKind = getReviewStatusKind({ isLoading, isError, isEmpty: pendingChanges.length === 0 });
+  const statusKind = getReviewStatusKind({
+    isLoading,
+    isError,
+    isEmpty: pendingChanges.length === 0,
+    isNotWaiting,
+  });
   if (statusKind !== null) {
     const Status = REVIEW_STATUS_COMPONENTS[statusKind];
     return <Status />;
   }
 
+  const discardBody = `This discards ${formatChangeCount(pendingChanges.length)}${review?.ownerName ? ` from ${review.ownerName}` : ""}. The published site is not affected.`;
   const restoreLines = getRestoreLines({ changes: restorePreview, limit: RESTORE_MODAL_MAX_LINES });
 
   return (
     <div className={styles.page}>
+      {isReviewer && review ? <ReviewerHeader ownerName={review.ownerName} note={review.submitNote} /> : null}
       {summaryItems.length > 0 ? (
         <ValidationSummary items={summaryItems} onGoToChange={onGoToChangeHandler} />
       ) : null}
@@ -90,8 +116,34 @@ export const ReviewPage = () => {
         blockedReason={blockedReason}
         isChecking={isChecking}
         isPublishing={isPublishing}
+        isLifecyclePending={isLifecyclePending}
         onValidate={onValidateHandler}
         onPublish={onPublishHandler}
+        onSubmit={isReviewer ? undefined : onSubmitOpenHandler}
+        onSendBack={isReviewer ? onSendBackOpenHandler : undefined}
+        onDiscard={isReviewer ? onDiscardOpenHandler : undefined}
+      />
+      <SubmitModal
+        isOpen={isSubmitOpen}
+        isPending={isLifecyclePending}
+        onConfirm={onSubmitConfirmHandler}
+        onCancel={onSubmitCancelHandler}
+      />
+      <SendBackModal
+        isOpen={isSendBackOpen}
+        ownerName={review?.ownerName ?? null}
+        isPending={isLifecyclePending}
+        onConfirm={onSendBackConfirmHandler}
+        onCancel={onSendBackCancelHandler}
+      />
+      <DiscardDraftModal
+        isOpen={isDiscardOpen}
+        title={DISCARD_REVIEW_COPY.title}
+        body={discardBody}
+        confirmLabel={DISCARD_REVIEW_COPY.confirm}
+        isPending={isLifecyclePending}
+        onConfirm={onDiscardConfirmHandler}
+        onCancel={onDiscardCancelHandler}
       />
       <RestoreModal
         isOpen={restoreTarget !== null}

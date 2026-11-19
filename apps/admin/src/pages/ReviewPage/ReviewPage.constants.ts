@@ -3,6 +3,7 @@ import type { ComponentType } from "react";
 import { ReviewEmptyState } from "./ReviewEmptyState";
 import { ReviewLoadError } from "./ReviewLoadError";
 import { ReviewLoading } from "./ReviewLoading";
+import { ReviewNotWaiting } from "./ReviewNotWaiting";
 import { ReviewStatusKind } from "./ReviewPage.types";
 
 export const REVIEW_COPY = {
@@ -13,6 +14,8 @@ export const REVIEW_COPY = {
   hideUndone: "Hide undone",
   undoneHeading: "Undone changes",
   selectAll: "Select all",
+  alreadySubmitted: "Your changes are already waiting for approval.",
+  conflicted: "Resolve the clash first.",
   waitingForSave: "Waiting for your last edit to save.",
   selectAtLeastOne: "Select at least one change.",
   checksOut: "Everything checks out. Ready to publish.",
@@ -30,4 +33,10 @@ export const REVIEW_STATUS_COMPONENTS: Record<ReviewStatusKind, ComponentType> =
   [ReviewStatusKind.Loading]: ReviewLoading,
   [ReviewStatusKind.Failed]: ReviewLoadError,
   [ReviewStatusKind.Empty]: ReviewEmptyState,
+  [ReviewStatusKind.NotWaiting]: ReviewNotWaiting,
 };
+
+export const DISCARD_REVIEW_COPY = {
+  confirm: "Discard draft",
+  title: "Discard this draft?",
+} as const;
