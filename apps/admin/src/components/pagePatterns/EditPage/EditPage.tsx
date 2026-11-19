@@ -1,13 +1,20 @@
-import { PageHeader } from "../PageHeader";
+import { useSetTitleBadge, useSetTopBarActions } from "~hooks";
+
 import type { EditPageProps } from "./EditPage.types";
 
-// Header (title, status badge, visibility sentence) → cards. No Save buttons: autosave owns persistence.
+// Autosaved edit screen. Title lives in the topbar breadcrumb (via useSetPageTitle called by the page).
+// Status badge → breadcrumb adornment. Actions (overflow menu) → topbar slot. No Save button.
 export const EditPage = (props: EditPageProps) => {
-  const { title, statusBadge, visibilityText, actions, children } = props;
+  const { statusBadge, visibilityText, actions, children } = props;
+
+  useSetTitleBadge(statusBadge ?? null);
+  useSetTopBarActions(actions ?? null);
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={title} badge={statusBadge} description={visibilityText} actions={actions} />
+      {visibilityText ? (
+        <p className="m-0 text-sm text-[color:var(--color-muted)]">{visibilityText}</p>
+      ) : null}
       <div className="flex flex-col gap-4">{children}</div>
     </div>
   );

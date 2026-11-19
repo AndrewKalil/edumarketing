@@ -20,3 +20,7 @@
 .current {
   @apply truncate font-semibold text-[color:var(--color-ink)];
 }
+
+.adornment {
+  @apply flex shrink-0 items-center;
+}

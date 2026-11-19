@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 
 export interface ListPageProps {
-  title: string;
+  // title is kept for backward compat but no longer rendered — breadcrumb is the title source.
+  title?: string;
   count?: number;
   primaryAction?: ReactNode;
   filters?: ReactNode;

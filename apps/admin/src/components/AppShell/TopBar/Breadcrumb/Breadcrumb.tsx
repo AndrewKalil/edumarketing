@@ -5,7 +5,7 @@ import { useBreadcrumb } from "./Breadcrumb.hooks";
 import styles from "./Breadcrumb.module.scss";
 
 export const Breadcrumb = () => {
-  const { sectionPath, sectionLabel, currentLabel, hasParentCrumb } = useBreadcrumb();
+  const { sectionPath, sectionLabel, currentLabel, hasParentCrumb, titleAdornment } = useBreadcrumb();
 
   return (
     <nav aria-label={BREADCRUMB_ARIA_LABEL} className={styles.crumbs}>
@@ -20,6 +20,7 @@ export const Breadcrumb = () => {
         </>
       ) : null}
       <b className={styles.current}>{currentLabel}</b>
+      {titleAdornment ? <span className={styles.adornment}>{titleAdornment}</span> : null}
     </nav>
   );
 };
