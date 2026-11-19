@@ -19,6 +19,7 @@ export const SelectField = <TValue extends string | number>(props: SelectFieldPr
   return (
     <FormControlLabel label={label} name={field} required={isRequired}>
       <Select<TValue | null>
+        id={field}
         name={field}
         value={value}
         options={options}

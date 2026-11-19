@@ -20,7 +20,7 @@ export const TimeField = (props: TimeFieldProps) => {
 
   return (
     <FormControlLabel label={label} name={field} required={isRequired}>
-      <TimePicker name={field} value={value} error={error} isReadonly={isReadOnly || isContextReadOnly} onChange={onChange} />
+      <TimePicker id={field} name={field} value={value} error={error} isReadonly={isReadOnly || isContextReadOnly} onChange={onChange} />
     </FormControlLabel>
   );
 };

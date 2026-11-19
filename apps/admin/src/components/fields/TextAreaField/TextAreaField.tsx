@@ -20,6 +20,7 @@ export const TextAreaField = (props: TextAreaFieldProps) => {
   return (
     <FormControlLabel label={label} name={field} required={isRequired}>
       <Input.TextArea
+        id={field}
         name={field}
         value={value ?? ""}
         error={error}

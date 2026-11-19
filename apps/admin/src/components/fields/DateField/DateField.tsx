@@ -20,7 +20,7 @@ export const DateField = (props: DateFieldProps) => {
 
   return (
     <FormControlLabel label={label} name={field} required={isRequired}>
-      <DatePicker name={field} value={value} error={error} isReadonly={isReadOnly || isContextReadOnly} onChange={onChange} />
+      <DatePicker id={field} name={field} value={value} error={error} isReadonly={isReadOnly || isContextReadOnly} onChange={onChange} />
     </FormControlLabel>
   );
 };
