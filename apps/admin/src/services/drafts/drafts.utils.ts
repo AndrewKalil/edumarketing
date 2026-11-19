@@ -1,13 +1,18 @@
+import { ChangeState, DraftStatus } from "@edumarketing/domain";
 import type { JsonValue } from "@edumarketing/domain";
+
+import { CHANGE_TABLE_LABELS } from "~constants";
 
 import { CHANGE_OP_TO_DB, CONSTRAINT_MESSAGES, NETWORK_ERROR_CODE } from "./drafts.constants";
 import type {
+  ApprovalDraft,
   DraftChangeInput,
   DraftRpcErrorSource,
   PublishError,
   PublishMergeResult,
   PublishResult,
   RecordChangesPayloadEntry,
+  ToApprovalDraftsOptions,
   ValidatePublishResult,
 } from "./drafts.types";
 
@@ -121,4 +126,25 @@ export const toPublishResult = (value: JsonValue | null): PublishResult => {
     published: asNumber(camelized.published),
     merge: toMergeResult(camelized.merge),
   };
+};
+
+export const toApprovalDrafts = (options: ToApprovalDraftsOptions): ApprovalDraft[] => {
+  const { rows, profiles, staleBefore } = options;
+  const names = new Map(profiles.map((profile) => [profile.userId, profile.fullName]));
+  return rows
+    .filter((row) => row.status !== `${DraftStatus.Open}` || row.createdAt < staleBefore)
+    .map((row) => {
+      const pending = row.draftChanges.filter((change) => change.state === `${ChangeState.Pending}`);
+      return {
+        id: row.id,
+        ownerId: row.ownerId,
+        ownerName: names.get(row.ownerId) ?? null,
+        status: row.status,
+        submittedAt: row.submittedAt,
+        createdAt: row.createdAt,
+        note: row.submitNote,
+        changeCount: pending.length,
+        areas: [...new Set(pending.map((change) => CHANGE_TABLE_LABELS[change.tableName] ?? change.tableName))],
+      };
+    });
 };

@@ -16,12 +16,18 @@ export enum DraftRpc {
   RestoreToChange = "restore_to_change",
   ValidatePublish = "validate_publish",
   PublishChanges = "publish_changes",
+  SubmitDraft = "submit_draft",
+  RecallDraft = "recall_draft",
+  SendBackDraft = "send_back_draft",
+  DiscardDraft = "discard_draft",
+  DismissReviewNote = "dismiss_review_note",
 }
 
 export const DRAFT_QUERY_KEYS = {
   all: ["drafts"],
   current: (schoolId: string) => ["drafts", "current", schoolId],
   lock: (schoolId: string) => ["drafts", "lock", schoolId],
+  approvals: (schoolId: string) => ["drafts", "approvals", schoolId],
   reviews: ["drafts", "review"],
   review: (draftId: string) => ["drafts", "review", draftId],
 };

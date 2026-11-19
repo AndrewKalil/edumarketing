@@ -131,3 +131,49 @@ export interface PublishChangesInput {
   draftId: string;
   changeIds: string[];
 }
+
+// Another person's draft as the Approvals page lists it. Counts and areas cover pending changes only.
+export interface ApprovalDraft {
+  id: string;
+  ownerId: string;
+  ownerName: string | null;
+  status: DraftStatus;
+  submittedAt: string | null;
+  createdAt: string;
+  note: string | null;
+  changeCount: number;
+  // Human names of the tables touched, in order of first appearance.
+  areas: string[];
+}
+
+export interface ApprovalDraftRow {
+  id: string;
+  ownerId: string;
+  status: DraftStatus;
+  submittedAt: string | null;
+  createdAt: string;
+  submitNote: string | null;
+  draftChanges: { tableName: string; state: string }[];
+}
+
+export interface GetApprovalDraftsOptions {
+  schoolId: string;
+  userId: string;
+}
+
+export interface ToApprovalDraftsOptions {
+  rows: ApprovalDraftRow[];
+  profiles: ProfileNameRow[];
+  // Open drafts created before this moment count as stale and are listed; younger open drafts are not.
+  staleBefore: string;
+}
+
+export interface SubmitDraftInput {
+  draftId: string;
+  note?: string | null;
+}
+
+export interface SendBackDraftInput {
+  draftId: string;
+  note: string;
+}

@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { skipToken, useQuery } from "@tanstack/react-query";
 
+import { MS_PER_DAY, STALE_DRAFT_DAYS } from "~constants";
 import {
   DASHBOARD_QUERY_KEYS,
   getCurrentSchoolYear,
@@ -9,7 +10,6 @@ import {
   getSubmittedDraftCount,
 } from "~services";
 
-import { MS_PER_DAY, STALE_DRAFT_DAYS } from "./NeedsAttention.constants";
 import { getNeedsAttention } from "./NeedsAttention.utils";
 import type { NeedsAttentionItem, UseNeedsAttentionOptions } from "./NeedsAttention.types";
 

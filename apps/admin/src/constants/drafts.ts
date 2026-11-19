@@ -13,3 +13,10 @@ export const DEFAULT_TABLE_LABEL = "Item";
 
 // Fields that hold a readable name for a newly created row, first match wins.
 export const ROW_TITLE_FIELDS = ["title", "name", "label"] as const;
+
+// An open or conflicted draft older than this is "stale" (dashboard item and Approvals page).
+export const STALE_DRAFT_DAYS = 7;
+export const MS_PER_DAY = 86_400_000;
+
+// Longest note a person can attach when submitting or sending back.
+export const DRAFT_NOTE_MAX_LENGTH = 500;

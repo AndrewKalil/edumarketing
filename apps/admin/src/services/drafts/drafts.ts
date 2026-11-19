@@ -2,6 +2,7 @@ import { ChangeState } from "@edumarketing/domain";
 import { executeQuery } from "@kalortech/shared-logic";
 import type { JsonValue , DraftChange } from "@edumarketing/domain";
 
+import { MS_PER_DAY, STALE_DRAFT_DAYS } from "~constants";
 import { supabase } from "~integrations/supabase";
 
 import {
@@ -13,14 +14,18 @@ import {
   OWNER_DRAFT_STATUSES,
 } from "./drafts.constants";
 import {
+  toApprovalDrafts,
   toDraftRpcError,
   toPublishResult,
   toRecordChangesPayload,
   toValidateResult,
 } from "./drafts.utils";
 import type {
+  ApprovalDraft,
+  ApprovalDraftRow,
   CurrentDraft,
   CurrentDraftRow,
+  GetApprovalDraftsOptions,
   GetCurrentDraftOptions,
   LockStatus,
   ProfileNameRow,
@@ -30,6 +35,8 @@ import type {
   RecordChangesInput,
   ReviewDraft,
   ReviewDraftRow,
+  SendBackDraftInput,
+  SubmitDraftInput,
   ValidatePublishResult,
 } from "./drafts.types";
 
@@ -185,4 +192,63 @@ export const getDraftForReview = async (draftId: string): Promise<ReviewDraft> =
     submittedAt: draft.submittedAt,
     changes,
   };
+};
+
+// Sends my open draft for approval. The optional note travels with it; an old sent-back note is cleared.
+export const submitDraft = async (input: SubmitDraftInput): Promise<void> => {
+  const { draftId, note } = input;
+  const { error } = await supabase.rpc(DraftRpc.SubmitDraft, { p_draft: draftId, p_note: note ?? undefined });
+  if (error) throw toDraftRpcError(error);
+};
+
+// Back to open so I can keep editing. Does not take the lock.
+export const recallDraft = async (draftId: string): Promise<void> => {
+  const { error } = await supabase.rpc(DraftRpc.RecallDraft, { p_draft: draftId });
+  if (error) throw toDraftRpcError(error);
+};
+
+// Admin only: the draft returns to its owner (open) with the admin's note.
+export const sendBackDraft = async (input: SendBackDraftInput): Promise<void> => {
+  const { draftId, note } = input;
+  const { error } = await supabase.rpc(DraftRpc.SendBackDraft, { p_draft: draftId, p_note: note });
+  if (error) throw toDraftRpcError(error);
+};
+
+// The owner (any state) or an admin: marks pending and conflicted changes undone and closes the draft.
+export const discardDraft = async (draftId: string): Promise<void> => {
+  const { error } = await supabase.rpc(DraftRpc.DiscardDraft, { p_draft: draftId });
+  if (error) throw toDraftRpcError(error);
+};
+
+export const dismissReviewNote = async (draftId: string): Promise<void> => {
+  const { error } = await supabase.rpc(DraftRpc.DismissReviewNote, { p_draft: draftId });
+  if (error) throw toDraftRpcError(error);
+};
+
+// Other people's drafts (RLS lets school admins read them): submitted ones to review, open ones older than a
+// week and conflicted ones as information. Names come from a second read because owner_id points to auth.users.
+export const getApprovalDrafts = async (options: GetApprovalDraftsOptions): Promise<ApprovalDraft[]> => {
+  const { schoolId, userId } = options;
+  const rows = await executeQuery<ApprovalDraftRow[]>(
+    supabase
+      .from(DRAFTS_TABLE)
+      .select("id, owner_id, status, submitted_at, created_at, submit_note, draft_changes(table_name, state)")
+      .eq("school_id", schoolId)
+      .neq("owner_id", userId)
+      .in("status", OWNER_DRAFT_STATUSES)
+      .eq("draft_changes.state", `${ChangeState.Pending}`)
+      .order("created_at", { ascending: false }),
+  );
+  const ownerIds = [...new Set(rows.map((row) => row.ownerId))];
+  const profiles =
+    ownerIds.length === 0
+      ? []
+      : await executeQuery<ProfileNameRow[]>(
+          supabase.from(PROFILES_TABLE).select("user_id, full_name").in("user_id", ownerIds),
+        );
+  return toApprovalDrafts({
+    rows,
+    profiles,
+    staleBefore: new Date(Date.now() - STALE_DRAFT_DAYS * MS_PER_DAY).toISOString(),
+  });
 };

@@ -11,10 +11,8 @@ export enum NeedsAttentionKey {
 }
 
 export const NEEDS_ATTENTION_MAX = 5;
-export const STALE_DRAFT_DAYS = 7;
 export const STORAGE_WARNING_RATIO = 0.8;
 export const PERCENT_FACTOR = 100;
-export const MS_PER_DAY = 86_400_000;
 
 // Monday = 1 … Sunday = 7. From Thursday on, next week's lunch menu is expected.
 export const LUNCH_REMINDER_FIRST_WEEKDAY = 4;
@@ -54,8 +52,8 @@ export const NEEDS_ATTENTION_LABELS: Record<NeedsAttentionKey, string> = {
 };
 
 export const NEEDS_ATTENTION_PATHS: Record<NeedsAttentionKey, SchoolRoutePath> = {
-  [NeedsAttentionKey.SubmittedDrafts]: SchoolRoutePath.Review,
-  [NeedsAttentionKey.StaleDrafts]: SchoolRoutePath.Review,
+  [NeedsAttentionKey.SubmittedDrafts]: SchoolRoutePath.Approvals,
+  [NeedsAttentionKey.StaleDrafts]: SchoolRoutePath.Approvals,
   [NeedsAttentionKey.LunchNextWeek]: SchoolRoutePath.Lunch,
   [NeedsAttentionKey.StudentsConsent]: SchoolRoutePath.People,
   [NeedsAttentionKey.UnreadMessages]: SchoolRoutePath.Messages,

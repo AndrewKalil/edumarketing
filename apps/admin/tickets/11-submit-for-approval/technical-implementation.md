@@ -40,7 +40,7 @@ RPCs use `supabase.rpc` and throw `DraftRpcError`. `getApprovalDrafts(schoolId)`
 `{date}` = `drafts.updated_at` (set when the merge marked it). Banner priority is in ticket 09.
 
 ## Approvals page (`~pages/ApprovalsPage/`)
-Route `SchoolRoutePath.Approvals`, requires `Capability.Publish` (`RequireScreen` with that capability, entry in `SCHOOL_SCREEN_ROUTES`). Table/list of `getApprovalDrafts`: author, areas, changes, submitted time, status tag; **Review** link (`/review?draft=<id>`) only for `submitted`. The TopBar `ApprovalsDialog` stays as the quick inbox and links to the same URL.
+Route `SchoolRoutePath.Approvals`, requires `Capability.PublishDraft` (`RequireScreen` with that capability, entry in `SCHOOL_SCREEN_ROUTES`). Table/list of `getApprovalDrafts`: author, areas, changes, submitted time, status tag; **Review** link (`/review?draft=<id>`) only for `submitted`. The TopBar `ApprovalsDialog` stays as the quick inbox and links to the same URL.
 
 ## Reviewer mode on the review screen (data path built in ticket 10)
 - Header: "Changes from {ownerName}" and their `submitNote`
