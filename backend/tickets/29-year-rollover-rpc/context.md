@@ -10,7 +10,7 @@ Each August a school starts a new year: archive last year's student leaders and 
 Migration `0025_year_rollover.sql`:
 - `preview_school_year_rollover(school, options)` returning the counts the wizard shows in step 2
 - `start_school_year_to_draft(school, label, starts_on, ends_on, options)` writing the whole rollover into the caller's draft as ordinary changes
-- Terms may have blank dates (this ticket relaxes ticket 07's `terms` dates to nullable)
+- Terms may have blank dates (already nullable since backend 07)
 
 ## What this builds on
 Tickets 05, 07, 08, 10, 17, 18.
@@ -34,7 +34,7 @@ Tickets 05, 07, 08, 10, 17, 18.
 ## Affected files
 - `backend/supabase/migrations/0025_year_rollover.sql`
 - `backend/supabase/tests/database/0025_year_rollover.test.sql`
-- Adjusts the `terms` table from `0007` through this new migration (`alter table`; never edit `0007`)
+- Nothing to alter on `terms`: backend 07 already made the dates nullable
 
 ## References
 - `sunland-website-project/docs/07_DESIGN_SYSTEM.md` §11.23, §6.8

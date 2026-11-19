@@ -7,7 +7,7 @@
 Terms and events drive the Calendar page, the Home "Coming up" list and the dashboard. They show the full pattern for a standard content table (standard columns, constraints, computed state) so the following tickets can be briefer.
 
 ## What you will have at the end
-Migration `0007_calendar.sql`:
+Migration `20260101002000_calendar.sql`:
 - `terms` (per school year) and `events`
 - Constraints: dates ordered, image requires media, unique term name per year
 - Computed state in SQL helpers, not columns: upcoming/past events
@@ -24,8 +24,14 @@ Tickets 04, 05, 06.
 **`is_hidden`.** A published event can be kept off the site without unpublishing. It still appears in the admin.
 
 ## Affected files
-- `backend/supabase/migrations/0007_calendar.sql`
-- `backend/supabase/tests/database/0007_calendar.test.sql`
+- `backend/supabase/migrations/20260101002000_calendar.sql`
+- `backend/supabase/tests/database/0007_calendar.test.sql` (tests paused)
+
+## As built
+- Migration `20260101002000_calendar.sql`, also registering `terms` and `events` in `editable_tables`.
+- Differs from the original text: term dates are nullable now (blank = to be confirmed; ticket 29's `alter table` is no longer needed), and `term_dates` / `ends_after_start` are deferred constraint triggers so a multi-step publish can pass through an out-of-order state. Term names are unique among non-archived terms.
+- Smoke-tested in SQL as `admin@dev.local`: year create, blank term then name and dates, blank event then title, an event moved to a later week (start then end), publish of 10 changes; a bad end date fails the dry run with `ends_after_start`; `event_is_past` cases for timed and all-day (Nassau).
+- Not covered: pgTAP tests (paused).
 
 ## References
 - `docs/schema.md` §2.6

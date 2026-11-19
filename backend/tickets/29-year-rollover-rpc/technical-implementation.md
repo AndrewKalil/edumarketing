@@ -3,12 +3,7 @@
 ## `0025_year_rollover.sql`
 
 ```sql
--- Blank term dates are allowed (shown as "dates to be confirmed")
-alter table terms alter column starts_on drop not null, alter column ends_on drop not null;
-alter table terms drop constraint term_dates;
-alter table terms add constraint term_dates check (
-  (starts_on is null and ends_on is null)
-  or (starts_on is not null and ends_on is not null and ends_on >= starts_on));
+-- Blank term dates: already allowed by backend 07 (nullable columns, deferred `term_dates` trigger). Nothing to alter.
 ```
 The public view for terms (ticket 19) already passes nulls through; ticket 19's tests include a blank-dates term (adjust if 19 is implemented first).
 

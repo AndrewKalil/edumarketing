@@ -247,6 +247,32 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"events": {
+                  Row: {
+                    "archived_at": string | null,"category": Database["public"]['Enums']["event_category"],"created_at": string,"created_by": string | null,"description_md": string | null,"ends_at": string | null,"id": string,"image_media_id": string | null,"is_all_day": boolean,"is_hidden": boolean,"place": string | null,"published_at": string | null,"school_id": string,"sort_order": number,"starts_at": string,"title": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"category"?: Database["public"]['Enums']["event_category"],"created_at"?: string,"created_by"?: string | null,"description_md"?: string | null,"ends_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_all_day"?: boolean,"is_hidden"?: boolean,"place"?: string | null,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"starts_at": string,"title": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"category"?: Database["public"]['Enums']["event_category"],"created_at"?: string,"created_by"?: string | null,"description_md"?: string | null,"ends_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_all_day"?: boolean,"is_hidden"?: boolean,"place"?: string | null,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"starts_at"?: string,"title"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "events_image_media_id_fkey"
+      columns: ["image_media_id"]
+isOneToOne: false
+      referencedRelation: "media"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "events_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"invitations": {
                   Row: {
                     "accepted_at": string | null,"created_at": string,"email": string,"expires_at": string,"id": string,"invited_by": string,"role": Database["public"]['Enums']["member_role"],"school_id": string,"sections": (Database["public"]['Enums']["section_key"])[]
@@ -493,6 +519,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"terms": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"ends_on": string | null,"id": string,"midterm_note": string | null,"name": string,"published_at": string | null,"school_id": string,"school_year_id": string,"sort_order": number,"starts_on": string | null,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"ends_on"?: string | null,"id"?: string,"midterm_note"?: string | null,"name": string,"published_at"?: string | null,"school_id": string,"school_year_id": string,"sort_order"?: number,"starts_on"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"ends_on"?: string | null,"id"?: string,"midterm_note"?: string | null,"name"?: string,"published_at"?: string | null,"school_id"?: string,"school_year_id"?: string,"sort_order"?: number,"starts_on"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "terms_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "terms_school_year_id_fkey"
+      columns: ["school_year_id"]
+isOneToOne: false
+      referencedRelation: "current_school_year"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "terms_school_year_id_fkey"
+      columns: ["school_year_id"]
+isOneToOne: false
+      referencedRelation: "school_years"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -585,6 +643,12 @@ isOneToOne: false
 "effective_value":
 { Args: { "p_draft": string,"p_field": string,"p_row_id": string,"p_table": string }; Returns: Json
                            },
+"event_is_past":
+{ Args: { "p_all_day": boolean,"p_ends_at": string,"p_starts_at": string,"p_tz": string }; Returns: boolean
+                           },
+"fold_updates_into_create":
+{ Args: { "p_create": Omit<Database["public"]['Tables']["draft_changes"]['Row'], Database["public"]['Tables']["draft_changes"]['ComputedFields']>,"p_selected": (string)[] }; Returns: Json
+                           },
 "get_lock_status":
 { Args: { "p_school": string }; Returns: Json
                            },
@@ -652,6 +716,9 @@ isOneToOne: false
                            },
 "send_back_draft":
 { Args: { "p_draft": string,"p_note"?: string }; Returns: undefined
+                           },
+"storage_path_school":
+{ Args: { "p_name": string }; Returns: string
                            },
 "submit_draft":
 { Args: { "p_draft": string,"p_note"?: string }; Returns: undefined

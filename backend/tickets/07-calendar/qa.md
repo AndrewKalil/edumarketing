@@ -1,6 +1,7 @@
 # Ticket 07 — QA checklist
 
-- [ ] `pnpm db:reset` applies `0007` without error
+- [x] `pnpm db:reset` applies `20260101002000_calendar.sql` without error
+- [ ] Term with one date set is rejected at publish; both blank accepted (ticket 29: blank dates)
 - [ ] Event with `ends_at < starts_at` is rejected
 - [ ] `event_is_past` is true for an all-day event dated yesterday and false for today (school timezone, not UTC)
 - [ ] A timed event ending one minute ago is past; one ending in a minute is not
