@@ -10,3 +10,5 @@ export * from "./PlaceholderPage";
 export * from "./ResetPasswordPage";
 export * from "./ReviewPage";
 export * from "./SchoolPickerPage";
+export * from "./AnnouncementsPage";
+export * from "./AnnouncementEditPage";

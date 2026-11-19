@@ -15,6 +15,7 @@ export enum AppRoute {
 export enum SchoolRoutePath {
   Dashboard = "dashboard",
   Announcements = "announcements",
+  AnnouncementDetail = "announcements/:announcementId",
   Events = "events",
   TermDates = "term-dates",
   Lunch = "lunch",

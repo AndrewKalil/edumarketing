@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Capability } from "@edumarketing/domain";
+import { Capability, SectionKey } from "@edumarketing/domain";
 import { Spin } from "antd";
 import { Route, Routes } from "react-router-dom";
 
@@ -22,6 +22,12 @@ const ApprovalsPage = lazy(() =>
 );
 const ReviewPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.ReviewPage })),
+);
+const AnnouncementsPage = lazy(() =>
+  import("~pages").then((module) => ({ default: module.AnnouncementsPage })),
+);
+const AnnouncementEditPage = lazy(() =>
+  import("~pages").then((module) => ({ default: module.AnnouncementEditPage })),
 );
 const LoginPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.LoginPage })),
@@ -71,6 +77,22 @@ export const AppRoutes = () => (
               element={
                 <RequireScreen capability={Capability.PublishDraft}>
                   <ApprovalsPage />
+                </RequireScreen>
+              }
+            />
+            <Route
+              path={SchoolRoutePath.Announcements}
+              element={
+                <RequireScreen section={SectionKey.Announcements}>
+                  <AnnouncementsPage />
+                </RequireScreen>
+              }
+            />
+            <Route
+              path={SchoolRoutePath.AnnouncementDetail}
+              element={
+                <RequireScreen section={SectionKey.Announcements}>
+                  <AnnouncementEditPage />
                 </RequireScreen>
               }
             />
