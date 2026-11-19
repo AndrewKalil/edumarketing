@@ -1,11 +1,13 @@
 import { FormControlLabel, Select } from "@kalortech/shared-components";
 
 import { AutosaveMode, useAutosaveField } from "~hooks";
+import { useIsReadOnly } from "~providers";
 
 import type { SelectFieldProps } from "./SelectField.types";
 
 export const SelectField = <TValue extends string | number>(props: SelectFieldProps<TValue>) => {
   const { label, tableName, rowId, field, effectiveValue, options, isReadOnly, isRequired, placeholder } = props;
+  const isContextReadOnly = useIsReadOnly();
   const { value, error, onChange } = useAutosaveField<TValue | null>({
     tableName,
     rowId,
@@ -21,7 +23,7 @@ export const SelectField = <TValue extends string | number>(props: SelectFieldPr
         value={value}
         options={options}
         error={error}
-        isReadonly={isReadOnly}
+        isReadonly={isReadOnly || isContextReadOnly}
         placeholder={placeholder}
         onChange={onChange}
       />

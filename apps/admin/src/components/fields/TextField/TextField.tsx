@@ -1,11 +1,13 @@
 import { FormControlLabel, Input } from "@kalortech/shared-components";
 
 import { AutosaveMode, emptyToNull, useAutosaveField } from "~hooks";
+import { useIsReadOnly } from "~providers";
 
 import type { TextFieldProps } from "./TextField.types";
 
 export const TextField = (props: TextFieldProps) => {
   const { label, tableName, rowId, field, effectiveValue, isReadOnly, isRequired, placeholder } = props;
+  const isContextReadOnly = useIsReadOnly();
   const { value, error, onChange, onBlur } = useAutosaveField<string | null>({
     tableName,
     rowId,
@@ -21,7 +23,7 @@ export const TextField = (props: TextFieldProps) => {
         name={field}
         value={value ?? ""}
         error={error}
-        isReadOnly={isReadOnly}
+        isReadOnly={isReadOnly || isContextReadOnly}
         placeholder={placeholder}
         onChange={onChange}
         onBlur={onBlur}

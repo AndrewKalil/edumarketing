@@ -1,11 +1,13 @@
 import { FormControlLabel, MdEditor } from "@kalortech/shared-components";
 
 import { AutosaveMode, emptyToNull, useAutosaveField } from "~hooks";
+import { useIsReadOnly } from "~providers";
 
 import type { MarkdownFieldProps } from "./MarkdownField.types";
 
 export const MarkdownField = (props: MarkdownFieldProps) => {
   const { label, tableName, rowId, field, effectiveValue, isReadOnly, isRequired, placeholder, rows } = props;
+  const isContextReadOnly = useIsReadOnly();
   const { value, error, onChange, onBlur } = useAutosaveField<string | null>({
     tableName,
     rowId,
@@ -21,7 +23,7 @@ export const MarkdownField = (props: MarkdownFieldProps) => {
         name={field}
         value={value ?? ""}
         error={error}
-        isReadonly={isReadOnly}
+        isReadonly={isReadOnly || isContextReadOnly}
         placeholder={placeholder}
         rows={rows}
         onChange={onChange}
