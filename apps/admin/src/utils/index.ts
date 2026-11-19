@@ -6,3 +6,5 @@ export * from "./getPasswordStrength";
 export * from "./rememberedSchool";
 export * from "./resolveLandingSchool";
 export * from "./processImage";
+export * from "./slugify";
+export * from "./getVisibilitySentence";
