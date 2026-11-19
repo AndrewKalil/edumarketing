@@ -19,7 +19,7 @@ import type { ChangeRowProps } from "./ChangeRow.types";
 // One field change: checkbox, what changed (old → new), who and when, and Undo / Restore to here.
 export const ChangeRow = (props: ChangeRowProps) => {
   const { change, shared, isUndone = false } = props;
-  const { authorLabel, canEditDraft, isBusy, onConfirmUnselect, onCancelUnselect } = shared;
+  const { authorLabel, canEditDraft, isBusy, rowNames, onConfirmUnselect, onCancelUnselect } = shared;
   const {
     isSelected,
     undoState,
@@ -45,9 +45,9 @@ export const ChangeRow = (props: ChangeRowProps) => {
           <strong>{getFieldLabel(change)}</strong>
           {change.op === `${ChangeOp.Update}` ? (
             <span className={styles.values}>
-              <ChangeValue value={change.oldValue} />
+              <ChangeValue value={change.oldValue} field={change.field} rowNames={rowNames} />
               <ArrowRight size={CHANGE_ROW_ICON_SIZE} aria-label="changed to" />
-              <ChangeValue value={change.newValue} />
+              <ChangeValue value={change.newValue} field={change.field} rowNames={rowNames} />
             </span>
           ) : null}
         </div>
