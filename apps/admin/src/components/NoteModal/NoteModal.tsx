@@ -27,6 +27,7 @@ export const NoteModal = (props: NoteModalProps) => {
       <p>{description}</p>
       <FormControlLabel label={label} name="note" required={isNoteRequired}>
         <Input.TextArea
+          id="note"
           name="note"
           value={note}
           rows={NOTE_MODAL_COPY.rows}
