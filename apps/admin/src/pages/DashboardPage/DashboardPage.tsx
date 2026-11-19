@@ -1,6 +1,5 @@
 import { useTenant } from "@kalortech/shared-components";
 
-import { PageHeader } from "~components";
 import { useSetPageTitle } from "~hooks";
 
 import { DashboardBody } from "./DashboardBody";
@@ -14,7 +13,9 @@ export const DashboardPage = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <PageHeader title={tenant?.name ?? DASHBOARD_TITLE} />
+      {tenant?.name ? (
+        <p className="m-0 text-base font-medium text-[color:var(--color-ink)]">{tenant.name}</p>
+      ) : null}
       <DashboardBody {...dashboard} />
     </div>
   );

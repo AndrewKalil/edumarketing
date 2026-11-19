@@ -21,15 +21,15 @@ export const NeedsAttention = () => {
         <p className="m-0 text-sm text-[color:var(--color-muted)]">{NEEDS_ATTENTION_EMPTY}</p>
       ) : null}
       {!isLoading && items.length > 0 ? (
-        <ul className="m-0 flex list-none flex-col gap-2 p-0">
+        <ul className="m-0 flex list-none flex-col p-0">
           {items.map((item) => (
-            <li key={item.key}>
+            <li key={item.key} className="border-b border-[color:var(--color-line)] last:border-0">
               <Link
                 to={getSchoolPath(NEEDS_ATTENTION_PATHS[item.key])}
-                className="flex items-center justify-between gap-3 rounded-md px-3 py-2 text-[color:var(--color-ink)] no-underline hover:bg-[color:var(--color-tint-hover)]"
+                className="flex items-center justify-between gap-3 px-1 py-2.5 text-[color:var(--color-ink)] no-underline hover:bg-[color:var(--color-tint-hover)]"
               >
-                <span>{item.label}</span>
-                <span className="text-sm font-semibold text-[color:var(--color-muted)]">
+                <span className="text-sm">{item.label}</span>
+                <span className="shrink-0 text-sm font-semibold text-[color:var(--color-primary)]">
                   {item.count ?? item.detail}
                 </span>
               </Link>
