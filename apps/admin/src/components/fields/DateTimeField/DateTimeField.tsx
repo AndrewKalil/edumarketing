@@ -36,7 +36,7 @@ export const DateTimeField = (props: DateTimeFieldProps) => {
   );
 
   return (
-    <FormControlLabel label={label} name={field} required={isRequired}>
+    <FormControlLabel label={label} name={field} required={isRequired} layout="vertical">
       {isDateOnly ? (
         <DatePicker
           id={field}

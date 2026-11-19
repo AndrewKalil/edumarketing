@@ -18,7 +18,7 @@ export const TextField = (props: TextFieldProps) => {
   });
 
   return (
-    <FormControlLabel label={label} name={inputId} required={isRequired}>
+    <FormControlLabel label={label} name={inputId} required={isRequired} layout="vertical">
       <Input
         id={inputId}
         name={inputId}

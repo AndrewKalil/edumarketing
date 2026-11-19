@@ -1,4 +1,4 @@
-import { Button } from "antd";
+import { Button, Tooltip } from "antd";
 import { Check } from "lucide-react";
 
 import { LOCK_INDICATOR_COPY } from "./LockIndicator.constants";
@@ -12,19 +12,19 @@ export const LockIndicatorMine = (props: {
   onDone: () => Promise<void>;
 }) => {
   const { minutesLeft, isCountdown, isPending, onDone } = props;
-  const label =
+  const tooltip =
     isCountdown && minutesLeft !== null
       ? LOCK_INDICATOR_COPY.endsIn(minutesLeft)
       : LOCK_INDICATOR_COPY.doneEditing;
 
   return (
-    <Button
-      type="text"
-      icon={<Check size={ICON_SIZE} className="text-[color:var(--color-primary)]" />}
-      loading={isPending}
-      onClick={onDone}
-    >
-      <span className={isCountdown ? "text-[color:var(--color-accent)]" : undefined}>{label}</span>
-    </Button>
+    <Tooltip title={tooltip} placement="bottomRight">
+      <Button
+        type="text"
+        icon={<Check size={ICON_SIZE} className="text-[color:var(--color-primary)]" />}
+        loading={isPending}
+        onClick={onDone}
+      />
+    </Tooltip>
   );
 };

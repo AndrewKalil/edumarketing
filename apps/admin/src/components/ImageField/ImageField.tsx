@@ -23,7 +23,7 @@ export const ImageField = (props: ImageFieldProps) => {
   const isAwaitingAlt = status === ImageUploadStatus.AwaitingAlt && pendingImage !== null;
 
   return (
-    <FormControlLabel label={label} name={field}>
+    <FormControlLabel label={label} name={field} layout="vertical">
       <div className="flex flex-col gap-2">
         {errorCode !== null && <ImageErrorAlert errorCode={errorCode} onRetry={onRetryHandler} />}
         {isProcessing && <Spin tip={IMAGE_FIELD_COPY.processing} />}

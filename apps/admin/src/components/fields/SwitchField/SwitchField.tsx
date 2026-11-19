@@ -17,7 +17,7 @@ export const SwitchField = (props: SwitchFieldProps) => {
   });
 
   return (
-    <FormControlLabel label={label} name={field} required={isRequired}>
+    <FormControlLabel label={label} name={field} required={isRequired} layout="vertical">
       <Switch id={field} name={field} value={value} error={error} isReadonly={isReadOnly || isContextReadOnly} onChange={onChange} />
     </FormControlLabel>
   );

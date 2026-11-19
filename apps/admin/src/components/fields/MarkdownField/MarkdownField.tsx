@@ -18,7 +18,7 @@ export const MarkdownField = (props: MarkdownFieldProps) => {
   });
 
   return (
-    <FormControlLabel label={label} name={field} required={isRequired}>
+    <FormControlLabel label={label} name={field} required={isRequired} layout="vertical">
       <MdEditor
         name={field}
         value={value ?? ""}

@@ -18,7 +18,7 @@ export const TextAreaField = (props: TextAreaFieldProps) => {
   });
 
   return (
-    <FormControlLabel label={label} name={field} required={isRequired}>
+    <FormControlLabel label={label} name={field} required={isRequired} layout="vertical">
       <Input.TextArea
         id={field}
         name={field}

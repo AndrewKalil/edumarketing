@@ -21,7 +21,7 @@ export const NumberField = (props: NumberFieldProps) => {
   });
 
   return (
-    <FormControlLabel label={label} name={field} required={isRequired}>
+    <FormControlLabel label={label} name={field} required={isRequired} layout="vertical">
       <Input
         id={field}
         name={field}
