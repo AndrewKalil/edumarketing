@@ -1,0 +1,19 @@
+.row {
+  @apply flex items-center justify-between gap-4 border-0 border-b border-solid border-[color:var(--color-line)] px-4 py-3 last:border-b-0;
+}
+
+.details {
+  @apply flex min-w-0 flex-1 flex-col gap-0.5;
+}
+
+.meta {
+  @apply text-sm text-[color:var(--color-muted)];
+}
+
+.note {
+  @apply text-sm text-[color:var(--color-ink-2)];
+}
+
+.link {
+  @apply shrink-0 text-sm font-semibold text-[color:var(--color-primary)];
+}

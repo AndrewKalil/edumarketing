@@ -1,4 +1,5 @@
 export * from "./AcceptInvitePage";
+export * from "./ApprovalsPage";
 export * from "./DashboardPage";
 export * from "./ForbiddenPage";
 export * from "./ForgotPasswordPage";

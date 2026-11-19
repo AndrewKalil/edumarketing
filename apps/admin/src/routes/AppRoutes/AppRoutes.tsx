@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import { Capability } from "@edumarketing/domain";
 import { Spin } from "antd";
 import { Route, Routes } from "react-router-dom";
 
@@ -15,6 +16,9 @@ import { SCHOOL_SCREEN_ROUTES } from "./AppRoutes.constants";
 
 const DashboardPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.DashboardPage })),
+);
+const ApprovalsPage = lazy(() =>
+  import("~pages").then((module) => ({ default: module.ApprovalsPage })),
 );
 const ReviewPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.ReviewPage })),
@@ -62,6 +66,14 @@ export const AppRoutes = () => (
             <Route index element={<SchoolIndexRedirect />} />
             <Route path={SchoolRoutePath.Dashboard} element={<DashboardPage />} />
             <Route path={SchoolRoutePath.Review} element={<ReviewPage />} />
+            <Route
+              path={SchoolRoutePath.Approvals}
+              element={
+                <RequireScreen capability={Capability.PublishDraft}>
+                  <ApprovalsPage />
+                </RequireScreen>
+              }
+            />
             {SCHOOL_SCREEN_ROUTES.map((screen) => (
               <Route
                 key={screen.path}
