@@ -5,3 +5,5 @@ export * from "./drafts";
 export * from "./dashboard";
 export * from "./activity";
 export * from "./media";
+export * from "./announcements";
+export * from "./documents";

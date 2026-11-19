@@ -32,9 +32,20 @@ export const DRAFT_QUERY_KEYS = {
   review: (draftId: string) => ["drafts", "review", draftId],
 };
 
+// Live content (announcements, media, ...) read by screens. Refetched after publish, undo and restore.
+export const CONTENT_QUERY_KEYS = {
+  all: ["content"],
+};
+
 // Friendly wording per database constraint, shown instead of the raw message. Content tickets add theirs.
 export const CONSTRAINT_MESSAGES: Record<string, string> = {
   year_dates: "The end date must be after the start date.",
+  announcement_expiry: "The removal date must be after the show-from date.",
+  announcements_link_url_check: "The link must start with http:// or https://.",
+  announcements_slug_check: "The address can only use lowercase letters, numbers and hyphens.",
+  announcements_title_check: "Add a title.",
+  announcements_body_md_check: "Add the announcement text.",
+  announcements_school_id_slug_key: "This address is already used by another announcement.",
 };
 
 // The enum values are the DB values; the map gives the typed literal the RPC signature wants.
