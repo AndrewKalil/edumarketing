@@ -5,11 +5,13 @@ import { LockState } from "~providers";
 import { BannerKey } from "./DraftBanners.constants";
 import type { GetBannerKeyOptions } from "./DraftBanners.types";
 
-// Priority: lock held by someone else > my own lock. A submitted or conflicted draft shows no editing banner.
+// Priority: clash > waiting for approval > someone else editing > my own lock > sent back with a note.
 export const getBannerKey = (options: GetBannerKeyOptions): BannerKey | null => {
-  const { lockState, draftStatus } = options;
-  if (draftStatus === DraftStatus.Submitted || draftStatus === DraftStatus.Conflicted) return null;
+  const { lockState, draftStatus, reviewNote } = options;
+  if (draftStatus === DraftStatus.Conflicted) return BannerKey.Conflicted;
+  if (draftStatus === DraftStatus.Submitted) return BannerKey.Submitted;
   if (lockState === LockState.Other) return BannerKey.Other;
   if (lockState === LockState.Mine) return BannerKey.Mine;
+  if (draftStatus === DraftStatus.Open && reviewNote) return BannerKey.SentBack;
   return null;
 };
