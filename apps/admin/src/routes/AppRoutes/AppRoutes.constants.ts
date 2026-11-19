@@ -25,5 +25,4 @@ export const SCHOOL_SCREEN_ROUTES: SchoolScreenRoute[] = [
   { path: SchoolRoutePath.Settings, title: "Settings", capability: Capability.ManageSettings },
   { path: SchoolRoutePath.Activity, title: "Activity" },
   { path: SchoolRoutePath.Profile, title: "Your profile" },
-  { path: SchoolRoutePath.Review, title: "Review changes" },
 ];

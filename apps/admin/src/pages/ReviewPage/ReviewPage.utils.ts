@@ -1,0 +1,76 @@
+import { REBUILD_QUIET_PERIOD_MINUTES, getDependents } from "@edumarketing/domain";
+import type { DraftChange } from "@edumarketing/domain";
+
+import { getChangeRowLabel } from "~utils";
+
+import { getFieldLabel } from "./ChangeRow/ChangeRow.utils";
+import { ReviewStatusKind } from "./ReviewPage.types";
+import type {
+  FormatPublishedMessageOptions,
+  FormatSelectionSummaryOptions,
+  GetReviewStatusKindOptions,
+  SummaryItem,
+  ToSummaryItemsOptions,
+} from "./ReviewPage.types";
+
+export const pluralize = (count: number, noun: string): string => `${count} ${noun}${count === 1 ? "" : "s"}`;
+
+export const formatChangeCount = (count: number): string => pluralize(count, "change");
+
+export const formatSelectionSummary = (options: FormatSelectionSummaryOptions): string =>
+  `${options.selectedCount} of ${formatChangeCount(options.totalCount)} selected`;
+
+export const formatAlsoIncluding = (count: number): string =>
+  `Also including ${formatChangeCount(count)} this depends on.`;
+
+export const formatUnselectWarning = (count: number): string =>
+  `Unselecting this also unselects ${formatChangeCount(count)} that depend on it.`;
+
+export const formatUndoBlocked = (count: number): string =>
+  `${count} later ${count === 1 ? "change depends" : "changes depend"} on this. Undo them first, or restore to an earlier point.`;
+
+export const formatPublishLabel = (count: number): string => `Publish ${formatChangeCount(count)}`;
+
+export const formatPublishedMessage = (options: FormatPublishedMessageOptions): string => {
+  const { conflictedCount } = options;
+  const base = `Published. The website will update within about ${REBUILD_QUIET_PERIOD_MINUTES} minutes.`;
+  return conflictedCount > 0 ? `${base} ${pluralize(conflictedCount, "other draft")} now clash with it.` : base;
+};
+
+// Everything that builds on a change, directly or through other changes.
+export const getTransitiveDependents = (changeId: string, changes: DraftChange[]): DraftChange[] => {
+  const found = new Map<string, DraftChange>();
+  const queue = [changeId];
+  while (queue.length > 0) {
+    const currentId = queue.pop();
+    if (currentId === undefined) continue;
+    getDependents(currentId, changes)
+      .filter((dependent) => !found.has(dependent.id))
+      .forEach((dependent) => {
+        found.set(dependent.id, dependent);
+        queue.push(dependent.id);
+      });
+  }
+  return [...found.values()];
+};
+
+export const toSummaryItems = (options: ToSummaryItemsOptions): SummaryItem[] => {
+  const { errors, changes } = options;
+  return errors.map((error, index) => {
+    const change = changes.find((candidate) => candidate.id === error.changeId);
+    const rowLabel = change
+      ? getChangeRowLabel({
+          tableName: change.tableName,
+          changes: changes.filter((candidate) => candidate.rowId === change.rowId),
+        })
+      : null;
+    const label = change && rowLabel ? `${rowLabel}: ${getFieldLabel(change)}` : null;
+    return { id: `${error.changeId ?? "general"}-${index}`, label, message: error.message, changeId: change?.id ?? null };
+  });
+};
+
+export const getReviewStatusKind = (options: GetReviewStatusKindOptions): ReviewStatusKind | null => {
+  if (options.isLoading) return ReviewStatusKind.Loading;
+  if (options.isError) return ReviewStatusKind.Failed;
+  return options.isEmpty ? ReviewStatusKind.Empty : null;
+};

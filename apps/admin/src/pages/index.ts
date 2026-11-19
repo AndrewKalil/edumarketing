@@ -7,4 +7,5 @@ export * from "./NoAccessPage";
 export * from "./NotFoundPage";
 export * from "./PlaceholderPage";
 export * from "./ResetPasswordPage";
+export * from "./ReviewPage";
 export * from "./SchoolPickerPage";

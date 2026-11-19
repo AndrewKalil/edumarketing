@@ -1,0 +1,33 @@
+import type { ComponentType } from "react";
+
+import { ReviewEmptyState } from "./ReviewEmptyState";
+import { ReviewLoadError } from "./ReviewLoadError";
+import { ReviewLoading } from "./ReviewLoading";
+import { ReviewStatusKind } from "./ReviewPage.types";
+
+export const REVIEW_COPY = {
+  title: "Review changes",
+  you: "You",
+  author: "Author",
+  showUndone: "Show undone",
+  hideUndone: "Hide undone",
+  undoneHeading: "Undone changes",
+  selectAll: "Select all",
+  waitingForSave: "Waiting for your last edit to save.",
+  selectAtLeastOne: "Select at least one change.",
+  checksOut: "Everything checks out. Ready to publish.",
+  restored: "Restored. Later changes were discarded.",
+  undone: "Change undone.",
+  undoBlocked: "That change has later changes that depend on it. Undo them first.",
+  actionFailed: "Something went wrong. Try again.",
+  publishFailed: "Couldn't publish.",
+} as const;
+
+export const REVIEW_ROW_ID_PREFIX = "change-";
+
+// What the screen shows instead of the list.
+export const REVIEW_STATUS_COMPONENTS: Record<ReviewStatusKind, ComponentType> = {
+  [ReviewStatusKind.Loading]: ReviewLoading,
+  [ReviewStatusKind.Failed]: ReviewLoadError,
+  [ReviewStatusKind.Empty]: ReviewEmptyState,
+};
