@@ -12,3 +12,6 @@ export * from "./ReviewPage";
 export * from "./SchoolPickerPage";
 export * from "./AnnouncementsPage";
 export * from "./AnnouncementEditPage";
+export * from "./EventsPage";
+export * from "./EventEditPage";
+export * from "./TermsPage";

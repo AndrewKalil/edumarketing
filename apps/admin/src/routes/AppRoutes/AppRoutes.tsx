@@ -29,6 +29,9 @@ const AnnouncementsPage = lazy(() =>
 const AnnouncementEditPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.AnnouncementEditPage })),
 );
+const EventsPage = lazy(() => import("~pages").then((module) => ({ default: module.EventsPage })));
+const EventEditPage = lazy(() => import("~pages").then((module) => ({ default: module.EventEditPage })));
+const TermsPage = lazy(() => import("~pages").then((module) => ({ default: module.TermsPage })));
 const LoginPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.LoginPage })),
 );
@@ -93,6 +96,30 @@ export const AppRoutes = () => (
               element={
                 <RequireScreen section={SectionKey.Announcements}>
                   <AnnouncementEditPage />
+                </RequireScreen>
+              }
+            />
+            <Route
+              path={SchoolRoutePath.Events}
+              element={
+                <RequireScreen section={SectionKey.Events}>
+                  <EventsPage />
+                </RequireScreen>
+              }
+            />
+            <Route
+              path={SchoolRoutePath.EventDetail}
+              element={
+                <RequireScreen section={SectionKey.Events}>
+                  <EventEditPage />
+                </RequireScreen>
+              }
+            />
+            <Route
+              path={SchoolRoutePath.TermDates}
+              element={
+                <RequireScreen section={SectionKey.Terms}>
+                  <TermsPage />
                 </RequireScreen>
               }
             />

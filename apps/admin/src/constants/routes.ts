@@ -17,6 +17,7 @@ export enum SchoolRoutePath {
   Announcements = "announcements",
   AnnouncementDetail = "announcements/:announcementId",
   Events = "events",
+  EventDetail = "events/:eventId",
   TermDates = "term-dates",
   Lunch = "lunch",
   Documents = "documents",
