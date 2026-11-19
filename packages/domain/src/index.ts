@@ -4,3 +4,4 @@ export * from "./permissions";
 export * from "./draft";
 export * from "./dates";
 export * from "./visibility";
+export * from "./media";
