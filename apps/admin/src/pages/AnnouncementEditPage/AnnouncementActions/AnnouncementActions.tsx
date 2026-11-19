@@ -16,12 +16,22 @@ export const AnnouncementActions = (props: AnnouncementActionsProps) => {
       <Tooltip title={isArchived ? ANNOUNCEMENT_ACTIONS_COPY.restore : ANNOUNCEMENT_ACTIONS_COPY.archive} placement="bottomRight">
         <Button
           type="text"
-          icon={isArchived ? <ArchiveRestore size={ICON_SIZE} /> : <Archive size={ICON_SIZE} />}
+          icon={
+            isArchived ? (
+              <ArchiveRestore size={ICON_SIZE} className="text-[color:var(--color-primary)]" />
+            ) : (
+              <Archive size={ICON_SIZE} className="text-[color:var(--color-primary)]" />
+            )
+          }
           onClick={onArchiveToggleHandler}
         />
       </Tooltip>
       <Tooltip title={ANNOUNCEMENT_ACTIONS_COPY.duplicate} placement="bottomRight">
-        <Button type="text" icon={<Copy size={ICON_SIZE} />} onClick={onDuplicateHandler} />
+        <Button
+          type="text"
+          icon={<Copy size={ICON_SIZE} className="text-[color:var(--color-primary)]" />}
+          onClick={onDuplicateHandler}
+        />
       </Tooltip>
       {canDelete && (
         <Tooltip
