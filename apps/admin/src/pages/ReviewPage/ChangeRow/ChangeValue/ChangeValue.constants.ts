@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 
 import { BooleanValue } from "./BooleanValue";
 import { ValueKind } from "./ChangeValue.types";
+import { DateTimeValue } from "./DateTimeValue";
 import { DateValue } from "./DateValue";
 import { EmptyValue } from "./EmptyValue";
 import { MediaValue } from "./MediaValue";
@@ -15,6 +16,7 @@ export const VALUE_COMPONENTS: Record<ValueKind, ComponentType<ChangeValueProps>
   [ValueKind.Text]: TextValue,
   [ValueKind.Boolean]: BooleanValue,
   [ValueKind.Date]: DateValue,
+  [ValueKind.DateTime]: DateTimeValue,
   [ValueKind.Media]: MediaValue,
   [ValueKind.Reference]: ReferenceValue,
 };

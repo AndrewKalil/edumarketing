@@ -6,8 +6,14 @@ import {
   ANNOUNCEMENTS_TABLE,
   DOCUMENTS_QUERY_KEYS,
   DOCUMENTS_TABLE,
+  EVENTS_QUERY_KEYS,
+  EVENTS_TABLE,
+  TERMS_QUERY_KEYS,
+  TERMS_TABLE,
   getAnnouncements,
   getDocuments,
+  getEvents,
+  getTerms,
 } from "~services";
 
 import { useCurrentSchool } from "../useCurrentSchool";
@@ -32,6 +38,19 @@ export const useLiveRowNames = (): Record<string, string> => {
     refetchOnWindowFocus: false,
   });
 
+  const { data: events = [] } = useQuery({
+    queryKey: EVENTS_QUERY_KEYS.list(schoolId),
+    queryFn: () => getEvents(schoolId),
+    enabled: isEnabled,
+    refetchOnWindowFocus: false,
+  });
+  const { data: terms = [] } = useQuery({
+    queryKey: TERMS_QUERY_KEYS.list(schoolId),
+    queryFn: () => getTerms(schoolId),
+    enabled: isEnabled,
+    refetchOnWindowFocus: false,
+  });
+
   return useMemo(() => {
     const names: Record<string, string> = {};
     announcements.forEach((announcement) => {
@@ -40,6 +59,12 @@ export const useLiveRowNames = (): Record<string, string> => {
     documents.forEach((document) => {
       names[`${DOCUMENTS_TABLE}:${document.id}`] = document.name;
     });
+    events.forEach((event) => {
+      names[`${EVENTS_TABLE}:${event.id}`] = event.title;
+    });
+    terms.forEach((term) => {
+      names[`${TERMS_TABLE}:${term.id}`] = term.name;
+    });
     return names;
-  }, [announcements, documents]);
+  }, [announcements, documents, events, terms]);
 };

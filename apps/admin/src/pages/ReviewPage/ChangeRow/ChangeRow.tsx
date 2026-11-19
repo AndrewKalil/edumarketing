@@ -7,10 +7,10 @@ import { ArrowRight } from "lucide-react";
 import { DisabledReason } from "~components";
 
 import { REVIEW_ROW_ID_PREFIX } from "../ReviewPage.constants";
-import { CHANGE_ROW_COPY, CHANGE_ROW_ICON_SIZE } from "./ChangeRow.constants";
+import { CHANGE_ROW_COPY, CHANGE_ROW_ICON_SIZE, MOVED_TO_POSITION_COPY } from "./ChangeRow.constants";
 import { useChangeRow } from "./ChangeRow.hooks";
 import styles from "./ChangeRow.module.scss";
-import { getFieldLabel } from "./ChangeRow.utils";
+import { getFieldLabel, getMovedPosition } from "./ChangeRow.utils";
 import { ChangeRowActions } from "./ChangeRowActions";
 import { ChangeValue } from "./ChangeValue";
 import { UnselectConfirm } from "./UnselectConfirm";
@@ -30,6 +30,7 @@ export const ChangeRow = (props: ChangeRowProps) => {
     onUndoHandler,
     onRestoreHandler,
   } = useChangeRow(props);
+  const movedPosition = getMovedPosition(change);
 
   return (
     <li
@@ -42,8 +43,8 @@ export const ChangeRow = (props: ChangeRowProps) => {
       )}
       <div className={styles.body}>
         <div className={styles.title}>
-          <strong>{getFieldLabel(change)}</strong>
-          {change.op === `${ChangeOp.Update}` ? (
+          <strong>{movedPosition === null ? getFieldLabel(change) : MOVED_TO_POSITION_COPY(movedPosition)}</strong>
+          {change.op === `${ChangeOp.Update}` && movedPosition === null ? (
             <span className={styles.values}>
               <ChangeValue value={change.oldValue} field={change.field} rowNames={rowNames} />
               <ArrowRight size={CHANGE_ROW_ICON_SIZE} aria-label="changed to" />

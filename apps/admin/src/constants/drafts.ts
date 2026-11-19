@@ -9,6 +9,8 @@ export const CHANGE_TABLE_LABELS: Record<string, string> = {
   media: "Media",
   announcements: "Announcement",
   documents: "Document",
+  events: "Event",
+  terms: "Term",
 };
 
 export const DEFAULT_TABLE_LABEL = "Item";

@@ -2,6 +2,7 @@ import type { JsonValue } from "@edumarketing/domain";
 
 import { MEDIA_VALUE_FIELDS, REFERENCE_VALUE_TABLES } from "./ChangeValue.constants";
 import { ValueKind } from "./ChangeValue.types";
+import { ISO_DATE_TIME_PATTERN } from "./DateTimeValue/DateTimeValue.constants";
 import { ISO_DATE_PATTERN } from "./DateValue/DateValue.constants";
 
 export const getValueKind = (value: JsonValue | null, field: string | null): ValueKind => {
@@ -12,6 +13,7 @@ export const getValueKind = (value: JsonValue | null, field: string | null): Val
   }
   if (typeof value === "boolean") return ValueKind.Boolean;
   if (typeof value === "string" && ISO_DATE_PATTERN.test(value)) return ValueKind.Date;
+  if (typeof value === "string" && ISO_DATE_TIME_PATTERN.test(value)) return ValueKind.DateTime;
   return ValueKind.Text;
 };
 

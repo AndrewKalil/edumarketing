@@ -5,6 +5,7 @@ export enum ValueKind {
   Text = "text",
   Boolean = "boolean",
   Date = "date",
+  DateTime = "dateTime",
   Media = "media",
   Reference = "reference",
 }

@@ -52,6 +52,13 @@ export const FIELD_LABELS: Record<string, string> = {
   isDecorative: "decorative flag",
   focalPoint: "focal point",
   sortOrder: "order",
+  startsAt: "starts",
+  endsAt: "ends",
+  isAllDay: "all-day",
+  isHidden: "hidden from the website",
+  descriptionMd: "description",
+  midtermNote: "mid-term note",
+  schoolYearId: "school year",
 };
 
 export const DEFAULT_ITEM_LABEL = "item";
