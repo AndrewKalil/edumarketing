@@ -6,7 +6,7 @@ import { AppShell } from "~components";
 import { SCHOOL_SLUG_PARAM } from "~constants";
 import { useMembershipsQuery } from "~hooks";
 import { ForbiddenPage } from "~pages";
-import { DraftProvider, EditLockProvider, MembershipProvider, SchoolTenantProvider, useSession } from "~providers";
+import { DraftProvider, EditLockProvider, MembershipProvider, SchoolTenantProvider, TopBarActionsProvider, useSession } from "~providers";
 import { saveRememberedSchool } from "~utils";
 
 // Guards /s/:schoolSlug/*: a slug the user cannot reach is Forbidden; otherwise the
@@ -31,13 +31,15 @@ export const SchoolRoute = () => {
     <SchoolTenantProvider schoolSlug={schoolSlug}>
       <MembershipProvider membership={schoolAccess.membership}>
         <PageTitleProvider>
-          <DraftProvider>
-            <EditLockProvider>
-              <AppShell>
-                <Outlet />
-              </AppShell>
-            </EditLockProvider>
-          </DraftProvider>
+          <TopBarActionsProvider>
+            <DraftProvider>
+              <EditLockProvider>
+                <AppShell>
+                  <Outlet />
+                </AppShell>
+              </EditLockProvider>
+            </DraftProvider>
+          </TopBarActionsProvider>
         </PageTitleProvider>
       </MembershipProvider>
     </SchoolTenantProvider>
