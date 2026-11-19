@@ -1,10 +1,11 @@
-// The brand row is exactly the top bar's height (h-16) so the two bottom borders line up across the page.
+// The brand row is exactly the top bar's height (h-16) so the two borders line up across the page.
 .header {
   @apply flex flex-col;
 }
 
 .brand {
-  @apply flex h-16 w-full items-center gap-2.5 border-b border-solid border-[color:var(--color-line)] px-4;
+  @apply flex h-16 w-full items-center gap-2.5 border-b border-solid px-4;
+  border-color: var(--color-sidebar-line);
 }
 
 // Multi-school users get the switcher under the aligned row; empty (single school) it takes no space.
@@ -12,9 +13,10 @@
   @apply px-4 py-2 empty:hidden;
 }
 
+// Gold crest — accent color makes the school initial stand out on the dark sidebar.
 .crest {
   @apply flex h-8 w-8 shrink-0 items-center justify-center rounded text-base font-bold;
-  @apply bg-[color:var(--color-primary)] text-[color:var(--color-on-primary)];
+  @apply bg-[color:var(--color-accent)] text-[color:var(--color-on-primary)];
 }
 
 .names {
@@ -22,11 +24,13 @@
 }
 
 .name {
-  @apply truncate text-base font-bold text-[color:var(--color-primary)];
+  @apply truncate text-base font-bold;
+  color: var(--color-sidebar-active-text);
 }
 
 .subtitle {
-  @apply text-xs text-[color:var(--color-muted)];
+  @apply text-xs;
+  color: var(--color-sidebar-muted);
 }
 
 .close {

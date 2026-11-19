@@ -17,4 +17,14 @@
   --color-muted: #5a6560;
   --color-line: #dce3de;
   --color-white: #ffffff;
+
+  // Sidebar — derived from the school's brand. When deriveTheme writes per-school tokens to :root,
+  // the sidebar color updates automatically. White overlays work on any dark brand background.
+  --color-sidebar-bg: var(--color-primary-deep);
+  --color-sidebar-text: rgba(255, 255, 255, 0.82);
+  --color-sidebar-muted: rgba(255, 255, 255, 0.46);
+  --color-sidebar-hover: rgba(255, 255, 255, 0.07);
+  --color-sidebar-active: rgba(255, 255, 255, 0.12);
+  --color-sidebar-active-text: #ffffff;
+  --color-sidebar-line: rgba(255, 255, 255, 0.1);
 }

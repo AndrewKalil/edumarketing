@@ -1,3 +1,4 @@
 .content {
-  @apply grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-[color:var(--color-white)];
+  @apply grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden;
+  background-color: var(--color-sidebar-bg);
 }

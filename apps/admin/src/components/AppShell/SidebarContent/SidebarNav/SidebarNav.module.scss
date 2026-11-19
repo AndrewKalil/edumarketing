@@ -6,7 +6,7 @@
   &::after {
     content: "";
     @apply pointer-events-none absolute inset-x-0 z-10 h-0 opacity-0 transition-opacity duration-150;
-    box-shadow: 0 0 8px 4px rgb(var(--color-primary-deep-rgb) / 0.12);
+    box-shadow: 0 0 10px 5px rgb(0 0 0 / 0.3);
 
     @media (prefers-reduced-motion: reduce) {
       @apply transition-none;
@@ -30,8 +30,10 @@
 .nav {
   @apply h-full overflow-y-auto overscroll-contain px-2.5 py-2;
   scrollbar-width: thin;
+  scrollbar-color: var(--color-sidebar-active) transparent;
 }
 
 .groupLabel {
-  @apply m-0 px-2.5 pb-1 pt-3.5 text-xs text-[color:var(--color-muted)];
+  @apply m-0 px-2.5 pb-1 pt-3.5 text-xs;
+  color: var(--color-sidebar-muted);
 }

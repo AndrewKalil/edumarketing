@@ -1,12 +1,19 @@
 .trigger {
   @apply flex w-full items-center gap-2.5 rounded border-0 bg-transparent p-1 text-left;
-  @apply cursor-pointer text-[color:var(--color-muted)] hover:bg-[color:var(--color-tint-hover)];
-  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--color-primary)];
+  @apply cursor-pointer;
+  @apply focus-visible:outline focus-visible:outline-2;
+  color: var(--color-sidebar-text);
+  outline-color: var(--color-accent);
+
+  &:hover {
+    background-color: var(--color-sidebar-hover);
+  }
 }
 
 .avatar {
   @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[13px] font-bold;
-  @apply bg-[color:var(--color-tint-1)] text-[color:var(--color-primary)];
+  background-color: var(--color-sidebar-active);
+  color: var(--color-sidebar-active-text);
 }
 
 .who {
@@ -14,9 +21,11 @@
 }
 
 .name {
-  @apply truncate text-sm font-bold text-[color:var(--color-ink)];
+  @apply truncate text-sm font-bold;
+  color: var(--color-sidebar-active-text);
 }
 
 .role {
-  @apply text-xs text-[color:var(--color-muted)];
+  @apply text-xs;
+  color: var(--color-sidebar-muted);
 }

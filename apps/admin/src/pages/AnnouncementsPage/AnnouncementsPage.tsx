@@ -38,7 +38,7 @@ export const AnnouncementsPage = () => {
     >
       {filteredEntries.length === 0 && <Empty description={ANNOUNCEMENTS_PAGE_COPY.emptyByFilter[filter]} />}
       {filteredEntries.length > 0 && (
-        <table className="w-full border-collapse text-left">
+        <table className="admin-table">
           <thead>
             <tr>
               <th scope="col">{ANNOUNCEMENTS_PAGE_COPY.columns.title}</th>

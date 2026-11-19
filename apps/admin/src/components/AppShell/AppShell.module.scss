@@ -7,7 +7,7 @@
 }
 
 .sidebar {
-  @apply sticky top-0 z-30 h-dvh overflow-hidden border-r border-solid border-[color:var(--color-line)];
+  @apply sticky top-0 z-30 h-dvh overflow-hidden;
 
   @media (max-width: 960px) {
     @apply hidden;

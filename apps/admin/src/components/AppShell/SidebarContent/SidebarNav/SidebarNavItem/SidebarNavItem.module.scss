@@ -1,15 +1,27 @@
 .item {
   @apply relative flex h-10 items-center gap-2.5 rounded px-2.5 text-sm font-medium no-underline;
-  @apply text-[color:var(--color-ink)] hover:bg-[color:var(--color-tint-hover)];
-  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--color-primary)];
+  @apply focus-visible:outline focus-visible:outline-2;
+  color: var(--color-sidebar-text);
+  outline-color: var(--color-accent);
+  transition: background-color 100ms;
+
+  &:hover {
+    background-color: var(--color-sidebar-hover);
+  }
 
   @media (max-width: 960px) {
     @apply h-11;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .active {
-  @apply bg-[color:var(--color-tint-1)] font-semibold text-[color:var(--color-primary)];
+  @apply font-semibold;
+  color: var(--color-sidebar-active-text);
+  background-color: var(--color-sidebar-active);
 
   &::before {
     content: "";
@@ -18,5 +30,6 @@
 }
 
 .badge {
-  @apply ml-auto rounded-full bg-[color:var(--color-accent)] px-2 py-px text-xs font-bold text-[color:var(--color-white)];
+  @apply ml-auto rounded-full bg-[color:var(--color-accent)] px-2 py-px text-xs font-bold;
+  color: var(--color-sidebar-active-text);
 }

@@ -12,7 +12,7 @@ export const EventsMonthGroup = (props: EventsMonthGroupProps) => {
       <h2 id={headingId} className="mb-2 text-lg font-semibold">
         {group.label}
       </h2>
-      <table className="w-full border-collapse text-left">
+      <table className="admin-table">
         <thead>
           <tr>
             <th scope="col">{EVENTS_PAGE_COPY.columns.date}</th>

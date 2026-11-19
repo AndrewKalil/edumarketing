@@ -67,6 +67,68 @@ edumarketing/
 - Apps import server data only through their `~services` layer; no component or page talks to Supabase directly.
 - Typecheck with `pnpm -r typecheck` (per app: `tsc -p tsconfig.app.json --noEmit`).
 
+## Admin visual design standards
+
+These apply to all `apps/admin/` work. The goal: a tool that feels like it belongs to the school's brand, not a generic SaaS template.
+
+### Sidebar — always dark
+The sidebar background is `var(--color-sidebar-bg)`, which is derived from `var(--color-primary-deep)`. When `deriveTheme` writes a school's brand tokens to `:root` at runtime, the sidebar color updates automatically — no code changes needed per tenant. The white-opacity overlays (text, hover, active, line) work on any dark brand color. The CSS variables in `apps/admin/src/styles/theme-defaults.scss` provide the full set:
+
+| Token | Purpose |
+|---|---|
+| `--color-sidebar-bg` | Sidebar background — deep forest green |
+| `--color-sidebar-text` | Body text at 82% white opacity |
+| `--color-sidebar-muted` | Labels and secondary text at 46% white opacity |
+| `--color-sidebar-hover` | Hover state background |
+| `--color-sidebar-active` | Active item background |
+| `--color-sidebar-active-text` | Active / full white text |
+| `--color-sidebar-line` | Divider lines at 10% white opacity |
+
+Nav active state: white text + `var(--color-accent)` (gold) left-border indicator. Never reintroduce `--color-primary` text or `--color-tint-1` backgrounds in sidebar components.
+
+### Data tables
+Every `<table>` in the admin must have the `admin-table` CSS class (defined in `apps/admin/src/styles/globals.scss`). This provides:
+- Header row: `font-weight: 600`, `color: --color-muted`, 2px bottom border
+- Data rows: 1px bottom border, hover background tint, vertical padding
+- Animated hover transition (respects `prefers-reduced-motion`)
+
+Never render a bare unstyled `<table>` — always add `className="admin-table"`.
+
+### Page headers
+`PageHeader` has a bottom border (`border-b border-[color:var(--color-line)] pb-5`) that visually separates the title / actions area from the page content. All page patterns (`ListPage`, `EditPage`, `BoardPage`, `SettingsPage`) use `PageHeader` — do not bypass it.
+
+Page title: `text-2xl font-semibold text-[color:var(--color-ink)]`.
+
+### Cards
+`DashboardCard` uses `p-5`, `gap-4`, and a card title style of `text-sm font-semibold text-[color:var(--color-primary)]` with a bottom border separating title from content.
+
+**Edit-page cards use `CardSection` (`~components/CardSection`), not antd `<Card title>`.** `CardSection` renders a quiet header row (`text-sm font-semibold text-[color:var(--color-primary)]`, bottom border) and a padded body. Field spacing inside `CardSection` uses `gap-5`.
+
+### Field layout
+Input fields in edit pages stack the label **above** the input (label-on-top). Use `FormControlLabel` from `@kalortech/shared-components` as the wrapper. This is the standard for all inputs across the app.
+
+### Topbar interaction model
+- The topbar is the single surface for primary actions and lock state — these must never scroll away with the content.
+- **Primary actions** (e.g. "New event", "New announcement") go into the topbar via `useSetTopBarActions` called inside the page pattern (`ListPage`, `BoardPage`, etc.). Pages pass their `primaryAction` prop to the pattern; the pattern pushes it to the topbar.
+- **Status badges and counts** appear next to the breadcrumb's current label via `useSetTitleBadge` called inside the page pattern (`EditPage` pushes `statusBadge`).
+- **Lock state** (`LockIndicator` topbar widget): `Free` → pencil "Start editing"; `Mine` → check "Done editing" (countdown if expiring); `Other` → amber lock with holder name tooltip + admin take-over. `useIsReadOnly()` returns `true` for `Free` as well as `Other`/`Submitted`/`Conflicted` — fields are readonly by default until the user starts editing.
+- `MineLockBanner` and `OtherLockBanner` are retired from `DraftBanners`. Conflict/Submitted/SentBack banners remain in `DraftBanners`.
+
+### Page title ownership
+The breadcrumb is the **only** title surface. Page patterns (`EditPage`, `ListPage`, `BoardPage`, `SettingsPage`) no longer render an in-content `<h1>` title. Pages call `useSetPageTitle(title)` to name the breadcrumb leaf.
+
+### Typography rules (admin)
+- Sentence case everywhere — no tracked-out capitals for labels or headings
+- No single-word accent treatment in headlines (e.g. one word in a different color)
+- No decorative eyebrow labels above content headings
+- Muted secondary text: `text-sm text-[color:var(--color-muted)]`
+
+### What not to add
+- No hex literals in component files — only `var(--color-*)` tokens
+- No inline background gradients or decorative shadows on cards
+- No white sidebar — ever
+- No animations other than the table row hover (100ms transition)
+
 ## Commands
 
 | Command | What it does |
