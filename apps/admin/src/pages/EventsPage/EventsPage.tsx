@@ -1,5 +1,6 @@
 import { FormControlLabel, Select } from "@kalortech/shared-components";
-import { Button, Empty, Segmented, Spin } from "antd";
+import { Button, Empty, Segmented, Spin, Tooltip } from "antd";
+import { Plus } from "lucide-react";
 
 import { ListPage } from "~components";
 import { useSetPageTitle } from "~hooks";
@@ -7,6 +8,8 @@ import { useSetPageTitle } from "~hooks";
 import { EventsMonthGroup } from "./EventsMonthGroup";
 import { ALL_CATEGORIES, EVENT_CATEGORY_OPTIONS, EVENT_TAB_OPTIONS, EVENTS_PAGE_COPY } from "./EventsPage.constants";
 import { useEventsPage } from "./EventsPage.hooks";
+
+const ICON_SIZE = 15;
 
 // List of events: tab and category in the URL, grouped by month (design 10).
 export const EventsPage = () => {
@@ -21,9 +24,14 @@ export const EventsPage = () => {
       title={EVENTS_PAGE_COPY.title}
       count={eventCount}
       primaryAction={
-        <Button type="primary" onClick={onCreateHandler}>
-          {EVENTS_PAGE_COPY.create}
-        </Button>
+        <Tooltip title={EVENTS_PAGE_COPY.create} placement="bottomRight">
+          <Button
+            type="primary"
+            icon={<Plus size={ICON_SIZE} />}
+            onClick={onCreateHandler}
+            aria-label={EVENTS_PAGE_COPY.create}
+          />
+        </Tooltip>
       }
       filters={
         <>

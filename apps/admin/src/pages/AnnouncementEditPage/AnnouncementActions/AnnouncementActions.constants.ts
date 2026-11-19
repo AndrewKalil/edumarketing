@@ -1,12 +1,4 @@
-export enum AnnouncementAction {
-  Archive = "archive",
-  Restore = "restore",
-  Duplicate = "duplicate",
-  Delete = "delete",
-}
-
 export const ANNOUNCEMENT_ACTIONS_COPY = {
-  menuLabel: "More actions",
   archive: "Archive",
   restore: "Restore",
   duplicate: "Duplicate",

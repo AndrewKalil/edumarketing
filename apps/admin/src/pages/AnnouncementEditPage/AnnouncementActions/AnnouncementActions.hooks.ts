@@ -1,18 +1,12 @@
 import { useCallback, useMemo } from "react";
 import { Modal } from "antd";
 import { useNavigate } from "react-router-dom";
-import type { MenuProps } from "antd";
 
 import { SchoolRoutePath } from "~constants";
 import { useAutosaveRow, usePermissions } from "~hooks";
 import { ANNOUNCEMENTS_TABLE } from "~services";
 
-import {
-  ANNOUNCEMENT_ACTIONS_COPY,
-  AnnouncementAction,
-  DUPLICATE_SLUG_SUFFIX_LENGTH,
-} from "./AnnouncementActions.constants";
-import { getAnnouncementMenuItems } from "./AnnouncementActions.utils";
+import { ANNOUNCEMENT_ACTIONS_COPY, DUPLICATE_SLUG_SUFFIX_LENGTH } from "./AnnouncementActions.constants";
 import type { AnnouncementActionsProps } from "./AnnouncementActions.types";
 
 // Archive and restore are for anyone who can edit; delete only for school admins, and only on archived or draft-made rows.
@@ -25,15 +19,14 @@ export const useAnnouncementActions = (options: AnnouncementActionsProps) => {
   const target = useMemo(() => ({ tableName: ANNOUNCEMENTS_TABLE, rowId: id }), [id]);
   const listPath = `../${SchoolRoutePath.Announcements}`;
 
-  const menuItems = useMemo(
-    () =>
-      getAnnouncementMenuItems({
-        isArchived: archivedAt !== null,
-        canDelete: can.deleteContent(),
-        isDeletable: archivedAt !== null || isNew,
-      }),
-    [archivedAt, isNew, can],
-  );
+  const isArchived = archivedAt !== null;
+  const canDelete = can.deleteContent();
+  const isDeletable = archivedAt !== null || isNew;
+
+  const onArchiveToggleHandler = useCallback(() => {
+    if (isArchived) restoreRow(target);
+    else archiveRow(target);
+  }, [isArchived, archiveRow, restoreRow, target]);
 
   const onDuplicateHandler = useCallback(() => {
     const suffix = crypto.randomUUID().slice(0, DUPLICATE_SLUG_SUFFIX_LENGTH);
@@ -67,15 +60,5 @@ export const useAnnouncementActions = (options: AnnouncementActionsProps) => {
     });
   }, [deleteRow, target, navigate, listPath]);
 
-  const onMenuClickHandler = useCallback<NonNullable<MenuProps["onClick"]>>(
-    (info) => {
-      if (info.key === `${AnnouncementAction.Archive}`) archiveRow(target);
-      if (info.key === `${AnnouncementAction.Restore}`) restoreRow(target);
-      if (info.key === `${AnnouncementAction.Duplicate}`) onDuplicateHandler();
-      if (info.key === `${AnnouncementAction.Delete}`) onDeleteHandler();
-    },
-    [archiveRow, restoreRow, target, onDuplicateHandler, onDeleteHandler],
-  );
-
-  return { menuItems, onMenuClickHandler };
+  return { isArchived, canDelete, isDeletable, onArchiveToggleHandler, onDuplicateHandler, onDeleteHandler };
 };
