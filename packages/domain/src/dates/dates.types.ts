@@ -4,6 +4,11 @@ export interface CalendarDate {
   day: number;
 }
 
+export interface ZonedDateTimeInput extends CalendarDate {
+  hour: number;
+  minute: number;
+}
+
 export interface DateRangeInput {
   startsAt: string | Date;
   endsAt?: string | Date | null;

@@ -33,6 +33,15 @@ export enum DocumentType {
   Other = "other",
 }
 
+export enum EventCategory {
+  School = "school",
+  Athletics = "athletics",
+  Chapel = "chapel",
+  Holiday = "holiday",
+  Exam = "exam",
+  Other = "other",
+}
+
 export enum ChangeOp {
   Create = "create",
   Update = "update",

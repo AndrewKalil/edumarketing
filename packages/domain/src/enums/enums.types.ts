@@ -1,6 +1,6 @@
 import type { Database } from "@edumarketing/backend/types";
 
-import type { DocumentType, MemberRole, SectionKey } from "./enums";
+import type { DocumentType, EventCategory, MemberRole, SectionKey } from "./enums";
 
 type DatabaseEnums = Database["public"]["Enums"];
 
@@ -11,10 +11,12 @@ export interface EnumParityCheck {
   sectionKey: AssertEqual<`${SectionKey}`, DatabaseEnums["section_key"]>;
   memberRole: AssertEqual<`${MemberRole}`, DatabaseEnums["member_role"]>;
   documentType: AssertEqual<`${DocumentType}`, DatabaseEnums["document_type"]>;
+  eventCategory: AssertEqual<`${EventCategory}`, DatabaseEnums["event_category"]>;
 }
 
 export const ENUM_PARITY: EnumParityCheck = {
   sectionKey: true,
   memberRole: true,
   documentType: true,
+  eventCategory: true,
 };

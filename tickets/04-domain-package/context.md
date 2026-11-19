@@ -18,7 +18,7 @@ In: `packages/domain` only. Out: React, Supabase calls.
 Ticket 00. Draft constants are in ticket 03's child `07-draft-constants`.
 
 ## Children (all under `packages/domain/tickets/`)
-`00-package-setup` (shared with ticket 00), `01-domain-types`, `02-visibility-rules`, `03-derive-theme`, `04-dates`, `05-people-labels`, `06-permissions-map`, `08-public-snapshot` (used by admin preview; `07-draft-constants` belongs to ticket 03)
+`00-package-setup` (shared with ticket 00), `01-domain-types`, `02-visibility-rules`, `03-derive-theme`, `04-dates`, `05-people-labels`, `06-permissions-map`, `08-public-snapshot`, `09-calendar-rules` (used by admin preview; `07-draft-constants` belongs to ticket 03)
 
 ## References
 - `sunland-website-project/docs/04_TECHNICAL_DESIGN.md` §4, §5.9, §7b

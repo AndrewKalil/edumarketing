@@ -23,7 +23,7 @@ import {
   parseCalendarDate,
   toDate,
 } from "./dates.utils";
-import type { CalendarDate, DateRangeInput, FormatRelativeOptions } from "./dates.types";
+import type { CalendarDate, DateRangeInput, FormatRelativeOptions, ZonedDateTimeInput } from "./dates.types";
 
 const toLocalCalendarDate = (value: string | Date, timezone: string): CalendarDate => {
   const { year, month, day } = getLocalParts(toDate(value), timezone);
@@ -104,11 +104,22 @@ export const getMondayOfWeek = (date: CalendarDate): CalendarDate => {
   return epochDayToCalendarDate(calendarDateToEpochDay(date) - daysSinceMonday);
 };
 
-// Midnight at the start of a local calendar date, as a UTC instant. Two passes cross DST changes.
-export const zonedDateToUtc = (date: CalendarDate, timezone: string): Date => {
-  const guess = Date.UTC(date.year, date.month - 1, date.day);
+// A wall-clock date and time in a zone, as a UTC instant. Two passes cross DST changes.
+export const zonedDateTimeToUtc = (local: ZonedDateTimeInput, timezone: string): Date => {
+  const { year, month, day, hour, minute } = local;
+  const guess = Date.UTC(year, month - 1, day, hour, minute);
   const firstPass = guess - getTimezoneOffsetMs(new Date(guess), timezone);
   return new Date(guess - getTimezoneOffsetMs(new Date(firstPass), timezone));
+};
+
+// Midnight at the start of a local calendar date, as a UTC instant.
+export const zonedDateToUtc = (date: CalendarDate, timezone: string): Date =>
+  zonedDateTimeToUtc({ ...date, hour: 0, minute: 0 }, timezone);
+
+// The wall-clock date and time an instant has in a zone.
+export const getZonedDateTimeParts = (value: string | Date, timezone: string): ZonedDateTimeInput => {
+  const { year, month, day, hour, minute } = getLocalParts(toDate(value), timezone);
+  return { year, month, day, hour, minute };
 };
 
 const formatYearSuffix = (year: number): string =>
