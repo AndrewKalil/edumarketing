@@ -1,6 +1,6 @@
 # Ticket 11 — QA checklist
 
-Dev users: `canteen@dev.local` (lunch only), `editor@dev.local`, `admin@dev.local`. Lunch has no screen or table yet, so create the edits with scratchpad SQL (`record_change` on `school_profiles` as a user who can edit it, or as `editor@` where the table allows `any_editor`).
+Dev users: `canteen@dev.local` (lunch only), `editor@dev.local`, `admin@dev.local`. Lunch has no screen or table yet, so create the edits with scratchpad SQL (`record_change` on `school_branding`, which the seed has, as a user who can edit it, or as `editor@` where the table allows `any_editor`; note `school_profiles` has no seeded row, so it cannot be published).
 
 - [ ] As an editor with pending changes, **Submit for approval** with a note: toast "Sent for approval."
 - [ ] My screens turn read-only with the "waiting for approval" banner; **Recall** brings editing back

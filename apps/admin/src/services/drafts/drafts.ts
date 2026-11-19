@@ -1,6 +1,6 @@
 import { ChangeState } from "@edumarketing/domain";
 import { executeQuery } from "@kalortech/shared-logic";
-import type { DraftChange } from "@edumarketing/domain";
+import type { JsonValue , DraftChange } from "@edumarketing/domain";
 
 import { supabase } from "~integrations/supabase";
 
@@ -9,16 +9,28 @@ import {
   DRAFT_CHANGES_TABLE,
   DRAFTS_TABLE,
   DraftRpc,
+  PROFILES_TABLE,
   OWNER_DRAFT_STATUSES,
 } from "./drafts.constants";
-import { toDraftRpcError, toRecordChangesPayload } from "./drafts.utils";
+import {
+  toDraftRpcError,
+  toPublishResult,
+  toRecordChangesPayload,
+  toValidateResult,
+} from "./drafts.utils";
 import type {
   CurrentDraft,
   CurrentDraftRow,
   GetCurrentDraftOptions,
   LockStatus,
+  ProfileNameRow,
+  PublishChangesInput,
+  PublishResult,
   RecordChangeInput,
   RecordChangesInput,
+  ReviewDraft,
+  ReviewDraftRow,
+  ValidatePublishResult,
 } from "./drafts.types";
 
 // Resolves to the change id, or null when the server saw a no-op (value equals the effective value).
@@ -103,4 +115,74 @@ export const takeOverLock = async (schoolId: string): Promise<string> => {
   const { data, error } = await supabase.rpc(DraftRpc.TakeOverLock, { p_school: schoolId });
   if (error) throw toDraftRpcError(error);
   return data;
+};
+
+// Puts one pending change back. Throws HAS_DEPENDENTS (count in `details`) when later changes build on it.
+export const undoChange = async (changeId: string): Promise<void> => {
+  const { error } = await supabase.rpc(DraftRpc.UndoChange, { p_change: changeId });
+  if (error) throw toDraftRpcError(error);
+};
+
+// Discards every pending change after this one; resolves to the ids that were undone.
+export const restoreToChange = async (changeId: string): Promise<string[]> => {
+  const { data, error } = await supabase.rpc(DraftRpc.RestoreToChange, { p_change: changeId });
+  if (error) throw toDraftRpcError(error);
+  return data;
+};
+
+// Dry run: every rule is checked, nothing is written.
+export const validatePublish = async (input: PublishChangesInput): Promise<ValidatePublishResult> => {
+  const { draftId, changeIds } = input;
+  const { data, error } = await supabase.rpc(DraftRpc.ValidatePublish, {
+    p_draft: draftId,
+    p_change_ids: changeIds,
+  });
+  if (error) throw toDraftRpcError(error);
+  return toValidateResult(data as unknown as JsonValue);
+};
+
+// The only call that writes live tables. A failed rule rolls everything back.
+export const publishChanges = async (input: PublishChangesInput): Promise<PublishResult> => {
+  const { draftId, changeIds } = input;
+  const { data, error } = await supabase.rpc(DraftRpc.PublishChanges, {
+    p_draft: draftId,
+    p_change_ids: changeIds,
+  });
+  if (error) throw toDraftRpcError(error);
+  return toPublishResult(data as unknown as JsonValue);
+};
+
+// Pending and undone changes of one draft (mine, or another person's when I can publish), with the author's name.
+// `created_by` and `owner_id` point to auth.users, so the name comes from a second read of profiles.
+export const getDraftForReview = async (draftId: string): Promise<ReviewDraft> => {
+  const draft = await executeQuery<ReviewDraftRow>(
+    supabase
+      .from(DRAFTS_TABLE)
+      .select("id, owner_id, status, submit_note, review_note, submitted_at")
+      .eq("id", draftId)
+      .single(),
+  );
+  const [changes, profiles] = await Promise.all([
+    executeQuery<DraftChange[]>(
+      supabase
+        .from(DRAFT_CHANGES_TABLE)
+        .select("*")
+        .eq("draft_id", draftId)
+        .in("state", [`${ChangeState.Pending}`, `${ChangeState.Undone}`])
+        .order("seq"),
+    ),
+    executeQuery<ProfileNameRow[]>(
+      supabase.from(PROFILES_TABLE).select("user_id, full_name").eq("user_id", draft.ownerId),
+    ),
+  ]);
+  return {
+    draftId: draft.id,
+    ownerId: draft.ownerId,
+    ownerName: profiles[0]?.fullName ?? null,
+    status: draft.status,
+    submitNote: draft.submitNote,
+    reviewNote: draft.reviewNote,
+    submittedAt: draft.submittedAt,
+    changes,
+  };
 };

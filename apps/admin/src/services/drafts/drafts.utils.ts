@@ -1,7 +1,15 @@
 import type { JsonValue } from "@edumarketing/domain";
 
-import { CHANGE_OP_TO_DB, NETWORK_ERROR_CODE } from "./drafts.constants";
-import type { DraftChangeInput, DraftRpcErrorSource, RecordChangesPayloadEntry } from "./drafts.types";
+import { CHANGE_OP_TO_DB, CONSTRAINT_MESSAGES, NETWORK_ERROR_CODE } from "./drafts.constants";
+import type {
+  DraftChangeInput,
+  DraftRpcErrorSource,
+  PublishError,
+  PublishMergeResult,
+  PublishResult,
+  RecordChangesPayloadEntry,
+  ValidatePublishResult,
+} from "./drafts.types";
 
 // Typed RPC failure: executeQuery would drop `code` and `details`, which LOCKED and cast failures need.
 export class DraftRpcError extends Error {
@@ -52,3 +60,65 @@ export const toRecordChangesPayload = (changes: DraftChangeInput[]): RecordChang
     field: change.field,
     value: change.value,
   }));
+
+const CONSTRAINT_NAME_PATTERN = /constraint "([^"]+)"/;
+
+// DEPENDENCY_MISSING carries the missing change ids as a JSON array in `details`.
+export const parseMissingDependencyIds = (details: string | null): string[] => {
+  if (details === null) return [];
+  try {
+    const parsed: unknown = JSON.parse(details);
+    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === "string") : [];
+  } catch {
+    return [];
+  }
+};
+
+// The database message is raw SQL text; known constraints get a friendly sentence instead.
+export const toFriendlyMessage = (message: string): string => {
+  const constraint = CONSTRAINT_NAME_PATTERN.exec(message)?.[1];
+  return (constraint ? CONSTRAINT_MESSAGES[constraint] : undefined) ?? message;
+};
+
+const asString = (value: JsonValue | undefined): string | null => (typeof value === "string" ? value : null);
+
+const asNumber = (value: JsonValue | undefined): number => (typeof value === "number" ? value : 0);
+
+// Expects camelized input (see camelizeJson).
+export const toPublishErrors = (value: JsonValue | undefined): PublishError[] => {
+  if (!Array.isArray(value)) return [];
+  return value.filter(isPlainObject).map((entry) => ({
+    changeId: asString(entry.changeId),
+    tableName: asString(entry.table),
+    rowId: asString(entry.rowId),
+    field: asString(entry.field),
+    code: asString(entry.code) ?? "",
+    message: toFriendlyMessage(asString(entry.message) ?? ""),
+  }));
+};
+
+export const toValidateResult = (value: JsonValue | null): ValidatePublishResult => {
+  const camelized = camelizeJson(value);
+  if (!isPlainObject(camelized)) return { isOk: false, errors: [] };
+  return { isOk: camelized.ok === true, errors: toPublishErrors(camelized.errors) };
+};
+
+const toMergeResult = (value: JsonValue | undefined): PublishMergeResult => {
+  if (!isPlainObject(value)) return { checked: 0, dropped: 0, conflictedDrafts: [] };
+  const drafts = Array.isArray(value.conflictedDrafts) ? value.conflictedDrafts : [];
+  return {
+    checked: asNumber(value.checked),
+    dropped: asNumber(value.dropped),
+    conflictedDrafts: drafts.filter((id): id is string => typeof id === "string"),
+  };
+};
+
+export const toPublishResult = (value: JsonValue | null): PublishResult => {
+  const camelized = camelizeJson(value);
+  if (!isPlainObject(camelized)) return { version: 0, published: 0, merge: toMergeResult(undefined) };
+  return {
+    version: asNumber(camelized.version),
+    published: asNumber(camelized.published),
+    merge: toMergeResult(camelized.merge),
+  };
+};

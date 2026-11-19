@@ -18,6 +18,9 @@ Verified against `20260101001100_draft_undo.sql`, `…001300_draft_publish.sql`,
 11. **Reviewer mode needs the owner's name.** `draft_changes.created_by` and `drafts.owner_id` point to `auth.users`, not `profiles`, so PostgREST cannot embed the name. The service reads `profiles` in a second query (`user_id in …`); `profiles_read` already lets a school admin read co-members.
 12. **Draft and lock queries are invalidated together after every action:** `DRAFT_QUERY_KEYS.all`, `DASHBOARD_QUERY_KEYS.all`, `ACTIVITY_QUERY_KEYS.all` (names as already exported by those services).
 
+13. **The dev seed has no `school_profiles` row.** Updating it records in the draft but `publish_changes` raises `P0002 Row … no longer exists`. Use `school_branding` (seeded) for QA until a content ticket seeds the profile. `year_dates` is an immediate check constraint, so a `create` with bad dates fails on its own even if a later `update` would fix it; the user undoes or restores. The review screen shows the friendly `CONSTRAINT_MESSAGES` text.
+14. **Domain exports added** for the screen: `formatValue`, `humanizeField`, `toCamelCase` from `packages/domain` (`draft/index.ts`). The page shows loading / error / empty through a `Record<ReviewStatusKind, Component>` map (`ReviewLoading`, `ReviewLoadError`, `ReviewEmptyState`) because the lint rule allows one early return per component.
+
 ## Service additions (`~services/drafts/`)
 ```
 drafts.ts            + getDraftForReview, undoChange, restoreToChange, validatePublish, publishChanges

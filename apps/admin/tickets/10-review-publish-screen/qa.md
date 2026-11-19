@@ -1,6 +1,6 @@
 # Ticket 10 — QA checklist
 
-Setup (scratchpad SQL as the user via `request.jwt.claims`): the seed has no school year, so create one with `record_change` (op `create`, table `school_years`) and edit `school_profiles` fields with `record_change` (op `update`). Dev users: `editor@`, `admin@`, `platform@`.
+Setup (scratchpad SQL as the user via `request.jwt.claims`): the seed has no school year, so create one with `record_change` (op `create`, table `school_years`) and edit `school_branding` fields (e.g. `wordmark_line1`) with `record_change` (op `update`). The dev seed has a `school_branding` row per school but **no `school_profiles` row**, so an update to `school_profiles` records fine but fails at publish ("no longer exists"). Dev users: `editor@`, `admin@`, `platform@`.
 
 - [ ] After editing 3 things, the screen lists them with old → new values, author and time
 - [ ] **Undo** on the latest change puts the field back; the site and other changes are untouched

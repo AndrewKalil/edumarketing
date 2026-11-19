@@ -73,3 +73,61 @@ export interface DraftRpcErrorSource {
   code?: string;
   details?: string | null;
 }
+
+// The draft as the review screen shows it: pending and undone changes plus the author's name.
+export interface ReviewDraft {
+  draftId: string;
+  ownerId: string;
+  ownerName: string | null;
+  status: DraftStatus;
+  submitNote: string | null;
+  reviewNote: string | null;
+  submittedAt: string | null;
+  changes: DraftChange[];
+}
+
+export interface ReviewDraftRow {
+  id: string;
+  ownerId: string;
+  status: DraftStatus;
+  submitNote: string | null;
+  reviewNote: string | null;
+  submittedAt: string | null;
+}
+
+export interface ProfileNameRow {
+  userId: string;
+  fullName: string | null;
+}
+
+// One failed rule from validate_publish. `changeId` is null for deferred-constraint failures.
+export interface PublishError {
+  changeId: string | null;
+  tableName: string | null;
+  rowId: string | null;
+  field: string | null;
+  code: string;
+  message: string;
+}
+
+export interface ValidatePublishResult {
+  isOk: boolean;
+  errors: PublishError[];
+}
+
+export interface PublishMergeResult {
+  checked: number;
+  dropped: number;
+  conflictedDrafts: string[];
+}
+
+export interface PublishResult {
+  version: number;
+  published: number;
+  merge: PublishMergeResult;
+}
+
+export interface PublishChangesInput {
+  draftId: string;
+  changeIds: string[];
+}

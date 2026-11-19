@@ -3,6 +3,7 @@ import type { Database } from "@edumarketing/backend/types";
 
 export const DRAFTS_TABLE = "drafts";
 export const DRAFT_CHANGES_TABLE = "draft_changes";
+export const PROFILES_TABLE = "profiles";
 
 export enum DraftRpc {
   RecordChange = "record_change",
@@ -11,12 +12,23 @@ export enum DraftRpc {
   AcquireLock = "acquire_lock",
   ReleaseLock = "release_lock",
   TakeOverLock = "take_over_lock",
+  UndoChange = "undo_change",
+  RestoreToChange = "restore_to_change",
+  ValidatePublish = "validate_publish",
+  PublishChanges = "publish_changes",
 }
 
 export const DRAFT_QUERY_KEYS = {
   all: ["drafts"],
   current: (schoolId: string) => ["drafts", "current", schoolId],
   lock: (schoolId: string) => ["drafts", "lock", schoolId],
+  reviews: ["drafts", "review"],
+  review: (draftId: string) => ["drafts", "review", draftId],
+};
+
+// Friendly wording per database constraint, shown instead of the raw message. Content tickets add theirs.
+export const CONSTRAINT_MESSAGES: Record<string, string> = {
+  year_dates: "The end date must be after the start date.",
 };
 
 // The enum values are the DB values; the map gives the typed literal the RPC signature wants.
