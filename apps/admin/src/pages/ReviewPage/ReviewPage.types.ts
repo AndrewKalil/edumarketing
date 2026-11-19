@@ -16,6 +16,7 @@ export interface UseReviewActionsOptions {
   review: ReviewDraft | null;
   pendingChanges: DraftChange[];
   selectedIds: string[];
+  rowNames: Record<string, string>;
   onIncludeIds: (ids: string[]) => void;
 }
 
@@ -30,6 +31,7 @@ export interface SummaryItem {
 export interface ToSummaryItemsOptions {
   errors: PublishError[];
   changes: DraftChange[];
+  rowNames: Record<string, string>;
 }
 
 export interface FormatPublishedMessageOptions {

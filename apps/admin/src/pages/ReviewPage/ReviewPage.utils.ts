@@ -56,13 +56,14 @@ export const getTransitiveDependents = (changeId: string, changes: DraftChange[]
 };
 
 export const toSummaryItems = (options: ToSummaryItemsOptions): SummaryItem[] => {
-  const { errors, changes } = options;
+  const { errors, changes, rowNames } = options;
   return errors.map((error, index) => {
     const change = changes.find((candidate) => candidate.id === error.changeId);
     const rowLabel = change
       ? getChangeRowLabel({
           tableName: change.tableName,
           changes: changes.filter((candidate) => candidate.rowId === change.rowId),
+          liveName: rowNames[`${change.tableName}:${change.rowId}`] ?? null,
         })
       : null;
     const label = change && rowLabel ? `${rowLabel}: ${getFieldLabel(change)}` : null;

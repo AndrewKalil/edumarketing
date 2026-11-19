@@ -9,7 +9,7 @@ export const ChangeGroup = (props: ChangeGroupProps) => {
 
   return (
     <section className={styles.group}>
-      <h2 className={styles.title}>{getChangeGroupTitle(group)}</h2>
+      <h2 className={styles.title}>{getChangeGroupTitle(group, shared.rowNames)}</h2>
       <ul className={styles.list}>
         {group.changes.map((change) => (
           <ChangeRow key={change.id} change={change} shared={shared} />

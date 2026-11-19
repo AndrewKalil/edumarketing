@@ -24,7 +24,7 @@ const toErrorMessage = (error: unknown): string => (error instanceof Error ? err
 // Undo, Restore, the dry-run check and Publish. Undo and Restore take the editing lock first; the
 // database is the gate for publishing, so a failed publish shows the same summary as the check.
 export const useReviewActions = (options: UseReviewActionsOptions) => {
-  const { review, pendingChanges, selectedIds, onIncludeIds } = options;
+  const { review, pendingChanges, selectedIds, rowNames, onIncludeIds } = options;
   const { onContinueEditingHandler } = useEditLock();
   const invalidate = useInvalidateDraftData();
 
@@ -38,8 +38,8 @@ export const useReviewActions = (options: UseReviewActionsOptions) => {
   const allChanges = review?.changes;
 
   const summaryItems = useMemo(
-    () => toSummaryItems({ errors: summaryErrors, changes: allChanges ?? [] }),
-    [summaryErrors, allChanges],
+    () => toSummaryItems({ errors: summaryErrors, changes: allChanges ?? [], rowNames }),
+    [summaryErrors, allChanges, rowNames],
   );
 
   const errorMessagesByChange = useMemo(() => {

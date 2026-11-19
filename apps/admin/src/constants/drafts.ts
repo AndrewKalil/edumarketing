@@ -7,6 +7,8 @@ export const CHANGE_TABLE_LABELS: Record<string, string> = {
   school_branding: "Branding",
   school_years: "School year",
   media: "Media",
+  announcements: "Announcement",
+  documents: "Document",
 };
 
 export const DEFAULT_TABLE_LABEL = "Item";

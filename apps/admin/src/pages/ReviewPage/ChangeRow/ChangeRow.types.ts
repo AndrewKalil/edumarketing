@@ -11,6 +11,8 @@ export interface ChangeRowShared {
   isBusy: boolean;
   pendingUnselect: PendingUnselect | null;
   errorMessagesByChange: Record<string, string[]>;
+  // Live names of rows, keyed `${tableName}:${rowId}`.
+  rowNames: Record<string, string>;
   onToggleSelection: (changeId: string) => void;
   onConfirmUnselect: () => void;
   onCancelUnselect: () => void;
