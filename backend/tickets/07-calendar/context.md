@@ -39,3 +39,4 @@ Tickets 04, 05, 06.
 - `sunland-website-project/docs/04_TECHNICAL_DESIGN.md` §4
 - `sunland-website-project/docs/07_DESIGN_SYSTEM.md` §6.8 (calendar edge cases), §11.6–11.8
 - `sunland-design-pdfs/03_admin/10_events-list.pdf`, `11_event-edit-validation-errors.pdf`, `02_public-states/07_calendar-past-and-tbc.pdf`
+- Follow-up `20260101002100_defer_date_order_checks.sql`: the same deferred check now covers `announcement_expiry` and `year_dates` (and the school-year no-overlap exclusion, with order-safe bounds). Deferred triggers fire once per queued row version, so each function re-reads the row by id instead of trusting `new`; the calendar triggers were changed to do so. Verified on live rows: moving start then end (events, terms, school years) and publish then expiry (announcements) publish; a bad order still fails the dry run.
