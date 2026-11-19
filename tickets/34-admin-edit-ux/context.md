@@ -24,6 +24,7 @@ Admin only. No web-app changes. No backend changes. No new migrations.
 - `apps/admin/tickets/12-lock-indicator/` — Lock indicator in topbar + start-editing gate
 - `apps/admin/tickets/13-field-row-layout/` — Settings-row field layout
 - `apps/admin/tickets/14-dashboard-pass/` — Dashboard friendliness pass
+- `apps/admin/tickets/34-list-sticky-and-icon-actions/` — Sticky list headers + topbar icon actions + plus button
 
 ## References
 

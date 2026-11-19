@@ -6,6 +6,15 @@
 
 // Admin data tables. Apply the .admin-table class to every <table> in the admin.
 // Never render a bare unstyled <table> — always use this class.
+// Thead is made sticky only when inside a .list-page container so it doesn't affect
+// tables in modals or other contexts.
+.list-page .admin-table thead th {
+  position: sticky;
+  top: calc(var(--topbar-height) + var(--list-filters-height, 0px));
+  background: var(--color-tint-2);
+  z-index: 2;
+}
+
 .admin-table {
   width: 100%;
   border-collapse: collapse;

@@ -109,10 +109,17 @@ Input fields in edit pages stack the label **above** the input (label-on-top). U
 
 ### Topbar interaction model
 - The topbar is the single surface for primary actions and lock state — these must never scroll away with the content.
-- **Primary actions** (e.g. "New event", "New announcement") go into the topbar via `useSetTopBarActions` called inside the page pattern (`ListPage`, `BoardPage`, etc.). Pages pass their `primaryAction` prop to the pattern; the pattern pushes it to the topbar.
+- **Primary actions** (e.g. "New event", "New announcement") go into the topbar via `useSetTopBarActions` called inside the page pattern (`ListPage`, `BoardPage`, etc.). Pages pass their `primaryAction` prop to the pattern; the pattern pushes it to the topbar. The create/add action is always a **themed-primary icon-only plus button** (`<Button type="primary" icon={<Plus/>}/>`) with the full label as a `Tooltip`. Never a text button.
+- **Edit-page item actions** (Archive/Restore, Duplicate, Delete) are **individual icon buttons** in the topbar — never grouped in an overflow/dropdown menu. Each action is a `Tooltip`-wrapped `Button type="text"` with a lucide icon (`Archive`/`ArchiveRestore`, `Copy`, `Trash2`). The disabled Delete button wraps in `<span>` so the Tooltip fires on hover. `canDelete` gates whether Delete is rendered at all.
 - **Status badges and counts** appear next to the breadcrumb's current label via `useSetTitleBadge` called inside the page pattern (`EditPage` pushes `statusBadge`).
 - **Lock state** (`LockIndicator` topbar widget): `Free` → pencil "Start editing"; `Mine` → check "Done editing" (countdown if expiring); `Other` → amber lock with holder name tooltip + admin take-over. `useIsReadOnly()` returns `true` for `Free` as well as `Other`/`Submitted`/`Conflicted` — fields are readonly by default until the user starts editing.
 - `MineLockBanner` and `OtherLockBanner` are retired from `DraftBanners`. Conflict/Submitted/SentBack banners remain in `DraftBanners`.
+
+### Sticky list headers
+List pages (`ListPage` pattern) keep the filter zone and table column headers visible while scrolling:
+- `--topbar-height: 4rem` is defined in `theme-defaults.scss` and used by `TopBar.module.scss`. Never hardcode `h-16` for the topbar.
+- `ListPage` wraps its `filters` in a sticky div (`top: var(--topbar-height)`, `z-index: 10`, `bg: var(--color-tint-2)`). `useStickyOffset` (in `ListPage.hooks.ts`) measures the filter zone height with a `ResizeObserver` and writes `--list-filters-height` on the `ListPage` root element.
+- In `globals.scss`, `.list-page .admin-table thead th` is sticky with `top: calc(var(--topbar-height) + var(--list-filters-height, 0px))` and `background: var(--color-tint-2)`. Scoped to `.list-page` so tables in modals and other contexts are unaffected.
 
 ### Page title ownership
 The breadcrumb is the **only** title surface. Page patterns (`EditPage`, `ListPage`, `BoardPage`, `SettingsPage`) no longer render an in-content `<h1>` title. Pages call `useSetPageTitle(title)` to name the breadcrumb leaf.

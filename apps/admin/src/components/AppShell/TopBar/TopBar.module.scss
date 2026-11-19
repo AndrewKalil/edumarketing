@@ -1,5 +1,6 @@
 .bar {
-  @apply sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-solid px-8;
+  @apply sticky top-0 z-20 flex items-center gap-3 border-b border-solid px-8;
+  height: var(--topbar-height);
   @apply border-[color:var(--color-line)] bg-[color:var(--color-white)];
 
   @media (max-width: 960px) {
