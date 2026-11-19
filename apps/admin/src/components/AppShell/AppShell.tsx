@@ -1,3 +1,6 @@
+import { DraftBanners } from "~components/DraftBanners";
+import { LostLockModal } from "~components/LostLockModal";
+
 import { MAIN_CONTENT_ID } from "./AppShell.constants";
 import { useAppShell } from "./AppShell.hooks";
 import styles from "./AppShell.module.scss";
@@ -19,8 +22,10 @@ export const AppShell = (props: AppShellProps) => {
       <div className={styles.main}>
         <TopBar onOpenMenu={onOpenDrawerHandler} />
         <main id={MAIN_CONTENT_ID} className={styles.content}>
+          <DraftBanners />
           {children}
         </main>
+        <LostLockModal />
       </div>
       <MobileDrawer isOpen={isDrawerOpen} onClose={onCloseDrawerHandler} />
     </div>
