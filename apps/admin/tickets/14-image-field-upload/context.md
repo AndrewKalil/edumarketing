@@ -33,3 +33,9 @@ Tickets 08, 09; backend 06 (media), 20 (storage), 18; `packages/domain` media pa
 - `sunland-website-project/docs/04_TECHNICAL_DESIGN.md` Â§5.5
 - `sunland-design-pdfs/03_admin/15_file-and-image-field-states.pdf`
 - Backend `06-media`, `20-storage`
+
+## As built
+- `ImageField` (+ `ImageDropzone`, `ImageAltForm`, `ImagePreview`, `FocusPointDialog`, `ImageErrorAlert`), `useImageUpload`, `processImage` (global util module), `src/services/media`.
+- Paths follow backend 20: `…-2000.webp` stored in `media.path`, `…-1200.webp` next to it (`getResponsiveVariantPath` in `packages/domain/src/media`).
+- Not done: upload progress and cancel mid-request (cancel ignores the result of a run in flight), a "Changed focus point" review renderer, `CROPS_BY_FIELD` per usage (the dialog shows wide, square and portrait crops).
+- Two `ImageField`s on one page would share the alt text input id (`alt_text`), because label and input are tied by name. Needs a unique name per instance before a screen uses two.

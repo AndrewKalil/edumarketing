@@ -26,3 +26,7 @@ Tickets 08, 14 (shared upload helpers); backend 06, 08, 20.
 - `sunland-website-project/docs/07_DESIGN_SYSTEM.md` §8.8, §12.4
 - `sunland-design-pdfs/03_admin/15_file-and-image-field-states.pdf`, `14_documents.pdf`
 - Backend `06-media`, `08-announcements-documents`, `20-storage`
+
+## As built
+- `FileField` and its `FilledFile` state in `src/components/FileField`. The shared upload helper extraction (`useStorageUpload`) was not needed: both fields use `uploadMediaFile` and `createMedia` from `src/services/media`.
+- Not done: upload progress and cancel.

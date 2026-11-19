@@ -35,3 +35,12 @@ Tickets 03, 08–10, 14, 15; backend 08, 18, 19; `packages/domain` visibility an
 - `sunland-website-project/docs/07_DESIGN_SYSTEM.md` §11.4, §11.5, §8.2, §8.3, §10, §13.2
 - `sunland-design-pdfs/03_admin/08_announcements-list.pdf`, `09_announcement-edit.pdf`, `02_public-states/08`–`12`
 - Backend `08-announcements-documents`
+
+## As built
+- Pages: `AnnouncementsPage` (list, filters in the URL) and `AnnouncementEditPage` with `AnnouncementCard`, `ScheduleCard`, `ExtrasCard` (+ `AttachmentPicker`), `ShareCard`, `AnnouncementActions`.
+- `useAnnouncementOverlay` also mirrors the database rule that a defaulted expiry moves with "show from", so the form shows the date the site will use.
+- "Attach a document" lets you pick an existing document or create one in the draft (`documents` row with type `announcement_attachment`, a name and the PDF), linked by `document_id`.
+- Review screen: row titles ("Announcement: Sports day"), field labels, a media thumbnail renderer and a document-name renderer were added (`useLiveRowNames`, `ValueKind.Media`, `ValueKind.Reference`). Still missing: "Moved to position N" (no ordered content yet).
+- Date pickers use the browser time zone, not the school time zone. Staff in another zone would enter times shifted.
+- Facebook sharing opens the sharer with `WEB_URL/announcements/<slug>`; the public site does not exist yet, so the link is not testable end to end.
+- Backend work this needed: `backend/tickets/34-publish-fold-create`.
