@@ -23,6 +23,17 @@ Ticket 08 (draft events), 10/11 (reviewer mode); `apps/web/16-preview-mode`; bac
 
 **Preview equals publish.** The snapshot applies the same visibility rules as the public views (contract-tested), so what you see is what visitors will see after publishing.
 
+## Reality checks (verified 2026-11-19 against the repo)
+Ticket 13 cannot be built or QA'd end to end yet. The iframe target and its data source do not exist:
+- `apps/web/` holds only `tickets/`. No `src`, no `/__preview` route, no `PreviewDataProvider` (`apps/web/tickets/16-preview-mode` not started; it depends on web 00 to 12).
+- `backend/supabase/functions/` does not exist. `preview-snapshot` (backend 32) is not built, and it depends on backend 23 and 25 plus `packages/domain/08-public-snapshot`.
+- `packages/domain/src` has only `draft`, `enums`, `permissions`. No visibility rules (domain 02) and no `buildPublicSnapshot` (domain 08), so `getInvisibilityReason` has nothing to build on.
+- The database has no content tables yet (events, announcements, terms, lunch, people, ...). Only identity, media, drafts and tenancy exist. There is no item to preview and no `PREVIEW_TABLES_BY_PAGE`.
+- `DraftProvider` has no `draftChanged` event. `SaveQueue` only emits its own state. Adding it is admin-only and safe.
+- `VITE_WEB_URL` exists in `src/constants/env.ts`; `WEB_ORIGIN` does not (derive it with `new URL(WEB_URL).origin`).
+
+Build order that unblocks this ticket: domain 02 and 08, backend content migrations, backend 32, web 00 to 12 and 16. Then this ticket. The admin-only pieces (route, toolbar, width switch, handshake, `draftChanged`) could be built earlier, but cannot be verified without a web preview route.
+
 ## Affected files
 `src/pages/PreviewPage/*`, `src/components/{PreviewToolbar,WidthSwitch,PreviewFrame}/*`, `src/constants/previewTargets.ts`, `src/providers/DraftProvider` (emit `draftChanged`)
 

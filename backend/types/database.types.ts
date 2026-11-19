@@ -25,6 +25,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"announcements": {
+                  Row: {
+                    "archived_at": string | null,"body_md": string,"created_at": string,"created_by": string | null,"document_id": string | null,"expires_at": string | null,"id": string,"image_media_id": string | null,"is_pinned": boolean,"link_url": string | null,"publish_at": string,"published_at": string | null,"school_id": string,"slug": string,"sort_order": number,"title": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"body_md": string,"created_at"?: string,"created_by"?: string | null,"document_id"?: string | null,"expires_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_pinned"?: boolean,"link_url"?: string | null,"publish_at"?: string,"published_at"?: string | null,"school_id": string,"slug": string,"sort_order"?: number,"title": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"body_md"?: string,"created_at"?: string,"created_by"?: string | null,"document_id"?: string | null,"expires_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_pinned"?: boolean,"link_url"?: string | null,"publish_at"?: string,"published_at"?: string | null,"school_id"?: string,"slug"?: string,"sort_order"?: number,"title"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "announcements_document_id_fkey"
+      columns: ["document_id"]
+isOneToOne: false
+      referencedRelation: "documents"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "announcements_image_media_id_fkey"
+      columns: ["image_media_id"]
+isOneToOne: false
+      referencedRelation: "media"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "announcements_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"change_dependencies": {
                   Row: {
                     "change_id": string,"depends_on_change_id": string
@@ -64,6 +96,44 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"documents": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"description": string | null,"file_media_id": string,"grade": string | null,"id": string,"name": string,"published_at": string | null,"school_id": string,"school_year_id": string | null,"sort_order": number,"type": Database["public"]['Enums']["document_type"],"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"file_media_id": string,"grade"?: string | null,"id"?: string,"name": string,"published_at"?: string | null,"school_id": string,"school_year_id"?: string | null,"sort_order"?: number,"type"?: Database["public"]['Enums']["document_type"],"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"file_media_id"?: string,"grade"?: string | null,"id"?: string,"name"?: string,"published_at"?: string | null,"school_id"?: string,"school_year_id"?: string | null,"sort_order"?: number,"type"?: Database["public"]['Enums']["document_type"],"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "documents_file_media_id_fkey"
+      columns: ["file_media_id"]
+isOneToOne: false
+      referencedRelation: "media"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "documents_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "documents_school_year_id_fkey"
+      columns: ["school_year_id"]
+isOneToOne: false
+      referencedRelation: "current_school_year"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "documents_school_year_id_fkey"
+      columns: ["school_year_id"]
+isOneToOne: false
+      referencedRelation: "school_years"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"draft_changes": {
                   Row: {
@@ -461,6 +531,9 @@ isOneToOne: false
 "acquire_lock":
 { Args: { "p_school": string }; Returns: string
                            },
+"announcement_default_expiry_days":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "apply_change":
 { Args: { "c": Omit<Database["public"]['Tables']["draft_changes"]['Row'], Database["public"]['Tables']["draft_changes"]['ComputedFields']> }; Returns: undefined
                            },
@@ -474,7 +547,7 @@ isOneToOne: false
 { Args: { "p_section"?: Database["public"]['Enums']["section_key"],"p_table": unknown }; Returns: undefined
                            },
 "assert_can_change":
-{ Args: { "p_field": string,"p_op": Database["public"]['Enums']["change_op"],"p_row_id": string,"p_school": string,"p_table": string }; Returns: undefined
+{ Args: { "p_field": string,"p_op": Database["public"]['Enums']["change_op"],"p_row_id": string,"p_school": string,"p_table": string,"p_value"?: Json }; Returns: undefined
                            },
 "assert_owner_holds_lock":
 { Args: { "p_draft": string }; Returns: undefined
@@ -564,7 +637,7 @@ isOneToOne: false
 { Args: { "p_change": string,"p_choice": string }; Returns: undefined
                            },
 "resolve_target_section":
-{ Args: { "p_field": string,"p_row_id": string,"p_school": string,"p_table": string }; Returns: Database["public"]['Enums']["section_key"]
+{ Args: { "p_field": string,"p_row_id": string,"p_school": string,"p_table": string,"p_value"?: Json }; Returns: Database["public"]['Enums']["section_key"]
                            },
 "restore_to_change":
 { Args: { "p_change": string }; Returns: (string)[]

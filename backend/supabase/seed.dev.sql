@@ -29,6 +29,12 @@ insert into school_branding (school_id, brand_primary, brand_accent, wordmark_li
   ('10000000-0000-0000-0000-000000000003', '#444444', null,      'Closed',       'School')
 on conflict (school_id) do nothing;
 
+insert into school_profiles (school_id) values
+  ('10000000-0000-0000-0000-000000000001'),
+  ('10000000-0000-0000-0000-000000000002'),
+  ('10000000-0000-0000-0000-000000000003')
+on conflict (school_id) do nothing;
+
 -- Users ---------------------------------------------------------------------
 insert into auth.users (
   id, instance_id, aud, role, email, encrypted_password, email_confirmed_at,
