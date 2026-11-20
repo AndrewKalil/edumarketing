@@ -1,0 +1,1 @@
+export const NEXT_WEEK_BANNER_ICON_SIZE = 18;
