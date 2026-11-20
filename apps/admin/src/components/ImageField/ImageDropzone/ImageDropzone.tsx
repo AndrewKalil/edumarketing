@@ -1,14 +1,18 @@
+import cn from "classnames";
 import { ImagePlus } from "lucide-react";
 
 import { IMAGE_ACCEPT_ATTRIBUTE, IMAGE_FIELD_COPY } from "../ImageField.constants";
+import { ImageInputVariant } from "../ImageField.types";
 import { useImageDropzone } from "./ImageDropzone.hooks";
 import type { ImageDropzoneProps } from "./ImageDropzone.types";
 
 export const ImageDropzone = (props: ImageDropzoneProps) => {
-  const { id, aspectRatio, isDisabled, onFileSelected } = props;
+  const { id, aspectRatio, variant, isDisabled, onFileSelected } = props;
   const { inputRef, onOpenHandler, onInputChangeHandler, onDragOverHandler, onDropHandler } = useImageDropzone({
     onFileSelected,
   });
+
+  const isCompact = variant === ImageInputVariant.Compact;
 
   return (
     <>
@@ -25,15 +29,20 @@ export const ImageDropzone = (props: ImageDropzoneProps) => {
         id={id}
         type="button"
         disabled={isDisabled}
-        className="flex w-full flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-gray-300 p-4 text-center"
-        style={{ aspectRatio }}
+        className={cn(
+          "flex w-full items-center justify-center rounded-lg border border-dashed border-gray-300 text-center",
+          isCompact ? "h-[72px] flex-row gap-3 px-4" : "flex-col gap-1 p-4",
+        )}
+        style={isCompact ? undefined : { aspectRatio }}
         onClick={onOpenHandler}
         onDragOver={onDragOverHandler}
         onDrop={onDropHandler}
       >
         <ImagePlus aria-hidden="true" />
-        <span className="font-medium">{IMAGE_FIELD_COPY.dropzoneTitle}</span>
-        <span className="text-sm">{IMAGE_FIELD_COPY.dropzoneHint}</span>
+        <span className="flex flex-col items-start">
+          <span className="font-medium">{IMAGE_FIELD_COPY.dropzoneTitle}</span>
+          <span className="text-sm">{IMAGE_FIELD_COPY.dropzoneHint}</span>
+        </span>
       </button>
     </>
   );

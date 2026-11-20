@@ -1,13 +1,15 @@
 import { FormControlLabel, Input, Switch } from "@kalortech/shared-components";
 import { Alert, Button } from "antd";
+import cn from "classnames";
 
+import { ImageInputVariant } from "../ImageField.types";
 import { IMAGE_ALT_FORM_COPY } from "./ImageAltForm.constants";
 import { useImageAltForm } from "./ImageAltForm.hooks";
 import type { ImageAltFormProps } from "./ImageAltForm.types";
 
 // Shown after the upload: the media row is only created once the photo has a description (or is decorative).
 export const ImageAltForm = (props: ImageAltFormProps) => {
-  const { pendingImage, aspectRatio, isSaving, allowDecorative, onConfirm, onCancel } = props;
+  const { pendingImage, aspectRatio, variant, isSaving, allowDecorative, onConfirm, onCancel } = props;
   const { values, errors, onChange, handleSubmit } = useImageAltForm({ onConfirm });
   const { altText, isDecorative } = values;
   const { altText: altTextError } = errors;
@@ -17,7 +19,7 @@ export const ImageAltForm = (props: ImageAltFormProps) => {
       <img
         src={pendingImage.previewUrl}
         alt=""
-        className="w-full rounded-lg object-cover opacity-70"
+        className={cn("rounded-lg object-cover opacity-70", variant === ImageInputVariant.Compact ? "w-28" : "w-full")}
         style={{ aspectRatio }}
       />
       {pendingImage.isSmall && <Alert type="warning" showIcon title={IMAGE_ALT_FORM_COPY.smallPhoto} />}

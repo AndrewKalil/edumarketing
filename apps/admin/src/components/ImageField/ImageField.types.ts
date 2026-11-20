@@ -6,6 +6,12 @@ export enum ImageAspectRatio {
   Portrait = "4 / 5",
 }
 
+// "compact" shows the photo as a small thumbnail beside its actions (item drawers); "wide" fills the field's width.
+export enum ImageInputVariant {
+  Wide = "wide",
+  Compact = "compact",
+}
+
 export interface ImageFieldProps extends AutosaveFieldBaseProps {
   // The media id the screen currently shows from the overlay.
   effectiveValue: string | null;
