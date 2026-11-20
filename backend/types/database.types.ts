@@ -293,6 +293,90 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"lunch_days": {
+                  Row: {
+                    "id": string,"is_no_lunch": boolean,"note": string | null,"school_id": string,"week_id": string,"weekday": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"is_no_lunch"?: boolean,"note"?: string | null,"school_id": string,"week_id": string,"weekday": number
+                  }
+                  Update: {
+                    "id"?: string,"is_no_lunch"?: boolean,"note"?: string | null,"school_id"?: string,"week_id"?: string,"weekday"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "lunch_days_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lunch_days_week_id_fkey"
+      columns: ["week_id"]
+isOneToOne: false
+      referencedRelation: "lunch_weeks"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"lunch_items": {
+                  Row: {
+                    "day_id": string,"description": string | null,"dietary_tags": (string)[],"id": string,"image_media_id": string | null,"is_special": boolean,"kind": Database["public"]['Enums']["lunch_item_kind"],"name": string,"price": number | null,"school_id": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "day_id": string,"description"?: string | null,"dietary_tags"?: (string)[],"id"?: string,"image_media_id"?: string | null,"is_special"?: boolean,"kind"?: Database["public"]['Enums']["lunch_item_kind"],"name": string,"price"?: number | null,"school_id": string,"sort_order"?: number
+                  }
+                  Update: {
+                    "day_id"?: string,"description"?: string | null,"dietary_tags"?: (string)[],"id"?: string,"image_media_id"?: string | null,"is_special"?: boolean,"kind"?: Database["public"]['Enums']["lunch_item_kind"],"name"?: string,"price"?: number | null,"school_id"?: string,"sort_order"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "lunch_items_day_id_fkey"
+      columns: ["day_id"]
+isOneToOne: false
+      referencedRelation: "lunch_days"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lunch_items_image_media_id_fkey"
+      columns: ["image_media_id"]
+isOneToOne: false
+      referencedRelation: "media"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lunch_items_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"lunch_weeks": {
+                  Row: {
+                    "archived_at": string | null,"copied_from_week_id": string | null,"created_at": string,"created_by": string | null,"id": string,"notes_md": string | null,"published_at": string | null,"school_id": string,"sort_order": number,"title": string | null,"updated_at": string,"updated_by": string | null,"week_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"copied_from_week_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"notes_md"?: string | null,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"title"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"week_start": string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"copied_from_week_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"notes_md"?: string | null,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"title"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"week_start"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "lunch_weeks_copied_from_week_id_fkey"
+      columns: ["copied_from_week_id"]
+isOneToOne: false
+      referencedRelation: "lunch_weeks"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lunch_weeks_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"media": {
                   Row: {
                     "alt_text": string | null,"bucket": Database["public"]['Enums']["media_bucket"],"created_at": string,"focal_point": string | null,"height": number | null,"id": string,"is_decorative": boolean,"mime_type": string,"path": string,"school_id": string,"size_bytes": number,"updated_at": string,"uploaded_by": string,"width": number | null
@@ -625,6 +709,9 @@ isOneToOne: false
 "column_exists":
 { Args: { "p_column": string,"p_table": string }; Returns: boolean
                            },
+"copy_lunch_week_to_draft":
+{ Args: { "p_source": string,"p_target_monday": string }; Returns: string
+                           },
 "current_actor":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
@@ -670,6 +757,24 @@ isOneToOne: false
 "live_value":
 { Args: { "p_field": string,"p_row_id": string,"p_school": string,"p_table": string }; Returns: Json
                            },
+"lunch_caller_draft":
+{ Args: { "p_school": string }; Returns: string
+                           },
+"lunch_effective_row":
+{ Args: { "p_base": Json,"p_draft": string,"p_row_id": string,"p_table": string }; Returns: Json
+                           },
+"lunch_repeat_max_weeks":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"lunch_source_week":
+{ Args: { "p_source": string }; Returns: Json
+                           },
+"lunch_week_copy_changes":
+{ Args: { "p_source_week": Json,"p_target_monday": string }; Returns: Json
+                           },
+"lunch_week_exists":
+{ Args: { "p_draft": string,"p_monday": string,"p_school": string }; Returns: boolean
+                           },
 "merge_decision":
 { Args: { "p_change": Omit<Database["public"]['Tables']["draft_changes"]['Row'], Database["public"]['Tables']["draft_changes"]['ComputedFields']> }; Returns: string
                            },
@@ -696,6 +801,9 @@ isOneToOne: false
                            },
 "release_lock":
 { Args: { "p_school": string }; Returns: undefined
+                           },
+"repeat_lunch_week_to_draft":
+{ Args: { "p_source": string,"p_until": string }; Returns: Json
                            },
 "resolve_conflict":
 { Args: { "p_change": string,"p_choice": string }; Returns: undefined
