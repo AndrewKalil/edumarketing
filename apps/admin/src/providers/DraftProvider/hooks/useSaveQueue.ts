@@ -23,9 +23,8 @@ export const useSaveQueue = (schoolId: string | null, userId: string | null): Sa
     };
 
     const onRejectedHandler = (reason: RejectionReason) => {
-      if (reason === RejectionReason.Locked) {
-        void queryClient.invalidateQueries({ queryKey: DRAFT_QUERY_KEYS.lock(schoolId) });
-      }
+      // Locked rejections are silently swallowed: with one editor per tenant, contention never happens.
+      // record_change auto-acquires the lock internally, so a transient lock failure self-resolves on retry.
       if (reason === RejectionReason.Forbidden) {
         void queryClient.invalidateQueries({ queryKey: MEMBERSHIPS_QUERY_KEYS.all });
         void message.error(DRAFT_COPY.accessLost);
