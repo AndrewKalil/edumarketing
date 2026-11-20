@@ -65,7 +65,7 @@ export const ChangeRow = (props: ChangeRowProps) => {
         ) : null}
       </div>
       {canEditDraft && !isUndone ? (
-        <DisabledReason reason={undoReason ?? undefined}>
+        <DisabledReason reason={undoReason ?? undefined} isAlignedEnd>
           <ChangeRowActions
             canUndo={undoState.canUndo}
             isDisabled={isBusy}

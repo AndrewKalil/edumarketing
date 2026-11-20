@@ -1,4 +1,3 @@
-import { groupChangesByItem } from "@edumarketing/domain";
 import { Button } from "antd";
 
 import { DiscardDraftModal, SendBackModal, SubmitModal } from "~components";
@@ -6,12 +5,17 @@ import { DiscardDraftModal, SendBackModal, SubmitModal } from "~components";
 import { ChangeGroup } from "./ChangeGroup";
 import { ChangeRow } from "./ChangeRow";
 import { useReviewPage } from "./hooks";
-import { PublishBar } from "./PublishBar";
 import { RestoreModal, RESTORE_MODAL_MAX_LINES, getRestoreLines } from "./RestoreModal";
 import { ReviewerHeader } from "./ReviewerHeader";
 import { DISCARD_REVIEW_COPY, REVIEW_COPY, REVIEW_STATUS_COMPONENTS } from "./ReviewPage.constants";
 import styles from "./ReviewPage.module.scss";
-import { formatAlsoIncluding, formatChangeCount, getReviewStatusKind } from "./ReviewPage.utils";
+import {
+  formatAlsoIncluding,
+  formatChangeCount,
+  getReviewStatusKind,
+  groupChangesNewestFirst,
+  sortChangesNewestFirst,
+} from "./ReviewPage.utils";
 import { ValidationSummary } from "./ValidationSummary";
 
 // Everything that changed, grouped by item, before anything goes live. Admins publish the selection; others submit it.
@@ -31,30 +35,18 @@ export const ReviewPage = () => {
     restoreTarget,
     restorePreview,
     isWorking,
-    isChecking,
-    isPublishing,
-    blockedReason,
-    canPublish,
-    selectionSummary,
-    publishLabel,
-    onSelectAllHandler,
     onToggleUndoneHandler,
     onRestoreConfirmHandler,
     onRestoreCancelHandler,
-    onValidateHandler,
-    onPublishHandler,
     onGoToChangeHandler,
     isLifecyclePending,
     isSubmitOpen,
     isSendBackOpen,
     isDiscardOpen,
-    onSubmitOpenHandler,
     onSubmitCancelHandler,
     onSubmitConfirmHandler,
-    onSendBackOpenHandler,
     onSendBackCancelHandler,
     onSendBackConfirmHandler,
-    onDiscardOpenHandler,
     onDiscardCancelHandler,
     onDiscardConfirmHandler,
   } = useReviewPage();
@@ -79,23 +71,20 @@ export const ReviewPage = () => {
       {summaryItems.length > 0 ? (
         <ValidationSummary items={summaryItems} onGoToChange={onGoToChangeHandler} />
       ) : null}
-      <div className={styles.toolbar}>
-        <Button type="link" onClick={onSelectAllHandler}>
-          {REVIEW_COPY.selectAll}
-        </Button>
-        {undoneChanges.length > 0 ? (
+      {undoneChanges.length > 0 ? (
+        <div className={styles.toolbar}>
           <Button type="link" onClick={onToggleUndoneHandler}>
             {isUndoneShown ? REVIEW_COPY.hideUndone : REVIEW_COPY.showUndone}
           </Button>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
       {addedCount > 0 ? (
         <p role="status" className={styles.notice}>
           {formatAlsoIncluding(addedCount)}
         </p>
       ) : null}
       <div className={styles.list}>
-        {groupChangesByItem(pendingChanges).map((group) => (
+        {groupChangesNewestFirst(pendingChanges).map((group) => (
           <ChangeGroup key={`${group.tableName}:${group.rowId}`} group={group} shared={shared} />
         ))}
       </div>
@@ -103,26 +92,12 @@ export const ReviewPage = () => {
         <section className={styles.undone}>
           <h2 className={styles.undoneHeading}>{REVIEW_COPY.undoneHeading}</h2>
           <ul className={styles.undoneList}>
-            {undoneChanges.map((change) => (
+            {sortChangesNewestFirst(undoneChanges).map((change) => (
               <ChangeRow key={change.id} change={change} shared={shared} isUndone />
             ))}
           </ul>
         </section>
       ) : null}
-      <PublishBar
-        summary={selectionSummary}
-        publishLabel={publishLabel}
-        canPublish={canPublish}
-        blockedReason={blockedReason}
-        isChecking={isChecking}
-        isPublishing={isPublishing}
-        isLifecyclePending={isLifecyclePending}
-        onValidate={onValidateHandler}
-        onPublish={onPublishHandler}
-        onSubmit={isReviewer ? undefined : onSubmitOpenHandler}
-        onSendBack={isReviewer ? onSendBackOpenHandler : undefined}
-        onDiscard={isReviewer ? onDiscardOpenHandler : undefined}
-      />
       <SubmitModal
         isOpen={isSubmitOpen}
         isPending={isLifecyclePending}

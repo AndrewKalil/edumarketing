@@ -38,9 +38,10 @@ export interface FormatPublishedMessageOptions {
   conflictedCount: number;
 }
 
-export interface FormatSelectionSummaryOptions {
+export interface FormatUndoAllTitleOptions {
   selectedCount: number;
-  totalCount: number;
+  // Selected changes plus everything that depends on them.
+  undoCount: number;
 }
 
 export enum ReviewStatusKind {

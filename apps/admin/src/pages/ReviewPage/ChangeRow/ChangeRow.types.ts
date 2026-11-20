@@ -14,6 +14,7 @@ export interface ChangeRowShared {
   // Live names of rows, keyed `${tableName}:${rowId}`.
   rowNames: Record<string, string>;
   onToggleSelection: (changeId: string) => void;
+  onToggleGroup: (changeIds: string[]) => void;
   onConfirmUnselect: () => void;
   onCancelUnselect: () => void;
   onUndo: (changeId: string) => void;
