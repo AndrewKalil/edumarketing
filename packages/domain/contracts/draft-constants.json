@@ -4,5 +4,6 @@
   "REBUILD_QUIET_PERIOD_MINUTES": { "value": 5, "sqlFunction": null, "pending": true },
   "MESSAGE_RETENTION_MONTHS": { "value": 12, "sqlFunction": null, "pending": true },
   "CONTACT_RATE_LIMIT_PER_HOUR": { "value": 5, "sqlFunction": null, "pending": true },
-  "INVITE_VALID_HOURS": { "value": 24, "sqlFunction": null, "pending": true }
+  "INVITE_VALID_HOURS": { "value": 24, "sqlFunction": null, "pending": true },
+  "LUNCH_REPEAT_MAX_WEEKS": { "value": 26, "sqlFunction": "lunch_repeat_max_weeks" }
 }

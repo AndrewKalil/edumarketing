@@ -5,6 +5,7 @@ export const REBUILD_QUIET_PERIOD_MINUTES = 5;
 export const MESSAGE_RETENTION_MONTHS = 12;
 export const CONTACT_RATE_LIMIT_PER_HOUR = 5;
 export const INVITE_VALID_HOURS = 24;
+export const LUNCH_REPEAT_MAX_WEEKS = 26;
 
 // RPC error message equals the code (see backend ticket 18).
 export enum DraftErrorCode {
@@ -59,6 +60,14 @@ export const FIELD_LABELS: Record<string, string> = {
   descriptionMd: "description",
   midtermNote: "mid-term note",
   schoolYearId: "school year",
+  weekStart: "week",
+  notesMd: "notes for parents",
+  isNoLunch: "no lunch",
+  isSpecial: "special",
+  dietaryTags: "dietary tags",
+  dayId: "day",
+  kind: "kind",
+  price: "price",
 };
 
 export const DEFAULT_ITEM_LABEL = "item";

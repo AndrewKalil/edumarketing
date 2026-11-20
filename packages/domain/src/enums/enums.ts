@@ -42,6 +42,14 @@ export enum EventCategory {
   Other = "other",
 }
 
+export enum LunchItemKind {
+  Main = "main",
+  Side = "side",
+  Drink = "drink",
+  Dessert = "dessert",
+  Snack = "snack",
+}
+
 export enum ChangeOp {
   Create = "create",
   Update = "update",
