@@ -4,17 +4,19 @@ import { skipToken, useQuery } from "@tanstack/react-query";
 import { MS_PER_DAY, STALE_DRAFT_DAYS } from "~constants";
 import {
   DASHBOARD_QUERY_KEYS,
+  LUNCH_QUERY_KEYS,
   getCurrentSchoolYear,
+  getLunchWeeks,
   getStaleDraftCount,
   getStorageUsage,
   getSubmittedDraftCount,
 } from "~services";
 
-import { getNeedsAttention } from "./NeedsAttention.utils";
+import { getNeedsAttention, getNextLunchMonday } from "./NeedsAttention.utils";
 import type { NeedsAttentionItem, UseNeedsAttentionOptions } from "./NeedsAttention.types";
 
-// Four small queries. A failed one leaves its input unknown, so its rule stays off instead of breaking the card.
-// Messages, next week's lunch and student consent have no source yet: their inputs are null.
+// Five small queries. A failed one leaves its input unknown, so its rule stays off instead of breaking the card.
+// Messages and student consent have no source yet: their inputs are null.
 export const useNeedsAttention = (options: UseNeedsAttentionOptions) => {
   const { schoolId, timeZone } = options;
 
@@ -41,6 +43,12 @@ export const useNeedsAttention = (options: UseNeedsAttentionOptions) => {
     queryFn: schoolId ? () => getStorageUsage(schoolId) : skipToken,
   });
 
+  // The published weeks tell whether next week's menu exists. Not part of isLoading: the card works without it.
+  const lunchWeeks = useQuery({
+    queryKey: LUNCH_QUERY_KEYS.weeks(schoolId ?? ""),
+    queryFn: schoolId ? () => getLunchWeeks(schoolId) : skipToken,
+  });
+
   const isLoading = timeZone === null || submitted.isLoading || stale.isLoading || currentYear.isLoading || storage.isLoading;
 
   const items = useMemo<NeedsAttentionItem[]>(
@@ -54,12 +62,15 @@ export const useNeedsAttention = (options: UseNeedsAttentionOptions) => {
           storage: storage.data ?? null,
           currentYear: currentYear.data,
           unreadMessageCount: null,
-          isNextLunchWeekMissing: null,
+          isNextLunchWeekMissing:
+            lunchWeeks.data === undefined
+              ? null
+              : !lunchWeeks.data.some((week) => week.weekStart === getNextLunchMonday({ now: new Date(), timeZone })),
           studentsNeedingConsentCount: null,
         },
         { now: new Date(), timeZone },
       ),
-    [submitted.data, stale.data, storage.data, currentYear.data, timeZone],
+    [submitted.data, stale.data, storage.data, currentYear.data, lunchWeeks.data, timeZone],
   );
 
   return { items, isLoading };

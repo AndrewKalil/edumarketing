@@ -1,8 +1,11 @@
+import { calendarDateToString, getLunchDayDate, getMondayOfWeek, toCalendarDate } from "@edumarketing/domain";
+
 import {
   LUNCH_REMINDER_FIRST_WEEKDAY,
   NEEDS_ATTENTION_LABELS,
   NEEDS_ATTENTION_MAX,
   NEEDS_ATTENTION_ORDER,
+  NEXT_WEEK_FIRST_WEEKDAY,
   NeedsAttentionKey,
   PERCENT_FACTOR,
   SCHOOL_DATE_LOCALE,
@@ -76,3 +79,7 @@ export const getNeedsAttention = (
     .filter((item): item is NeedsAttentionItem => item !== null)
     .slice(0, NEEDS_ATTENTION_MAX);
 };
+
+// Monday of next week in the school's time zone, "YYYY-MM-DD": the week whose lunch menu is expected from Thursday on.
+export const getNextLunchMonday = (options: NeedsAttentionContext): string =>
+  getLunchDayDate(calendarDateToString(getMondayOfWeek(toCalendarDate(getSchoolDate(options)))), NEXT_WEEK_FIRST_WEEKDAY);

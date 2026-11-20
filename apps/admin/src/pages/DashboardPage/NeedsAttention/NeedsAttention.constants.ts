@@ -17,6 +17,9 @@ export const PERCENT_FACTOR = 100;
 // Monday = 1 … Sunday = 7. From Thursday on, next week's lunch menu is expected.
 export const LUNCH_REMINDER_FIRST_WEEKDAY = 4;
 
+// getLunchDayDate(thisMonday, 8) is the Monday of the following week.
+export const NEXT_WEEK_FIRST_WEEKDAY = 8;
+
 export const WEEKDAY_NUMBERS: Record<string, number> = {
   Mon: 1,
   Tue: 2,

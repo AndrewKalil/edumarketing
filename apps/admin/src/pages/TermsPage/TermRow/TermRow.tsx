@@ -3,7 +3,7 @@ import { Button } from "antd";
 import { Trash2 } from "lucide-react";
 
 import { DateField, TextField } from "~components";
-import { useIsReadOnly } from "~providers";
+import { useIsReadOnly } from "~hooks";
 import { TERMS_TABLE, TermField } from "~services";
 
 import { TERM_ROW_COPY, TERMS_PAGE_COPY } from "../TermsPage.constants";

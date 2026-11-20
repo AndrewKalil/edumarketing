@@ -15,3 +15,4 @@ export * from "./AnnouncementEditPage";
 export * from "./EventsPage";
 export * from "./EventEditPage";
 export * from "./TermsPage";
+export * from "./LunchPage";

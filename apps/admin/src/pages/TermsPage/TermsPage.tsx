@@ -2,8 +2,7 @@ import { FormControlLabel, Select } from "@kalortech/shared-components";
 import { Button } from "antd";
 
 import { BoardPage } from "~components";
-import { useSetPageTitle } from "~hooks";
-import { useIsReadOnly } from "~providers";
+import { useSetPageTitle , useIsReadOnly } from "~hooks";
 
 import { useTermsPage } from "./hooks";
 import { TermsEmptyState } from "./TermsEmptyState";
