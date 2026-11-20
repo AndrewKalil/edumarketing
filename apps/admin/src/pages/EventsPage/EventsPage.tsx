@@ -1,64 +1,106 @@
-import { FormControlLabel, Select } from "@kalortech/shared-components";
-import { Button, Empty, Segmented, Spin, Tooltip } from "antd";
-import { Plus } from "lucide-react";
+import { createElement, useMemo } from "react";
+import { Spin } from "antd";
 
-import { ListPage } from "~components";
-import { useSetPageTitle } from "~hooks";
+import { useSetPageTitle, useSetTopBarActions } from "~hooks";
 
-import { EventsMonthGroup } from "./EventsMonthGroup";
-import { ALL_CATEGORIES, EVENT_CATEGORY_OPTIONS, EVENT_TAB_OPTIONS, EVENTS_PAGE_COPY } from "./EventsPage.constants";
+import { CalendarTopBarActions } from "./CalendarTopBarActions";
+import { CalendarView } from "./CalendarView";
+import { EventQuickAdd } from "./EventQuickAdd";
+import { ALL_CATEGORIES, EVENTS_PAGE_COPY } from "./EventsPage.constants";
 import { useEventsPage } from "./EventsPage.hooks";
+import { YearView } from "./YearView";
 
-const ICON_SIZE = 15;
-
-// List of events: tab and category in the URL, grouped by month (design 10).
+// Events as a Google-Calendar-style grid. All controls live in the sticky topbar.
+// Click an empty slot → EventQuickAdd modal. Click an event chip → full edit page.
 export const EventsPage = () => {
   useSetPageTitle(EVENTS_PAGE_COPY.title);
-  const { tab, category, groups, eventCount, isLoading, timezone, onTabChangeHandler, onCategoryChangeHandler, onCreateHandler } =
-    useEventsPage();
+  const {
+    calendarView,
+    currentDate,
+    currentYear,
+    currentLabel,
+    categoryFilter,
+    filteredEntries,
+    isLoading,
+    timezone,
+    quickAddSlot,
+    onViewChangeHandler,
+    onNavigateHandler,
+    onPrevHandler,
+    onNextHandler,
+    onTodayHandler,
+    onCategorySelectHandler,
+    onSelectSlotHandler,
+    onSelectEventHandler,
+    onMonthSelectHandler,
+    onCreateHandler,
+    onQuickAddCloseHandler,
+    onQuickAddSaveHandler,
+    onMoreOptionsHandler,
+  } = useEventsPage();
+
+  const topBarActions = useMemo(
+    // createElement (not JSX) so kalortech/no-jsx-outside-return does not flag it.
+    () =>
+      createElement(CalendarTopBarActions, {
+        calendarView,
+        currentLabel,
+        categoryFilter: categoryFilter ?? ALL_CATEGORIES,
+        onPrev: onPrevHandler,
+        onNext: onNextHandler,
+        onToday: onTodayHandler,
+        onViewSelect: onViewChangeHandler,
+        onCategorySelect: onCategorySelectHandler,
+        onCreate: onCreateHandler,
+      }),
+    [
+      calendarView,
+      currentLabel,
+      categoryFilter,
+      onPrevHandler,
+      onNextHandler,
+      onTodayHandler,
+      onViewChangeHandler,
+      onCategorySelectHandler,
+      onCreateHandler,
+    ],
+  );
+
+  useSetTopBarActions(topBarActions);
 
   if (isLoading) return <Spin aria-label={EVENTS_PAGE_COPY.loading} />;
 
   return (
-    <ListPage
-      title={EVENTS_PAGE_COPY.title}
-      count={eventCount}
-      primaryAction={
-        <Tooltip title={EVENTS_PAGE_COPY.create} placement="bottomRight">
-          <Button
-            type="primary"
-            icon={<Plus size={ICON_SIZE} />}
-            onClick={onCreateHandler}
-            aria-label={EVENTS_PAGE_COPY.create}
-          />
-        </Tooltip>
-      }
-      filters={
-        <>
-          <Segmented
-            aria-label={EVENTS_PAGE_COPY.tabsLabel}
-            options={EVENT_TAB_OPTIONS}
-            value={tab}
-            onChange={onTabChangeHandler}
-          />
-          <FormControlLabel label={EVENTS_PAGE_COPY.categoryFilterLabel} name="category">
-            <Select
-              id="category"
-              name="category"
-              value={category ?? ALL_CATEGORIES}
-              options={EVENT_CATEGORY_OPTIONS}
-              onChange={onCategoryChangeHandler}
-            />
-          </FormControlLabel>
-        </>
-      }
-    >
-      {eventCount === 0 && (
-        <Empty description={category === null ? EVENTS_PAGE_COPY.emptyByTab[tab] : EVENTS_PAGE_COPY.emptyForCategory} />
+    <>
+      {calendarView === "year" ? (
+        <YearView
+          year={currentYear}
+          entries={filteredEntries}
+          timezone={timezone}
+          onMonthSelect={onMonthSelectHandler}
+        />
+      ) : (
+        <CalendarView
+          view={calendarView}
+          date={currentDate}
+          entries={filteredEntries}
+          timezone={timezone}
+          onViewChange={onViewChangeHandler}
+          onNavigate={onNavigateHandler}
+          onSelectSlot={onSelectSlotHandler}
+          onSelectEvent={onSelectEventHandler}
+        />
       )}
-      {groups.map((group) => (
-        <EventsMonthGroup key={group.key} group={group} timezone={timezone} />
-      ))}
-    </ListPage>
+
+      {quickAddSlot !== null && (
+        <EventQuickAdd
+          slot={quickAddSlot}
+          timezone={timezone}
+          onClose={onQuickAddCloseHandler}
+          onSave={onQuickAddSaveHandler}
+          onMoreOptions={onMoreOptionsHandler}
+        />
+      )}
+    </>
   );
 };

@@ -1,0 +1,61 @@
+.root {
+  @apply p-6;
+  height: calc(100dvh - var(--topbar-height) - 4rem);
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 700px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.month {
+  @apply rounded-lg border p-3 cursor-pointer;
+  border-color: var(--color-line);
+  background: var(--color-tint-2);
+  transition: box-shadow 100ms ease;
+
+  &:hover {
+    box-shadow: 0 0 0 2px var(--color-primary);
+  }
+}
+
+.monthLabel {
+  @apply text-sm font-semibold mb-2;
+  color: var(--color-primary);
+}
+
+.dayGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.dayCell {
+  @apply text-xs text-center rounded;
+  padding: 2px 0;
+  color: var(--color-muted);
+  line-height: 1.4;
+}
+
+.dayCell--hasEvents {
+  color: var(--color-ink);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--color-primary) 15%, transparent);
+}
+
+.dayCell--today {
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 50%;
+}
+
+.dayCell--filler {
+  visibility: hidden;
+}

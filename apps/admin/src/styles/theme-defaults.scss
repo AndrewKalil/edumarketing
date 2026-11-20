@@ -20,6 +20,11 @@
   --color-white: #ffffff;
   --color-danger: #ff4d4f;
 
+  // Warning status (not brand): attention banners such as "next week's menu isn't ready".
+  --color-warning: #d46b08;
+  --color-warning-bg: #fff7e6;
+  --color-warning-border: #ffa940;
+
   // Sidebar — derived from the school's brand. When deriveTheme writes per-school tokens to :root,
   // the sidebar color updates automatically. White overlays work on any dark brand background.
   --color-sidebar-bg: var(--color-primary-deep);
