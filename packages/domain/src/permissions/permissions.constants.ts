@@ -22,7 +22,6 @@ export const NAVIGATION_GROUP_LABELS: Record<NavigationGroup, string> = {
 // Order is the order shown in the sidebar (design system §7.1).
 export const NAVIGATION_ITEMS: NavigationItem[] = [
   { key: NavigationScreen.Dashboard, label: "Dashboard", group: NavigationGroup.Overview },
-  { key: SectionKey.Announcements, label: "Announcements", group: NavigationGroup.News },
   { key: SectionKey.Events, label: "Events", group: NavigationGroup.News },
   { key: SectionKey.Terms, label: "Term dates", group: NavigationGroup.News },
   { key: SectionKey.Lunch, label: "Lunch menus", group: NavigationGroup.Families },
