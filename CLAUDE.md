@@ -60,7 +60,7 @@ edumarketing/
 ## Frontend rules (project-specific)
 
 - Both apps follow the global knowledge-center rules (file separation, named exports, `on[Action]Handler`, shared-components first, `useFormik`, services layer). `@kalortech/eslint-config` is enforced: `npx eslint --fix <file>`, zero warnings.
-- **No Save buttons.** Admin fields autosave through `useAutosaveField` (blur / drop / confirm). See `apps/admin/tickets/08-use-autosave-field`.
+- **No Save buttons.** Admin fields autosave through `useAutosaveField` (blur / drop / confirm). See `apps/admin/tickets/08-use-autosave-field`. Exception: a drawer that adds or edits one item as a whole (the Lunch item drawer, `apps/admin/tickets/39-lunch-item-drawer`) has a Save footer button and writes one atomic batch to the draft only on Save.
 - **No brand colours in code.** Every colour comes from the school's theme tokens (`deriveTheme`). Lint enforces no hex literals outside theme files.
 - **No school-specific values in components.** Names, labels, contact details and copy come from data.
 - **Never invent facts.** Text in `[square brackets]` in the seed is a placeholder the school must confirm.

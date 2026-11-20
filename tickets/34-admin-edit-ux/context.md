@@ -25,6 +25,7 @@ Admin only. No web-app changes. No backend changes. No new migrations.
 - `apps/admin/tickets/13-field-row-layout/` — Settings-row field layout
 - `apps/admin/tickets/14-dashboard-pass/` — Dashboard friendliness pass
 - `apps/admin/tickets/34-list-sticky-and-icon-actions/` — Sticky list headers + topbar icon actions + plus button
+- `apps/admin/tickets/39-lunch-item-drawer/` — Lunch page: full-width board, item drawer with explicit Save, borderless item cards, orange next-week banner
 
 ## References
 
