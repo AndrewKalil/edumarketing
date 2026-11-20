@@ -27,7 +27,6 @@ import type {
   CurrentDraftRow,
   GetApprovalDraftsOptions,
   GetCurrentDraftOptions,
-  LockStatus,
   ProfileNameRow,
   PublishChangesInput,
   PublishResult,
@@ -99,29 +98,6 @@ export const getCurrentDraft = async (options: GetCurrentDraftOptions): Promise<
     updatedAt: draft.updatedAt,
     changes,
   };
-};
-
-export const getLockStatus = (schoolId: string): Promise<LockStatus | null> =>
-  executeQuery<LockStatus | null>(supabase.rpc(DraftRpc.GetLockStatus, { p_school: schoolId }));
-
-// Re-acquires the lock for my open draft without recording a change. Throws LOCKED when someone else is editing.
-export const acquireLock = async (schoolId: string): Promise<string> => {
-  const { data, error } = await supabase.rpc(DraftRpc.AcquireLock, { p_school: schoolId });
-  if (error) throw toDraftRpcError(error);
-  return data;
-};
-
-// Done editing: drops my lock, the draft stays open.
-export const releaseLock = async (schoolId: string): Promise<void> => {
-  const { error } = await supabase.rpc(DraftRpc.ReleaseLock, { p_school: schoolId });
-  if (error) throw toDraftRpcError(error);
-};
-
-// Admin only. Returns the admin's own draft id (created empty when needed).
-export const takeOverLock = async (schoolId: string): Promise<string> => {
-  const { data, error } = await supabase.rpc(DraftRpc.TakeOverLock, { p_school: schoolId });
-  if (error) throw toDraftRpcError(error);
-  return data;
 };
 
 // Puts one pending change back. Throws HAS_DEPENDENTS (count in `details`) when later changes build on it.

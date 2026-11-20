@@ -29,12 +29,6 @@ export type RecordChangesPayloadEntry = {
   value: JsonValue | null;
 };
 
-// Mirrors drafts.lock_lost_reason: set when someone else took the lock from the owner.
-export enum LockLostReason {
-  TakenOver = "taken_over",
-  Expired = "expired",
-}
-
 // The owner's draft in open | submitted | conflicted, with its pending changes.
 export interface CurrentDraft {
   draftId: string | null;
@@ -57,15 +51,6 @@ export interface CurrentDraftRow {
 export interface GetCurrentDraftOptions {
   schoolId: string;
   userId: string;
-}
-
-export interface LockStatus {
-  heldBy: string | null;
-  heldByName: string | null;
-  expiresAt: string | null;
-  isActive: boolean | null;
-  isMine: boolean | null;
-  lostReason: LockLostReason | null;
 }
 
 export interface DraftRpcErrorSource {

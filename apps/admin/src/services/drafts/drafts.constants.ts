@@ -8,10 +8,6 @@ export const PROFILES_TABLE = "profiles";
 export enum DraftRpc {
   RecordChange = "record_change",
   RecordChanges = "record_changes",
-  GetLockStatus = "get_lock_status",
-  AcquireLock = "acquire_lock",
-  ReleaseLock = "release_lock",
-  TakeOverLock = "take_over_lock",
   UndoChange = "undo_change",
   RestoreToChange = "restore_to_change",
   ValidatePublish = "validate_publish",
@@ -26,7 +22,6 @@ export enum DraftRpc {
 export const DRAFT_QUERY_KEYS = {
   all: ["drafts"],
   current: (schoolId: string) => ["drafts", "current", schoolId],
-  lock: (schoolId: string) => ["drafts", "lock", schoolId],
   approvals: (schoolId: string) => ["drafts", "approvals", schoolId],
   reviews: ["drafts", "review"],
   review: (draftId: string) => ["drafts", "review", draftId],
@@ -49,6 +44,7 @@ export const CONSTRAINT_MESSAGES: Record<string, string> = {
   term_dates: "A term needs both dates, and the end can't be before the start.",
   terms_year_name: "This school year already has a term with that name.",
   events_title_check: "Add a title.",
+  events_link_url_check: "The link must start with http:// or https://.",
   terms_name_check: "Add a name for the term.",
   announcements_school_id_slug_key: "This address is already used by another announcement.",
 };

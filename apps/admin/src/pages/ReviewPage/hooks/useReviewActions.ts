@@ -4,7 +4,6 @@ import { message } from "antd";
 import type { DraftChange } from "@edumarketing/domain";
 
 import { useInvalidateDraftData } from "~hooks";
-import { useEditLock } from "~providers";
 import {
   DraftRpcError,
   parseMissingDependencyIds,
@@ -16,7 +15,7 @@ import {
 import type { PublishError } from "~services";
 
 import { REVIEW_COPY, REVIEW_ROW_ID_PREFIX } from "../ReviewPage.constants";
-import { formatPublishedMessage, toSummaryItems } from "../ReviewPage.utils";
+import { formatPublishedMessage, getTransitiveDependents, toSummaryItems } from "../ReviewPage.utils";
 import type { UseReviewActionsOptions } from "../ReviewPage.types";
 
 const toErrorMessage = (error: unknown): string => (error instanceof Error ? error.message : REVIEW_COPY.actionFailed);
@@ -25,7 +24,6 @@ const toErrorMessage = (error: unknown): string => (error instanceof Error ? err
 // database is the gate for publishing, so a failed publish shows the same summary as the check.
 export const useReviewActions = (options: UseReviewActionsOptions) => {
   const { review, pendingChanges, selectedIds, rowNames, onIncludeIds } = options;
-  const { onContinueEditingHandler } = useEditLock();
   const invalidate = useInvalidateDraftData();
 
   const [summaryErrors, setSummaryErrors] = useState<PublishError[]>([]);
@@ -55,22 +53,10 @@ export const useReviewActions = (options: UseReviewActionsOptions) => {
     [restoreTarget, pendingChanges],
   );
 
-  // Undo and Restore need an active lock; it may have lapsed, so take it again (this explains itself if someone else holds it).
-  const runWithLock = useCallback(
-    async (action: () => Promise<void>) => {
-      setIsWorking(true);
-      try {
-        if (await onContinueEditingHandler()) await action();
-      } finally {
-        setIsWorking(false);
-      }
-    },
-    [onContinueEditingHandler],
-  );
-
   const onUndoHandler = useCallback(
     (changeId: string) => {
-      void runWithLock(async () => {
+      setIsWorking(true);
+      void (async () => {
         try {
           await undoChange(changeId);
           message.success(REVIEW_COPY.undone);
@@ -79,10 +65,42 @@ export const useReviewActions = (options: UseReviewActionsOptions) => {
           message.warning(hasDependents ? REVIEW_COPY.undoBlocked : toErrorMessage(error));
         }
         await invalidate();
-      });
+        setIsWorking(false);
+      })();
     },
-    [runWithLock, invalidate],
+    [invalidate],
   );
+
+  // Everything Undo all removes: the selection plus whatever builds on it, newest first so no change is undone before its dependents.
+  const undoAllIds = useMemo(() => {
+    const byId = new Map<string, DraftChange>();
+    selectedIds.forEach((id) => {
+      const change = pendingChanges.find((candidate) => candidate.id === id);
+      if (!change) return;
+      byId.set(id, change);
+      getTransitiveDependents(id, pendingChanges).forEach((dependent) => byId.set(dependent.id, dependent));
+    });
+    return [...byId.values()].sort((first, second) => second.seq - first.seq).map((change) => change.id);
+  }, [selectedIds, pendingChanges]);
+
+  const onUndoSelectedHandler = useCallback(() => {
+    const ids = undoAllIds;
+    setIsWorking(true);
+    void (async () => {
+      try {
+        // One at a time: each undo is checked by the database against what is left.
+        for (const changeId of ids) {
+           
+          await undoChange(changeId);
+        }
+        message.success(REVIEW_COPY.undoneAll);
+      } catch (error) {
+        message.error(toErrorMessage(error));
+      }
+      await invalidate();
+      setIsWorking(false);
+    })();
+  }, [undoAllIds, invalidate]);
 
   const onRestoreOpenHandler = useCallback((change: DraftChange) => setRestoreTarget(change), []);
   const onRestoreCancelHandler = useCallback(() => setRestoreTarget(null), []);
@@ -90,7 +108,8 @@ export const useReviewActions = (options: UseReviewActionsOptions) => {
   const onRestoreConfirmHandler = useCallback(() => {
     if (!restoreTarget) return;
     const target = restoreTarget;
-    void runWithLock(async () => {
+    setIsWorking(true);
+    void (async () => {
       try {
         await restoreToChange(target.id);
         message.success(REVIEW_COPY.restored);
@@ -99,8 +118,9 @@ export const useReviewActions = (options: UseReviewActionsOptions) => {
       }
       setRestoreTarget(null);
       await invalidate();
-    });
-  }, [restoreTarget, runWithLock, invalidate]);
+      setIsWorking(false);
+    })();
+  }, [restoreTarget, invalidate]);
 
   const onValidateHandler = useCallback(async () => {
     if (!draftId) return;
@@ -183,7 +203,11 @@ export const useReviewActions = (options: UseReviewActionsOptions) => {
     isWorking,
     isChecking,
     isPublishing,
+    // Publishing waits for a passing check once a check or publish has failed.
+    hasPublishErrors: summaryErrors.length > 0,
+    undoAllCount: undoAllIds.length,
     onUndoHandler,
+    onUndoSelectedHandler,
     onRestoreOpenHandler,
     onRestoreCancelHandler,
     onRestoreConfirmHandler,

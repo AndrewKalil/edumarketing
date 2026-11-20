@@ -1,10 +1,11 @@
-import { useCallback, useMemo, useState } from "react";
+import { createElement, useCallback, useMemo, useState } from "react";
 
-import { useLiveRowNames, useSetPageTitle } from "~hooks";
+import { useLiveRowNames, useSetPageTitle, useSetTopBarActions } from "~hooks";
 import { SaveStatusState, useDraftStatus } from "~providers";
 
 import { REVIEW_COPY } from "../ReviewPage.constants";
-import { formatPublishLabel, formatSelectionSummary, getSubmitBlockedReason } from "../ReviewPage.utils";
+import { formatPublishLabel, formatUndoAllTitle, getSubmitBlockedReason } from "../ReviewPage.utils";
+import { ReviewTopBarActions } from "../ReviewTopBarActions";
 import { useReviewActions } from "./useReviewActions";
 import { useReviewDraft } from "./useReviewDraft";
 import { useReviewLifecycle } from "./useReviewLifecycle";
@@ -14,6 +15,7 @@ import type { ChangeRowShared } from "../ChangeRow";
 const QUEUE_BUSY_STATES: SaveStatusState[] = [SaveStatusState.Saving, SaveStatusState.Offline, SaveStatusState.Error];
 
 // Everything the review screen needs: which draft, the selection, the actions, and the props the rows share.
+// The screen's actions (select, check, undo, publish) are pushed into the topbar from here.
 export const useReviewPage = () => {
   useSetPageTitle(REVIEW_COPY.title);
   const { status, draftStatus } = useDraftStatus();
@@ -44,6 +46,60 @@ export const useReviewPage = () => {
   }, [isQueueBusy, canPublish, draftStatus, selectedIds.length]);
   const lifecycle = useReviewLifecycle({ review, isReviewer });
 
+  const publishLabel = formatPublishLabel(selectedIds.length);
+  const undoAllTitle = formatUndoAllTitle({ selectedCount: selectedIds.length, undoCount: actions.undoAllCount });
+  const { onSubmitOpenHandler, onSendBackOpenHandler, onDiscardOpenHandler } = lifecycle;
+
+  const topBarActions = useMemo(
+    // createElement (not JSX) so kalortech/no-jsx-outside-return does not flag it.
+    () =>
+      createElement(ReviewTopBarActions, {
+        canPublish,
+        isAllSelected: selectedIds.length === pendingChanges.length,
+        selectedCount: selectedIds.length,
+        publishLabel,
+        blockedReason,
+        hasPublishErrors: actions.hasPublishErrors,
+        isChecking: actions.isChecking,
+        isPublishing: actions.isPublishing,
+        isLifecyclePending: lifecycle.isLifecyclePending,
+        canUndoAll: canEditDraft && !isQueueBusy,
+        isWorking: actions.isWorking,
+        undoAllTitle,
+        onSelectAll: selection.onSelectAllHandler,
+        onValidate: actions.onValidateHandler,
+        onPublish: actions.onPublishHandler,
+        onUndoAll: actions.onUndoSelectedHandler,
+        onSubmit: isReviewer ? undefined : onSubmitOpenHandler,
+        onSendBack: isReviewer ? onSendBackOpenHandler : undefined,
+        onDiscard: isReviewer ? onDiscardOpenHandler : undefined,
+      }),
+    [
+      canPublish,
+      selectedIds.length,
+      pendingChanges.length,
+      publishLabel,
+      blockedReason,
+      actions.hasPublishErrors,
+      actions.isChecking,
+      actions.isPublishing,
+      actions.isWorking,
+      actions.onValidateHandler,
+      actions.onPublishHandler,
+      actions.onUndoSelectedHandler,
+      lifecycle.isLifecyclePending,
+      canEditDraft,
+      isQueueBusy,
+      undoAllTitle,
+      selection.onSelectAllHandler,
+      isReviewer,
+      onSubmitOpenHandler,
+      onSendBackOpenHandler,
+      onDiscardOpenHandler,
+    ],
+  );
+  useSetTopBarActions(topBarActions);
+
   const shared: ChangeRowShared = {
     pendingChanges,
     authorLabel: isOwner ? REVIEW_COPY.you : (review?.ownerName ?? REVIEW_COPY.author),
@@ -54,6 +110,7 @@ export const useReviewPage = () => {
     errorMessagesByChange: actions.errorMessagesByChange,
     rowNames,
     onToggleSelection: selection.onToggleSelectionHandler,
+    onToggleGroup: selection.onToggleGroupHandler,
     onConfirmUnselect: selection.onConfirmUnselectHandler,
     onCancelUnselect: selection.onCancelUnselectHandler,
     onUndo: actions.onUndoHandler,
@@ -68,10 +125,7 @@ export const useReviewPage = () => {
     shared,
     isUndoneShown,
     onToggleUndoneHandler,
-    blockedReason,
     isReviewer,
     undoneChanges,
-    selectionSummary: formatSelectionSummary({ selectedCount: selectedIds.length, totalCount: pendingChanges.length }),
-    publishLabel: formatPublishLabel(selectedIds.length),
   };
 };

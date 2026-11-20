@@ -55,6 +55,28 @@ export const useReviewSelection = (options: UseReviewSelectionOptions) => {
     setAddedCount(0);
   }, []);
 
+  // A whole item at once: select all of its changes (pulling in dependencies), or unselect them and everything built on them.
+  const onToggleGroupHandler = useCallback(
+    (changeIds: string[]) => {
+      setAddedCount(0);
+      setPendingUnselect(null);
+
+      const isAllSelected = changeIds.every((id) => selectedIds.includes(id));
+      if (!isAllSelected) {
+        const closure = getPublishClosure([...selectedIds, ...changeIds], pendingChanges);
+        setExcludedIds((current) => current.filter((id) => !closure.ids.includes(id)));
+        setAddedCount(closure.added.length);
+        return;
+      }
+
+      const dependentIds = changeIds.flatMap((changeId) =>
+        getTransitiveDependents(changeId, pendingChanges).map((dependent) => dependent.id),
+      );
+      setExcludedIds((current) => [...new Set([...current, ...changeIds, ...dependentIds])]);
+    },
+    [selectedIds, pendingChanges],
+  );
+
   // A publish the server refused for a missing dependency: select what it asked for.
   const onIncludeIdsHandler = useCallback((ids: string[]) => {
     setExcludedIds((current) => current.filter((id) => !ids.includes(id)));
@@ -65,6 +87,7 @@ export const useReviewSelection = (options: UseReviewSelectionOptions) => {
     pendingUnselect,
     addedCount,
     onToggleSelectionHandler,
+    onToggleGroupHandler,
     onConfirmUnselectHandler,
     onCancelUnselectHandler,
     onSelectAllHandler,

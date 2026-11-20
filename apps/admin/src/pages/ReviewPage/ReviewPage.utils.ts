@@ -1,5 +1,5 @@
-import { DraftStatus, REBUILD_QUIET_PERIOD_MINUTES, getDependents } from "@edumarketing/domain";
-import type { DraftChange } from "@edumarketing/domain";
+import { DraftStatus, REBUILD_QUIET_PERIOD_MINUTES, getDependents, groupChangesByItem } from "@edumarketing/domain";
+import type { ChangeGroup, DraftChange } from "@edumarketing/domain";
 
 import { getChangeRowLabel } from "~utils";
 
@@ -8,7 +8,7 @@ import { REVIEW_COPY } from "./ReviewPage.constants";
 import { ReviewStatusKind } from "./ReviewPage.types";
 import type {
   FormatPublishedMessageOptions,
-  FormatSelectionSummaryOptions,
+  FormatUndoAllTitleOptions,
   GetReviewStatusKindOptions,
   SummaryItem,
   ToSummaryItemsOptions,
@@ -18,8 +18,12 @@ export const pluralize = (count: number, noun: string): string => `${count} ${no
 
 export const formatChangeCount = (count: number): string => pluralize(count, "change");
 
-export const formatSelectionSummary = (options: FormatSelectionSummaryOptions): string =>
-  `${options.selectedCount} of ${formatChangeCount(options.totalCount)} selected`;
+// Dependents of the selection go too, so the count can be bigger than what is ticked.
+export const formatUndoAllTitle = (options: FormatUndoAllTitleOptions): string => {
+  const { selectedCount, undoCount } = options;
+  const base = `Undo ${formatChangeCount(undoCount)}?`;
+  return undoCount > selectedCount ? `${base} Includes ${undoCount - selectedCount} that depend on the selection.` : base;
+};
 
 export const formatAlsoIncluding = (count: number): string =>
   `Also including ${formatChangeCount(count)} this depends on.`;
@@ -55,7 +59,16 @@ export const getTransitiveDependents = (changeId: string, changes: DraftChange[]
   return [...found.values()];
 };
 
-export const toSummaryItems = (options: ToSummaryItemsOptions): SummaryItem[] => {
+// Newest first everywhere on screen: changes inside an item, and the items themselves by their latest change.
+export const sortChangesNewestFirst = (changes: DraftChange[]): DraftChange[] =>
+  [...changes].sort((first, second) => second.seq - first.seq);
+
+export const groupChangesNewestFirst = (changes: DraftChange[]): ChangeGroup[] =>
+  groupChangesByItem(changes)
+    .map((group) => ({ ...group, changes: sortChangesNewestFirst(group.changes) }))
+    .sort((first, second) => (second.changes[0]?.seq ?? 0) - (first.changes[0]?.seq ?? 0));
+
+export const toSummaryItems =(options: ToSummaryItemsOptions): SummaryItem[] => {
   const { errors, changes, rowNames } = options;
   return errors.map((error, index) => {
     const change = changes.find((candidate) => candidate.id === error.changeId);
