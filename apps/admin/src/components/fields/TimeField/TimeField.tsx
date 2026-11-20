@@ -1,7 +1,6 @@
 import { FormControlLabel, TimePicker } from "@kalortech/shared-components";
 
-import { AutosaveMode, useAutosaveField } from "~hooks";
-import { useIsReadOnly } from "~providers";
+import { AutosaveMode, useAutosaveField , useIsReadOnly } from "~hooks";
 
 import { validateTime } from "./TimeField.utils";
 import type { TimeFieldProps } from "./TimeField.types";

@@ -1,6 +1,7 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Button } from "antd";
+import cn from "classnames";
 import { GripVertical } from "lucide-react";
 import type { CSSProperties } from "react";
 
@@ -10,7 +11,7 @@ import type { SortableItemProps } from "./SortableItem.types";
 // One row with its own drag handle. Only the handle is interactive for dragging, so inputs inside the row stay
 // ordinary inputs for assistive technology.
 export const SortableItem = (props: SortableItemProps) => {
-  const { id, handleLabel, isDisabled, children } = props;
+  const { id, handleLabel, isDisabled, variant, children } = props;
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
     id,
     disabled: isDisabled,
@@ -18,7 +19,14 @@ export const SortableItem = (props: SortableItemProps) => {
   const style: CSSProperties = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.6 : 1 };
 
   return (
-    <div ref={setNodeRef} style={style} className="flex items-start gap-3 rounded-md border border-gray-200 bg-white px-3 py-3">
+    <div
+      ref={setNodeRef}
+      style={style}
+      className={cn(
+        "flex items-start",
+        variant === "bordered" ? "gap-3 rounded-md border border-gray-200 bg-white px-3 py-3" : "gap-1",
+      )}
+    >
       {!isDisabled && (
         <Button
           ref={setActivatorNodeRef}

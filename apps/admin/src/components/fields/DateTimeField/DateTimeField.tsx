@@ -1,8 +1,7 @@
 import { useCallback, useMemo } from "react";
 import { DatePicker, DateTimePicker, FormControlLabel } from "@kalortech/shared-components";
 
-import { AutosaveMode, useAutosaveField, useCurrentSchool } from "~hooks";
-import { useIsReadOnly } from "~providers";
+import { AutosaveMode, useAutosaveField, useCurrentSchool , useIsReadOnly } from "~hooks";
 
 import { DEFAULT_TIMEZONE } from "./DateTimeField.constants";
 import { fromDayValue, fromPickerValue, toDayValue, toPickerValue } from "./DateTimeField.utils";

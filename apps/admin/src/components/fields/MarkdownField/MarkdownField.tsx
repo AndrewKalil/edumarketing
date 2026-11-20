@@ -1,7 +1,6 @@
 import { FormControlLabel, MdEditor } from "@kalortech/shared-components";
 
-import { AutosaveMode, emptyToNull, useAutosaveField } from "~hooks";
-import { useIsReadOnly } from "~providers";
+import { AutosaveMode, emptyToNull, useAutosaveField , useIsReadOnly } from "~hooks";
 
 import type { MarkdownFieldProps } from "./MarkdownField.types";
 

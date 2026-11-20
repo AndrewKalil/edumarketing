@@ -2,7 +2,7 @@ import { FormControlLabel } from "@kalortech/shared-components";
 import { Alert, Button, Spin } from "antd";
 import { FilePlus } from "lucide-react";
 
-import { useIsReadOnly } from "~providers";
+import { useIsReadOnly } from "~hooks";
 
 import { FILE_FIELD_COPY, PDF_ACCEPT_ATTRIBUTE } from "./FileField.constants";
 import { useFileField } from "./FileField.hooks";

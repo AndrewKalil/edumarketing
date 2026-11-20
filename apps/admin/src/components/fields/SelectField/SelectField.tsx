@@ -1,7 +1,6 @@
 import { FormControlLabel, Select } from "@kalortech/shared-components";
 
-import { AutosaveMode, useAutosaveField } from "~hooks";
-import { useIsReadOnly } from "~providers";
+import { AutosaveMode, useAutosaveField , useIsReadOnly } from "~hooks";
 
 import type { SelectFieldProps } from "./SelectField.types";
 

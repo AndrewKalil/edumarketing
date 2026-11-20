@@ -4,6 +4,9 @@ export interface SortableListItem {
   id: string;
 }
 
+// Bordered rows sit in a bordered box; plain rows draw nothing around the content (it brings its own card).
+export type SortableVariant = "bordered" | "plain";
+
 export interface SortableListProps<TItem extends SortableListItem> {
   items: TItem[];
   // The content of one row. The drag handle is added by the list.
@@ -13,4 +16,5 @@ export interface SortableListProps<TItem extends SortableListItem> {
   // Called with the whole list in its new order after a drop.
   onReorder: (items: TItem[]) => void;
   isDisabled?: boolean;
+  variant?: SortableVariant;
 }

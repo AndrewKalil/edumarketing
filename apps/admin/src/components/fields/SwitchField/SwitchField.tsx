@@ -1,7 +1,6 @@
 import { FormControlLabel, Switch } from "@kalortech/shared-components";
 
-import { AutosaveMode, useAutosaveField } from "~hooks";
-import { useIsReadOnly } from "~providers";
+import { AutosaveMode, useAutosaveField , useIsReadOnly } from "~hooks";
 
 import type { SwitchFieldProps } from "./SwitchField.types";
 

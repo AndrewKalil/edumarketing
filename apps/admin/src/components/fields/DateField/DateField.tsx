@@ -1,7 +1,6 @@
 import { DatePicker, FormControlLabel } from "@kalortech/shared-components";
 
-import { AutosaveMode, useAutosaveField } from "~hooks";
-import { useIsReadOnly } from "~providers";
+import { AutosaveMode, useAutosaveField , useIsReadOnly } from "~hooks";
 
 import { validateDate } from "./DateField.utils";
 import type { DateFieldProps } from "./DateField.types";
