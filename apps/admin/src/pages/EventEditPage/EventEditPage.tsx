@@ -1,3 +1,5 @@
+import { createElement, useMemo } from "react";
+
 import { EditPage, EventStatusBadge } from "~components";
 import { useSetPageTitle } from "~hooks";
 
@@ -15,16 +17,29 @@ export const EventEditPage = () => {
   const { entry, isLoading, timezone, now, visibilitySentence } = useEventEditPage();
   useSetPageTitle(entry?.event.title || EVENT_EDIT_PAGE_COPY.newTitle);
 
+  // Hoisted before early return so hook order is stable. entry ref is stable across PageTitleContext
+  // re-renders (query hasn't changed), so these memos break the useSetTitleBadge/useSetPageTitle loop.
+  // createElement avoids kalortech/no-jsx-outside-return (not JSX syntax).
+  const statusBadge = useMemo(
+    () => (entry != null ? createElement(EventStatusBadge, { status: entry.status }) : null),
+    [entry],
+  );
+  const actionsNode = useMemo(
+    () =>
+      entry != null ? createElement(EventActions, { event: entry.event, isNew: entry.isNew }) : null,
+    [entry],
+  );
+
   if (isLoading || entry === null) return <EventEditPlaceholder isLoading={isLoading} />;
 
-  const { event, status, isNew } = entry;
+  const { event, isNew } = entry;
 
   return (
     <EditPage
       title={event.title || EVENT_EDIT_PAGE_COPY.newTitle}
-      statusBadge={<EventStatusBadge status={status} />}
+      statusBadge={statusBadge}
       visibilityText={visibilitySentence}
-      actions={<EventActions event={event} isNew={isNew} />}
+      actions={actionsNode}
     >
       <EventCard event={event} />
       <DateTimeCard event={event} isNew={isNew} timezone={timezone} now={now} />

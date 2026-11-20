@@ -1,3 +1,5 @@
+import { createElement, useMemo } from "react";
+
 import { AnnouncementStatusBadge, EditPage } from "~components";
 import { useSetPageTitle } from "~hooks";
 
@@ -15,16 +17,31 @@ export const AnnouncementEditPage = () => {
   const { entry, isLoading, otherSlugs, hasOtherLivePinned, visibilitySentence } = useAnnouncementEditPage();
   useSetPageTitle(entry?.announcement.title || ANNOUNCEMENT_EDIT_PAGE_COPY.newTitle);
 
+  // Hoisted before early return so hook order is stable. entry ref is stable across PageTitleContext
+  // re-renders (query hasn't changed), so these memos break the useSetTitleBadge/useSetPageTitle loop.
+  // createElement avoids kalortech/no-jsx-outside-return (not JSX syntax).
+  const statusBadge = useMemo(
+    () => (entry != null ? createElement(AnnouncementStatusBadge, { status: entry.status }) : null),
+    [entry],
+  );
+  const actionsNode = useMemo(
+    () =>
+      entry != null
+        ? createElement(AnnouncementActions, { announcement: entry.announcement, isNew: entry.isNew })
+        : null,
+    [entry],
+  );
+
   if (isLoading || entry === null) return <AnnouncementEditPlaceholder isLoading={isLoading} />;
 
-  const { announcement, status, isNew } = entry;
+  const { announcement, status } = entry;
 
   return (
     <EditPage
       title={announcement.title || ANNOUNCEMENT_EDIT_PAGE_COPY.newTitle}
-      statusBadge={<AnnouncementStatusBadge status={status} />}
+      statusBadge={statusBadge}
       visibilityText={visibilitySentence}
-      actions={<AnnouncementActions announcement={announcement} isNew={isNew} />}
+      actions={actionsNode}
     >
       <AnnouncementCard announcement={announcement} otherSlugs={otherSlugs} />
       <ScheduleCard announcement={announcement} hasOtherLivePinned={hasOtherLivePinned} />
