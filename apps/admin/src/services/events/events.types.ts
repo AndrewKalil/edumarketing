@@ -11,6 +11,9 @@ export interface CalendarEvent {
   category: EventCategory;
   descriptionMd: string | null;
   imageMediaId: string | null;
+  linkLabel: string | null;
+  linkUrl: string | null;
+  documentMediaId: string | null;
   isHidden: boolean;
   sortOrder: number;
   archivedAt: string | null;

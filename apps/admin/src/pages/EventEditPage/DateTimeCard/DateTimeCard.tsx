@@ -2,7 +2,7 @@ import { FormControlLabel, Switch } from "@kalortech/shared-components";
 import { Alert } from "antd";
 
 import { CardSection, DateTimeField } from "~components";
-import { useIsReadOnly } from "~providers";
+import { useIsReadOnly } from "~hooks";
 import { EVENTS_TABLE, EventField } from "~services";
 
 import { DATE_TIME_CARD_COPY } from "./DateTimeCard.constants";

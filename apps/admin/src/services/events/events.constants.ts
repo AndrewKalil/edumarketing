@@ -15,6 +15,9 @@ export enum EventField {
   IsAllDay = "is_all_day",
   IsHidden = "is_hidden",
   ImageMediaId = "image_media_id",
+  LinkLabel = "link_label",
+  LinkUrl = "link_url",
+  DocumentMediaId = "document_media_id",
 }
 
 // Where an event sits in the admin: the live-site state plus "draft" for one that exists only in my draft.

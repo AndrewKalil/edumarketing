@@ -4,11 +4,13 @@ import { EditPage, EventStatusBadge } from "~components";
 import { useSetPageTitle } from "~hooks";
 
 import { DateTimeCard } from "./DateTimeCard";
+import { DocumentCard } from "./DocumentCard";
 import { EventActions } from "./EventActions";
 import { EventCard } from "./EventCard";
 import { EVENT_EDIT_PAGE_COPY } from "./EventEditPage.constants";
 import { useEventEditPage } from "./EventEditPage.hooks";
 import { EventEditPlaceholder } from "./EventEditPlaceholder";
+import { LinkCard } from "./LinkCard";
 import { PhotoCard } from "./PhotoCard";
 import { VisibilityCard } from "./VisibilityCard";
 
@@ -45,6 +47,8 @@ export const EventEditPage = () => {
       <DateTimeCard event={event} isNew={isNew} timezone={timezone} now={now} />
       <VisibilityCard event={event} />
       <PhotoCard event={event} />
+      <LinkCard event={event} />
+      <DocumentCard event={event} />
     </EditPage>
   );
 };
