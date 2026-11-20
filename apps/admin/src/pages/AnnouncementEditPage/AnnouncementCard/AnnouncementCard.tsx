@@ -1,7 +1,7 @@
 import { Button } from "antd";
 
 import { CardSection, MarkdownField, TextField } from "~components";
-import { useIsReadOnly } from "~providers";
+import { useIsReadOnly } from "~hooks";
 import { ANNOUNCEMENTS_TABLE, AnnouncementField } from "~services";
 
 import { ANNOUNCEMENT_BODY_ROWS, ANNOUNCEMENT_CARD_COPY } from "./AnnouncementCard.constants";

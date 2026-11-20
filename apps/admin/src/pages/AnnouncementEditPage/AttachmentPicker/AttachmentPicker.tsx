@@ -1,7 +1,7 @@
 import { Button } from "antd";
 
 import { SelectField } from "~components";
-import { useIsReadOnly } from "~providers";
+import { useIsReadOnly } from "~hooks";
 import { ANNOUNCEMENTS_TABLE, AnnouncementField } from "~services";
 
 import { ATTACHMENT_PICKER_COPY } from "./AttachmentPicker.constants";
