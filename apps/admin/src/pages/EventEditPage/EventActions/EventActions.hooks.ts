@@ -3,7 +3,7 @@ import { Modal } from "antd";
 import { useNavigate } from "react-router-dom";
 
 import { SchoolRoutePath } from "~constants";
-import { useAutosaveRow, usePermissions } from "~hooks";
+import { useAutosaveRow, useCurrentSchool, usePermissions } from "~hooks";
 import { EVENTS_TABLE } from "~services";
 
 import { EVENT_ACTIONS_COPY } from "./EventActions.constants";
@@ -16,9 +16,10 @@ export const useEventActions = (options: EventActionsProps) => {
     event;
   const { archiveRow, restoreRow, deleteRow, createRow } = useAutosaveRow();
   const { can } = usePermissions();
+  const { getSchoolPath } = useCurrentSchool();
   const navigate = useNavigate();
   const target = useMemo(() => ({ tableName: EVENTS_TABLE, rowId: id }), [id]);
-  const listPath = `../${SchoolRoutePath.Events}`;
+  const listPath = getSchoolPath(SchoolRoutePath.Events);
 
   const isArchived = archivedAt !== null;
   const canDelete = can.deleteContent();

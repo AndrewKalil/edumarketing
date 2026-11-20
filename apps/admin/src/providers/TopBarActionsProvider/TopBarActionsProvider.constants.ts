@@ -1,5 +1,6 @@
 import { createContext } from "react";
 
-import type { TopBarActionsContextValue } from "./TopBarActionsProvider.types";
+import type { TopBarActionsReadContextValue, TopBarActionsWriteContextValue } from "./TopBarActionsProvider.types";
 
-export const TopBarActionsContext = createContext<TopBarActionsContextValue | null>(null);
+export const TopBarActionsReadContext = createContext<TopBarActionsReadContextValue | null>(null);
+export const TopBarActionsWriteContext = createContext<TopBarActionsWriteContextValue | null>(null);

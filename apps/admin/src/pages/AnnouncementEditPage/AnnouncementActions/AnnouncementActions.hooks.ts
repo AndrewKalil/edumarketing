@@ -3,7 +3,7 @@ import { Modal } from "antd";
 import { useNavigate } from "react-router-dom";
 
 import { SchoolRoutePath } from "~constants";
-import { useAutosaveRow, usePermissions } from "~hooks";
+import { useAutosaveRow, useCurrentSchool, usePermissions } from "~hooks";
 import { ANNOUNCEMENTS_TABLE } from "~services";
 
 import { ANNOUNCEMENT_ACTIONS_COPY, DUPLICATE_SLUG_SUFFIX_LENGTH } from "./AnnouncementActions.constants";
@@ -15,9 +15,10 @@ export const useAnnouncementActions = (options: AnnouncementActionsProps) => {
   const { id, title, slug, bodyMd, linkUrl, imageMediaId, documentId, archivedAt } = announcement;
   const { archiveRow, restoreRow, deleteRow, createRow } = useAutosaveRow();
   const { can } = usePermissions();
+  const { getSchoolPath } = useCurrentSchool();
   const navigate = useNavigate();
   const target = useMemo(() => ({ tableName: ANNOUNCEMENTS_TABLE, rowId: id }), [id]);
-  const listPath = `../${SchoolRoutePath.Announcements}`;
+  const listPath = getSchoolPath(SchoolRoutePath.Announcements);
 
   const isArchived = archivedAt !== null;
   const canDelete = can.deleteContent();

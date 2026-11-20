@@ -1,6 +1,6 @@
 import { toCalendarDate, toSchoolDateString, zonedDateToUtc } from "@edumarketing/domain";
 
-import { EventField } from "~services";
+import { EVENTS_TABLE, EventField } from "~services";
 import type { AutosaveFieldChange } from "~hooks";
 
 import type { GetAllDayChangesOptions } from "./DateTimeCard.types";
@@ -19,7 +19,7 @@ const toSchoolMidnight = (instant: string, timezone: string): string =>
 export const getAllDayChanges = (options: GetAllDayChangesOptions): AutosaveFieldChange[] => {
   const { event, isAllDay, timezone } = options;
   const { id, startsAt, endsAt } = event;
-  const base = { tableName: "events", rowId: id };
+  const base = { tableName: EVENTS_TABLE, rowId: id };
   const changes: AutosaveFieldChange[] = [
     { ...base, field: EventField.IsAllDay, value: isAllDay, effectiveValue: event.isAllDay },
   ];

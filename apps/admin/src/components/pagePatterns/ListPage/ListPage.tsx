@@ -1,16 +1,23 @@
-import { useSetTopBarActions } from "~hooks";
+import { createElement, useMemo } from "react";
+import { Tag } from "antd";
+
+import { useSetTitleBadge, useSetTopBarActions } from "~hooks";
 
 import { useStickyOffset } from "./ListPage.hooks";
 import type { ListPageProps } from "./ListPage.types";
 
 // Header → filter bar → list → pagination (design §7.2).
 // Title lives in the topbar breadcrumb. Primary action → topbar slot.
-// Count badge: call useSetTitleBadge directly in the page component if needed.
+// count wires a numeric badge next to the breadcrumb leaf via useSetTitleBadge.
 // Filters and table headers stick below the topbar while scrolling.
 export const ListPage = (props: ListPageProps) => {
-  const { primaryAction, filters, pagination, children } = props;
+  const { primaryAction, filters, pagination, children, count } = props;
   const { rootRef, filtersRef } = useStickyOffset();
 
+  // createElement (not JSX) so kalortech/no-jsx-outside-return does not flag it in the callback.
+  // count is a primitive dep — same value = same element reference = no PageTitleContext loop.
+  const countBadge = useMemo(() => (count != null ? createElement(Tag, null, count) : null), [count]);
+  useSetTitleBadge(countBadge);
   useSetTopBarActions(primaryAction ?? null);
 
   return (

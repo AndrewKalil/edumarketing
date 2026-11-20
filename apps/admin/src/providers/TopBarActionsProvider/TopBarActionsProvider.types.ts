@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 
-export interface TopBarActionsContextValue {
+export interface TopBarActionsReadContextValue {
   topBarActions: ReactNode;
+}
+
+export interface TopBarActionsWriteContextValue {
   setTopBarActions: (actions: ReactNode) => void;
 }
 

@@ -1,20 +1,18 @@
-import { useEffect, useRef } from "react";
+import { useContext, useEffect } from "react";
 import type { ReactNode } from "react";
 
-import { useTopBarActions } from "./useTopBarActions";
+import { TopBarActionsWriteContext } from "~providers";
 
 // Push primary actions into the sticky topbar. Clears on unmount so stale actions never persist.
-// Uses a ref so the effect only runs once per mount/unmount, avoiding infinite re-renders from
-// inline JSX callers (JSX elements are new objects on every render).
+// Reads from the write-only split context so this hook never subscribes to topBarActions state —
+// pages calling this hook do not re-render when the topbar content changes.
 export const useSetTopBarActions = (actions: ReactNode) => {
-  const { setTopBarActions } = useTopBarActions();
-  const actionsRef = useRef(actions);
-  actionsRef.current = actions;
+  const ctx = useContext(TopBarActionsWriteContext);
+  if (!ctx) throw new Error("useSetTopBarActions must be used inside TopBarActionsProvider");
+  const { setTopBarActions } = ctx;
 
   useEffect(() => {
-    setTopBarActions(actionsRef.current);
+    setTopBarActions(actions);
     return () => setTopBarActions(null);
-    // actionsRef.current always has the latest value without triggering re-renders.
-     
-  }, [setTopBarActions]);
+  }, [setTopBarActions, actions]);
 };
