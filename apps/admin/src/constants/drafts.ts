@@ -11,12 +11,15 @@ export const CHANGE_TABLE_LABELS: Record<string, string> = {
   documents: "Document",
   events: "Event",
   terms: "Term",
+  lunch_weeks: "Lunch menu",
+  lunch_days: "Lunch day",
+  lunch_items: "Lunch item",
 };
 
 export const DEFAULT_TABLE_LABEL = "Item";
 
 // Fields that hold a readable name for a newly created row, first match wins.
-export const ROW_TITLE_FIELDS = ["title", "name", "label"] as const;
+export const ROW_TITLE_FIELDS = ["title", "name", "label", "week_start"] as const;
 
 // An open or conflicted draft older than this is "stale" (dashboard item and Approvals page).
 export const STALE_DRAFT_DAYS = 7;

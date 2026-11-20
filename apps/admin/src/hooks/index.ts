@@ -18,4 +18,5 @@ export * from "./useImageUpload";
 export * from "./useAnnouncementOverlay";
 export * from "./useLiveRowNames";
 export * from "./useEventOverlay";
+export * from "./useIsReadOnly";
 export * from "./useLunchOverlay";
