@@ -1,12 +1,29 @@
 # Ticket 18 — QA checklist
 
-- [ ] Board matches `12_lunch-week.pdf`; empty week matches `13_lunch-week-not-started.pdf`
-- [ ] As `canteen@dev.local`: navigate weeks, start an empty week, add items, mark Friday No lunch
-- [ ] "Start from last week's menu" creates a draft week with the same items
-- [ ] Reordering items by drag saves on drop; keyboard Move up/down works
-- [ ] A week with no items and no No-lunch day fails validation on the review screen with the catalogued message
+- [ ] The Lunch nav item opens the real board (not the placeholder); empty week matches `13_lunch-week-not-started.pdf` in spirit (Copy last week, or add the first item)
+- [ ] As `canteen@dev.local`: navigate weeks with ◀ ▶, Today and the week picker; the URL carries `?week=<Monday>`
+- [ ] Navigating to a future week with no menu shows the empty state and writes nothing (Review changes count unchanged)
+- [ ] Adding the first item to that week creates the week, its five days and the item in one go; the other four days show "Menu to be confirmed"
+- [ ] Turning on No lunch on an empty week also creates the week and five days
+- [ ] Typing a name in a day's "Add item" and pressing Enter creates the item and opens it in the right-hand panel
+- [ ] Items show as cards with a 16:9 photo on top, name, `Kind · price`, and a "Special" label when set; an item without a photo shows a placeholder with an Add photo prompt
+- [ ] No colours depend on item kind; no hex colours anywhere in the new files
+- [ ] Clicking a card selects it (ring) and the panel shows its fields; selecting another item swaps the panel; Esc deselects
+- [ ] Every panel field autosaves (no Save button): name, kind, price, special, dietary tags, description, photo (alt text required)
+- [ ] "Move to day" moves the card to the chosen day
+- [ ] Dragging items within a day saves on drop; keyboard Move up/down works
+- [ ] Marking Friday "No lunch" hides its items and shows the note field; the day no longer says "Menu to be confirmed"
+- [ ] "Copy last week" on an empty week creates a draft week with the same items; the button is disabled with a reason when there is no previous week
+- [ ] "Copy to next week" works on a published week and on a week that exists only as a draft
+- [ ] Copying onto a week that already has a menu shows "A menu for that week already exists. Open it."
+- [ ] "Repeat until…" preview lists each target week and marks existing ones "Skipped"; confirming creates only the missing weeks and the toast reports created and skipped counts; existing weeks are untouched
+- [ ] Repeat past 26 weeks is blocked with the max-weeks message
+- [ ] Review screen lists the created weeks, days and items; publishing a week with no meals and no No-lunch day fails with the catalogued message
 - [ ] Publishing makes the Resources page show the week (current/next/last logic per weekend)
 - [ ] A past week is read-only for the canteen manager and editable ("Edit anyway") for the school admin
-- [ ] The holiday hint offers one-tap "Mark No lunch"
-- [ ] Mobile: accordion with today open; item "More" opens inline
+- [ ] A holiday event on a day shows a hint with one-tap "Mark No lunch"
+- [ ] Thursday-or-later with no next week shows the banner; the dashboard Needs attention item reflects the same state
+- [ ] Topbar actions are icon-only buttons with tooltips; none are grouped in a menu
+- [ ] Mobile (390px): days stack with today first; the item panel opens as a full-screen drawer; keyboard operable
 - [ ] Section editor with only Lunch lands directly on this screen
+- [ ] `pnpm -r typecheck` and `pnpm -r lint` pass with zero warnings
