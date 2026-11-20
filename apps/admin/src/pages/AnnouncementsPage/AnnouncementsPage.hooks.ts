@@ -31,7 +31,12 @@ export const useAnnouncementsPage = () => {
   );
 
   const onFilterChangeHandler = useCallback(
-    (value: string | number) => setSearchParams({ [ANNOUNCEMENT_FILTER_PARAM]: String(value) }),
+    (value: string | number) =>
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        next.set(ANNOUNCEMENT_FILTER_PARAM, String(value));
+        return next;
+      }),
     [setSearchParams],
   );
 

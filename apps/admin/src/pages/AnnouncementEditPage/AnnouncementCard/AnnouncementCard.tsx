@@ -42,7 +42,7 @@ export const AnnouncementCard = (props: AnnouncementCardProps) => {
           )}
         </div>
         {isSlugTaken && (
-          <p role="alert" className="m-0 text-sm text-red-600">
+          <p role="alert" className="m-0 text-sm text-[color:var(--color-danger)]">
             {`${ANNOUNCEMENT_CARD_COPY.slugTaken} "${suggestedSlug}".`}
           </p>
         )}

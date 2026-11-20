@@ -49,6 +49,10 @@
     }
   }
 
+  &.admin-table--clickable tbody tr {
+    cursor: pointer;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     tbody tr {
       transition: none;

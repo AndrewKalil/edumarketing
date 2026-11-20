@@ -12,7 +12,7 @@ export const EventsMonthGroup = (props: EventsMonthGroupProps) => {
       <h2 id={headingId} className="mb-2 text-lg font-semibold">
         {group.label}
       </h2>
-      <table className="admin-table">
+      <table className="admin-table admin-table--clickable">
         <thead>
           <tr>
             <th scope="col">{EVENTS_PAGE_COPY.columns.date}</th>
@@ -20,6 +20,7 @@ export const EventsMonthGroup = (props: EventsMonthGroupProps) => {
             <th scope="col">{EVENTS_PAGE_COPY.columns.time}</th>
             <th scope="col">{EVENTS_PAGE_COPY.columns.category}</th>
             <th scope="col">{EVENTS_PAGE_COPY.columns.status}</th>
+            <th scope="col" aria-label="Open" />
           </tr>
         </thead>
         <tbody>

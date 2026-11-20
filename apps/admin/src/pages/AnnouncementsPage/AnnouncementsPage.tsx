@@ -46,13 +46,14 @@ export const AnnouncementsPage = () => {
     >
       {filteredEntries.length === 0 && <Empty description={ANNOUNCEMENTS_PAGE_COPY.emptyByFilter[filter]} />}
       {filteredEntries.length > 0 && (
-        <table className="admin-table">
+        <table className="admin-table admin-table--clickable">
           <thead>
             <tr>
               <th scope="col">{ANNOUNCEMENTS_PAGE_COPY.columns.title}</th>
               <th scope="col">{ANNOUNCEMENTS_PAGE_COPY.columns.status}</th>
               <th scope="col">{ANNOUNCEMENTS_PAGE_COPY.columns.visible}</th>
               <th scope="col">{ANNOUNCEMENTS_PAGE_COPY.columns.updated}</th>
+              <th scope="col" aria-label="Open" />
             </tr>
           </thead>
           <tbody>

@@ -1,4 +1,4 @@
-import { SchoolRoutePath } from "~constants";
+import { STALE_DRAFT_DAYS, SchoolRoutePath } from "~constants";
 
 export enum NeedsAttentionKey {
   SubmittedDrafts = "submitted-drafts",
@@ -43,7 +43,7 @@ export const NEEDS_ATTENTION_ORDER: NeedsAttentionKey[] = [
 
 export const NEEDS_ATTENTION_LABELS: Record<NeedsAttentionKey, string> = {
   [NeedsAttentionKey.SubmittedDrafts]: "Drafts waiting for approval",
-  [NeedsAttentionKey.StaleDrafts]: "Drafts older than 7 days",
+  [NeedsAttentionKey.StaleDrafts]: `Drafts older than ${STALE_DRAFT_DAYS} days`,
   [NeedsAttentionKey.LunchNextWeek]: "Next week's lunch menu is not posted",
   [NeedsAttentionKey.StudentsConsent]: "Students needing consent",
   [NeedsAttentionKey.UnreadMessages]: "Unread messages",
