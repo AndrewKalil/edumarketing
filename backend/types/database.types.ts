@@ -397,6 +397,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"media_cleanup": {
+                  Row: {
+                    "media_id": string,"queued_at": string,"school_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "media_id": string,"queued_at"?: string,"school_id": string
+                  }
+                  Update: {
+                    "media_id"?: string,"queued_at"?: string,"school_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "media_cleanup_media_id_fkey"
+      columns: ["media_id"]
+isOneToOne: true
+      referencedRelation: "media"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "media_cleanup_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"member_sections": {
                   Row: {
                     "member_id": string,"section": Database["public"]['Enums']["section_key"]
@@ -733,6 +759,9 @@ isOneToOne: false
 "event_is_past":
 { Args: { "p_all_day": boolean,"p_ends_at": string,"p_starts_at": string,"p_tz": string }; Returns: boolean
                            },
+"finish_media_cleanup":
+{ Args: { "p_media": (string)[],"p_school": string }; Returns: number
+                           },
 "fold_updates_into_create":
 { Args: { "p_create": Omit<Database["public"]['Tables']["draft_changes"]['Row'], Database["public"]['Tables']["draft_changes"]['ComputedFields']>,"p_selected": (string)[] }; Returns: Json
                            },
@@ -774,6 +803,14 @@ isOneToOne: false
                            },
 "lunch_week_exists":
 { Args: { "p_draft": string,"p_monday": string,"p_school": string }; Returns: boolean
+                           },
+"media_cleanup_pending":
+{ Args: { "p_school": string }; Returns: {
+              "bucket": Database["public"]['Enums']["media_bucket"],"media_id": string,"path": string
+            }[]
+                           },
+"media_is_referenced":
+{ Args: { "p_media": string }; Returns: boolean
                            },
 "merge_decision":
 { Args: { "p_change": Omit<Database["public"]['Tables']["draft_changes"]['Row'], Database["public"]['Tables']["draft_changes"]['ComputedFields']> }; Returns: string
