@@ -8,7 +8,6 @@ import type { SchoolScreenRoute } from "./AppRoutes.types";
 // capability are open to every member (the dashboard is routed separately). Each screen's own
 // ticket replaces its placeholder; the requirement stays here.
 export const SCHOOL_SCREEN_ROUTES: SchoolScreenRoute[] = [
-  { path: SchoolRoutePath.Documents, title: "Documents", section: SectionKey.Documents },
   { path: SchoolRoutePath.Uniforms, title: "Uniforms", section: SectionKey.Uniforms },
   { path: SchoolRoutePath.People, title: "People", section: SectionKey.People },
   { path: SchoolRoutePath.Athletics, title: "Athletics", section: SectionKey.Athletics },

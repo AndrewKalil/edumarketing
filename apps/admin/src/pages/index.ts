@@ -16,3 +16,4 @@ export * from "./EventsPage";
 export * from "./EventEditPage";
 export * from "./TermsPage";
 export * from "./LunchPage";
+export * from "./DocumentsPage";

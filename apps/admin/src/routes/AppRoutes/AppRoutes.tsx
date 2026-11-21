@@ -33,6 +33,7 @@ const EventsPage = lazy(() => import("~pages").then((module) => ({ default: modu
 const EventEditPage = lazy(() => import("~pages").then((module) => ({ default: module.EventEditPage })));
 const TermsPage = lazy(() => import("~pages").then((module) => ({ default: module.TermsPage })));
 const LunchPage = lazy(() => import("~pages").then((module) => ({ default: module.LunchPage })));
+const DocumentsPage = lazy(() => import("~pages").then((module) => ({ default: module.DocumentsPage })));
 const LoginPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.LoginPage })),
 );
@@ -129,6 +130,14 @@ export const AppRoutes = () => (
               element={
                 <RequireScreen section={SectionKey.Lunch}>
                   <LunchPage />
+                </RequireScreen>
+              }
+            />
+            <Route
+              path={SchoolRoutePath.Documents}
+              element={
+                <RequireScreen section={SectionKey.Documents}>
+                  <DocumentsPage />
                 </RequireScreen>
               }
             />
