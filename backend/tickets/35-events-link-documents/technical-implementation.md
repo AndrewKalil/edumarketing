@@ -2,7 +2,7 @@
 
 ## Migration file
 
-`backend/supabase/migrations/20260101002100_events_link_document.sql`
+`backend/supabase/migrations/20260101002150_events_link_document.sql`
 
 ```sql
 -- Ticket 36-events-calendar-redesign / 35-events-link-documents.
