@@ -1,6 +1,7 @@
+import { PDF_MIME_TYPE } from "~services";
 import { formatBytes } from "~utils";
 
-import { FILE_FIELD_COPY, FileUploadErrorCode, MAX_PDF_BYTES, PDF_MAGIC_BYTES, PDF_MIME_TYPE } from "./FileField.constants";
+import { FILE_FIELD_COPY, FileUploadErrorCode, MAX_PDF_BYTES, PDF_MAGIC_BYTES } from "./FileField.constants";
 import type { FileUploadError } from "./FileField.types";
 
 const readFirstBytes = async (file: File): Promise<string> => {

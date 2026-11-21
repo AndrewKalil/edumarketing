@@ -34,3 +34,25 @@ export interface UploadMediaFileOptions {
 }
 
 export type MediaInsertRow = Database["public"]["Tables"]["media"]["Insert"];
+
+export interface UploadDocumentFileOptions {
+  schoolId: string;
+  file: File;
+}
+
+// A file queued for removal after its document was deleted or its file replaced.
+export interface PendingMediaCleanup {
+  mediaId: string;
+  bucket: MediaBucket;
+  path: string;
+}
+
+export interface RemoveStorageFilesOptions {
+  bucket: MediaBucket;
+  paths: string[];
+}
+
+export interface FinishMediaCleanupOptions {
+  schoolId: string;
+  mediaIds: string[];
+}

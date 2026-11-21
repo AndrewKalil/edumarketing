@@ -1,15 +1,12 @@
 import { useCallback, useRef, useState } from "react";
-import { MediaBucket, buildMediaPath } from "@edumarketing/domain";
 import type { ChangeEvent } from "react";
 
 import { AutosaveMode, useAutosaveField, useCurrentSchool } from "~hooks";
-import { createMedia, getStorageUsage, uploadMediaFile } from "~services";
+import { StorageFullError, uploadDocumentFile } from "~services";
 
-import { FileUploadErrorCode, PDF_MIME_TYPE } from "./FileField.constants";
+import { FileUploadErrorCode } from "./FileField.constants";
 import { validatePdf } from "./FileField.utils";
 import type { FileUploadError, UseFileFieldOptions } from "./FileField.types";
-
-class StorageFullError extends Error {}
 
 // Validate, upload as chosen (no conversion), create the media row, then link it through the draft.
 export const useFileField = (options: UseFileFieldOptions) => {
@@ -38,23 +35,7 @@ export const useFileField = (options: UseFileFieldOptions) => {
       }
       setIsUploading(true);
       try {
-        const schoolId = school?.id ?? "";
-        const usage = await getStorageUsage(schoolId);
-        if (usage.bytesUsed >= usage.bytesLimit) throw new StorageFullError();
-        const path = buildMediaPath({
-          schoolId,
-          fileName: file.name,
-          uniqueId: crypto.randomUUID(),
-          year: new Date().getFullYear(),
-        });
-        await uploadMediaFile({ bucket: MediaBucket.Documents, path, blob: file });
-        const media = await createMedia({
-          schoolId,
-          bucket: MediaBucket.Documents,
-          path,
-          mimeType: PDF_MIME_TYPE,
-          sizeBytes: file.size,
-        });
+        const media = await uploadDocumentFile({ schoolId: school?.id ?? "", file });
         onChange({ target: { value: media.id } });
       } catch (uploadError) {
         const code = uploadError instanceof StorageFullError ? FileUploadErrorCode.StorageFull : FileUploadErrorCode.UploadFailed;
