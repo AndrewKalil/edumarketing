@@ -66,6 +66,10 @@ export const getNeedsAttention = (
       NeedsAttentionKey.LunchNextWeek,
       isLunchReminderDay && inputs.isNextLunchWeekMissing,
     ),
+    [NeedsAttentionKey.IncompleteDocuments]: toCountItem(
+      NeedsAttentionKey.IncompleteDocuments,
+      inputs.incompleteDocumentCount,
+    ),
     [NeedsAttentionKey.StudentsConsent]: toCountItem(
       NeedsAttentionKey.StudentsConsent,
       inputs.studentsNeedingConsentCount,

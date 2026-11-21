@@ -11,6 +11,7 @@ export interface NeedsAttentionInputs {
   currentYear: CurrentSchoolYear | null | undefined;
   unreadMessageCount: number | null;
   isNextLunchWeekMissing: boolean | null;
+  incompleteDocumentCount: number | null;
   studentsNeedingConsentCount: number | null;
 }
 

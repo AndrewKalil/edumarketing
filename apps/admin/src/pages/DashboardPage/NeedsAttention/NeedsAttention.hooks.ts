@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { skipToken, useQuery } from "@tanstack/react-query";
 
 import { MS_PER_DAY, STALE_DRAFT_DAYS } from "~constants";
+import { useDocumentOverlay } from "~hooks";
 import {
   DASHBOARD_QUERY_KEYS,
   LUNCH_QUERY_KEYS,
@@ -19,6 +20,8 @@ import type { NeedsAttentionItem, UseNeedsAttentionOptions } from "./NeedsAttent
 // Messages and student consent have no source yet: their inputs are null.
 export const useNeedsAttention = (options: UseNeedsAttentionOptions) => {
   const { schoolId, timeZone } = options;
+  const { entries: documentEntries } = useDocumentOverlay();
+  const incompleteDocumentCount = documentEntries.filter((entry) => entry.isIncomplete && entry.document.archivedAt === null).length;
 
   const submitted = useQuery({
     queryKey: DASHBOARD_QUERY_KEYS.submittedDrafts(schoolId ?? ""),
@@ -66,11 +69,12 @@ export const useNeedsAttention = (options: UseNeedsAttentionOptions) => {
             lunchWeeks.data === undefined
               ? null
               : !lunchWeeks.data.some((week) => week.weekStart === getNextLunchMonday({ now: new Date(), timeZone })),
+          incompleteDocumentCount,
           studentsNeedingConsentCount: null,
         },
         { now: new Date(), timeZone },
       ),
-    [submitted.data, stale.data, storage.data, currentYear.data, lunchWeeks.data, timeZone],
+    [submitted.data, stale.data, storage.data, currentYear.data, lunchWeeks.data, timeZone, incompleteDocumentCount],
   );
 
   return { items, isLoading };
