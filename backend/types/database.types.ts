@@ -249,17 +249,23 @@ isOneToOne: false
                   ]
                 },"events": {
                   Row: {
-                    "archived_at": string | null,"category": Database["public"]['Enums']["event_category"],"created_at": string,"created_by": string | null,"description_md": string | null,"ends_at": string | null,"id": string,"image_media_id": string | null,"is_all_day": boolean,"is_hidden": boolean,"place": string | null,"published_at": string | null,"school_id": string,"sort_order": number,"starts_at": string,"title": string,"updated_at": string,"updated_by": string | null
+                    "archived_at": string | null,"category": Database["public"]['Enums']["event_category"],"created_at": string,"created_by": string | null,"description_md": string | null,"document_media_id": string | null,"ends_at": string | null,"id": string,"image_media_id": string | null,"is_all_day": boolean,"is_hidden": boolean,"link_label": string | null,"link_url": string | null,"place": string | null,"published_at": string | null,"school_id": string,"sort_order": number,"starts_at": string,"title": string,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"category"?: Database["public"]['Enums']["event_category"],"created_at"?: string,"created_by"?: string | null,"description_md"?: string | null,"ends_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_all_day"?: boolean,"is_hidden"?: boolean,"place"?: string | null,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"starts_at": string,"title": string,"updated_at"?: string,"updated_by"?: string | null
+                    "archived_at"?: string | null,"category"?: Database["public"]['Enums']["event_category"],"created_at"?: string,"created_by"?: string | null,"description_md"?: string | null,"document_media_id"?: string | null,"ends_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_all_day"?: boolean,"is_hidden"?: boolean,"link_label"?: string | null,"link_url"?: string | null,"place"?: string | null,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"starts_at": string,"title": string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "archived_at"?: string | null,"category"?: Database["public"]['Enums']["event_category"],"created_at"?: string,"created_by"?: string | null,"description_md"?: string | null,"ends_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_all_day"?: boolean,"is_hidden"?: boolean,"place"?: string | null,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"starts_at"?: string,"title"?: string,"updated_at"?: string,"updated_by"?: string | null
+                    "archived_at"?: string | null,"category"?: Database["public"]['Enums']["event_category"],"created_at"?: string,"created_by"?: string | null,"description_md"?: string | null,"document_media_id"?: string | null,"ends_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_all_day"?: boolean,"is_hidden"?: boolean,"link_label"?: string | null,"link_url"?: string | null,"place"?: string | null,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"starts_at"?: string,"title"?: string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
+      foreignKeyName: "events_document_media_id_fkey"
+      columns: ["document_media_id"]
+isOneToOne: false
+      referencedRelation: "media"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "events_image_media_id_fkey"
       columns: ["image_media_id"]
 isOneToOne: false
@@ -658,6 +664,58 @@ isOneToOne: false
       columns: ["school_year_id"]
 isOneToOne: false
       referencedRelation: "school_years"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"uniform_groups": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"id": string,"label": string,"published_at": string | null,"rules_md": string | null,"school_id": string,"sort_order": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"label": string,"published_at"?: string | null,"rules_md"?: string | null,"school_id": string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"label"?: string,"published_at"?: string | null,"rules_md"?: string | null,"school_id"?: string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "uniform_groups_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"uniform_options": {
+                  Row: {
+                    "caption": string,"group_id": string,"id": string,"image_media_id": string | null,"school_id": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "caption": string,"group_id": string,"id"?: string,"image_media_id"?: string | null,"school_id": string,"sort_order"?: number
+                  }
+                  Update: {
+                    "caption"?: string,"group_id"?: string,"id"?: string,"image_media_id"?: string | null,"school_id"?: string,"sort_order"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "uniform_options_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "uniform_groups"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "uniform_options_image_media_id_fkey"
+      columns: ["image_media_id"]
+isOneToOne: false
+      referencedRelation: "media"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "uniform_options_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
       referencedColumns: ["id"]
     }
                   ]
