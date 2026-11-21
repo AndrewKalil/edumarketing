@@ -11,3 +11,4 @@ export * from "./schoolYears";
 export * from "./events";
 export * from "./terms";
 export * from "./lunch";
+export * from "./uniforms";

@@ -4,7 +4,7 @@ import type { ImageFieldProps } from "./ImageField.types";
 
 // The autosaved photo field: ImageInput bound to a draft column.
 export const ImageField = (props: ImageFieldProps) => {
-  const { label, tableName, rowId, field, effectiveValue, aspectRatio, allowDecorative, isReadOnly } = props;
+  const { label, tableName, rowId, field, effectiveValue, aspectRatio, variant, allowDecorative, isReadOnly } = props;
   const { mediaId, onChange } = useImageField({ tableName, rowId, field, effectiveValue });
 
   return (
@@ -13,6 +13,7 @@ export const ImageField = (props: ImageFieldProps) => {
       name={field}
       value={mediaId}
       aspectRatio={aspectRatio}
+      variant={variant}
       allowDecorative={allowDecorative}
       isReadOnly={isReadOnly}
       onChange={onChange}
