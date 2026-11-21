@@ -50,6 +50,7 @@ import {
 } from "./LunchPage.utils";
 import { LunchTopBarActions } from "./LunchTopBarActions";
 import { LunchWeekStatus, LunchWeekStatusBadge } from "./LunchWeekStatusBadge";
+import { useLunchTermMenu } from "./TermMenuStrip";
 import type {
   LunchDrawerState,
   LunchItemFormValues,
@@ -306,6 +307,8 @@ export const useLunchPage = () => {
   useSetPageTitle(formatWeekLabel(monday));
 
   const canCopyLast = previousWeekView !== null;
+  const termMenu = useLunchTermMenu();
+  const { canUploadMenu, onUploadOpenHandler } = termMenu;
   const topBarActions = useMemo(
     // createElement (not JSX) so kalortech/no-jsx-outside-return does not flag it.
     () =>
@@ -322,6 +325,8 @@ export const useLunchPage = () => {
         onCopyLast: onCopyLastWeekHandler,
         onCopyNext: onCopyNextWeekHandler,
         onRepeat: onRepeatOpenHandler,
+        canUploadMenu,
+        onUploadMenu: onUploadOpenHandler,
       }),
     [
       isCompact,
@@ -336,6 +341,8 @@ export const useLunchPage = () => {
       onCopyLastWeekHandler,
       onCopyNextWeekHandler,
       onRepeatOpenHandler,
+      canUploadMenu,
+      onUploadOpenHandler,
     ],
   );
 
@@ -362,6 +369,7 @@ export const useLunchPage = () => {
     isWorking,
     isMobile: screens.lg === false,
     topBarActions,
+    termMenu,
     isRepeatOpen: repeatModal.isOpen,
     onRepeatCloseHandler,
     onRepeatConfirmHandler,

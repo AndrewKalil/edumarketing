@@ -16,4 +16,7 @@ export interface LunchTopBarActionsProps {
   onCopyLast: () => void;
   onCopyNext: () => void;
   onRepeat: () => void;
+  // Only people who may create lunch menu documents see the term menu upload button.
+  canUploadMenu: boolean;
+  onUploadMenu: () => void;
 }

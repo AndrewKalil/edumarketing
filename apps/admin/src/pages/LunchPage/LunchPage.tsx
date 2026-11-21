@@ -1,6 +1,7 @@
+import { DocumentType } from "@edumarketing/domain";
 import { Spin } from "antd";
 
-import { BoardPage } from "~components";
+import { BoardPage, DocumentSetupDialog, DocumentUploadDialog } from "~components";
 
 import { LunchBoard } from "./LunchBoard";
 import { LunchEmptyWeek } from "./LunchEmptyWeek";
@@ -10,6 +11,7 @@ import { useLunchPage } from "./LunchPage.hooks";
 import { LunchWeekSummaryBar } from "./LunchWeekSummaryBar";
 import { NextWeekBanner } from "./NextWeekBanner";
 import { RepeatWeekModal } from "./RepeatWeekModal";
+import { TermMenuStrip } from "./TermMenuStrip";
 import { WeekDetails } from "./WeekDetails";
 
 // The week board: five day columns of photo cards across the full width. Adding or editing an item opens a drawer
@@ -38,6 +40,7 @@ export const LunchPage = () => {
     isWorking,
     isMobile,
     topBarActions,
+    termMenu,
     isRepeatOpen,
     onRepeatCloseHandler,
     onRepeatConfirmHandler,
@@ -70,6 +73,7 @@ export const LunchPage = () => {
           />
         ) : null}
         {weekView && isDetailsOpen ? <WeekDetails week={weekView.week} /> : null}
+        <TermMenuStrip menus={termMenu.termMenus} onOpen={termMenu.onOpenMenuHandler} />
         <LunchBoard
           columns={columns}
           isCompact={isCompact}
@@ -94,6 +98,14 @@ export const LunchPage = () => {
         onSave={onSaveItemHandler}
         onDelete={onDeleteItemHandler}
       />
+      <DocumentUploadDialog
+        isOpen={termMenu.isUploadOpen}
+        defaultYearId={termMenu.currentYearId}
+        presetType={DocumentType.LunchMenu}
+        onClose={termMenu.onUploadCloseHandler}
+        onDropped={termMenu.onDroppedHandler}
+      />
+      <DocumentSetupDialog uploads={termMenu.uploads} onRetryUpload={termMenu.onRetryUploadHandler} />
       <RepeatWeekModal
         isOpen={isRepeatOpen}
         isPending={isWorking}

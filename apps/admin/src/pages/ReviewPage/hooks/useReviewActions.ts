@@ -3,7 +3,7 @@ import { DraftErrorCode, getDraftErrorCode, getRestorePreview } from "@edumarket
 import { message } from "antd";
 import type { DraftChange } from "@edumarketing/domain";
 
-import { useInvalidateDraftData } from "~hooks";
+import { useInvalidateDraftData, useMediaCleanup } from "~hooks";
 import {
   DraftRpcError,
   parseMissingDependencyIds,
@@ -25,6 +25,7 @@ const toErrorMessage = (error: unknown): string => (error instanceof Error ? err
 export const useReviewActions = (options: UseReviewActionsOptions) => {
   const { review, pendingChanges, selectedIds, rowNames, onIncludeIds } = options;
   const invalidate = useInvalidateDraftData();
+  const runMediaCleanup = useMediaCleanup();
 
   const [summaryErrors, setSummaryErrors] = useState<PublishError[]>([]);
   const [restoreTarget, setRestoreTarget] = useState<DraftChange | null>(null);
@@ -168,6 +169,8 @@ export const useReviewActions = (options: UseReviewActionsOptions) => {
         setSummaryErrors([]);
         message.success(formatPublishedMessage({ conflictedCount: result.merge.conflictedDrafts.length }));
         await invalidate();
+        // Files of deleted or replaced documents leave Storage once the publish went through.
+        void runMediaCleanup();
       } catch (error) {
         const isMissing =
           error instanceof DraftRpcError && getDraftErrorCode(error) === DraftErrorCode.DependencyMissing;
@@ -187,7 +190,7 @@ export const useReviewActions = (options: UseReviewActionsOptions) => {
     } finally {
       setIsPublishing(false);
     }
-  }, [draftId, selectedIds, invalidate, onIncludeIds, showPublishFailure]);
+  }, [draftId, selectedIds, invalidate, runMediaCleanup, onIncludeIds, showPublishFailure]);
 
   const onGoToChangeHandler = useCallback((changeId: string) => {
     const row = document.getElementById(`${REVIEW_ROW_ID_PREFIX}${changeId}`);

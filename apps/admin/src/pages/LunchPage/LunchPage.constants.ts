@@ -13,6 +13,7 @@ export const LUNCH_PAGE_COPY = {
   copyLastWeekUnavailable: "There's no menu for the previous week to copy.",
   copyNextWeek: "Copy to next week",
   repeatWeek: "Repeat until a date",
+  uploadMenu: "Upload term menu",
   copied: "Menu copied. Review it before it goes live.",
   repeated: (createdCount: number, skippedCount: number) =>
     `Created ${createdCount} ${createdCount === 1 ? "week" : "weeks"}, skipped ${skippedCount}.`,
