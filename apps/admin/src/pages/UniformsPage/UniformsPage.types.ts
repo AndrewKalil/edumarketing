@@ -11,3 +11,13 @@ export interface NormalizeUniformOptionInput extends Partial<UniformOption> {
 export interface SortOrdered {
   sortOrder: number;
 }
+
+export interface UniformOptionIssueCounts {
+  missingPhotoCount: number;
+  missingDescriptionCount: number;
+  attentionCount: number;
+}
+
+export interface UniformOptionIssues extends UniformOptionIssueCounts {
+  imageUrls: string[];
+}
