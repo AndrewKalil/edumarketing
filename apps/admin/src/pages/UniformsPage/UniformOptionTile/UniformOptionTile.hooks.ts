@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 
 import { MEDIA_QUERY_KEYS, getMediaById, getMediaPublicUrl } from "~services";
 
+import { hasMissingDescription } from "../UniformsPage.utils";
 import type { UniformOptionTileProps } from "./UniformOptionTile.types";
 
 export const useUniformOptionTile = (props: UniformOptionTileProps) => {
@@ -24,12 +25,10 @@ export const useUniformOptionTile = (props: UniformOptionTileProps) => {
   const onDeleteHandler = useCallback(() => onDelete(id), [onDelete, id]);
 
   const style: CSSProperties = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.6 : 1 };
-  const altText = media === null ? null : media.altText;
 
   return {
     imageUrl: media === null ? null : getMediaPublicUrl(media.bucket, media.path),
-    altText,
-    isDecorative: media?.isDecorative ?? false,
+    isMissingDescription: hasMissingDescription(media),
     style,
     setNodeRef,
     setActivatorNodeRef,

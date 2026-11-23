@@ -44,6 +44,7 @@ export const UniformOptionDialog = (props: UniformOptionDialogProps) => {
             aspectRatio={ImageAspectRatio.Poster}
             variant={ImageInputVariant.Compact}
           />
+          <p className="m-0 -mt-3 text-xs text-[color:var(--color-muted)]">{UNIFORM_OPTION_DIALOG_COPY.descriptionHint}</p>
         </div>
       )}
     </Modal>

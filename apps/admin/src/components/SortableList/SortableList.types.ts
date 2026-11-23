@@ -17,4 +17,7 @@ export interface SortableListProps<TItem extends SortableListItem> {
   onReorder: (items: TItem[]) => void;
   isDisabled?: boolean;
   variant?: SortableVariant;
+  // Optional: a drag started, and it ended (dropped or cancelled). Lets a row shrink while it is being moved.
+  onDragStart?: () => void;
+  onDragStop?: () => void;
 }

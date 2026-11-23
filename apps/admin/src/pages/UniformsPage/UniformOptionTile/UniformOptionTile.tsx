@@ -6,15 +6,14 @@ import { UNIFORM_GRID_ICON_SIZE, UNIFORM_OPTION_COPY, UNIFORM_SMALL_ICON_SIZE, U
 import { useUniformOptionTile } from "./UniformOptionTile.hooks";
 import type { UniformOptionTileProps } from "./UniformOptionTile.types";
 
-// One option: a 3:5 poster, its caption and its description. Clicking the poster opens the editor; the grip and the
-// remove button appear on hover or keyboard focus.
+// One option: a 3:5 poster and its caption. A photo without a description shows a badge. Clicking the poster opens
+// the editor; the grip and the remove button appear on hover or keyboard focus (always visible on touch widths).
 export const UniformOptionTile = (props: UniformOptionTileProps) => {
   const { option } = props;
   const { caption, imageMediaId } = option;
   const {
     imageUrl,
-    altText,
-    isDecorative,
+    isMissingDescription,
     style,
     setNodeRef,
     setActivatorNodeRef,
@@ -24,7 +23,6 @@ export const UniformOptionTile = (props: UniformOptionTileProps) => {
     onDeleteHandler,
   } = useUniformOptionTile(props);
   const title = caption || UNIFORMS_PAGE_COPY.untitledOption;
-  const description = isDecorative ? UNIFORM_OPTION_COPY.decorative : (altText ?? UNIFORM_OPTION_COPY.noDescription);
 
   return (
     <div ref={setNodeRef} style={style} className="group relative flex min-w-0 flex-col gap-2">
@@ -45,18 +43,23 @@ export const UniformOptionTile = (props: UniformOptionTileProps) => {
             {UNIFORM_OPTION_COPY.addPhoto}
           </span>
         )}
+        {isMissingDescription && (
+          <span className="absolute inset-x-0 bottom-0 border-0 border-t border-solid border-[color:var(--color-warning-border)] bg-[color:var(--color-warning-bg)] px-2 py-1 text-center text-xs font-medium text-[color:var(--color-warning)]">
+            {UNIFORM_OPTION_COPY.addDescription}
+          </span>
+        )}
       </button>
       <button
         type="button"
         ref={setActivatorNodeRef}
         aria-label={UNIFORM_OPTION_COPY.reorderLabel(title)}
-        className="absolute left-2 top-2 cursor-grab touch-none rounded-md border-0 bg-[color:var(--color-white)] p-1 text-[color:var(--color-muted)] opacity-0 shadow-sm transition-opacity focus-visible:opacity-100 group-hover:opacity-100"
+        className="absolute left-2 top-2 cursor-grab touch-none rounded-md border-0 bg-[color:var(--color-white)] p-1 text-[color:var(--color-muted)] shadow-sm transition-opacity focus-visible:opacity-100 group-hover:opacity-100 lg:opacity-0"
         {...dragAttributes}
         {...dragListeners}
       >
         <GripVertical size={UNIFORM_SMALL_ICON_SIZE} aria-hidden="true" />
       </button>
-      <div className="absolute right-2 top-2 rounded-md bg-[color:var(--color-white)] opacity-0 shadow-sm transition-opacity focus-within:opacity-100 group-hover:opacity-100">
+      <div className="absolute right-2 top-2 rounded-md bg-[color:var(--color-white)] shadow-sm transition-opacity focus-within:opacity-100 group-hover:opacity-100 lg:opacity-0">
         <PopConfirmButton
           Icon={Trash2}
           size={UNIFORM_SMALL_ICON_SIZE}
@@ -70,17 +73,8 @@ export const UniformOptionTile = (props: UniformOptionTileProps) => {
           onConfirm={onDeleteHandler}
         />
       </div>
-      <span className="truncate text-sm font-medium text-[color:var(--color-ink)]" title={title}>
+      <span className="line-clamp-2 text-sm font-medium text-[color:var(--color-ink)]" title={title}>
         {title}
-      </span>
-      <span
-        className={cn(
-          "-mt-1 truncate text-xs",
-          imageMediaId === null ? "font-medium text-[color:var(--color-warning)]" : "text-[color:var(--color-muted)]",
-        )}
-        title={description}
-      >
-        {imageMediaId === null ? UNIFORM_OPTION_COPY.addPhoto : description}
       </span>
     </div>
   );

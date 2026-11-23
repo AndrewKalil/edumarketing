@@ -4,15 +4,15 @@ import { Spin, Tag } from "antd";
 import { BoardPage } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
+import { useUniformsPage } from "./hooks";
 import { UniformGroupList } from "./UniformGroupList";
 import { UniformOptionDialog } from "./UniformOptionDialog";
 import { UniformsAddGroupButton } from "./UniformsAddGroupButton";
 import { UniformsEmptyState } from "./UniformsEmptyState";
 import { UNIFORMS_PAGE_COPY } from "./UniformsPage.constants";
-import { useUniformsPage } from "./UniformsPage.hooks";
 import { UniformsStrip } from "./UniformsStrip";
 
-// Uniform guidance by grade group. One card per group (drag to reorder), each with its rules and captioned photos.
+// Uniform guidance by grade group. One card per group (drag to reorder, one open at a time), each with its captioned photos and rules.
 // Everything autosaves into my draft; the topbar's plus adds a group.
 export const UniformsPage = () => {
   useSetPageTitle(UNIFORMS_PAGE_COPY.title);
@@ -20,10 +20,12 @@ export const UniformsPage = () => {
     isLoading,
     groups,
     optionsByGroup,
-    missingPhotoCount,
+    openGroupId,
+    attentionCount,
     selectedOption,
     guideDocument,
     onAddGroupHandler,
+    onToggleGroupHandler,
     onAddOptionHandler,
     onReorderGroupsHandler,
     onReorderOptionsHandler,
@@ -35,10 +37,10 @@ export const UniformsPage = () => {
 
   const titleBadge = useMemo(
     () =>
-      missingPhotoCount > 0
-        ? createElement(Tag, { color: "warning" }, UNIFORMS_PAGE_COPY.needPhoto(missingPhotoCount))
+      attentionCount > 0
+        ? createElement(Tag, { color: "warning" }, UNIFORMS_PAGE_COPY.needAttention(attentionCount))
         : null,
-    [missingPhotoCount],
+    [attentionCount],
   );
   useSetTitleBadge(titleBadge);
 
@@ -57,6 +59,8 @@ export const UniformsPage = () => {
           <UniformGroupList
             groups={groups}
             optionsByGroup={optionsByGroup}
+            openGroupId={openGroupId}
+            onToggleGroup={onToggleGroupHandler}
             onReorderGroups={onReorderGroupsHandler}
             onArchiveGroup={onArchiveGroupHandler}
             onAddOption={onAddOptionHandler}

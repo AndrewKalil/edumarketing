@@ -14,14 +14,15 @@ import {
 } from "~services";
 import type { UniformGroup, UniformOption } from "~services";
 
-import { UNIFORM_NEW_LABEL } from "./UniformsPage.constants";
+import { UNIFORM_NEW_LABEL } from "../UniformsPage.constants";
 import {
   bySortOrder,
   getUniformInputId,
   groupOptionsByGroup,
   normalizeUniformGroup,
   normalizeUniformOption,
-} from "./UniformsPage.utils";
+} from "../UniformsPage.utils";
+import { useUniformOptionIssues } from "./useUniformOptionIssues";
 
 // Live uniform rows plus my draft. Everything the page changes is a draft change; nothing here talks to the site.
 export const useUniformsPage = () => {
@@ -33,6 +34,7 @@ export const useUniformsPage = () => {
   const { entries: documentEntries } = useDocumentOverlay();
   const focusGroupIdRef = useRef<string | null>(null);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
+  const [openGroupId, setOpenGroupId] = useState<string | null>(null);
 
   const { data: liveGroups = [], isLoading: isLoadingGroups } = useQuery({
     queryKey: UNIFORMS_QUERY_KEYS.groups(schoolId),
@@ -66,14 +68,11 @@ export const useUniformsPage = () => {
     [optionRows],
   );
 
-  const missingPhotoCount = useMemo(
-    () =>
-      groups.reduce(
-        (total, group) => total + (optionsByGroup.get(group.id) ?? []).filter((option) => option.imageMediaId === null).length,
-        0,
-      ),
+  const activeOptions = useMemo(
+    () => groups.flatMap((group) => optionsByGroup.get(group.id) ?? []),
     [groups, optionsByGroup],
   );
+  const { attentionCount } = useUniformOptionIssues(activeOptions);
   const selectedOption = useMemo(
     () => [...optionsByGroup.values()].flat().find((option) => option.id === selectedOptionId) ?? null,
     [optionsByGroup, selectedOptionId],
@@ -92,14 +91,22 @@ export const useUniformsPage = () => {
     if (groupId === null || !groups.some((group) => group.id === groupId)) return;
     focusGroupIdRef.current = null;
     document.getElementById(getUniformInputId(groupId, UniformGroupField.Label))?.focus();
-  }, [groups]);
+  }, [groups, openGroupId]);
 
+  // A new group opens straight away so its name can be typed.
   const onAddGroupHandler = useCallback(() => {
-    focusGroupIdRef.current = createRow({
+    const groupId = createRow({
       tableName: UNIFORM_GROUPS_TABLE,
       initialValues: { label: UNIFORM_NEW_LABEL, sortOrder: groups.length },
     });
+    focusGroupIdRef.current = groupId;
+    setOpenGroupId(groupId);
   }, [createRow, groups.length]);
+
+  const onToggleGroupHandler = useCallback(
+    (groupId: string) => setOpenGroupId((current) => (current === groupId ? null : groupId)),
+    [],
+  );
 
   // The new option opens in the dialog straight away so its caption and photo are filled in one go.
   const onAddOptionHandler = useCallback(
@@ -158,10 +165,12 @@ export const useUniformsPage = () => {
     isLoading: isLoadingGroups || isLoadingOptions,
     groups,
     optionsByGroup,
-    missingPhotoCount,
+    openGroupId,
+    attentionCount,
     selectedOption,
     guideDocument,
     onAddGroupHandler,
+    onToggleGroupHandler,
     onAddOptionHandler,
     onReorderGroupsHandler,
     onReorderOptionsHandler,

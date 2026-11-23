@@ -7,7 +7,7 @@ import { UNIFORM_GRID_ICON_SIZE, UNIFORM_OPTION_COPY } from "../UniformsPage.con
 import { useUniformOptionGrid } from "./UniformOptionGrid.hooks";
 import type { UniformOptionGridProps } from "./UniformOptionGrid.types";
 
-// The options of one group: four per row (two on a phone), reordered by dragging a tile's grip, ending with a
+// The options of one group: six per row from 1280 px, four from 640 px, two on a phone, reordered by dragging a tile's grip, ending with a
 // dashed "Add option" slot.
 export const UniformOptionGrid = (props: UniformOptionGridProps) => {
   const { groupLabel, options, onAdd, onSelect, onDelete } = props;
@@ -16,7 +16,7 @@ export const UniformOptionGrid = (props: UniformOptionGridProps) => {
   return (
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEndHandler}>
       <SortableContext items={optionIds} strategy={rectSortingStrategy}>
-        <div className="grid grid-cols-2 content-start gap-4 sm:grid-cols-4">
+        <div className="grid grid-cols-2 content-start gap-4 sm:grid-cols-4 xl:grid-cols-6">
           {options.map((option) => (
             <UniformOptionTile key={option.id} option={option} onSelect={onSelect} onDelete={onDelete} />
           ))}
