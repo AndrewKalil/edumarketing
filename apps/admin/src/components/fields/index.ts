@@ -3,6 +3,7 @@ export * from "./DateField";
 export * from "./fields.types";
 export * from "./MarkdownField";
 export * from "./NumberField";
+export * from "./RichRulesField";
 export * from "./SelectField";
 export * from "./SwitchField";
 export * from "./TextAreaField";

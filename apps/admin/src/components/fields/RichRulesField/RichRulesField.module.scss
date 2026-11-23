@@ -1,0 +1,31 @@
+.root {
+  @apply flex flex-col overflow-hidden rounded-md border border-solid border-[color:var(--color-line)] bg-[color:var(--color-white)];
+
+  &:focus-within {
+    @apply border-[color:var(--color-primary)];
+  }
+}
+
+.content :global(.ProseMirror) {
+  @apply min-h-24 px-3 py-2 text-sm text-[color:var(--color-ink)] outline-none;
+}
+
+.content :global(.ProseMirror p) {
+  @apply m-0;
+}
+
+.content :global(.ProseMirror p + p) {
+  @apply mt-2;
+}
+
+.content :global(.ProseMirror ul) {
+  @apply m-0 list-disc pl-5;
+}
+
+.content :global(.ProseMirror ol) {
+  @apply m-0 list-decimal pl-5;
+}
+
+.content :global(.ProseMirror a) {
+  @apply text-[color:var(--color-primary)] underline underline-offset-4;
+}
