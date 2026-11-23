@@ -1,0 +1,23 @@
+# QA — apps/admin/51-uniform-group-accordion
+
+- [ ] `pnpm -r typecheck` passes with zero errors
+- [ ] `pnpm -r lint` passes with zero warnings
+- [ ] On load every group is collapsed and all groups fit on the first screen at 1440 px (3 groups)
+- [ ] A collapsed row shows the name, up to 6 thumbnails, the option count and a chevron
+- [ ] A group with an option missing a description shows "1 needs a description" on its row
+- [ ] A group with an option missing a photo shows "1 needs a photo" on its row
+- [ ] Clicking a row opens it and closes any other open group
+- [ ] Clicking the open row closes it
+- [ ] `aria-expanded` follows open and closed; Enter and Space on the row toggle it
+- [ ] Opening a group shows photos first and the rules below, with no separate "Group name" field
+- [ ] Editing the name in the header autosaves on blur and the collapsed row shows the new name
+- [ ] Clearing the name shows the required message and the draft keeps the old value
+- [ ] Scrolling inside a long open group keeps its header (name, count, archive) visible under the topbar
+- [ ] Archive group still asks to confirm and removes the group from the board
+- [ ] Dragging a collapsed group by its grip reorders it and persists in my draft
+- [ ] Dragging an open group collapses it during the drag and restores it after
+- [ ] Adding a group from the topbar plus (tooltip "Add uniform group") opens it with the name focused
+- [ ] The empty state still shows "No uniform groups yet" and "Add first group"
+- [ ] No expand or collapse animation runs
+- [ ] At 390 px the header wraps cleanly and the thumbnails are hidden
+- [ ] Axe reports no new violations
