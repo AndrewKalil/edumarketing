@@ -1,0 +1,25 @@
+# QA — apps/admin/55-people-roster
+
+- [ ] `pnpm -r typecheck` passes with zero errors
+- [ ] `pnpm -r lint` passes with zero warnings
+- [ ] `/people` shows a breadcrumb "People" and no in-page title or "Reference" banner
+- [ ] Staff and Students tabs show their counts; the tab survives a reload (`?tab=`)
+- [ ] Staff tab lists staff only; Students tab lists students of the selected year only
+- [ ] Each row shows photo or initials, name with honorific, website label, division (staff) or school year (students), status, and issue chips
+- [ ] The row label matches what the public site shows for the same person (gender-worded, override wins)
+- [ ] A person without a photo shows "No photo"; a hidden staff member shows "Hidden on website"
+- [ ] A student without consent shows "Needs consent"; the topbar badge reads "N students need consent" and updates when consent is recorded
+- [ ] The "Needs consent" chip filters the list; reorder is disabled while it is on
+- [ ] A second person with the principal role shows "Also marked principal"
+- [ ] Clicking a row opens the modal; clicking a chip opens it focused on the matching field
+- [ ] Dragging by the grip reorders staff and persists in my draft; the order after publish is the website order
+- [ ] Student reorder only affects the selected year
+- [ ] A previous year's students are listed read-only with "Not shown on the website", no plus, no drag
+- [ ] The topbar plus is icon-only with tooltip "Add staff member" on Staff and "Add student leader" on Students
+- [ ] Add creates a draft person and opens the modal immediately
+- [ ] Archive icon on a row archives it and the row disappears; the change shows in Review
+- [ ] Empty Staff and empty Students (year) show their empty states with an add action
+- [ ] Read-only edit state disables grips and plus with the lock reason
+- [ ] Keyboard: grip reorders with Space and arrows; Enter on a row opens it
+- [ ] At 390 px rows wrap cleanly, grips are at least 44 px tall, and no horizontal scroll appears
+- [ ] Axe reports no new violations

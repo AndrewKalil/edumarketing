@@ -1,0 +1,33 @@
+# QA — apps/admin/56-person-dialog
+
+- [ ] `pnpm -r typecheck` passes with zero errors
+- [ ] `pnpm -r lint` passes with zero warnings
+- [ ] Clicking a row opens the modal and the URL gets `?edit=<id>`; closing removes it; a reload with the param reopens it
+- [ ] There is no person edit page or route
+- [ ] The topbar plus creates a draft person and opens its modal with the name field focused
+- [ ] Staff modal shows Honorific, Name, Role, Gender, Division, Title shown on the website, Show on website and Photo
+- [ ] Student modal shows Name, Gender, Role, School year, Photo and the consent card; no Division
+- [ ] Student role options contain leadership roles only; staff options contain none of them
+- [ ] Changing gender re-words the role options and the preview card immediately
+- [ ] The preview card shows the same name and title the public site shows for that person
+- [ ] Editing "Title shown on the website" changes the preview; "Use automatic title" restores the derived text
+- [ ] Leaving the title unchanged does not store an override
+- [ ] Assigning principal to a second person shows the warning under Role with the person's name
+- [ ] Name is required; leaving it empty shows the required message and the draft keeps the old value
+- [ ] Every field saves on its own event; the footer shows saving then saved
+- [ ] The footer has one button, **Done**; there is no Save or Publish button
+- [ ] Archive and Restore are icon buttons with tooltips in the header; there is no overflow menu
+- [ ] Delete appears only for a person that was never published, and asks to confirm
+- [ ] The reason line next to the status explains what blocks publishing
+- [ ] `?edit=<id>&focus=photo` focuses the photo field; `focus=consent` focuses the consent card
+- [ ] Read-only edit state and previous-year students show read-only fields
+- [ ] Closing and opening another person shows no stale values
+- [ ] At 390 px the modal is full-screen, the preview sits under the header and the footer stays visible
+- [ ] Axe reports no new violations; focus is trapped in the modal and returns to the row on close
+- [ ] Hovering the photo in the preview card shows a camera scrim and "Change photo"; clicking it opens the file picker
+- [ ] A person with no photo shows an initials tile with "Add photo" without hovering
+- [ ] On a touch screen (or with hover emulation off) a camera badge is always visible on a photo and tapping the tile opens the picker
+- [ ] After choosing a file the description form replaces the tile; confirming shows the new photo, cancelling keeps the old one
+- [ ] "Remove photo" and the photo description field appear under the card only when a photo exists
+- [ ] The photo tile is reachable and operable by keyboard (Tab, Enter or Space) with a visible focus scrim
+- [ ] At 390 px the modal fills the screen, the Done button stays visible, and the page behind does not scroll
