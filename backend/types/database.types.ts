@@ -279,6 +279,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"honours": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"id": string,"published_at": string | null,"school_id": string,"sort_order": number,"team_id": string | null,"title": string,"updated_at": string,"updated_by": string | null,"year_label": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"team_id"?: string | null,"title": string,"updated_at"?: string,"updated_by"?: string | null,"year_label": string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"team_id"?: string | null,"title"?: string,"updated_at"?: string,"updated_by"?: string | null,"year_label"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "honours_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "honours_team_id_fkey"
+      columns: ["team_id"]
+isOneToOne: false
+      referencedRelation: "teams"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"invitations": {
                   Row: {
                     "accepted_at": string | null,"created_at": string,"email": string,"expires_at": string,"id": string,"invited_by": string,"role": Database["public"]['Enums']["member_role"],"school_id": string,"sections": (Database["public"]['Enums']["section_key"])[]
@@ -667,6 +693,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "site_versions_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"teams": {
+                  Row: {
+                    "archived_at": string | null,"coach_name": string | null,"coach_person_id": string | null,"created_at": string,"created_by": string | null,"groups_text": string | null,"id": string,"image_media_id": string | null,"name": string,"published_at": string | null,"school_id": string,"sort_order": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"coach_name"?: string | null,"coach_person_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"groups_text"?: string | null,"id"?: string,"image_media_id"?: string | null,"name": string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"coach_name"?: string | null,"coach_person_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"groups_text"?: string | null,"id"?: string,"image_media_id"?: string | null,"name"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teams_coach_person_id_fkey"
+      columns: ["coach_person_id"]
+isOneToOne: false
+      referencedRelation: "people"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "teams_image_media_id_fkey"
+      columns: ["image_media_id"]
+isOneToOne: false
+      referencedRelation: "media"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "teams_school_id_fkey"
       columns: ["school_id"]
 isOneToOne: false
       referencedRelation: "schools"
