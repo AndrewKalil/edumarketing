@@ -1,0 +1,39 @@
+import type { PersonNameSource } from "../people";
+
+export interface Team {
+  id: string;
+  schoolId: string;
+  name: string;
+  groupsText: string | null;
+  coachPersonId: string | null;
+  coachName: string | null;
+  imageMediaId: string | null;
+  sortOrder: number;
+  archivedAt: string | null;
+  publishedAt: string | null;
+}
+
+export interface Honour {
+  id: string;
+  schoolId: string;
+  yearLabel: string;
+  title: string;
+  teamId: string | null;
+  sortOrder: number;
+  archivedAt: string | null;
+  publishedAt: string | null;
+}
+
+export interface HonourYearGroup<THonour extends Honour = Honour> {
+  yearLabel: string;
+  honours: THonour[];
+}
+
+export interface TeamCoachSource {
+  coachPersonId: string | null;
+  coachName: string | null;
+}
+
+export interface TeamCoachPerson extends PersonNameSource {
+  id: string;
+}
