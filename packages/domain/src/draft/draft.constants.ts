@@ -35,6 +35,7 @@ export const FIELD_LABELS: Record<string, string> = {
   isPinned: "pinned",
   imageMediaId: "photo",
   linkUrl: "link",
+  teamId: "team",
   documentId: "attachment",
   fileMediaId: "PDF file",
   brandPrimary: "primary colour",

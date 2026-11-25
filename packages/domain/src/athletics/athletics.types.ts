@@ -1,3 +1,4 @@
+import type { EventCategory } from "../enums";
 import type { PersonNameSource } from "../people";
 
 export interface Team {
@@ -36,4 +37,15 @@ export interface TeamCoachSource {
 
 export interface TeamCoachPerson extends PersonNameSource {
   id: string;
+}
+
+export interface EventTeamSource {
+  category: EventCategory;
+  teamId: string | null;
+}
+
+export interface EventTeamLink {
+  teamName: string;
+  // The public path of the team's box, hash included.
+  path: string;
 }

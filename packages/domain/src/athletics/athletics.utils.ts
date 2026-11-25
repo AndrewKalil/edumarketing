@@ -1,6 +1,15 @@
+import { EventCategory } from "../enums";
 import { getPersonDisplayName } from "../people";
-import { NUMERIC_YEAR_PATTERN, PLACEHOLDER_PATTERN } from "./athletics.constants";
-import type { Honour, HonourYearGroup, TeamCoachPerson, TeamCoachSource } from "./athletics.types";
+import { ATHLETICS_PATH, NUMERIC_YEAR_PATTERN, PLACEHOLDER_PATTERN, TEAM_ANCHOR_PREFIX } from "./athletics.constants";
+import type {
+  EventTeamLink,
+  EventTeamSource,
+  Honour,
+  HonourYearGroup,
+  Team,
+  TeamCoachPerson,
+  TeamCoachSource,
+} from "./athletics.types";
 
 export const hasPlaceholderText = (text: string | null | undefined): boolean =>
   text !== null && text !== undefined && PLACEHOLDER_PATTERN.test(text);
@@ -37,4 +46,18 @@ export const getTeamCoachName = (team: TeamCoachSource, people: TeamCoachPerson[
   }
   const typedName = team.coachName?.trim();
   return typedName ? typedName : null;
+};
+
+// The element id of a team's box on the public Athletics page. The admin and the website both build links from it.
+export const getTeamAnchorId = (teamId: string): string => `${TEAM_ANCHOR_PREFIX}${teamId}`;
+
+// Where an athletics event's "Team info" link goes, or null when there is nothing valid to link to.
+export const getEventTeamLink = (
+  event: EventTeamSource,
+  teams: Pick<Team, "id" | "name" | "archivedAt">[],
+): EventTeamLink | null => {
+  if (event.category !== EventCategory.Athletics || event.teamId === null) return null;
+  const team = teams.find((candidate) => candidate.id === event.teamId);
+  if (!team || team.archivedAt !== null) return null;
+  return { teamName: team.name, path: `${ATHLETICS_PATH}#${getTeamAnchorId(team.id)}` };
 };
