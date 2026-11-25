@@ -249,14 +249,14 @@ isOneToOne: false
                   ]
                 },"events": {
                   Row: {
-                    "archived_at": string | null,"category": Database["public"]['Enums']["event_category"],"created_at": string,"created_by": string | null,"description_md": string | null,"document_media_id": string | null,"ends_at": string | null,"id": string,"image_media_id": string | null,"is_all_day": boolean,"is_hidden": boolean,"link_label": string | null,"link_url": string | null,"place": string | null,"published_at": string | null,"school_id": string,"sort_order": number,"starts_at": string,"title": string,"updated_at": string,"updated_by": string | null
+                    "archived_at": string | null,"category": Database["public"]['Enums']["event_category"],"created_at": string,"created_by": string | null,"description_md": string | null,"document_media_id": string | null,"ends_at": string | null,"id": string,"image_media_id": string | null,"is_all_day": boolean,"is_hidden": boolean,"link_label": string | null,"link_url": string | null,"place": string | null,"published_at": string | null,"school_id": string,"sort_order": number,"starts_at": string,"team_id": string | null,"title": string,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"category"?: Database["public"]['Enums']["event_category"],"created_at"?: string,"created_by"?: string | null,"description_md"?: string | null,"document_media_id"?: string | null,"ends_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_all_day"?: boolean,"is_hidden"?: boolean,"link_label"?: string | null,"link_url"?: string | null,"place"?: string | null,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"starts_at": string,"title": string,"updated_at"?: string,"updated_by"?: string | null
+                    "archived_at"?: string | null,"category"?: Database["public"]['Enums']["event_category"],"created_at"?: string,"created_by"?: string | null,"description_md"?: string | null,"document_media_id"?: string | null,"ends_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_all_day"?: boolean,"is_hidden"?: boolean,"link_label"?: string | null,"link_url"?: string | null,"place"?: string | null,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"starts_at": string,"team_id"?: string | null,"title": string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "archived_at"?: string | null,"category"?: Database["public"]['Enums']["event_category"],"created_at"?: string,"created_by"?: string | null,"description_md"?: string | null,"document_media_id"?: string | null,"ends_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_all_day"?: boolean,"is_hidden"?: boolean,"link_label"?: string | null,"link_url"?: string | null,"place"?: string | null,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"starts_at"?: string,"title"?: string,"updated_at"?: string,"updated_by"?: string | null
+                    "archived_at"?: string | null,"category"?: Database["public"]['Enums']["event_category"],"created_at"?: string,"created_by"?: string | null,"description_md"?: string | null,"document_media_id"?: string | null,"ends_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_all_day"?: boolean,"is_hidden"?: boolean,"link_label"?: string | null,"link_url"?: string | null,"place"?: string | null,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"starts_at"?: string,"team_id"?: string | null,"title"?: string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -276,6 +276,12 @@ isOneToOne: false
       columns: ["school_id"]
 isOneToOne: false
       referencedRelation: "schools"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "events_team_id_fkey"
+      columns: ["team_id"]
+isOneToOne: false
+      referencedRelation: "teams"
       referencedColumns: ["id"]
     }
                   ]
