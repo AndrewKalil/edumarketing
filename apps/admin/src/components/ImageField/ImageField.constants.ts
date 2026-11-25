@@ -4,6 +4,8 @@ export const IMAGE_FIELD_COPY = {
   dropzoneTitle: "Add a photo",
   dropzoneHint: "JPG, PNG or WebP. We resize it for you.",
   replace: "Replace",
+  tileAdd: "Add photo",
+  tileChange: "Change photo",
   remove: "Remove",
   retry: "Try again",
   processing: "Preparing your photo...",
