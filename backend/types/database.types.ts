@@ -449,6 +449,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"people": {
+                  Row: {
+                    "archived_at": string | null,"category": Database["public"]['Enums']["person_category"],"consent_note": string | null,"consent_recorded_at": string | null,"consent_recorded_by": string | null,"created_at": string,"created_by": string | null,"display_title": string | null,"division": Database["public"]['Enums']["person_division"] | null,"full_name": string,"gender": Database["public"]['Enums']["person_gender"],"honorific": string | null,"id": string,"image_media_id": string | null,"published_at": string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_year_id": string | null,"show_on_site": boolean,"sort_order": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"category": Database["public"]['Enums']["person_category"],"consent_note"?: string | null,"consent_recorded_at"?: string | null,"consent_recorded_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"display_title"?: string | null,"division"?: Database["public"]['Enums']["person_division"] | null,"full_name": string,"gender"?: Database["public"]['Enums']["person_gender"],"honorific"?: string | null,"id"?: string,"image_media_id"?: string | null,"published_at"?: string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_year_id"?: string | null,"show_on_site"?: boolean,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"category"?: Database["public"]['Enums']["person_category"],"consent_note"?: string | null,"consent_recorded_at"?: string | null,"consent_recorded_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"display_title"?: string | null,"division"?: Database["public"]['Enums']["person_division"] | null,"full_name"?: string,"gender"?: Database["public"]['Enums']["person_gender"],"honorific"?: string | null,"id"?: string,"image_media_id"?: string | null,"published_at"?: string | null,"role"?: Database["public"]['Enums']["person_role"],"school_id"?: string,"school_year_id"?: string | null,"show_on_site"?: boolean,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "people_image_media_id_fkey"
+      columns: ["image_media_id"]
+isOneToOne: false
+      referencedRelation: "media"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "people_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "people_school_year_id_fkey"
+      columns: ["school_year_id"]
+isOneToOne: false
+      referencedRelation: "current_school_year"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "people_school_year_id_fkey"
+      columns: ["school_year_id"]
+isOneToOne: false
+      referencedRelation: "school_years"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"platform_admins": {
                   Row: {
                     "user_id": string
