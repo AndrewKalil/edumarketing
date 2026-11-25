@@ -1,0 +1,26 @@
+# QA — apps/admin/59-team-dialog
+
+- [ ] `pnpm -r typecheck` passes with zero errors
+- [ ] `pnpm -r lint` passes with zero warnings
+- [ ] Opening a row sets `?edit=<id>`; Done and Escape remove it
+- [ ] Loading a URL with `?edit=<id>` opens that team directly
+- [ ] `?edit=<id>&focus=coach` focuses the coach field; `photo`, `name` and `groups` focus theirs
+- [ ] The modal has no Save button; the footer has only Done
+- [ ] Editing Name and Groups saves on blur and shows in my draft and in Review
+- [ ] The preview card updates as fields change
+- [ ] The preview shows "Coach {name}" only when a coach is set
+- [ ] Choosing a staff coach sets the person and clears any typed name
+- [ ] Typing a coach name sets the name and clears any chosen person
+- [ ] "Clear coach" empties both; the row then shows "No coach"
+- [ ] The coach list shows active staff only, no students and no archived staff
+- [ ] An archived coach shows "This person is archived. Choose another coach."
+- [ ] Publishing a coach swap succeeds
+- [ ] Hovering the preview photo shows "Add photo" / "Change photo"; on touch a camera badge shows
+- [ ] Uploading a photo shows it in the preview; the decorative toggle is on by default
+- [ ] Removing the photo shows the neutral tile and the row shows "No photo"
+- [ ] Archive and Restore are icon buttons with tooltips and change the status badge
+- [ ] Delete appears only for a team created in this draft and asks for confirmation
+- [ ] A new team opens with the Name field focused
+- [ ] Below 640 px the modal is full screen with the preview above the fields
+- [ ] Keyboard: Tab order follows reading order, focus ring visible, Escape closes
+- [ ] Axe reports no new violations

@@ -1,0 +1,31 @@
+# QA — apps/admin/58-athletics-board
+
+- [ ] `pnpm -r typecheck` passes with zero errors
+- [ ] `pnpm -r lint` passes with zero warnings
+- [ ] `/athletics` shows breadcrumb "Athletics" and no in-page title or placeholder
+- [ ] The description line shows the school's athletics name, and is absent when none is set
+- [ ] Teams and Honours sit side by side at 1280px and stack below it
+- [ ] Each team row shows photo or empty tile, name, groups, and coach
+- [ ] A team with no photo shows "No photo"; with no coach shows "No coach"
+- [ ] A team whose text contains `[...]` shows "Needs confirming"
+- [ ] Clicking a chip opens the team modal focused on the matching field
+- [ ] Clicking a row opens the modal; the grip and archive icon do not
+- [ ] Dragging a team by the grip reorders it and persists in my draft
+- [ ] The topbar plus is icon-only with tooltip "Add team", creates a draft team and opens its modal
+- [ ] The title badge shows the team count and updates on add and archive
+- [ ] Archiving a team moves it to "Archived (N)"; Restore brings it back
+- [ ] A team created in this draft and removed leaves no trace in Review
+- [ ] Empty Teams shows "No teams yet" with "Add a team"
+- [ ] Honours group by year, newest first, each under an accent rail with its year heading
+- [ ] A `[Year]` honour appears last and shows "Needs confirming"
+- [ ] Editing a year and leaving the field moves the honour to its new group
+- [ ] Dragging an honour reorders it only inside its year and persists
+- [ ] "Add an honour" creates a row in the newest year and focuses its title
+- [ ] Empty Honours shows "No honours yet" with "Add an honour"
+- [ ] Review shows the team and honour changes with readable names
+- [ ] Read-only state disables grips, plus and inline fields
+- [ ] A coach (athletics + events only) can use the page and cannot open People
+- [ ] Keyboard: grip reorders with Space and arrows; Enter on a row opens it; focus ring visible everywhere
+- [ ] At 390 px rows wrap cleanly, grips are at least 44 px tall, and no horizontal scroll appears
+- [ ] No hex literals in the new files
+- [ ] Axe reports no new violations

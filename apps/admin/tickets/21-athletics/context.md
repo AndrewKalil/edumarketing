@@ -1,5 +1,7 @@
 # Ticket 21 — Athletics (teams and honours)
 
+> **Superseded** by `tickets/42-athletics-redesign` (children: admin 58-athletics-board, 59-team-dialog). Never built; kept for history.
+
 ## Parent
 `tickets/08-admin-content-screens/context.md`
 
