@@ -5,7 +5,7 @@ import { AutosaveMode, emptyToNull, useAutosaveField , useIsReadOnly } from "~ho
 import type { TextAreaFieldProps } from "./TextAreaField.types";
 
 export const TextAreaField = (props: TextAreaFieldProps) => {
-  const { label, tableName, rowId, field, effectiveValue, isReadOnly, isRequired, placeholder, rows } = props;
+  const { label, tableName, rowId, field, inputId = field, effectiveValue, isReadOnly, isRequired, placeholder, rows } = props;
   const isContextReadOnly = useIsReadOnly();
   const { value, error, onChange, onBlur } = useAutosaveField<string | null>({
     tableName,
@@ -17,10 +17,10 @@ export const TextAreaField = (props: TextAreaFieldProps) => {
   });
 
   return (
-    <FormControlLabel label={label} name={field} required={isRequired} layout="vertical">
+    <FormControlLabel label={label} name={inputId} required={isRequired} layout="vertical">
       <Input.TextArea
-        id={field}
-        name={field}
+        id={inputId}
+        name={inputId}
         value={value ?? ""}
         error={error}
         isReadOnly={isReadOnly || isContextReadOnly}
