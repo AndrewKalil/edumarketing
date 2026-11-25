@@ -46,6 +46,9 @@ export const CONSTRAINT_MESSAGES: Record<string, string> = {
   events_title_check: "Add a title.",
   events_link_url_check: "The link must start with http:// or https://.",
   terms_name_check: "Add a name for the term.",
+  student_consent: "Can't be published until parental consent is recorded.",
+  student_has_year: "Choose a school year for this student.",
+  people_full_name_check: "Add a name.",
   announcements_school_id_slug_key: "This address is already used by another announcement.",
 };
 
