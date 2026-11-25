@@ -5,3 +5,6 @@ dist/
 backend/supabase/.env.local
 backend/supabase/.branches/
 backend/supabase/.temp/
+
+# Local seed content and files (kept on disk, loaded by config.toml and pnpm seed:files)
+backend/seed-assets/
