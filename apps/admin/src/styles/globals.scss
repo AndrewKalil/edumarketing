@@ -59,3 +59,32 @@
     }
   }
 }
+
+// Person modal (People page): the body scrolls inside the modal. On a phone it fills the screen so the photo, fields
+// and the Done button are all reachable without a tiny floating window.
+.person-dialog {
+  .ant-modal-body {
+    max-height: calc(100vh - 13.75rem);
+    overflow-y: auto;
+  }
+
+  @media (max-width: 639px) {
+    top: 0;
+    width: 100vw !important;
+    max-width: 100vw;
+    margin: 0;
+    padding-bottom: 0;
+
+    .ant-modal-container {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      border-radius: 0;
+    }
+
+    .ant-modal-body {
+      flex: 1;
+      max-height: none;
+    }
+  }
+}

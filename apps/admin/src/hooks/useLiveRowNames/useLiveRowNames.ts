@@ -8,11 +8,14 @@ import {
   DOCUMENTS_TABLE,
   EVENTS_QUERY_KEYS,
   EVENTS_TABLE,
+  PEOPLE_QUERY_KEYS,
+  PEOPLE_TABLE,
   TERMS_QUERY_KEYS,
   TERMS_TABLE,
   getAnnouncements,
   getDocuments,
   getEvents,
+  getPeople,
   getTerms,
 } from "~services";
 
@@ -51,6 +54,13 @@ export const useLiveRowNames = (): Record<string, string> => {
     refetchOnWindowFocus: false,
   });
 
+  const { data: people = [] } = useQuery({
+    queryKey: PEOPLE_QUERY_KEYS.list(schoolId),
+    queryFn: () => getPeople(schoolId),
+    enabled: isEnabled,
+    refetchOnWindowFocus: false,
+  });
+
   return useMemo(() => {
     const names: Record<string, string> = {};
     announcements.forEach((announcement) => {
@@ -65,6 +75,9 @@ export const useLiveRowNames = (): Record<string, string> => {
     terms.forEach((term) => {
       names[`${TERMS_TABLE}:${term.id}`] = term.name;
     });
+    people.forEach((person) => {
+      names[`${PEOPLE_TABLE}:${person.id}`] = person.fullName;
+    });
     return names;
-  }, [announcements, documents, events, terms]);
+  }, [announcements, documents, events, terms, people]);
 };

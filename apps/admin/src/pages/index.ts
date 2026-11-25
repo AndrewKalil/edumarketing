@@ -18,3 +18,4 @@ export * from "./TermsPage";
 export * from "./LunchPage";
 export * from "./DocumentsPage";
 export * from "./UniformsPage";
+export * from "./PeoplePage";

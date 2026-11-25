@@ -68,5 +68,10 @@ export const NEEDS_ATTENTION_PATHS: Record<NeedsAttentionKey, SchoolRoutePath> =
   [NeedsAttentionKey.YearRollover]: SchoolRoutePath.Settings,
 };
 
+// Items that open a filtered view add a query string to their page.
+export const NEEDS_ATTENTION_SEARCH: Partial<Record<NeedsAttentionKey, string>> = {
+  [NeedsAttentionKey.StudentsConsent]: "?tab=students&consent=missing",
+};
+
 export const NEEDS_ATTENTION_TITLE = "Needs attention";
 export const NEEDS_ATTENTION_EMPTY = "Nothing needs attention right now.";

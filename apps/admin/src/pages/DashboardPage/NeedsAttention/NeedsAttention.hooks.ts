@@ -1,27 +1,40 @@
 import { useMemo } from "react";
+import { PersonCategory } from "@edumarketing/domain";
 import { skipToken, useQuery } from "@tanstack/react-query";
 
 import { MS_PER_DAY, STALE_DRAFT_DAYS } from "~constants";
 import { useDocumentOverlay } from "~hooks";
+import { useOverlayRows } from "~providers";
 import {
   DASHBOARD_QUERY_KEYS,
   LUNCH_QUERY_KEYS,
+  PEOPLE_QUERY_KEYS,
+  PEOPLE_TABLE,
   getCurrentSchoolYear,
   getLunchWeeks,
+  getPeople,
   getStaleDraftCount,
   getStorageUsage,
   getSubmittedDraftCount,
 } from "~services";
+import type { Person } from "~services";
 
 import { getNeedsAttention, getNextLunchMonday } from "./NeedsAttention.utils";
 import type { NeedsAttentionItem, UseNeedsAttentionOptions } from "./NeedsAttention.types";
 
 // Five small queries. A failed one leaves its input unknown, so its rule stays off instead of breaking the card.
-// Messages and student consent have no source yet: their inputs are null.
+// Messages have no source yet: their input is null.
 export const useNeedsAttention = (options: UseNeedsAttentionOptions) => {
   const { schoolId, timeZone } = options;
   const { entries: documentEntries } = useDocumentOverlay();
   const incompleteDocumentCount = documentEntries.filter((entry) => entry.isIncomplete && entry.document.archivedAt === null).length;
+
+  // Students of the current year with no consent recorded, counting my draft as well as what is live.
+  const livePeople = useQuery({
+    queryKey: PEOPLE_QUERY_KEYS.list(schoolId ?? ""),
+    queryFn: schoolId ? () => getPeople(schoolId) : skipToken,
+  });
+  const peopleRows = useOverlayRows<Person>({ liveRows: livePeople.data ?? [], tableName: PEOPLE_TABLE, keyField: "id" });
 
   const submitted = useQuery({
     queryKey: DASHBOARD_QUERY_KEYS.submittedDrafts(schoolId ?? ""),
@@ -54,6 +67,18 @@ export const useNeedsAttention = (options: UseNeedsAttentionOptions) => {
 
   const isLoading = timeZone === null || submitted.isLoading || stale.isLoading || currentYear.isLoading || storage.isLoading;
 
+  const studentsNeedingConsentCount = useMemo(() => {
+    if (livePeople.data === undefined || !currentYear.data) return null;
+    const currentYearId = currentYear.data.id;
+    return peopleRows.filter(
+      (peopleRow) =>
+        peopleRow.row.category === PersonCategory.Student &&
+        peopleRow.row.schoolYearId === currentYearId &&
+        (peopleRow.row.consentRecordedAt ?? null) === null &&
+        (peopleRow.row.archivedAt ?? null) === null,
+    ).length;
+  }, [livePeople.data, currentYear.data, peopleRows]);
+
   const items = useMemo<NeedsAttentionItem[]>(
     () =>
       timeZone === null
@@ -70,11 +95,11 @@ export const useNeedsAttention = (options: UseNeedsAttentionOptions) => {
               ? null
               : !lunchWeeks.data.some((week) => week.weekStart === getNextLunchMonday({ now: new Date(), timeZone })),
           incompleteDocumentCount,
-          studentsNeedingConsentCount: null,
+          studentsNeedingConsentCount,
         },
         { now: new Date(), timeZone },
       ),
-    [submitted.data, stale.data, storage.data, currentYear.data, lunchWeeks.data, timeZone, incompleteDocumentCount],
+    [submitted.data, stale.data, storage.data, currentYear.data, lunchWeeks.data, timeZone, incompleteDocumentCount, studentsNeedingConsentCount],
   );
 
   return { items, isLoading };
