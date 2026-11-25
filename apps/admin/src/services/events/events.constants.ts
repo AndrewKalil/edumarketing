@@ -18,6 +18,7 @@ export enum EventField {
   LinkLabel = "link_label",
   LinkUrl = "link_url",
   DocumentMediaId = "document_media_id",
+  TeamId = "team_id",
 }
 
 // Where an event sits in the admin: the live-site state plus "draft" for one that exists only in my draft.

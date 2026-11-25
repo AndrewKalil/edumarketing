@@ -14,6 +14,8 @@ export interface CalendarEvent {
   linkLabel: string | null;
   linkUrl: string | null;
   documentMediaId: string | null;
+  // The team an athletics event is about, if any.
+  teamId: string | null;
   isHidden: boolean;
   sortOrder: number;
   archivedAt: string | null;

@@ -24,5 +24,6 @@ export * from "./useDocumentOverlay";
 export * from "./useDocumentUsage";
 export * from "./useDocumentUploads";
 export * from "./useMediaCleanup";
+export * from "./useTeamOptions";
 export * from "./useDocumentModalParams";
 export * from "./useDocumentUploadFlow";
