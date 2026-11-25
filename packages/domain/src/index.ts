@@ -7,3 +7,4 @@ export * from "./visibility";
 export * from "./media";
 export * from "./calendar";
 export * from "./lunch";
+export * from "./people";

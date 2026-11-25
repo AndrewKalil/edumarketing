@@ -78,3 +78,34 @@ export enum MediaBucket {
   Images = "images",
   Documents = "documents",
 }
+
+export enum PersonCategory {
+  Staff = "staff",
+  Student = "student",
+}
+
+export enum PersonRole {
+  Principal = "principal",
+  VicePrincipal = "vice_principal",
+  SeniorMaster = "senior_master",
+  LeadTeacher = "lead_teacher",
+  Teacher = "teacher",
+  Coach = "coach",
+  Office = "office",
+  Other = "other",
+  HeadPrefect = "head_prefect",
+  DeputyHeadPrefect = "deputy_head_prefect",
+  Prefect = "prefect",
+}
+
+export enum PersonGender {
+  Female = "female",
+  Male = "male",
+  Unspecified = "unspecified",
+}
+
+export enum PersonDivision {
+  HighSchool = "high_school",
+  LowerSchool = "lower_school",
+  WholeSchool = "whole_school",
+}
