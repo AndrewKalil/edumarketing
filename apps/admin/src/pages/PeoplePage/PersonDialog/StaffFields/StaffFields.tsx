@@ -1,0 +1,81 @@
+import { CardSection, SelectField, SwitchField, TextField } from "~components";
+import { PEOPLE_TABLE, PersonField } from "~services";
+
+import { PersonFocusField } from "../../PeoplePage.constants";
+import { getPersonInputId } from "../../PeoplePage.utils";
+import { PERSON_DIALOG_COPY } from "../PersonDialog.constants";
+import { TitleOverrideField } from "../TitleOverrideField";
+import { useStaffFields } from "./StaffFields.hooks";
+import type { StaffFieldsProps } from "./StaffFields.types";
+
+// Everything a staff card on the website is made of, in the order it reads.
+export const StaffFields = (props: StaffFieldsProps) => {
+  const { person } = props;
+  const { honorificOptions, roleOptions, genderOptions, divisionOptions, principalWarning } = useStaffFields(props);
+
+  return (
+    <CardSection title={PERSON_DIALOG_COPY.detailsTitle}>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-[8rem_minmax(0,1fr)]">
+        <SelectField<string>
+          label={PERSON_DIALOG_COPY.honorificLabel}
+          tableName={PEOPLE_TABLE}
+          rowId={person.id}
+          field={PersonField.Honorific}
+          effectiveValue={person.honorific ?? ""}
+          options={honorificOptions}
+        />
+        <div id={getPersonInputId(person.id, PersonFocusField.Name)}>
+          <TextField
+            label={PERSON_DIALOG_COPY.nameLabel}
+            tableName={PEOPLE_TABLE}
+            rowId={person.id}
+            field={PersonField.FullName}
+            inputId={getPersonInputId(person.id, PersonField.FullName)}
+            effectiveValue={person.fullName}
+            placeholder={PERSON_DIALOG_COPY.namePlaceholder}
+            isRequired
+          />
+        </div>
+      </div>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div id={getPersonInputId(person.id, PersonFocusField.Role)} className="flex flex-col gap-1">
+          <SelectField<string>
+            label={PERSON_DIALOG_COPY.roleLabel}
+            tableName={PEOPLE_TABLE}
+            rowId={person.id}
+            field={PersonField.Role}
+            effectiveValue={person.role}
+            options={roleOptions}
+          />
+          {principalWarning && <p className="m-0 text-xs text-[color:var(--color-warning)]">{principalWarning}</p>}
+        </div>
+        <SelectField<string>
+          label={PERSON_DIALOG_COPY.genderLabel}
+          tableName={PEOPLE_TABLE}
+          rowId={person.id}
+          field={PersonField.Gender}
+          effectiveValue={person.gender}
+          options={genderOptions}
+        />
+      </div>
+      <SelectField<string>
+        label={PERSON_DIALOG_COPY.divisionLabel}
+        tableName={PEOPLE_TABLE}
+        rowId={person.id}
+        field={PersonField.Division}
+        effectiveValue={person.division}
+        options={divisionOptions}
+      />
+      <TitleOverrideField person={person} />
+      <div id={getPersonInputId(person.id, PersonFocusField.Visibility)}>
+        <SwitchField
+          label={PERSON_DIALOG_COPY.showOnSiteLabel}
+          tableName={PEOPLE_TABLE}
+          rowId={person.id}
+          field={PersonField.ShowOnSite}
+          effectiveValue={person.showOnSite}
+        />
+      </div>
+    </CardSection>
+  );
+};
