@@ -8,14 +8,20 @@ import {
   DOCUMENTS_TABLE,
   EVENTS_QUERY_KEYS,
   EVENTS_TABLE,
+  HONOURS_QUERY_KEYS,
+  HONOURS_TABLE,
   PEOPLE_QUERY_KEYS,
   PEOPLE_TABLE,
+  TEAMS_QUERY_KEYS,
+  TEAMS_TABLE,
   TERMS_QUERY_KEYS,
   TERMS_TABLE,
   getAnnouncements,
   getDocuments,
   getEvents,
+  getHonours,
   getPeople,
+  getTeams,
   getTerms,
 } from "~services";
 
@@ -61,6 +67,19 @@ export const useLiveRowNames = (): Record<string, string> => {
     refetchOnWindowFocus: false,
   });
 
+  const { data: teams = [] } = useQuery({
+    queryKey: TEAMS_QUERY_KEYS.list(schoolId),
+    queryFn: () => getTeams(schoolId),
+    enabled: isEnabled,
+    refetchOnWindowFocus: false,
+  });
+  const { data: honours = [] } = useQuery({
+    queryKey: HONOURS_QUERY_KEYS.list(schoolId),
+    queryFn: () => getHonours(schoolId),
+    enabled: isEnabled,
+    refetchOnWindowFocus: false,
+  });
+
   return useMemo(() => {
     const names: Record<string, string> = {};
     announcements.forEach((announcement) => {
@@ -78,6 +97,12 @@ export const useLiveRowNames = (): Record<string, string> => {
     people.forEach((person) => {
       names[`${PEOPLE_TABLE}:${person.id}`] = person.fullName;
     });
+    teams.forEach((team) => {
+      names[`${TEAMS_TABLE}:${team.id}`] = team.name;
+    });
+    honours.forEach((honour) => {
+      names[`${HONOURS_TABLE}:${honour.id}`] = honour.title;
+    });
     return names;
-  }, [announcements, documents, events, terms, people]);
+  }, [announcements, documents, events, terms, people, teams, honours]);
 };
