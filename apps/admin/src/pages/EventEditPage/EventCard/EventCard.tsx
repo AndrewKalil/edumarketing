@@ -1,7 +1,11 @@
-import { CardSection, MarkdownField, SelectField, TextField } from "~components";
+import { EventCategory } from "@edumarketing/domain";
+
+import { CardSection, MarkdownField, TextField } from "~components";
 import { EVENTS_TABLE, EventField } from "~services";
 
-import { EVENT_CARD_COPY, EVENT_CATEGORY_SELECT_OPTIONS, EVENT_DESCRIPTION_ROWS } from "./EventCard.constants";
+import { EventCategoryField } from "../EventCategoryField";
+import { EventTeamField } from "../EventTeamField";
+import { EVENT_CARD_COPY, EVENT_DESCRIPTION_ROWS } from "./EventCard.constants";
 import type { EventCardProps } from "./EventCard.types";
 
 export const EventCard = (props: EventCardProps) => {
@@ -18,15 +22,8 @@ export const EventCard = (props: EventCardProps) => {
         effectiveValue={title}
         isRequired
       />
-      <SelectField
-        label={EVENT_CARD_COPY.categoryLabel}
-        tableName={EVENTS_TABLE}
-        rowId={id}
-        field={EventField.Category}
-        effectiveValue={category}
-        options={EVENT_CATEGORY_SELECT_OPTIONS}
-        isRequired
-      />
+      <EventCategoryField event={event} />
+      {category === EventCategory.Athletics && <EventTeamField event={event} />}
       <TextField
         label={EVENT_CARD_COPY.placeLabel}
         tableName={EVENTS_TABLE}
