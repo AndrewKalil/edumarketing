@@ -1,26 +1,37 @@
 # Ticket 23 — Admissions
 
 ## Parent
-`tickets/08-admin-content-screens/context.md`
+
+`tickets/44-admissions-redesign/context.md` (supersedes `tickets/08-admin-content-screens` for this screen; see the discrepancy table in the parent)
 
 ## Why this ticket exists
-Four small ordered lists (steps, dates, what to bring, fees) plus the application form document, edited as a board.
+
+Four small ordered lists plus the application form, edited as one board that looks like the public page.
 
 ## What you will have at the end
-Board with four sortable cards using the shared repeater: How to apply (title + text), Key dates (label + date text), What to bring (label + optional note), Fees (level + amount + optional note); application form picker (existing or upload, document type `application_form`); help text "Amounts are shown exactly as typed, e.g. '$1,250 per term'."
+
+- Route `/admissions` (section `admissions`) shows the board; breadcrumb "Admissions" is the only title. Title badges: item count, and an amber "N need confirming".
+- Description line: "Drag to change the order each list appears in on the website. Everything saves to your draft as you type. Dates and amounts show exactly as typed."
+- Info strip: "Page intro and the questions box are edited in Page text" (link) and "Text in [square brackets] shows as a placeholder on the website."
+- Left column: How to apply (numbered steps: title + body), What to bring (label + optional note). Right column: Application form card (ticket 62), Key dates (label + date text), Fees (level + amount + optional note; help "Amounts are shown exactly as typed, e.g. '$1,250 per term'."). Stacked below 1000px.
+- All lists are `RepeaterCard` (ticket 61).
+- Read-only state via `useIsReadOnly()`.
 
 ## What this builds on
-Tickets 08–10, 15, 17 (sortable list); backend 12.
+
+Backend 12 and 41, domain 14, admin 61 and 62.
 
 ## Key concepts
-**Free text on purpose** (`date_text`, `amount_text`): staff type "[to be confirmed]" when unknown; it renders as the placeholder style on the site.
 
-**Application form** is the published `application_form` document; the picker lists existing ones and uploads new ones (this section may create that type per the ownership rules).
+**Free text on purpose** (`date_text`, `amount_text`): `[to be confirmed]` is accepted and flagged with "Needs confirming".
+
+"What to bring" is the `required_documents` table.
 
 ## Affected files
-`src/pages/AdmissionsPage/*`, `src/components/RepeaterCard/*` (shared by tickets 23, 24, 25), services `admissions`
+
+`src/pages/AdmissionsPage/*`, `src/services/admissions/*`, route wiring in `AppRoutes.tsx`.
 
 ## References
-- `sunland-website-project/docs/07_DESIGN_SYSTEM.md` §11.14, §8.9
-- `sunland-design-pdfs/03_admin/22_empty-states.pdf` (empty cards)
-- Backend `12-admissions`, `08-announcements-documents`
+
+- `docs/schema.md` §2.9; design system §11.14, §8.9
+- Mockup: https://claude.ai/artifact/2WMoaWNUmaXud3TuR7UjFm

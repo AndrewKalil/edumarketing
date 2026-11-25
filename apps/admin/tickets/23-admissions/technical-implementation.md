@@ -1,8 +1,10 @@
 # Ticket 23 — Technical implementation
 
-`RepeaterCard` (shared): props `{ title, tableName, rows, columns: FieldDefinition[], emptyState, addLabel, onReorder… }`; rows render inline fields wired with `useAutosaveField` (blur); drag handle + overflow menu (Move up, Move down, Duplicate, Remove); Add focuses the new row's first field; Remove records `archive` (or `delete` for rows created in the same draft) with an undo toast bound to `undoChange`; "Moved to position 2 of 5" live-region announcement. Used for admission steps/dates/fees/required documents here and reused by Academics (timetable) and About.
+- Services: `services/admissions/` with one table constant, query-key object, field enum and `get*` function per table (`admission_steps`, `admission_dates`, `fees`, `required_documents`), same shape as `services/honours`. Types are the domain types.
+- `useAdmissionsPage`: four `useQuery` calls, each wrapped in `useOverlayRows`, sorted by `sortOrder`, archived rows hidden; computes total and "needs confirming" counts.
+- `AdmissionsPage.constants.ts`: card definitions (`RepeaterColumn[]`, copy). The page file composes `BoardPage`, the info strip, the five cards and the document dialogs.
+- Title badges via `useSetTitleBadge`.
+- Route: lazy `AdmissionsPage` in `AppRoutes.tsx` inside `RequireScreen section={SectionKey.Admissions}`; remove the placeholder.
+- Typecheck: `pnpm --filter admin typecheck`; lint `npx eslint --fix` on touched files.
 
-Four `RepeaterCard` instances configured by constants (`ADMISSIONS_CARDS` in `AdmissionsPage.constants.tsx`) so the page file stays short.
-
-## Tests
-`RepeaterCard`: add/focus, inline edit autosave, reorder via drag and via menu, remove + undo toast, empty state; each of the four cards' fields; application form picker; `[to be confirmed]` text accepted; announcements for screen readers; axe; 390px.
+Tests are paused project-wide.
