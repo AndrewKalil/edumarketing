@@ -2,13 +2,13 @@ import { createElement, useCallback, useRef } from "react";
 import { ChangeOp } from "@edumarketing/domain";
 import { message } from "antd";
 
+import { UndoToast } from "~components";
 import { useAutosaveRow, useInvalidateDraftData } from "~hooks";
 import { useDraftStatus } from "~providers";
 import { TERMS_TABLE, undoChange } from "~services";
 import type { Term } from "~services";
 
 import { QUEUED_DRAFT_ID, TERMS_PAGE_COPY, UNDO_TOAST_KEY, UNDO_TOAST_SECONDS } from "../TermsPage.constants";
-import { UndoToast } from "../UndoToast";
 import type { UseTermRemovalOptions } from "../TermsPage.types";
 
 // Removing a term archives it (a live row) or deletes it (made in this draft). A toast offers Undo for a few seconds,
@@ -52,7 +52,7 @@ export const useTermRemoval = (options: UseTermRemovalOptions) => {
       message.open({
         key: UNDO_TOAST_KEY,
         duration: UNDO_TOAST_SECONDS,
-        content: createElement(UndoToast, { onUndo: () => void onUndoHandler(term, op) }),
+        content: createElement(UndoToast, { message: TERMS_PAGE_COPY.removed, onUndo: () => void onUndoHandler(term, op) }),
       });
     },
     [newTermIds, deleteRow, archiveRow, onUndoHandler],
