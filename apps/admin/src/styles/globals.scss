@@ -62,7 +62,8 @@
 
 // Person modal (People page): the body scrolls inside the modal. On a phone it fills the screen so the photo, fields
 // and the Done button are all reachable without a tiny floating window.
-.person-dialog {
+.person-dialog,
+.team-dialog {
   .ant-modal-body {
     max-height: calc(100vh - 13.75rem);
     overflow-y: auto;
