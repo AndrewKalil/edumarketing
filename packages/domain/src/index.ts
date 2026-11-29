@@ -10,3 +10,4 @@ export * from "./lunch";
 export * from "./people";
 export * from "./athletics";
 export * from "./admissions";
+export * from "./academics";

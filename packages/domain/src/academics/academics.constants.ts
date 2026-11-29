@@ -1,0 +1,4 @@
+export const ACADEMICS_MAX_COLUMNS = 5;
+export const ACADEMICS_WIDE_WARNING_ABOVE = 4;
+export const ACADEMICS_LONG_LIST = 12;
+export const ACADEMICS_MAX_SCHEDULES = 3;
