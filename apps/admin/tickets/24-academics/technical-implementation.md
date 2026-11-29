@@ -1,8 +1,12 @@
 # Ticket 24 — Technical implementation
 
-`useCourseGrid()`: overlay of levels, subjects, cells → `buildCourseGrid` (shared util with the web app, placed in `packages/domain` as `buildCourseGrid` to avoid duplication; add to the web ticket's import when implementing). Cell input uses `useAutosaveField` with `tableName: "course_cells"` and a **find-or-create** `rowId`: `getCellRowId(subjectId, levelId)` looks up the overlay; if absent, `createRow("course_cells", { subject_id, level_id, text })` then subsequent edits update that row.
+- Services: `services/academics/` with table constants, a query-key object, a field enum and one `get*` function per table (`course_levels`, `course_subjects`, `course_cells`, `timetable_slots`), same shape as `services/admissions`. Types are the domain types.
+- `useAcademicsPage`: four `useQuery` calls, each wrapped in `useOverlayRows`, archived rows hidden, sorted by `sortOrder`; computes subject count, time count and the "needs confirming" total (subject names, cells, column headings, times, activities via `hasPlaceholderText`).
+- `AcademicsPage.constants.ts`: copy strings, info-strip text, `TIMETABLE_COLUMNS`. No literals in the page file.
+- `AcademicsPage.tsx` composes `BoardPage`, the info strip, `CourseGrid` and `TimetableCard`.
+- Title badges via `useSetTitleBadge`: subjects, times, amber "need confirming" (hidden at zero). On a phone the times tag is hidden, as in the mockup.
+- Route: lazy `AcademicsPage` in `AppRoutes.tsx` inside `RequireScreen section={SectionKey.Academics}`; remove the placeholder.
+- Page text link uses the Page text route from `~constants`.
+- Typecheck: `pnpm --filter admin typecheck`; lint with `npx eslint --fix` on touched files, zero warnings.
 
-Timetable: `RepeaterCard` over `timetable_slots` (time_text, activity). Notes: `academics.day` page-section `note_md` is edited in Page text (linked), shown read-only here with an edit link.
-
-## Tests
-Add/remove/reorder columns and rows; cell find-or-create and update; confirm dialog count; column limit warnings; mobile card layout; timetable repeater; undo of a column removal before publish; axe; 390px.
+Tests are paused project-wide.

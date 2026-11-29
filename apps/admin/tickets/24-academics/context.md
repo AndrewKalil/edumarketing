@@ -1,27 +1,24 @@
 # Ticket 24 — Academics
 
 ## Parent
-`tickets/08-admin-content-screens/context.md`
+`tickets/45-academics-redesign`
+
+> Rewritten. The earlier plan (also under `tickets/08-admin-content-screens`) is superseded by the parent ticket and the mockup artifact.
 
 ## Why this ticket exists
-The course grid (subjects × grade bands) and the school-day timetable. The grid editor is the one board with two dimensions.
+Wire the Academics page: services over the four tables, the page that composes the Courses card (admin 63) and the School day card (admin 64), the info strip, topbar tags, and the route.
 
 ## What you will have at the end
-**Courses card:** editable column headers (remove ✕, add column), draggable rows with inline cell inputs, "Add row"; mobile: one card per subject with a labelled input per column; limits (max 5 columns, warning above 4); removing a column with filled cells asks for confirmation. **School day card:** timetable repeater + Notes.
+A working Academics screen at the existing Academics route, replacing the placeholder, matching the mockup: page description, an info strip linking to Page text ("The intro, the elementary and high school sections and the notes under each table are edited in Page text." plus "Text in [square brackets] shows as a placeholder on the website."), the Courses card full width, and School day below it (max width 760px).
+
+Update after review: School day is one card per schedule (elementary and high school), two per row on desktop, stacked on tablet and phone (see admin 64). The page also loads `timetable_schedules`, and the topbar times count sums all schedules.
 
 ## What this builds on
-Tickets 08–10, 23 (`RepeaterCard`); backend 13.
-
-## Key concepts
-**Grid as rows.** Columns = `course_levels`, rows = `course_subjects`, cells = `course_cells` rows. Typing in a cell that doesn't exist yet records a `create` for that cell (deterministic: one per `(subject, level)`); clearing text records an update to an empty string (the cell row stays).
-
-**Removing a column** archives the level; its cells stay but the page ignores archived levels. The dialog states the real count: "Remove the 'Grades 10 to 12' column? 8 subjects in this column will be deleted." (wording per design; it is an archive that can be undone before publishing).
-
-**Limits** are UI rules (5 columns max, warning at > 4: "Wide tables scroll sideways on phones.").
+Admin 08–10, 61, 63, 64; domain 15; backend 13, 42.
 
 ## Affected files
-`src/pages/AcademicsPage/*`, subcomponents `CourseGridEditor`, `CourseGridMobile`, `TimetableCard`; services `academics`
+`src/pages/AcademicsPage/*`, `src/services/academics/*`, `src/routes/AppRoutes/AppRoutes.tsx`
 
 ## References
-- `sunland-website-project/docs/07_DESIGN_SYSTEM.md` §11.15, §6.5
-- Backend `13-academics`
+- Mockup: https://claude.ai/artifact/VsqkErJXtP5Sqp55AA8qRZ
+- `apps/admin/tickets/23-admissions` (page precedent)
