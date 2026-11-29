@@ -1,5 +1,6 @@
 // Text in [square brackets] is a placeholder the school must confirm.
-export const PLACEHOLDER_PATTERN = /\[[^\]]*\]/;
+// [text] that is not the start of a Markdown link: [label](url) is a link, not a placeholder.
+export const PLACEHOLDER_PATTERN = /\[[^\]]*\](?!\()/;
 
 export const NUMERIC_YEAR_PATTERN = /^\d+$/;
 
