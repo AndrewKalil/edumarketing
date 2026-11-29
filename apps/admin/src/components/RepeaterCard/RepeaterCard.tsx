@@ -3,7 +3,7 @@ import { Plus } from "lucide-react";
 
 import { CardSection } from "../CardSection";
 import { SortableList } from "../SortableList";
-import { REPEATER_ICON_SIZE, REPEATER_SOFT_LIMIT } from "./RepeaterCard.constants";
+import { REPEATER_HANDLE_OFFSET_CLASS, REPEATER_ICON_SIZE, REPEATER_SOFT_LIMIT } from "./RepeaterCard.constants";
 import { useRepeaterCard } from "./RepeaterCard.hooks";
 import { RepeaterEmptyState } from "./RepeaterEmptyState";
 import type { RepeaterCardProps, RepeaterRowBase } from "./RepeaterCard.types";
@@ -44,6 +44,7 @@ export const RepeaterCard = <TRow extends RepeaterRowBase>(props: RepeaterCardPr
             items={rows}
             variant="plain"
             isDisabled={isReadOnly}
+            handleClassName={REPEATER_HANDLE_OFFSET_CLASS}
             renderItem={renderItemHandler}
             getHandleLabel={getHandleLabelHandler}
             onReorder={onReorderHandler}

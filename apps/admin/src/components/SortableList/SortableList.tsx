@@ -8,7 +8,7 @@ import type { SortableListItem, SortableListProps } from "./SortableList.types";
 
 // A vertical list that reorders by dragging a row's handle or with the keyboard (focus the handle, Space, arrows, Space).
 export const SortableList = <TItem extends SortableListItem>(props: SortableListProps<TItem>) => {
-  const { items, renderItem, getHandleLabel, onReorder, isDisabled = false, variant = "bordered", onDragStart, onDragStop } = props;
+  const { items, renderItem, getHandleLabel, onReorder, isDisabled = false, variant = "bordered", handleClassName, onDragStart, onDragStop } = props;
   const sensors = useSensors(useSensor(PointerSensor), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }));
 
   const onDragEndHandler = useCallback(
@@ -34,6 +34,7 @@ export const SortableList = <TItem extends SortableListItem>(props: SortableList
               handleLabel={getHandleLabel(item)}
               isDisabled={isDisabled}
               variant={variant}
+              handleClassName={handleClassName}
             >
               {renderItem(item)}
             </SortableItem>

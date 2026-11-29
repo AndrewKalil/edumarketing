@@ -11,7 +11,7 @@ import type { SortableItemProps } from "./SortableItem.types";
 // One row with its own drag handle. Only the handle is interactive for dragging, so inputs inside the row stay
 // ordinary inputs for assistive technology.
 export const SortableItem = (props: SortableItemProps) => {
-  const { id, handleLabel, isDisabled, variant, children } = props;
+  const { id, handleLabel, isDisabled, variant, handleClassName, children } = props;
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
     id,
     disabled: isDisabled,
@@ -34,7 +34,7 @@ export const SortableItem = (props: SortableItemProps) => {
           size="small"
           aria-label={handleLabel}
           icon={<GripVertical size={SORTABLE_HANDLE_ICON_SIZE} aria-hidden="true" />}
-          className="shrink-0 cursor-grab touch-none"
+          className={cn("shrink-0 cursor-grab touch-none", handleClassName)}
           {...attributes}
           {...listeners}
         />

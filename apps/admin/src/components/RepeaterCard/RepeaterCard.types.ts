@@ -14,6 +14,8 @@ export interface RepeaterColumn<TRow extends RepeaterRowBase> {
   // Tailwind width classes for the field's wrapper inside the row.
   className: string;
   isMultiline?: boolean;
+  // A Markdown field (toolbar editor) instead of a plain input.
+  isMarkdown?: boolean;
   getValue: (row: TRow) => string | null;
 }
 

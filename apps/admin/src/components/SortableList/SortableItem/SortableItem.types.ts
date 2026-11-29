@@ -7,5 +7,6 @@ export interface SortableItemProps {
   handleLabel: string;
   isDisabled: boolean;
   variant: SortableVariant;
+  handleClassName?: string;
   children: ReactNode;
 }
