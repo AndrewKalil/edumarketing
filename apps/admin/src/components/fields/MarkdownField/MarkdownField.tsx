@@ -5,7 +5,7 @@ import { AutosaveMode, emptyToNull, useAutosaveField , useIsReadOnly } from "~ho
 import type { MarkdownFieldProps } from "./MarkdownField.types";
 
 export const MarkdownField = (props: MarkdownFieldProps) => {
-  const { label, tableName, rowId, field, effectiveValue, isReadOnly, isRequired, placeholder, rows } = props;
+  const { label, tableName, rowId, field, inputId = field, effectiveValue, isReadOnly, isRequired, placeholder, rows } = props;
   const isContextReadOnly = useIsReadOnly();
   const { value, error, onChange, onBlur } = useAutosaveField<string | null>({
     tableName,
@@ -17,9 +17,9 @@ export const MarkdownField = (props: MarkdownFieldProps) => {
   });
 
   return (
-    <FormControlLabel label={label} name={field} required={isRequired} layout="vertical">
+    <FormControlLabel label={label} name={inputId} required={isRequired} layout="vertical">
       <MdEditor
-        name={field}
+        name={inputId}
         value={value ?? ""}
         error={error}
         isReadonly={isReadOnly || isContextReadOnly}
