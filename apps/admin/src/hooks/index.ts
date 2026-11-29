@@ -27,3 +27,4 @@ export * from "./useMediaCleanup";
 export * from "./useTeamOptions";
 export * from "./useDocumentModalParams";
 export * from "./useDocumentUploadFlow";
+export * from "./useOverlayTable";

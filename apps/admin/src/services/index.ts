@@ -17,3 +17,4 @@ export * from "./teams";
 export * from "./honours";
 export * from "./admissions";
 export * from "./academics";
+export * from "./about";
