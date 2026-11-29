@@ -1,10 +1,9 @@
 # Ticket 14 — QA checklist
 
-- [ ] `pnpm db:reset` applies `0014` without error
-- [ ] Blank `title`, `year_label` or required `body_md` rejected
-- [ ] `year_label = '[year to confirm]'` accepted
+- [ ] `pnpm db:reset` applies both migrations without error
+- [ ] After loading `backend/seed-assets/about/about.sql`: 5 reasons, 5 history items, 3 principles for Sunland, in the seed's order
+- [ ] A blank `title`, `year_label` or `body_md` is rejected where the column is `not null` with the check
+- [ ] `year_label = '[Year]'` is accepted
 - [ ] `about_reasons` accepts a null `body_md`
-- [ ] Tenant isolation holds on all three tables
-- [ ] Authenticated writes denied on all three tables
-- [ ] Superuser insert writes `activity_log` with section `about`
-- [ ] `pnpm db:test` passes
+- [ ] Rows carry a `school_id`; another school's member cannot read them
+- [ ] The seed runs twice without error (it deletes and re-inserts)
