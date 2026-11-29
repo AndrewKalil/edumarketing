@@ -123,6 +123,78 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"course_cells": {
+                  Row: {
+                    "id": string,"level_id": string,"school_id": string,"subject_id": string,"text": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"level_id": string,"school_id": string,"subject_id": string,"text"?: string
+                  }
+                  Update: {
+                    "id"?: string,"level_id"?: string,"school_id"?: string,"subject_id"?: string,"text"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "course_cells_level_id_fkey"
+      columns: ["level_id"]
+isOneToOne: false
+      referencedRelation: "course_levels"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_cells_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_cells_subject_id_fkey"
+      columns: ["subject_id"]
+isOneToOne: false
+      referencedRelation: "course_subjects"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"course_levels": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"heading": string,"id": string,"published_at": string | null,"school_id": string,"sort_order": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"heading": string,"id"?: string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"heading"?: string,"id"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "course_levels_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"course_subjects": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"id": string,"name": string,"published_at": string | null,"school_id": string,"sort_order": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"name": string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"name"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "course_subjects_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"document_type_sections": {
                   Row: {
                     "section": Database["public"]['Enums']["section_key"],"type": Database["public"]['Enums']["document_type"]
@@ -846,6 +918,52 @@ isOneToOne: false
       columns: ["school_year_id"]
 isOneToOne: false
       referencedRelation: "school_years"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"timetable_schedules": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"heading": string,"id": string,"published_at": string | null,"school_id": string,"sort_order": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"heading": string,"id"?: string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"heading"?: string,"id"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "timetable_schedules_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"timetable_slots": {
+                  Row: {
+                    "activity": string,"archived_at": string | null,"created_at": string,"created_by": string | null,"id": string,"published_at": string | null,"schedule_id": string,"school_id": string,"sort_order": number,"time_text": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activity": string,"archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"published_at"?: string | null,"schedule_id": string,"school_id": string,"sort_order"?: number,"time_text": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "activity"?: string,"archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"published_at"?: string | null,"schedule_id"?: string,"school_id"?: string,"sort_order"?: number,"time_text"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "timetable_slots_schedule_id_fkey"
+      columns: ["schedule_id"]
+isOneToOne: false
+      referencedRelation: "timetable_schedules"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "timetable_slots_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
       referencedColumns: ["id"]
     }
                   ]
