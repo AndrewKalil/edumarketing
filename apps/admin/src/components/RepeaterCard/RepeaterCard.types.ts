@@ -29,8 +29,12 @@ export interface RepeaterCopy {
 }
 
 export interface RepeaterCardProps<TRow extends RepeaterRowBase> {
-  title: string;
+  title: ReactNode;
   description?: string;
+  // Sits in the header beside the add button, e.g. a remove for the whole card.
+  extraAction?: ReactNode;
+  // A quiet note under the list, shown in the card footer.
+  footer?: ReactNode;
   tableName: string;
   // Active rows in display order, from the draft overlay.
   rows: TRow[];

@@ -3,7 +3,7 @@ import type { CardSectionProps } from "./CardSection.types";
 // Quiet section card for edit pages — replaces antd <Card title>.
 // Consistent with Phase-1 card standards: brand-primary title with bottom border, no heavy shadow.
 export const CardSection = (props: CardSectionProps) => {
-  const { title, description, action, children } = props;
+  const { title, description, action, footer, children } = props;
 
   return (
     <section className="rounded-lg border border-[color:var(--color-line)] bg-[color:var(--color-white)]">
@@ -15,6 +15,11 @@ export const CardSection = (props: CardSectionProps) => {
         {action ? <div className="shrink-0">{action}</div> : null}
       </div>
       <div className="flex flex-col gap-5 px-6 py-5">{children}</div>
+      {footer ? (
+        <div className="border-t border-[color:var(--color-line)] px-6 py-3 text-sm text-[color:var(--color-muted)]">
+          {footer}
+        </div>
+      ) : null}
     </section>
   );
 };

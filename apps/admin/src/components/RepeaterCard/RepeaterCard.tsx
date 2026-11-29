@@ -11,7 +11,7 @@ import type { RepeaterCardProps, RepeaterRowBase } from "./RepeaterCard.types";
 // A short ordered list edited in place: each row autosaves, drags by its handle and has a menu for the rest.
 // Adding is the plus in the card header, so an empty list needs no button of its own.
 export const RepeaterCard = <TRow extends RepeaterRowBase>(props: RepeaterCardProps<TRow>) => {
-  const { title, description, rows, copy } = props;
+  const { title, description, footer, extraAction, rows, copy } = props;
   const { isReadOnly, announcement, onAddHandler, onReorderHandler, renderItemHandler, getHandleLabelHandler } =
     useRepeaterCard(props);
 
@@ -19,16 +19,20 @@ export const RepeaterCard = <TRow extends RepeaterRowBase>(props: RepeaterCardPr
     <CardSection
       title={title}
       description={description}
+      footer={footer}
       action={
         isReadOnly ? null : (
-          <Tooltip title={copy.addLabel}>
-            <Button
-              type="text"
-              aria-label={copy.addLabel}
-              icon={<Plus size={REPEATER_ICON_SIZE + 4} aria-hidden="true" />}
-              onClick={onAddHandler}
-            />
-          </Tooltip>
+          <div className="flex items-center gap-1">
+            {extraAction}
+            <Tooltip title={copy.addLabel}>
+              <Button
+                type="text"
+                aria-label={copy.addLabel}
+                icon={<Plus size={REPEATER_ICON_SIZE + 4} aria-hidden="true" />}
+                onClick={onAddHandler}
+              />
+            </Tooltip>
+          </div>
         )
       }
     >
