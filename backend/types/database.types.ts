@@ -5,7 +5,27 @@ export type Database = {
   
   "public": {
           Tables: {
-            "activity_log": {
+            "about_reasons": {
+                  Row: {
+                    "archived_at": string | null,"body_md": string | null,"created_at": string,"created_by": string | null,"id": string,"published_at": string | null,"school_id": string,"sort_order": number,"title": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"body_md"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"title": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"body_md"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"title"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "about_reasons_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"activity_log": {
                   Row: {
                     "action": Database["public"]['Enums']["activity_action"],"created_at": string,"id": number,"row_id": string | null,"school_id": string,"section": Database["public"]['Enums']["section_key"] | null,"summary": string | null,"table_name": string,"user_id": string | null
                   }
@@ -417,6 +437,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"history_items": {
+                  Row: {
+                    "archived_at": string | null,"body_md": string,"created_at": string,"created_by": string | null,"id": string,"published_at": string | null,"school_id": string,"sort_order": number,"updated_at": string,"updated_by": string | null,"year_label": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"body_md": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null,"year_label": string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"body_md"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null,"year_label"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "history_items_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"honours": {
                   Row: {
                     "archived_at": string | null,"created_at": string,"created_by": string | null,"id": string,"published_at": string | null,"school_id": string,"sort_order": number,"team_id": string | null,"title": string,"updated_at": string,"updated_by": string | null,"year_label": string
@@ -664,6 +704,26 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"principles": {
+                  Row: {
+                    "archived_at": string | null,"body_md": string,"created_at": string,"created_by": string | null,"id": string,"published_at": string | null,"school_id": string,"sort_order": number,"title": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"body_md": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"title": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"body_md"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"title"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "principles_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"profiles": {
                   Row: {
