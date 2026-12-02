@@ -1,7 +1,7 @@
-# Ticket 10 — Parent resources
+# Sunland site 07 — Parent resources
 
 ## Parent
-`tickets/05-public-site/context.md`
+`tickets/49-sunland-site/context.md`
 
 ## Why this ticket exists
 `/resources`: the page parents use every week: uniforms by grade group, book lists by grade, this week's lunch menu, fees and payment methods, and forms.
@@ -10,14 +10,14 @@
 Anchors `#uniforms`, `#books`, `#lunch`, `#fees`, `#forms` (all promised), the lunch week rendering for current/next/last/none, book lists grouped by grade, uniform groups with captioned photos, payment methods, documents by type.
 
 ## What this builds on
-Tickets 00–03, 05; backend 08, 09, 11, 12, 15, 19.
+Tickets 00–04; backend 19, 46. Creates the shared `EmptyNote` component.
 
 ## Key concepts
 **Lunch states** (design system §6.9): current week; weekend showing next week; weekend with only the past week labelled "Last week's menu"; none → Empty note; days marked no lunch; items with price, specials and dietary tags; the whole menu is **one RPC call** (`get_current_lunch_week`), recomputed after hydration because "current" changes.
 
-**Book lists** are `documents` of type `book_list` for the current school year, grouped by grade in grade order (Pre-K → Grade 12; `sortGrades` util, tested).
+**Book lists** are `documents` of type `book_list` for the current school year, grouped by grade in grade order (Pre-K → Grade 12; `sortGrades` util).
 
-**Fees** link to the Admissions fees table or show the section's note + link.
+**Fixed copy.** Supplier note, fees note, payment methods and section intros are written into the site. The full uniform guide is the `uniform_guide` document.
 
 ## Affected files
 `src/pages/ResourcesPage/*`; subcomponents `UniformGroup/`, `BookLists/`, `LunchMenu/`, `LunchDay/`, `PaymentMethods/`, `FormsList/`
