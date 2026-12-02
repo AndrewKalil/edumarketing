@@ -163,9 +163,6 @@ Each ticket adds its rows in its own migration, as explicit inserts:
 ('about_reasons',       'section', 'about',         'id', false, true),
 ('history_items',       'section', 'about',         'id', false, true),
 ('principles',          'section', 'about',         'id', false, true),
--- 15-page-sections
-('page_sections',       'section', 'pages',         'id', false, true),
-('page_section_items',  'section', 'pages',         'id', true,  false)
 ```
 `media` is `has_archive = false`: media rows are never archived through drafts; alt text, `is_decorative` and `focal_point` are the editable fields. Orphan cleanup is a job (ticket 28).
 

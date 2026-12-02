@@ -26,8 +26,6 @@ on conflict (id) do update set title = excluded.title, starts_at = excluded.star
 
 **Consent.** `consent_recorded = true` → `consent_recorded_at = '2026-08-01T00:00:00Z'` (a fixed seed date), `consent_note = 'Seed data'`.
 
-**Page sections.** For each `page_content` block, write the `page_sections` row from `heading/body_md/image`, then apply the table in ticket 15: `data.buttons[]` → `cta1/cta2`; `data.link` → `cta1`; `data.note|_note|notes_md|supplier_note|price_md|facebook_text` → `note_md`; `data.subline` → `subheading`; `data.caption` → `caption`; `data.links|images|groups|methods|quote` → `page_section_items`. `data.lede_paragraphs` are appended to `body_md` separated by blank lines. `data.topics` → `school_profiles.contact_topics`; `data.map_placeholder` is dropped (listed in `IGNORED_KEYS` with a comment).
-
 ## `seed.dev.sql` (local only)
 ```sql
 -- password for every dev user: "password" (local stack only)
@@ -57,4 +55,4 @@ sql_paths = ["./seed.sql", "./seed.dev.sql"]
 
 ## Tests
 - `generateSeed.test.ts`: every top-level JSON key is mapped or ignored; row counts per table equal JSON array lengths; no `insert` precedes its FK target; running the generator twice yields identical output
-- pgTAP `0021_seed.test.sql` (runs after reset): 39 `page_sections`; every `page_sections` row passes its definition; Sunland has exactly one current year; every student has consent; the 6 dev users exist; `select count(*) from events` equals JSON length
+- pgTAP `0021_seed.test.sql` (runs after reset): Sunland has exactly one current year; every student has consent; the 6 dev users exist; `select count(*) from events` equals JSON length

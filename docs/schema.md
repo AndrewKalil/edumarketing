@@ -23,9 +23,8 @@ flowchart TB
   S --> ADM[Admissions<br/>steps · dates · fees · required docs]
   S --> ACA[Academics<br/>course grid · timetable]
   S --> ABT[About<br/>reasons · history · principles]
-  S --> PG[Page text<br/>sections → items]
   S --> OPS[Ops<br/>messages · activity log]
-  MED -. images & files used by .-> CAL & ANN & DOC & LUN & PPL & ATH & UNI & PG
+  MED -. images & files used by .-> CAL & ANN & DOC & LUN & PPL & ATH & UNI
 ```
 
 ## 2.2 Rules every table follows
@@ -403,37 +402,13 @@ erDiagram
 
 The **course grid** used to be `course_rows.cells text[]`, which could silently fall out of step with the columns. Now each cell is a real row: `subject × level → text`.
 
-## 2.10 Page text and operations
+## 2.10 Operations
 
 ```mermaid
 erDiagram
-  page_sections ||--o{ page_section_items : lists
-  media |o--o{ page_sections : image
-  media |o--o{ page_section_items : image
   schools ||--o{ messages : receives
   schools ||--o{ activity_log : records
 
-  page_sections {
-    uuid id PK "★"
-    page_key page "home | about | admissions | ..."
-    text section_key UK "welcome, intro, quick_links"
-    text heading
-    text body_md
-    uuid image_media_id FK
-    text primary_cta_label
-    text primary_cta_url
-    text secondary_cta_label
-    text secondary_cta_url
-  }
-  page_section_items {
-    uuid id PK
-    uuid section_id FK
-    text title "Admissions / bold lead-in"
-    text subtitle "Places for 2027–28 / caption"
-    text url
-    uuid image_media_id FK
-    int sort_order
-  }
   messages {
     uuid id PK
     text name
@@ -457,7 +432,7 @@ erDiagram
   }
 ```
 
-`page_sections.data jsonb` is gone. Quick links and mosaic photos are now typed rows in `page_section_items`.
+There are no page text tables. Fixed website copy lives in each school's own website; the year labels in its titles come from `school_years` and `school_profiles.admissions_year_label`.
 
 ## 2.11 Drafts, autosave, versions and publishing
 
@@ -682,7 +657,7 @@ sequenceDiagram
 | `display_name` on membership | `profiles` (one per user) | A user's name doesn't change per school |
 | `primary_domain` + `school_domains` | `school_domains.is_primary` only | No duplicate source of truth |
 | `course_columns` + `course_rows.cells text[]` | `course_levels` × `course_subjects` → `course_cells` | Cells can't fall out of step with columns |
-| `page_content.data jsonb` | `page_sections` + `page_section_items` | Typed, editable, validated |
+| `page_content` (generic page text) | Dropped: fixed copy lives in each school's own website | Schools differ too much for one editor |
 | `consent_recorded boolean` | `consent_recorded_at` + `consent_recorded_by` | Who and when, for safeguarding |
 | `form_submissions` | `messages` with `read_at` | Dashboard "unread messages" |
 | `activity_log` without section | adds `section` + typed `action` | Activity filtered to the user's sections |

@@ -33,7 +33,7 @@ That's exactly how Supabase works. There is one backend and three "doors", each 
 ```mermaid
 flowchart LR
   subgraph Clients
-    WEB[apps/web<br/>public visitors]
+    WEB[apps/sites/&lt;school&gt;<br/>public visitors]
     ADMIN[apps/admin<br/>logged-in staff]
   end
   subgraph backend["backend/ (Supabase)"]
@@ -53,6 +53,7 @@ flowchart LR
   WEB -- image URLs --> ST
 ```
 
+- **One website per school.** Each lives in `apps/sites/<school>`, shares `packages/domain`, and holds its own fixed copy. The admin and backend are shared by every school.
 - **Web** uses the anon key. It can only see `public_api` views, which already filter out drafts, expired items and unconsented students.
 - **Admin** uses the logged-in user's token. It hits the real tables, and RLS checks role + section on every row.
 - **Edge Functions** are the only place the service-role key exists. They handle work a browser must never do: inviting users, sending email, triggering rebuilds.

@@ -17,7 +17,7 @@ Tickets 17, 18, 19, 23 (`_shared`); `packages/domain/tickets/08-public-snapshot`
 
 **Same code as the tests.** The snapshot is produced by `buildPublicSnapshot` from `@edumarketing/domain`, which has a contract test against `public_api`. The function is a thin wrapper: parse → read tables for the page → read the draft's pending changes → build → respond.
 
-**Per-page tables.** `PREVIEW_TABLES_BY_PAGE` (a constant in `packages/domain`) lists the tables each public page needs (calendar: `events`, `terms`, `school_years`, `page_sections`, `page_section_items`, `media`, …), so a preview of one page reads a handful of small tables, not the whole school.
+**Per-page tables.** `PREVIEW_TABLES_BY_PAGE` (a constant in `packages/domain`) lists the tables each public page needs (calendar: `events`, `terms`, `school_years`, `media`, …), so a preview of one page reads a handful of small tables, not the whole school.
 
 **Cheap real time.** The response carries `seq` (highest pending change in the draft) and `siteVersion`. The web preview sends back `sinceSeq`/`sinceVersion`; if neither moved, the function answers `{ unchanged: true }` without building anything. The admin additionally nudges the iframe after each successful autosave, so changes appear within about a second; a 10-second poll is the fallback.
 

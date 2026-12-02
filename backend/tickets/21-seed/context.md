@@ -39,7 +39,6 @@ Tickets 02–16, 20.
 | `courses.columns/rows` | `course_levels`, `course_subjects` (first cell), `course_cells` |
 | `timetable` | `timetable_slots` |
 | `about.{reasons,history,principles}` | the three About tables |
-| `page_content` (39 blocks) | `page_sections` + `page_section_items` per the mapping in ticket 15 |
 
 ## Affected files
 - `scripts/generate-seed.ts` (+ `.types.ts`, `.utils.ts`, `.test.ts` per file-separation rules)

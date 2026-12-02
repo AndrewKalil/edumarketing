@@ -29,7 +29,6 @@ Tickets 07–16 are not built yet, so this ticket seeds `editable_tables` with *
 | 12-admissions | `admission_steps`, `admission_dates`, `fees`, `required_documents` |
 | 13-academics | `course_levels`, `course_subjects`, `course_cells`, `timetable_slots` |
 | 14-about | `about_reasons`, `history_items`, `principles` |
-| 15-page-sections | `page_sections`, `page_section_items` |
 
 The full row values for these tables are kept in `technical-implementation.md` (section "Rows added by later tickets").
 

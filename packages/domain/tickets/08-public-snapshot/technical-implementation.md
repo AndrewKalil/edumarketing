@@ -35,9 +35,9 @@ CI regenerates both fixtures and fails on drift.
 
 ## Preview table map (used by the edge function and by tests)
 ```ts
-// previewTables.constants.ts: public path → live tables the page needs (always plus: schools, school_profiles, school_branding, school_years, media, page_sections, page_section_items)
+// previewTables.constants.ts: public path → live tables the page needs (always plus: schools, school_profiles, school_branding, school_years, media)
 export const PREVIEW_TABLES_BY_PAGE: Record<PublicPath, TableName[]> = {
-  "/": ["events", "announcements", "people", "page_sections", "page_section_items"],
+  "/": ["events", "announcements", "people"],
   "/about": ["about_reasons", "history_items", "principles", "people"],
   "/academics": ["course_levels", "course_subjects", "course_cells", "timetable_slots"],
   "/admissions": ["admission_steps", "admission_dates", "fees", "required_documents", "documents"],

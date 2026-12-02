@@ -17,7 +17,7 @@ Global standards in `~/.claude/CLAUDE.md` and `~/.claude/knowledge_center/` appl
 
 | Path | Purpose |
 |---|---|
-| `apps/web/` | Public site. Vite + React 19 + react-router-dom v7, pre-rendered |
+| `apps/sites/<school>/` | One public website per school. Vite + React 19 + react-router-dom v7, pre-rendered. `apps/web/tickets/` are rewritten when the first site starts |
 | `apps/admin/` | Admin SPA. Vite + antd v6 + `@kalortech/shared-components` + `@kalortech/shared-logic` |
 | `backend/` | The one Supabase project both apps use (`backend/supabase/{migrations,functions,tests,seed.sql}`) |
 | `packages/domain/` | Pure TypeScript shared by both apps: types, visibility rules, `deriveTheme`, dates, labels, permission map |
@@ -62,7 +62,7 @@ edumarketing/
 - Both apps follow the global knowledge-center rules (file separation, named exports, `on[Action]Handler`, shared-components first, `useFormik`, services layer). `@kalortech/eslint-config` is enforced: `npx eslint --fix <file>`, zero warnings.
 - **No Save buttons.** Admin fields autosave through `useAutosaveField` (blur / drop / confirm). See `apps/admin/tickets/08-use-autosave-field`. Exception: a drawer that adds or edits one item as a whole (the Lunch item drawer, `apps/admin/tickets/39-lunch-item-drawer`) has a Save footer button and writes one atomic batch to the draft only on Save.
 - **No brand colours in code.** Every colour comes from the school's theme tokens (`deriveTheme`). Lint enforces no hex literals outside theme files.
-- **No school-specific values in components.** Names, labels, contact details and copy come from data.
+- **No school-specific values in the admin or shared packages.** Names, labels, contact details and copy come from data. A school's own website may hold its fixed copy; anything the admin edits still comes from data.
 - **Never invent facts.** Text in `[square brackets]` in the seed is a placeholder the school must confirm.
 - Apps import server data only through their `~services` layer; no component or page talks to Supabase directly.
 - Typecheck with `pnpm -r typecheck` (per app: `tsc -p tsconfig.app.json --noEmit`).
@@ -161,6 +161,7 @@ The Documents list (`apps/admin/tickets/19-documents`) shows flat cards grouped 
 | Single `schema.sql`, repeated image columns, `text[]` sections, `jsonb data` | The redesigned schema in `docs/schema.md` |
 | Edit in place, Save draft / Publish buttons, "Leave without saving?" dialog, localStorage autosave | **Autosave** (blur/drop/confirm) into a per-user **draft** with history; **Review & publish** screen with Undo and Restore |
 | Anyone who can edit a section can publish | **Only school admins and platform admins publish.** Everyone else submits for approval |
+| Page text editor | No editor: fixed copy lives in each school's own website. Year labels are set in Settings |
 | Settings go live immediately | Settings are drafts too (admin-only) |
 | Replacing a file keeps the same link | Files are immutable; Replace uploads a new file and re-points the row (applies on publish) |
 | Concurrent editing unspecified | **One editor per school**, 15-minute inactivity lock, admin take-over, three-way merge or "conflicted" draft |

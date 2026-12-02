@@ -10,7 +10,6 @@ grant usage on schema public_api to anon, authenticated;
 revoke all on all tables in schema public from anon;
 revoke all on all functions in schema public from anon;
 drop policy domains_read on school_domains;          -- replaced by get_school_by_hostname()
-drop policy psd_read on page_section_definitions;    -- definitions are exposed through the page_sections view
 ```
 
 ## Resolved media helper
@@ -70,7 +69,7 @@ where p.archived_at is null and p.show_on_site
   and (p.category = 'staff'
        or (p.consent_recorded_at is not null and y.is_current));
 ```
-Write the remaining views the same way, one per public set, each with `archived_at is null` (parents) and a join to the parent for children: `terms`, `documents` (with `file_path`, `size_bytes`, `mime_type` from media), `lunch_weeks`/`lunch_days`/`lunch_items` (children visible only when the week is live and not archived), `teams`, `honours`, `uniform_groups`, `uniform_options`, `admission_steps`, `admission_dates`, `fees`, `required_documents`, `course_levels`, `course_subjects`, `course_cells`, `timetable_slots`, `about_reasons`, `history_items`, `principles`, `page_sections` (joined to its definition for `label`, plus resolved image), `page_section_items`.
+Write the remaining views the same way, one per public set, each with `archived_at is null` (parents) and a join to the parent for children: `terms`, `documents` (with `file_path`, `size_bytes`, `mime_type` from media), `lunch_weeks`/`lunch_days`/`lunch_items` (children visible only when the week is live and not archived), `teams`, `honours`, `uniform_groups`, `uniform_options`, `admission_steps`, `admission_dates`, `fees`, `required_documents`, `course_levels`, `course_subjects`, `course_cells`, `timetable_slots`, `about_reasons`, `history_items`, `principles`.
 
 Documents of type `announcement_attachment` are visible only through their announcement, not in the public document lists: add `where type <> 'announcement_attachment'` to `public_api.documents` and expose attachment details inside `public_api.announcements` via a lateral join (`attachment_name`, `attachment_path`).
 
