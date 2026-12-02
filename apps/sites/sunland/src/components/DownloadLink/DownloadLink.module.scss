@@ -1,0 +1,11 @@
+.link {
+  @apply inline-flex items-center gap-2.5 font-semibold no-underline;
+
+  &:hover {
+    @apply underline;
+  }
+}
+
+.icon {
+  @apply h-[18px] w-[18px] shrink-0;
+}

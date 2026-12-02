@@ -14,3 +14,4 @@ export * from "./academics";
 export * from "./about";
 export * from "./school";
 export * from "./theme";
+export * from "./text";

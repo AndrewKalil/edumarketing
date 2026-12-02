@@ -1,0 +1,14 @@
+.block {
+  @apply max-w-[40em] rounded-[2px] border border-solid p-7;
+
+  background: var(--color-warning-bg);
+  border-color: var(--color-warning-border);
+}
+
+.title {
+  @apply mb-1.5 mt-0 text-lg font-semibold text-ink;
+}
+
+.actions {
+  @apply items-center gap-5;
+}

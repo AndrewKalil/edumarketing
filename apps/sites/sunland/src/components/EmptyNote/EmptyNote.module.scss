@@ -1,0 +1,23 @@
+.note {
+  @apply max-w-[40em] rounded-[2px] border border-solid border-tint-1-border p-7;
+}
+
+.onPlain {
+  @apply bg-tint-1;
+}
+
+.onTint {
+  @apply bg-white;
+}
+
+.title {
+  @apply mb-1.5 mt-0 text-lg font-semibold text-ink;
+}
+
+.text {
+  @apply m-0 text-ink-2;
+}
+
+.link {
+  @apply mb-0 mt-3.5;
+}
