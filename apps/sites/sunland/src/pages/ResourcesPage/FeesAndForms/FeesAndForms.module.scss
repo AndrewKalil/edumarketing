@@ -1,0 +1,11 @@
+.methods {
+  @apply mt-5;
+}
+
+.method {
+  @apply mb-1 mt-0 text-lg font-semibold text-ink;
+}
+
+.anchor {
+  @apply scroll-mt-[104px] narrow:scroll-mt-[88px];
+}

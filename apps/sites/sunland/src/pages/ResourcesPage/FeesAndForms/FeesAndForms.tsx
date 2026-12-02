@@ -1,0 +1,46 @@
+import cn from "classnames";
+
+import { DownloadLink, EmptyNote, Section } from "~components";
+import { FEES_COPY, FORMS_COPY } from "~constants/copy/resources";
+import { getDocumentUrl } from "~services";
+import ui from "~styles/ui.module.scss";
+import { Band } from "~utils";
+
+import { ResourcesSectionId } from "../ResourcesPage.constants";
+import styles from "./FeesAndForms.module.scss";
+import type { FeesAndFormsProps } from "./FeesAndForms.types";
+
+export const FeesAndForms = (props: FeesAndFormsProps) => {
+  const { forms } = props;
+
+  return (
+    <Section band={Band.Tint} className={ui.grid2} id={ResourcesSectionId.Fees}>
+      <div>
+        <h2 className={ui.h2}>{FEES_COPY.heading}</h2>
+        <p>{FEES_COPY.intro}</p>
+        <ul className={cn(ui.rows, styles.methods)}>
+          {FEES_COPY.methods.map((method) => (
+            <li key={method.title}>
+              <h3 className={styles.method}>{method.title}</h3>
+              <span>{method.body}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className={styles.anchor} id={ResourcesSectionId.Forms}>
+        <h2 className={ui.h2}>{FORMS_COPY.heading}</h2>
+        {forms.length > 0 ? (
+          <ul className={ui.rows}>
+            {forms.map((form) => (
+              <li key={form.id}>
+                <DownloadLink href={getDocumentUrl(form.filePath)} label={form.name} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <EmptyNote isOnTint text={FORMS_COPY.emptyText} title={FORMS_COPY.emptyTitle} />
+        )}
+      </div>
+    </Section>
+  );
+};

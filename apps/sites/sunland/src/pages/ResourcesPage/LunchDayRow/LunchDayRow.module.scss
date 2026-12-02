@@ -1,0 +1,11 @@
+.row {
+  @apply text-[15px];
+}
+
+.today {
+  @apply bg-tint-hover;
+}
+
+.badge {
+  @apply ml-2 text-[13px] font-semibold text-accent-dark;
+}
