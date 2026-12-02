@@ -1,0 +1,13 @@
+export interface NavLinkItem {
+  label: string;
+  to: string;
+}
+
+export interface NavGroup {
+  id: string;
+  label: string;
+  // Where the group name goes without JavaScript, and what marks the group as the current section.
+  to: string;
+  paths: string[];
+  links: NavLinkItem[];
+}

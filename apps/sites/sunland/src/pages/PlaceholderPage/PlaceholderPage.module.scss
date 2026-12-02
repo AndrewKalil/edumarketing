@@ -1,0 +1,15 @@
+.crumb {
+  @apply mb-4 text-sm text-muted;
+
+  a {
+    @apply text-muted no-underline;
+
+    &:hover {
+      @apply underline;
+    }
+  }
+}
+
+.body {
+  @apply mt-[22px] text-[21px] text-ink-2;
+}
