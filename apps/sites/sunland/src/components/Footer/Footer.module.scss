@@ -1,0 +1,39 @@
+.footer {
+  @apply bg-primary pb-8 pt-[72px] text-base text-footer-text;
+
+  a {
+    @apply text-white no-underline;
+
+    &:hover {
+      @apply text-white underline;
+    }
+  }
+
+  a:focus-visible {
+    @apply outline-accent-on-dark;
+  }
+
+}
+
+.columns {
+  @apply grid grid-cols-[minmax(0,5fr)_repeat(3,minmax(0,2fr))] gap-12 narrow:grid-cols-2 narrow:gap-8;
+}
+
+// The brand link is never underlined.
+.brand > a:hover {
+  @apply no-underline;
+}
+
+.address {
+  @apply mt-[22px] not-italic leading-[1.75];
+}
+
+.line {
+  @apply block;
+}
+
+.base {
+  @apply mt-14 flex flex-wrap justify-between gap-4 border-0 border-t border-solid pt-5 text-sm text-footer-base;
+
+  border-color: rgb(255 255 255 / 0.2);
+}

@@ -1,0 +1,15 @@
+.title {
+  @apply mb-2.5 mt-0 text-[15px] font-semibold text-accent-light;
+}
+
+.list {
+  @apply m-0 list-none p-0;
+
+  li {
+    @apply py-[3px] narrow:py-0;
+  }
+
+  a {
+    @apply narrow:inline-flex narrow:min-h-[44px] narrow:items-center;
+  }
+}

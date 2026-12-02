@@ -24,3 +24,7 @@ One component per file, subcomponents as sibling folders (global rule). `NAVIGAT
 
 ## Missing-data helper
 `getContactLines(school)` in `Footer.utils.ts` returns only the lines that exist (address, phone, email, hours, Facebook) so the footer column adapts (2 items when Facebook missing).
+
+## As built
+- Menu groups are buttons once React has loaded and plain links without JavaScript. The mobile menu is a native `details` element.
+- Unbuilt pages render `PlaceholderPage`. Unknown addresses are handled by ticket 12.
