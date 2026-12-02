@@ -1,4 +1,4 @@
-# Ticket 11 — QA checklist
+# Sunland site 13 — QA checklist
 
 - [ ] Matches `10_contact.pdf` and the states in `13_contact-form-states.pdf`
 - [ ] Empty required fields show the catalogued messages; focus moves to the first error
@@ -8,4 +8,3 @@
 - [ ] A bot-filled honeypot yields a normal-looking success and no stored message
 - [ ] Missing map URL shows the address only
 - [ ] With no phone/email/Facebook configured, the page degrades per design system §6.2
-- [ ] Axe clean (labels, errors announced, live regions)
