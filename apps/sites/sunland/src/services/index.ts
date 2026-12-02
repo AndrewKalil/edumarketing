@@ -1,5 +1,7 @@
 export * from "./announcements";
 export * from "./events";
+export * from "./uniforms";
+export * from "./lunch";
 export * from "./documents";
 export * from "./terms";
 export * from "./media";

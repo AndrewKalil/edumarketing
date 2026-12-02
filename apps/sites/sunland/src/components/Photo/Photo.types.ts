@@ -5,6 +5,7 @@ export enum PhotoRatio {
   Wide = "wide",
   Portrait = "portrait",
   Square = "square",
+  Uniform = "uniform",
 }
 
 export interface PhotoProps {

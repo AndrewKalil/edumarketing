@@ -29,3 +29,12 @@
     @apply font-semibold text-ink;
   }
 }
+
+// Full-length uniform photos keep the head in view.
+.uniform {
+  @apply aspect-[3/5];
+
+  img {
+    @apply object-top;
+  }
+}
