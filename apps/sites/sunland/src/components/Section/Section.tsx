@@ -8,10 +8,10 @@ import styles from "./Section.module.scss";
 import type { SectionProps } from "./Section.types";
 
 export const Section = (props: SectionProps) => {
-  const { children, band = Band.White, id, className } = props;
+  const { children, band = Band.White, id, className, isAfterHead } = props;
 
   return (
-    <section className={cn(styles.section, BAND_CLASSES[band])} id={id}>
+    <section className={cn(styles.section, BAND_CLASSES[band], isAfterHead && styles.afterHead)} id={id}>
       <div className={cn(ui.wrap, className)}>{children}</div>
     </section>
   );

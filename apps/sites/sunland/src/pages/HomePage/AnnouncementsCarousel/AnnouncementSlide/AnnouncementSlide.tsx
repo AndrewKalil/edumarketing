@@ -1,11 +1,10 @@
-import { formatLongDate } from "@edumarketing/domain";
+import { formatLongDate, toPlainText } from "@edumarketing/domain";
 import { Link, generatePath } from "react-router-dom";
 
 import { Photo, PhotoRatio } from "~components";
 import { AppRoute } from "~constants";
 import { useSchool } from "~providers";
 import { getImageSrcSet, getImageUrl } from "~services";
-import { toPlainText } from "~utils";
 
 import styles from "./AnnouncementSlide.module.scss";
 import type { AnnouncementSlideProps } from "./AnnouncementSlide.types";

@@ -5,14 +5,13 @@ import { StaticRouterProvider, createStaticHandler, createStaticRouter } from "r
 
 import { ROOT_ROUTE_ID } from "~constants";
 import { getDocumentHead, renderDocumentHead } from "~providers";
-import { createQueryClient } from "~utils";
+import { createQueryClient, getRouteTitle } from "~utils";
 import type { School } from "~services";
-import type { RouteHandle } from "~types";
 import type { PageData } from "~utils";
 
 import { routes } from "./routes";
 
-export { PRERENDER_PATHS } from "./routes";
+export { getPrerenderPaths } from "./routes";
 
 const handler = createStaticHandler(routes);
 
@@ -35,12 +34,13 @@ export const render = async (path: string) => {
   );
 
   const school = (context.loaderData[ROOT_ROUTE_ID] as PageData<School>).data;
-  const handle = context.matches[context.matches.length - 1]?.route.handle as RouteHandle | undefined;
+  const match = context.matches[context.matches.length - 1];
+  const pageTitle = getRouteTitle({ handle: match.route.handle, data: context.loaderData[match.route.id] });
   const hydration = JSON.stringify({ loaderData: context.loaderData }).replace(/</g, "\\u003c");
 
   return {
     html,
-    head: renderDocumentHead(getDocumentHead({ school, pageTitle: handle?.title })),
+    head: renderDocumentHead(getDocumentHead({ school, pageTitle })),
     hydration: `<script>window.__staticRouterHydrationData=${hydration}</script>`,
   };
 };

@@ -8,4 +8,6 @@ export interface SectionProps {
   id?: string;
   // Classes for the inner container, usually a grid.
   className?: string;
+  // Follows a page head, so the top padding is small.
+  isAfterHead?: boolean;
 }

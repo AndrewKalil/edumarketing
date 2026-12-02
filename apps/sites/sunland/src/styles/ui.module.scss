@@ -83,3 +83,11 @@
 .visuallyHidden {
   @apply sr-only;
 }
+
+.measure {
+  @apply max-w-[40em];
+}
+
+.split48Head {
+  @apply mb-10 grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-end gap-[72px] narrow:grid-cols-1 narrow:gap-3;
+}

@@ -1,8 +1,18 @@
+import { generatePath } from "react-router-dom";
 import type { RouteObject } from "react-router-dom";
 
 import { AppRoute, ROOT_ROUTE_ID } from "~constants";
-import { HomePage, PlaceholderPage, loadHomePage } from "~pages";
-import { getSchool } from "~services";
+import {
+  AnnouncementDetailPage,
+  AnnouncementsPage,
+  HomePage,
+  PlaceholderPage,
+  getAnnouncementTitle,
+  loadAnnouncementDetail,
+  loadAnnouncementsPage,
+  loadHomePage,
+} from "~pages";
+import { getAnnouncements, getSchool } from "~services";
 import { createPageLoader } from "~utils";
 
 import { App } from "./App";
@@ -28,15 +38,24 @@ export const routes: RouteObject[] = [
       placeholder(AppRoute.Athletics, "Athletics"),
       placeholder(AppRoute.Calendar, "Calendar"),
       placeholder(AppRoute.Resources, "Parent resources"),
-      placeholder(AppRoute.Announcements, "Announcements"),
-      placeholder(AppRoute.AnnouncementDetail, "Announcement"),
+      {
+        path: AppRoute.Announcements,
+        element: <AnnouncementsPage />,
+        loader: loadAnnouncementsPage,
+        handle: { title: "Announcements" },
+      },
+      {
+        path: AppRoute.AnnouncementDetail,
+        element: <AnnouncementDetailPage />,
+        loader: loadAnnouncementDetail,
+        handle: { title: "Announcements", getTitle: getAnnouncementTitle },
+      },
       placeholder(AppRoute.Contact, "Contact"),
     ],
   },
 ];
 
-// Every page that is written to disk at build time.
-export const PRERENDER_PATHS: string[] = [
+const FIXED_PATHS: string[] = [
   AppRoute.Home,
   AppRoute.About,
   AppRoute.Academics,
@@ -47,3 +66,9 @@ export const PRERENDER_PATHS: string[] = [
   AppRoute.Announcements,
   AppRoute.Contact,
 ];
+
+// Every page that is written to disk at build time. Announcements published later open in the browser.
+export const getPrerenderPaths = async (): Promise<string[]> => {
+  const announcements = await getAnnouncements();
+  return [...FIXED_PATHS, ...announcements.map(({ slug }) => generatePath(AppRoute.AnnouncementDetail, { slug }))];
+};

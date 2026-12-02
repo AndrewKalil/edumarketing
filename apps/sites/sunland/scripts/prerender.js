@@ -1,10 +1,11 @@
 // Writes one HTML file per route into dist/, using the server build in dist-server/.
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
 import { fileURLToPath, URL } from "node:url";
 
 const fromRoot = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 
-const { PRERENDER_PATHS, render } = await import(new URL("../dist-server/entry-server.js", import.meta.url).href);
+const { getPrerenderPaths, render } = await import(new URL("../dist-server/entry-server.js", import.meta.url).href);
 const template = await readFile(fromRoot("dist/index.html"), "utf8");
 
 // React puts image preloads in front of the markup; they belong in the head.
@@ -20,8 +21,9 @@ const toDocument = (path, page) => {
     });
 };
 
-for (const path of PRERENDER_PATHS) {
+for (const path of await getPrerenderPaths()) {
   const file = path === "/" ? "dist/index.html" : `dist${path}.html`;
+  await mkdir(dirname(fromRoot(file)), { recursive: true });
   await writeFile(fromRoot(file), toDocument(path, await render(path)), "utf8");
   console.log(`pre-rendered ${path}`);
 }

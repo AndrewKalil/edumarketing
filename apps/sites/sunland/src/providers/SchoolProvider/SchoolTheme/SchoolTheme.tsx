@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo } from "react";
 import { useMatches } from "react-router-dom";
 
 import { useIsHydrated } from "~hooks";
-import type { RouteHandle } from "~types";
+import { getRouteTitle } from "~utils";
 
 import { THEME_STYLE_ID } from "./SchoolTheme.constants";
 import { getDocumentHead, upsertHeadElement } from "./SchoolTheme.utils";
@@ -13,7 +13,8 @@ export const SchoolTheme = (props: SchoolThemeProps) => {
   const { school } = props;
   const matches = useMatches();
   const isHydrated = useIsHydrated();
-  const pageTitle = (matches[matches.length - 1]?.handle as RouteHandle | undefined)?.title;
+  const match = matches[matches.length - 1];
+  const pageTitle = getRouteTitle({ handle: match?.handle, data: match?.data });
   const head = useMemo(() => getDocumentHead({ school, pageTitle }), [school, pageTitle]);
 
   useLayoutEffect(() => {
