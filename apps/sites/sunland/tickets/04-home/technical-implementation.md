@@ -12,3 +12,10 @@
 - Announcements sorted with `sortAnnouncements`; the notice strip takes the first pinned one
 - Leadership ordering util in `~utils`; names and titles via `getPersonDisplayName`, `getPersonTitle`
 - Routes not built yet render a simple placeholder until their ticket
+
+## As built
+- Section order follows `design-reference/home.html`: the quick links sit directly under the hero.
+- The welcome section shows only while the published principal is Kellie Brown, because its fixed copy is written about that person.
+- The announcements carousel sits between the photo mosaic and the closing band.
+- Portraits without a focal point are anchored at `center 20%`, as in the design reference.
+- Images load lazily except the hero.

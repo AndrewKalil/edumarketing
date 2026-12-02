@@ -1,0 +1,30 @@
+.header {
+  @apply mb-9 flex items-center justify-between gap-4;
+}
+
+.heading {
+  @apply m-0;
+}
+
+.controls {
+  @apply flex gap-2;
+}
+
+.control {
+  @apply flex h-11 w-11 cursor-pointer items-center justify-center rounded-[2px] border border-solid border-primary bg-white text-primary;
+
+  &:hover {
+    @apply bg-tint-hover;
+  }
+}
+
+// The padding keeps a focus ring inside the scroll area.
+.track {
+  @apply relative m-0 flex list-none snap-x snap-mandatory gap-7 overflow-x-auto p-1;
+
+  scrollbar-width: none;
+}
+
+.all {
+  @apply mb-0 mt-6;
+}
