@@ -1,0 +1,14 @@
+// One top-level menu item, whether it opens a panel or is a plain link.
+@mixin trigger {
+  @apply inline-flex h-[88px] cursor-pointer items-center gap-1.5 whitespace-nowrap border-0 border-y-[3px] border-solid border-transparent bg-transparent px-[13px] py-0 text-base font-medium text-ink no-underline compact:px-[9px] compact:text-[15px];
+
+  font-family: inherit;
+
+  &:hover {
+    @apply text-primary;
+  }
+}
+
+@mixin active {
+  @apply border-b-accent text-primary;
+}
