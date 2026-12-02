@@ -1,0 +1,35 @@
+.hero {
+  @apply relative h-[640px] overflow-hidden bg-primary narrow:h-[520px];
+}
+
+// The shade that keeps the text readable over a photo.
+.photo {
+  @apply absolute inset-0;
+
+  &::after {
+    @apply absolute inset-0;
+
+    content: "";
+    background: linear-gradient(
+      180deg,
+      rgb(var(--color-primary-deep-rgb) / 0) 35%,
+      rgb(var(--color-primary-deep-rgb) / 0.82) 100%
+    );
+  }
+}
+
+.text {
+  @apply absolute bottom-14 left-0 right-0 z-[2] text-white narrow:bottom-8;
+}
+
+.title {
+  @apply m-0 max-w-[12em] text-[60px] font-bold leading-[1.12] tracking-[-0.02em] text-white narrow:text-[36px];
+}
+
+.longTitle {
+  @apply narrow:text-[32px];
+}
+
+.subtitle {
+  @apply mb-0 mt-[18px] text-[19px] text-on-primary-soft;
+}
