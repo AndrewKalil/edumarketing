@@ -1,0 +1,27 @@
+.group {
+  @apply grid grid-cols-[minmax(0,4fr)_minmax(0,8fr)] items-start gap-14 border-0 border-t border-solid border-line py-10 narrow:grid-cols-1 narrow:gap-6;
+
+  &:last-of-type {
+    @apply border-b;
+  }
+}
+
+.textOnly {
+  @apply grid-cols-1;
+}
+
+.label {
+  @apply mb-2 mt-0 text-[22px] font-semibold leading-[1.3] text-primary;
+}
+
+.rules {
+  @apply text-[17px];
+}
+
+.photos {
+  @apply grid grid-cols-4 items-start gap-4 narrow:grid-cols-2;
+}
+
+.five {
+  @apply grid-cols-5 narrow:grid-cols-2;
+}
