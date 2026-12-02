@@ -45,7 +45,10 @@ export interface CapabilityRequest {
   section?: SectionKey;
 }
 
-export type NavigationKey = SectionKey | NavigationScreen;
+// SectionKey.Pages has no screen: it stays in the enum because the school_years policies use it.
+export type ScreenSection = Exclude<SectionKey, SectionKey.Pages>;
+
+export type NavigationKey = ScreenSection | NavigationScreen;
 
 export interface NavigationItem {
   key: NavigationKey;
@@ -65,7 +68,7 @@ export interface Navigation {
   isFlat: boolean;
 }
 
-export type LandingTarget = SectionKey | NavigationScreen.Dashboard;
+export type LandingTarget = ScreenSection | NavigationScreen.Dashboard;
 
 export enum DashboardVariant {
   SchoolAdmin = "school-admin",

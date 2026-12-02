@@ -32,7 +32,6 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
   { key: SectionKey.Admissions, label: "Admissions", group: NavigationGroup.School },
   { key: SectionKey.Academics, label: "Academics", group: NavigationGroup.School },
   { key: SectionKey.About, label: "About", group: NavigationGroup.School },
-  { key: SectionKey.Pages, label: "Page text", group: NavigationGroup.School },
   { key: NavigationScreen.Messages, label: "Messages", group: NavigationGroup.Manage },
   { key: NavigationScreen.Users, label: "Users", group: NavigationGroup.Manage },
   { key: NavigationScreen.Settings, label: "Settings", group: NavigationGroup.Manage },

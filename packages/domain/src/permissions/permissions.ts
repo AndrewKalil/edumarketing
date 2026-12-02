@@ -9,7 +9,16 @@ import {
 import { Capability, DashboardVariant, NavigationScreen } from "./permissions.types";
 import { groupNavigationItems, hasRole, isSectionEditor } from "./permissions.utils";
 import type { DocumentType } from "../enums";
-import type { CapabilityRequest, LandingTarget, Membership, Navigation, NavigationItem } from "./permissions.types";
+import type {
+  CapabilityRequest,
+  LandingTarget,
+  Membership,
+  Navigation,
+  NavigationItem,
+  ScreenSection,
+} from "./permissions.types";
+
+const isScreenSection = (section: SectionKey): section is ScreenSection => section !== SectionKey.Pages;
 
 const hasSchoolAdminPower = (membership: Membership): boolean =>
   membership.isActive && (membership.isPlatformAdmin || hasRole(membership, MemberRole.SchoolAdmin));
@@ -100,7 +109,7 @@ export const getNavigation = (membership: Membership): Navigation => {
 
 // One assigned section lands straight on it; everyone else lands on the dashboard (design system §9.5).
 export const getLandingRoute = (membership: Membership): LandingTarget => {
-  const [onlySection, ...otherSections] = getAllowedSections(membership);
+  const [onlySection, ...otherSections] = getAllowedSections(membership).filter(isScreenSection);
   if (onlySection !== undefined && otherSections.length === 0) return onlySection;
   return NavigationScreen.Dashboard;
 };
