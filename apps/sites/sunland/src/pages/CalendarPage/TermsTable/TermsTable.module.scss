@@ -1,0 +1,15 @@
+.box {
+  @apply overflow-x-auto;
+}
+
+.table {
+  @apply w-full border-collapse text-[17px];
+
+  th {
+    @apply border-0 border-b border-solid border-primary py-3 pl-0 pr-[18px] text-left text-[15px] font-semibold text-primary;
+  }
+
+  td {
+    @apply border-0 border-b border-solid border-line py-3.5 pl-0 pr-[18px] align-top;
+  }
+}
