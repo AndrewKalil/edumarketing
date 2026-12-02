@@ -1,0 +1,27 @@
+.bar {
+  @apply bg-primary text-sm text-on-primary-soft;
+}
+
+.row {
+  @apply flex min-h-[36px] items-center justify-between gap-5;
+}
+
+.location {
+  @apply narrow:hidden;
+}
+
+.links {
+  @apply ml-auto flex gap-[22px];
+
+  a {
+    @apply text-white no-underline narrow:flex narrow:min-h-[44px] narrow:items-center;
+
+    &:hover {
+      @apply text-white underline;
+    }
+  }
+
+  a:focus-visible {
+    @apply outline-accent-on-dark;
+  }
+}
