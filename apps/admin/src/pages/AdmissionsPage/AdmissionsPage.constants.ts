@@ -29,9 +29,6 @@ export const ADMISSIONS_PAGE_COPY = {
   feesDescription: "Amounts are shown exactly as typed, e.g. '$1,250 per term'.",
   itemCount: (count: number) => `${count} ${count === 1 ? "item" : "items"}`,
   unconfirmedCount: (count: number) => `${count} need confirming`,
-  stripPageText: "Page intro and the questions box are edited in",
-  stripPageTextLink: "Page text",
-  stripPageTextLinkLabel: "Open Page text",
   stripPlaceholder: "Text in [square brackets] shows as a placeholder on the website.",
 };
 

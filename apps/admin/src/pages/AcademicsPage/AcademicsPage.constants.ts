@@ -11,9 +11,6 @@ export const ACADEMICS_PAGE_COPY = {
   subjectCount: (count: number) => `${count} ${count === 1 ? "subject" : "subjects"}`,
   slotCount: (count: number) => `${count} ${count === 1 ? "time" : "times"}`,
   unconfirmedCount: (count: number) => `${count} need confirming`,
-  stripPageText: "The intro, the elementary and high school sections and the notes under each table are edited in",
-  stripPageTextLink: "Page text",
-  stripPageTextLinkLabel: "Open Page text",
   stripPlaceholder: "Text in [square brackets] shows as a placeholder on the website.",
 };
 
@@ -21,7 +18,6 @@ export const TIMETABLE_COPY_TEXT = {
   title: "School day",
   description:
     "Monday to Friday. Each schedule is its own list, for example elementary and high school. Times show exactly as typed, for example 7:45 am.",
-  footer: "Notes under the course table and the school day, such as chapel and late arrival, are edited in",
   addSchedule: "Add schedule",
   scheduleHeadingLabel: "Schedule name",
   scheduleHeadingPlaceholder: "Elementary",

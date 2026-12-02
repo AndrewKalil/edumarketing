@@ -23,7 +23,7 @@ export const SECTION_LABELS: Record<SectionKey, string> = {
   admissions: "Admissions",
   academics: "Academics",
   about: "About",
-  pages: "Page text",
+  pages: "School years",
 };
 
 export const ACCESS_COPY = {

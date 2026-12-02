@@ -35,9 +35,6 @@ export const ABOUT_PAGE_COPY = {
   principlesNote: "Text can use bold, italic, links and lists.",
   itemCount: (count: number) => `${count} ${count === 1 ? "item" : "items"}`,
   unconfirmedCount: (count: number) => `${count} need confirming`,
-  stripPageText: "The page intro and headings are edited in",
-  stripPageTextLink: "Page text",
-  stripPageTextLinkLabel: "Open Page text",
   stripPlaceholder: "Text in [square brackets] shows as a placeholder on the website.",
 };
 

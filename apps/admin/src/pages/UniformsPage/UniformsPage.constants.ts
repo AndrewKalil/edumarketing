@@ -20,10 +20,6 @@ export const UNIFORMS_PAGE_COPY = {
 };
 
 export const UNIFORMS_STRIP_COPY = {
-  supplierTitle: "Supplier note",
-  supplierStatus: "Edited in Page text",
-  supplierLink: "Edit",
-  supplierLinkLabel: "Edit supplier note in Page text",
   guideTitle: "Uniform guide",
   guideNone: "No uniform guide uploaded yet",
   guideLink: "Change",

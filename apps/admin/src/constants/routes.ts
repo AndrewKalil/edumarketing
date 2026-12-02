@@ -27,7 +27,6 @@ export enum SchoolRoutePath {
   Admissions = "admissions",
   Academics = "academics",
   About = "about",
-  PageText = "page-text",
   Messages = "messages",
   Users = "users",
   Settings = "settings",
