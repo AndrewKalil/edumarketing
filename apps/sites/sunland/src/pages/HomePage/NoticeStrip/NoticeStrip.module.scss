@@ -1,0 +1,11 @@
+.strip {
+  @apply border-0 border-b border-solid border-tint-1-border bg-tint-1;
+}
+
+.row {
+  @apply flex flex-wrap items-center gap-4 py-3.5;
+}
+
+.title {
+  @apply font-semibold text-primary;
+}

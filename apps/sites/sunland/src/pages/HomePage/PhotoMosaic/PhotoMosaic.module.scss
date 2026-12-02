@@ -1,0 +1,16 @@
+// Twelve columns: 7 and 5 on the first row, three of 4 on the second.
+.mosaic {
+  @apply mt-9 grid grid-cols-12 gap-5 narrow:grid-cols-1;
+}
+
+.item {
+  @apply col-span-4 narrow:col-auto;
+
+  &:nth-child(1) {
+    @apply col-span-7 narrow:col-auto;
+  }
+
+  &:nth-child(2) {
+    @apply col-span-5 narrow:col-auto;
+  }
+}

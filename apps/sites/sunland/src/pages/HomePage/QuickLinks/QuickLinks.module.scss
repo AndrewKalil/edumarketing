@@ -1,0 +1,27 @@
+.tiles {
+  @apply grid grid-cols-4 border-0 border-b border-solid border-line narrow:grid-cols-2 narrow:gap-x-4;
+}
+
+.link {
+  @apply mr-7 block border-0 border-r border-solid border-line py-[26px] pr-7 text-ink no-underline narrow:mr-0 narrow:border-b narrow:border-r-0 narrow:py-[18px] narrow:pr-0;
+
+  &:last-child {
+    @apply mr-0 border-r-0;
+  }
+
+  &:hover {
+    @apply text-ink;
+  }
+
+  &:hover .title {
+    @apply underline decoration-accent;
+  }
+}
+
+.title {
+  @apply block text-[19px] font-semibold leading-tight text-primary;
+}
+
+.detail {
+  @apply text-[15px] text-muted;
+}
