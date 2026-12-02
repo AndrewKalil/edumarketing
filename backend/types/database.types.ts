@@ -1307,7 +1307,49 @@ isOneToOne: false
             [_ in never]: never
           }
           Views: {
-            "announcements": {
+            "about_reasons": {
+                  Row: {
+                    "body_md": string | null,"id": string,"school_id": string,"school_slug": string,"sort_order": number,"title": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "about_reasons_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"admission_dates": {
+                  Row: {
+                    "date_text": string,"id": string,"label": string,"school_id": string,"school_slug": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "admission_dates_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"admission_steps": {
+                  Row: {
+                    "body_md": string | null,"id": string,"school_id": string,"school_slug": string,"sort_order": number,"title": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "admission_steps_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"announcements": {
                   Row: {
                     "attachment_name": string | null,"attachment_path": string | null,"attachment_size_bytes": number | null,"body_md": string,"expires_at": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"is_pinned": boolean,"link_url": string | null,"publish_at": string,"school_id": string,"school_slug": string,"slug": string,"title": string
                   }
@@ -1315,6 +1357,60 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "announcements_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"course_cells": {
+                  Row: {
+                    "id": string,"level_id": string,"school_id": string,"school_slug": string,"subject_id": string,"text": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "course_cells_level_id_fkey"
+      columns: ["level_id"]
+isOneToOne: false
+      referencedRelation: "course_levels"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_cells_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    },{
+      foreignKeyName: "course_cells_subject_id_fkey"
+      columns: ["subject_id"]
+isOneToOne: false
+      referencedRelation: "course_subjects"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"course_levels": {
+                  Row: {
+                    "heading": string,"id": string,"school_id": string,"school_slug": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "course_levels_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"course_subjects": {
+                  Row: {
+                    "id": string,"name": string,"school_id": string,"school_slug": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "course_subjects_school_id_fkey"
       columns: ["school_id"]
 isOneToOne: false
       referencedRelation: "schools"
@@ -1349,6 +1445,48 @@ isOneToOne: false
       referencedColumns: ["school_id"]
     }
                   ]
+                },"fees": {
+                  Row: {
+                    "amount_text": string,"id": string,"level": string,"note": string | null,"school_id": string,"school_slug": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "fees_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"history_items": {
+                  Row: {
+                    "body_md": string,"id": string,"school_id": string,"school_slug": string,"sort_order": number,"year_label": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "history_items_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"honours": {
+                  Row: {
+                    "id": string,"school_id": string,"school_slug": string,"sort_order": number,"team_id": string | null,"team_name": string | null,"title": string,"year_label": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "honours_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
                 },"people": {
                   Row: {
                     "category": Database["public"]['Enums']["person_category"],"display_title": string | null,"division": Database["public"]['Enums']["person_division"] | null,"full_name": string,"gender": Database["public"]['Enums']["person_gender"],"honorific": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_slug": string,"school_year_label": string | null,"sort_order": number
@@ -1363,6 +1501,34 @@ isOneToOne: false
       referencedColumns: ["school_id"]
     }
                   ]
+                },"principles": {
+                  Row: {
+                    "body_md": string,"id": string,"school_id": string,"school_slug": string,"sort_order": number,"title": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "principles_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"required_documents": {
+                  Row: {
+                    "id": string,"label": string,"note": string | null,"school_id": string,"school_slug": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "required_documents_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
                 },"schools": {
                   Row: {
                     "address": string | null,"admissions_year_label": string | null,"athletics_name": string | null,"brand_accent": string | null,"brand_primary": string | null,"contact_topics": (string)[] | null,"crest_alt": string | null,"crest_path": string | null,"email": string | null,"facebook_url": string | null,"hero_image_alt": string | null,"hero_image_path": string | null,"hero_image_position": string | null,"map_embed_url": string | null,"motto": string | null,"name": string,"office_hours": string | null,"phone": string | null,"school_id": string,"school_slug": string,"school_year_ends_on": string | null,"school_year_label": string | null,"school_year_starts_on": string | null,"share_image_path": string | null,"short_name": string,"tagline": string | null,"theme_overrides": Json | null,"theme_reference": string | null,"theme_text": string | null,"theme_tokens": Json | null,"timezone": string,"wordmark_line1": string | null,"wordmark_line2": string | null
@@ -1370,6 +1536,20 @@ isOneToOne: false
                   ComputedFields: never
                   Relationships: [
                     
+                  ]
+                },"teams": {
+                  Row: {
+                    "coach_name": string | null,"coach_person_full_name": string | null,"coach_person_gender": Database["public"]['Enums']["person_gender"] | null,"coach_person_honorific": string | null,"groups_text": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"name": string,"school_id": string,"school_slug": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "teams_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
                   ]
                 },"terms": {
                   Row: {
@@ -1379,6 +1559,40 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "terms_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"timetable_schedules": {
+                  Row: {
+                    "heading": string,"id": string,"school_id": string,"school_slug": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "timetable_schedules_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"timetable_slots": {
+                  Row: {
+                    "activity": string,"id": string,"schedule_id": string,"school_id": string,"school_slug": string,"sort_order": number,"time_text": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "timetable_slots_schedule_id_fkey"
+      columns: ["schedule_id"]
+isOneToOne: false
+      referencedRelation: "timetable_schedules"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "timetable_slots_school_id_fkey"
       columns: ["school_id"]
 isOneToOne: false
       referencedRelation: "schools"
