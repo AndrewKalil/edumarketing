@@ -4,3 +4,7 @@ export const SCHOOL_YEARS_QUERY_KEYS = {
   all: ["content", "schoolYears"],
   list: (schoolId: string) => ["content", "schoolYears", "list", schoolId],
 };
+
+export enum SchoolYearField {
+  IsCurrent = "is_current",
+}

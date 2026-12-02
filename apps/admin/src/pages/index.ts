@@ -23,3 +23,4 @@ export * from "./AthleticsPage";
 export * from "./AdmissionsPage";
 export * from "./AcademicsPage";
 export * from "./AboutPage";
+export * from "./SettingsPage";
