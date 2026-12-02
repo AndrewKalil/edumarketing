@@ -833,14 +833,14 @@ isOneToOne: false
                   ]
                 },"school_profiles": {
                   Row: {
-                    "address": string | null,"athletics_name": string | null,"contact_topics": (string)[],"email": string | null,"facebook_url": string | null,"map_embed_url": string | null,"motto": string | null,"office_hours": string | null,"phone": string | null,"school_id": string,"tagline": string | null,"updated_at": string,"updated_by": string | null
+                    "address": string | null,"admissions_year_label": string | null,"athletics_name": string | null,"contact_topics": (string)[],"email": string | null,"facebook_url": string | null,"map_embed_url": string | null,"motto": string | null,"office_hours": string | null,"phone": string | null,"school_id": string,"tagline": string | null,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "address"?: string | null,"athletics_name"?: string | null,"contact_topics"?: (string)[],"email"?: string | null,"facebook_url"?: string | null,"map_embed_url"?: string | null,"motto"?: string | null,"office_hours"?: string | null,"phone"?: string | null,"school_id": string,"tagline"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                    "address"?: string | null,"admissions_year_label"?: string | null,"athletics_name"?: string | null,"contact_topics"?: (string)[],"email"?: string | null,"facebook_url"?: string | null,"map_embed_url"?: string | null,"motto"?: string | null,"office_hours"?: string | null,"phone"?: string | null,"school_id": string,"tagline"?: string | null,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "address"?: string | null,"athletics_name"?: string | null,"contact_topics"?: (string)[],"email"?: string | null,"facebook_url"?: string | null,"map_embed_url"?: string | null,"motto"?: string | null,"office_hours"?: string | null,"phone"?: string | null,"school_id"?: string,"tagline"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                    "address"?: string | null,"admissions_year_label"?: string | null,"athletics_name"?: string | null,"contact_topics"?: (string)[],"email"?: string | null,"facebook_url"?: string | null,"map_embed_url"?: string | null,"motto"?: string | null,"office_hours"?: string | null,"phone"?: string | null,"school_id"?: string,"tagline"?: string | null,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {

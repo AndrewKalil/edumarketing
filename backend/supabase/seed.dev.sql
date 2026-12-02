@@ -29,10 +29,10 @@ insert into school_branding (school_id, brand_primary, brand_accent, wordmark_li
   ('10000000-0000-0000-0000-000000000003', '#444444', null,      'Closed',       'School')
 on conflict (school_id) do nothing;
 
-insert into school_profiles (school_id) values
-  ('10000000-0000-0000-0000-000000000001'),
-  ('10000000-0000-0000-0000-000000000002'),
-  ('10000000-0000-0000-0000-000000000003')
+insert into school_profiles (school_id, admissions_year_label) values
+  ('10000000-0000-0000-0000-000000000001', '2027–28'),
+  ('10000000-0000-0000-0000-000000000002', null),
+  ('10000000-0000-0000-0000-000000000003', null)
 on conflict (school_id) do nothing;
 
 -- Users ---------------------------------------------------------------------
