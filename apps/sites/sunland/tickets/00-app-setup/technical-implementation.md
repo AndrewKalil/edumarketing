@@ -55,3 +55,8 @@ Update `CLAUDE.md` (Commands: `pnpm --filter sunland dev`) and the layout tree i
 pnpm install
 pnpm --filter sunland typecheck && pnpm --filter sunland lint && pnpm --filter sunland build
 ```
+
+## As built
+- Spike result: `vite-react-ssg` 0.9.3 imports `react-router-dom/server.js`, which react-router-dom v7 no longer ships. The site pre-renders with its own script instead: `src/entry-server.tsx` (`createStaticHandler` + `react-dom/server`) and `scripts/prerender.js`. `vite-react-ssg` is not installed.
+- `vite.config.ts` bundles `humps`, `@kalortech/shared-logic` and `@edumarketing/domain` into the server build (`ssr.noExternal`).
+- `main.tsx` hydrates only when the pre-rendered `data-path` matches the address; otherwise it renders from scratch.

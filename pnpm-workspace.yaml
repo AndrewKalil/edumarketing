@@ -1,4 +1,5 @@
 packages:
   - "apps/*"
+  - "apps/sites/*"
   - "backend"
   - "packages/*"

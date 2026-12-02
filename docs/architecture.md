@@ -6,7 +6,7 @@
 ```
 edumarketing/
   apps/
-    sites/<school>/  One public website per school: Vite + React 19 + react-router-dom v7, pre-rendered (vite-react-ssg)
+    sites/<school>/  One public website per school: Vite + React 19 + react-router-dom v7, pre-rendered by each site's own script
     admin/        Admin panel    Vite SPA + antd v6 + @kalortech/shared-components/shared-logic + react-query + formik/yup
   backend/        The ONE backend both apps talk to (a Supabase project)
     supabase/

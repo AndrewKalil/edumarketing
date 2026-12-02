@@ -132,6 +132,94 @@ importers:
         specifier: ^6.3.1
         version: 6.4.6(@types/node@25.9.9)(jiti@1.21.7)(sass@1.108.2)
 
+  apps/sites/sunland:
+    dependencies:
+      '@edumarketing/domain':
+        specifier: workspace:*
+        version: link:../../../packages/domain
+      '@kalortech/shared-logic':
+        specifier: ^1.8.0
+        version: 1.8.0(@supabase/supabase-js@2.119.1)(@tanstack/react-query@5.108.0(@types/react@19.3.0)(react@19.3.1))(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(formik@2.4.9(@types/react@19.3.0)(react@19.3.1))(humps@2.0.1)(ramda-adjunct@6.1.0(ramda@0.32.0))(ramda@0.32.0)(react-dom@19.3.1(react@19.3.1))(react-router-dom@7.18.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+      '@supabase/supabase-js':
+        specifier: ^2.58.0
+        version: 2.119.1
+      '@tanstack/react-query':
+        specifier: ^5.101.0
+        version: 5.108.0(@types/react@19.3.0)(react@19.3.1)
+      classnames:
+        specifier: ^2.5.1
+        version: 2.5.1
+      formik:
+        specifier: ^2.4.9
+        version: 2.4.9(@types/react@19.3.0)(react@19.3.1)
+      humps:
+        specifier: ^2.0.1
+        version: 2.0.1
+      lucide-react:
+        specifier: ^1.18.0
+        version: 1.75.0(@types/react@19.3.0)(react@19.3.1)
+      ramda:
+        specifier: ^0.32.0
+        version: 0.32.0
+      ramda-adjunct:
+        specifier: ^6.1.0
+        version: 6.1.0(ramda@0.32.0)
+      react:
+        specifier: ^19.0.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.3.1(react@19.3.1)
+      react-router-dom:
+        specifier: ^7.17.0
+        version: 7.18.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+    devDependencies:
+      '@edumarketing/backend':
+        specifier: workspace:*
+        version: link:../../../backend
+      '@kalortech/eslint-config':
+        specifier: ^1.5.0
+        version: 1.5.0(eslint@9.39.5(jiti@1.21.7))(typescript@5.7.3)
+      '@types/humps':
+        specifier: ^2.0.6
+        version: 2.0.6
+      '@types/node':
+        specifier: ^25.9.3
+        version: 25.9.9
+      '@types/ramda':
+        specifier: ^0.31.1
+        version: 0.31.1
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.0.0
+        version: 19.3.0(@types/react@19.3.0)
+      '@vitejs/plugin-react':
+        specifier: ^4.3.4
+        version: 4.7.0(vite@6.4.6(@types/node@25.9.9)(jiti@1.21.7)(sass@1.108.2))
+      autoprefixer:
+        specifier: ^10.5.0
+        version: 10.6.2(postcss@8.5.33)
+      eslint:
+        specifier: ^9.32.0
+        version: 9.39.5(jiti@1.21.7)
+      postcss:
+        specifier: ^8.5.15
+        version: 8.5.33
+      sass:
+        specifier: ^1.101.0
+        version: 1.108.2
+      tailwindcss:
+        specifier: ^3.4.19
+        version: 3.4.19
+      typescript:
+        specifier: ~5.7.2
+        version: 5.7.3
+      vite:
+        specifier: ^6.3.1
+        version: 6.4.6(@types/node@25.9.9)(jiti@1.21.7)(sass@1.108.2)
+
   backend:
     devDependencies:
       supabase:
@@ -631,6 +719,9 @@ packages:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
       react-router-dom: '>=6.0.0'
+    peerDependenciesMeta:
+      '@testing-library/react':
+        optional: true
 
   '@noble/ciphers@1.3.0':
     resolution: {integrity: sha512-2I0gnIVPtfnMw9ee9h1dJG7tp81+8Ob3OJb3Mv37rx5L40/b0i7djjCVvGOVqc9AEIQyvyu1i6ypKdFw8R8gQw==}
@@ -1462,6 +1553,9 @@ packages:
     resolution: {integrity: sha512-PQTyIulDkIDro8P+IHbKCsw7U2xxBYflVzW/FgWdCAePD9xGSidgA76/GeJ6lBKoblyhf9pBY763gbrN+1dI8g==}
     peerDependencies:
       '@types/react': '*'
+
+  '@types/humps@2.0.6':
+    resolution: {integrity: sha512-Fagm1/a/1J9gDKzGdtlPmmTN5eSw/aaTzHtj740oSfo+MODsSY2WglxMmhTdOglC8nxqUhGGQ+5HfVtBvxo3Kg==}
 
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
@@ -4449,7 +4543,6 @@ snapshots:
     dependencies:
       '@supabase/supabase-js': 2.119.1
       '@tanstack/react-query': 5.108.0(@types/react@19.3.0)(react@19.3.1)
-      '@testing-library/react': 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       formik: 2.4.9(@types/react@19.3.0)(react@19.3.1)
       humps: 2.0.1
       ramda: 0.32.0
@@ -4457,6 +4550,8 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-router-dom: 7.18.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+    optionalDependencies:
+      '@testing-library/react': 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
   '@noble/ciphers@1.3.0': {}
 
@@ -5052,6 +5147,7 @@ snapshots:
       lz-string: 1.5.0
       picocolors: 1.1.1
       pretty-format: 27.5.1
+    optional: true
 
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -5062,6 +5158,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.0
       '@types/react-dom': 19.3.0(@types/react@19.3.0)
+    optional: true
 
   '@tiptap/core@3.35.0(@tiptap/pm@3.35.0)':
     dependencies:
@@ -5242,7 +5339,8 @@ snapshots:
       '@tiptap/extensions': 3.35.0(@tiptap/core@3.35.0(@tiptap/pm@3.35.0))(@tiptap/pm@3.35.0)
       '@tiptap/pm': 3.35.0
 
-  '@types/aria-query@5.0.4': {}
+  '@types/aria-query@5.0.4':
+    optional: true
 
   '@types/babel__core@7.20.5':
     dependencies:
@@ -5292,6 +5390,8 @@ snapshots:
     dependencies:
       '@types/react': 19.3.0
       hoist-non-react-statics: 3.3.2
+
+  '@types/humps@2.0.6': {}
 
   '@types/json-schema@7.0.15': {}
 
@@ -5626,7 +5726,8 @@ snapshots:
     dependencies:
       color-convert: 2.0.1
 
-  ansi-styles@5.2.0: {}
+  ansi-styles@5.2.0:
+    optional: true
 
   ansi-styles@6.2.3: {}
 
@@ -5701,6 +5802,7 @@ snapshots:
   aria-query@5.3.0:
     dependencies:
       dequal: 2.0.3
+    optional: true
 
   array-buffer-byte-length@1.0.2:
     dependencies:
@@ -6008,7 +6110,8 @@ snapshots:
     dependencies:
       esutils: 2.0.3
 
-  dom-accessibility-api@0.5.16: {}
+  dom-accessibility-api@0.5.16:
+    optional: true
 
   dom-helpers@5.2.1:
     dependencies:
@@ -6995,7 +7098,8 @@ snapshots:
 
   luxon@3.7.2: {}
 
-  lz-string@1.5.0: {}
+  lz-string@1.5.0:
+    optional: true
 
   magic-string@0.30.21:
     dependencies:
@@ -7601,6 +7705,7 @@ snapshots:
       ansi-regex: 5.0.1
       ansi-styles: 5.2.0
       react-is: 17.0.2
+    optional: true
 
   prop-types@15.8.1:
     dependencies:
@@ -7738,7 +7843,8 @@ snapshots:
 
   react-is@16.13.1: {}
 
-  react-is@17.0.2: {}
+  react-is@17.0.2:
+    optional: true
 
   react-is@19.3.1: {}
 

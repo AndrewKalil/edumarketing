@@ -148,7 +148,7 @@ The Documents list (`apps/admin/tickets/19-documents`) shows flat cards grouped 
 | `pnpm db:reset` | Re-apply all migrations + seed locally |
 | `pnpm db:test` | Run pgTAP tests |
 | `pnpm db:types` | Regenerate `backend/types/database.types.ts` |
-| `pnpm --filter <school> dev` / `pnpm --filter admin dev` | Run an app |
+| `pnpm --filter <school> dev` / `pnpm --filter admin dev` | Run an app (`sunland` on port 3000, admin on 3001) |
 | `pnpm -r typecheck` / `pnpm -r lint` / `pnpm -r test` | Quality gates; zero errors and zero warnings |
 
 ## Where this project overrides the handoff design docs

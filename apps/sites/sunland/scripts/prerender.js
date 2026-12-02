@@ -1,0 +1,28 @@
+// Writes one HTML file per route into dist/, using the server build in dist-server/.
+import { readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath, URL } from "node:url";
+
+const fromRoot = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
+
+const { PRERENDER_PATHS, render } = await import(new URL("../dist-server/entry-server.js", import.meta.url).href);
+const template = await readFile(fromRoot("dist/index.html"), "utf8");
+
+// React puts image preloads in front of the markup; they belong in the head.
+const LEADING_PRELOADS = /^(?:<link rel="preload"[^>]*\/>)+/;
+
+const toDocument = (path, page) => {
+  const preloads = page.html.match(LEADING_PRELOADS)?.[0] ?? "";
+  return template
+    .replace("<!--app-head-->", () => page.head + preloads)
+    .replace('<div id="root"><!--app-html--></div>', () => {
+      const markup = page.html.slice(preloads.length);
+      return `<div id="root" data-path="${path}">${markup}</div>${page.hydration}`;
+    });
+};
+
+for (const path of PRERENDER_PATHS) {
+  const file = path === "/" ? "dist/index.html" : `dist${path}.html`;
+  await writeFile(fromRoot(file), toDocument(path, await render(path)), "utf8");
+  console.log(`pre-rendered ${path}`);
+}
+
