@@ -1,0 +1,6 @@
+// Fixed state colours (design system 2.2). These are the same for every school; this is the only
+// file in the site that may hold hex values.
+:root {
+  --color-warning-bg: #fbf3df;
+  --color-warning-border: #e8d3a0;
+}

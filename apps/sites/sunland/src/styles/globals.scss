@@ -1,0 +1,65 @@
+@use "./semantic.scss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("/fonts/OpenSans-VariableFont_wdth,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("/fonts/OpenSans-Italic-VariableFont_wdth,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+// Colours come from the school's theme, written into the head as <style id="school-theme">.
+@layer base {
+  body {
+    @apply bg-white text-ink text-[17px] leading-[1.7];
+
+    font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  }
+
+  p {
+    @apply mb-4;
+  }
+
+  a {
+    @apply text-primary;
+
+    &:hover {
+      @apply text-primary-hover;
+    }
+  }
+
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-accent;
+  }
+
+  img {
+    @apply block max-w-full;
+  }
+
+  // Sections linked from the menu land below the sticky menu bar.
+  section[id] {
+    @apply scroll-mt-[104px] narrow:scroll-mt-[88px];
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
