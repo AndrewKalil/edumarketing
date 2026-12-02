@@ -1,0 +1,25 @@
+.bar {
+  @apply mb-3 h-4 animate-pulse bg-tint-1;
+}
+
+.title {
+  @extend .bar;
+  @apply h-11 w-3/5;
+}
+
+.date {
+  @extend .bar;
+  @apply mb-16 w-2/5;
+}
+
+.line {
+  @extend .bar;
+
+  &:nth-of-type(5) {
+    @apply w-[92%];
+  }
+
+  &:last-of-type {
+    @apply w-[70%];
+  }
+}
