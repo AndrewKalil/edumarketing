@@ -1,0 +1,23 @@
+.body {
+  > :last-child {
+    @apply mb-0;
+  }
+
+  ul {
+    @apply mb-4 mt-0 list-disc pl-5;
+  }
+
+  ol {
+    @apply mb-4 mt-0 list-decimal pl-5;
+  }
+
+  h2,
+  h3,
+  h4 {
+    @apply mb-2 mt-6 font-semibold text-primary;
+  }
+
+  blockquote {
+    @apply mx-0 border-0 border-l-2 border-solid border-accent pl-4 text-ink-2;
+  }
+}

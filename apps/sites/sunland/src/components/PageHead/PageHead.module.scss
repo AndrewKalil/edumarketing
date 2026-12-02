@@ -1,0 +1,27 @@
+.head {
+  @apply pb-12 pt-[72px] narrow:pb-8 narrow:pt-11;
+}
+
+.split {
+  @apply grid grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-end gap-[72px] narrow:grid-cols-1 narrow:gap-6;
+}
+
+.crumb {
+  @apply mb-4 text-sm text-muted;
+
+  a {
+    @apply text-muted no-underline;
+
+    &:hover {
+      @apply underline;
+    }
+  }
+}
+
+.title {
+  @apply max-w-[13em];
+}
+
+.lede {
+  @apply mt-[22px];
+}
