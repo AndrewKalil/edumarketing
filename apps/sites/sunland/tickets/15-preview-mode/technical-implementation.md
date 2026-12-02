@@ -1,4 +1,4 @@
-# Ticket 16 — Technical implementation
+# Sunland site 15 — Technical implementation
 
 ## Message protocol (`PreviewDataProvider.types.ts`)
 ```ts
@@ -40,13 +40,3 @@ const onMessageHandler = useCallback((event: MessageEvent) => {
 }, [refetch]);
 ```
 `usePageData(queryFn, selectFromSnapshot)` in `~hooks`: if `usePreviewData().isActive` it returns `selectFromSnapshot(snapshot)`; else it runs `queryFn` with react-query. Tickets 04–12 change only their hook bodies.
-
-## Tests
-- Waits for `Auth`; ignores messages from other origins and malformed payloads; never reads `localStorage` (assert no storage access)
-- Renders the Home page from a snapshot with zero `public_api` calls (spy on the Supabase client)
-- `Changed` triggers a refetch; `unchanged` keeps the DOM stable
-- Poll uses `sinceSeq` (fake timers)
-- In-iframe navigation refetches for the new path and keeps `draftId`
-- 401 → posts `TokenExpired`, resumes after a new `Auth`; 403 → "You can't preview this draft."
-- Direct open (no parent) shows the "Open previews from the admin" message and makes no request
-- Preview route has `noindex`; the fixed bar shows only inside an iframe

@@ -1,4 +1,4 @@
-# Ticket 15 — Technical implementation
+# Sunland site 14 — Technical implementation
 
 ## Routes
 ```ts
@@ -23,13 +23,5 @@ Route paths come from `AppRoute` enum in `~constants/routes.ts`.
 ## JSON-LD (Home)
 `School` object: name, address (parsed lines), telephone, url, logo; omitted fields when data is missing; confirm placeholders are not emitted (skip any value wrapped in `[...]`).
 
-## Lighthouse CI
-`lighthouserc.json` with assertions `categories:performance ≥ 0.9`, accessibility, best-practices, seo on `/` and `/resources` using the built output (`preview` server).
-
-## Tests
-- Build output contains non-empty `<main>` content in each route's HTML (script greps `dist/**/index.html`)
-- Each page has a unique `<title>` and one canonical
-- `sitemap.xml` includes all routes and published announcement slugs; excludes `404`
-- JSON-LD parses and omits placeholder values
-- Hydration: Playwright loads a built page, waits for hydration and checks no React hydration warnings in the console
-- With JavaScript disabled, content, navigation and the mobile menu are usable
+## Announcement link previews
+`functions/announcements/[slug].ts` fetches the announcement from `public_api` with the anon key and rewrites `<title>` and the `og:*` tags of the shell with `HTMLRewriter`, with `Cache-Control: public, max-age=300`. An unknown or expired slug returns the shell with status 404. It shares `getPlainTextExcerpt` from `packages/domain`.

@@ -1,7 +1,9 @@
-# Ticket 16 — Preview mode (web side)
+# Sunland site 15 — Preview mode (web side)
 
 ## Parent
-`tickets/05-public-site/context.md` (consumed by `apps/admin/tickets/13-preview`)
+`tickets/49-sunland-site/context.md`
+
+Consumed by `apps/admin/tickets/13-preview`.
 
 ## Why this ticket exists
 The admin Preview shows the **real public pages** with a draft applied. The web app therefore needs a mode, addressed by URL, where pages render from a draft-applied snapshot instead of the anonymous `public_api` data.
@@ -13,10 +15,10 @@ The admin Preview shows the **real public pages** with a draft applied. The web 
 - Origin checks so only the configured admin origin can provide credentials
 
 ## What this builds on
-Tickets 01–12; backend `32-edge-preview-snapshot`; `packages/domain/08-public-snapshot` (types only here).
+Tickets 01–12; backend `32-edge-preview-snapshot`; `packages/domain/08-public-snapshot`. None of these two are built yet.
 
 ## Key concepts
-**The URL names the draft; the admin supplies the credentials.** The URL contains no secret. The iframe asks its parent (`preview:ready`), the admin replies with the user's access token (`preview:auth`), and the web app keeps it **in memory only**. Opened directly without an admin parent, the page shows "Open previews from the admin." and fetches nothing.
+**The URL names the draft; the admin supplies the credentials.** The URL contains no secret. The iframe asks its parent (`preview:ready`), the admin replies with the user's access token (`preview:auth`), and the site keeps it **in memory only**. Opened directly without an admin parent, the page shows "Open previews from the admin." and fetches nothing.
 
 **Hooks stay the single source.** Page hooks (`useHomeContent`, …) first check `usePreviewData()`; when preview is active they read from the snapshot, otherwise they query `public_api`. Components never know the difference.
 
