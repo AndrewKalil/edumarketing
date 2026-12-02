@@ -1,7 +1,7 @@
-# Ticket 06 — Academics
+# Sunland site 09 — Academics
 
 ## Parent
-`tickets/05-public-site/context.md`
+`tickets/49-sunland-site/context.md`
 
 ## Why this ticket exists
 `/academics`: elementary and high-school sections with photo and grade groups, the course grid, and the school-day timetable with notes.
@@ -10,12 +10,14 @@
 Anchors `#elementary`, `#high`, `#courses`, `#day` (promised), the course table built from `course_levels × course_subjects → course_cells`, the timetable, and the partial states.
 
 ## What this builds on
-Tickets 00–03, 05 (`EmptyNote`); backend 13, 15.
+Tickets 00–04, 07 (`EmptyNote`); backend 47.
 
 ## Key concepts
 **Table from cells.** Columns = non-archived levels by `sortOrder`; rows = non-archived subjects; each cell looked up by `(subject, level)`, blank when missing. The table is responsive: at ≤ 960px it becomes stacked blocks per subject (design spec §3.10).
 
-**Sections from page sections:** `academics.head`, `.elementary`, `.high` (heading, subheading, body, caption, image, group items, note), `.courses`, `.day` (note for chapel/late arrival).
+**Fixed copy:** page head, elementary and high school sections with photos, notes under the course table and school day.
+
+**Several timetables.** Each `timetable_schedules` row is its own table with its heading.
 
 ## Affected files
 `src/pages/AcademicsPage/*`; subcomponents `DivisionSection/`, `CourseTable/`, `Timetable/`
