@@ -17,12 +17,12 @@ Global standards in `~/.claude/CLAUDE.md` and `~/.claude/knowledge_center/` appl
 
 | Path | Purpose |
 |---|---|
-| `apps/sites/<school>/` | One public website per school. Vite + React 19 + react-router-dom v7, pre-rendered. `apps/web/tickets/` are rewritten when the first site starts |
+| `apps/sites/<school>/` | One public website per school. Vite + React 19 + react-router-dom v7, pre-rendered. Site tickets live in `apps/sites/<school>/tickets/` |
 | `apps/admin/` | Admin SPA. Vite + antd v6 + `@kalortech/shared-components` + `@kalortech/shared-logic` |
 | `backend/` | The one Supabase project both apps use (`backend/supabase/{migrations,functions,tests,seed.sql}`) |
 | `packages/domain/` | Pure TypeScript shared by both apps: types, visibility rules, `deriveTheme`, dates, labels, permission map |
 | `tickets/` | Parent tickets |
-| `apps/web/tickets/`, `apps/admin/tickets/`, `backend/tickets/`, `packages/domain/tickets/` | Child tickets |
+| `apps/sites/<school>/tickets/`, `apps/admin/tickets/`, `backend/tickets/`, `packages/domain/tickets/` | Child tickets |
 
 ## Ticket workflow (mandatory for every feature/fix)
 
@@ -31,7 +31,7 @@ Every piece of work starts with a ticket. Do not write implementation code until
 ```
 edumarketing/
   tickets/<NN>-<slug>/context.md              # Parent: summary, goals, scope, links to children
-  <apps/web|apps/admin|backend|packages/domain>/tickets/<NN>-<slug>/
+  <apps/sites/<school>|apps/admin|backend|packages/domain>/tickets/<NN>-<slug>/
     context.md                                # ## Parent link, why, end state, builds on, references
     technical-implementation.md               # Exact code: SQL, signatures, file lists, commands
     qa.md                                     # Checklist; every box is one observable behaviour
@@ -148,7 +148,7 @@ The Documents list (`apps/admin/tickets/19-documents`) shows flat cards grouped 
 | `pnpm db:reset` | Re-apply all migrations + seed locally |
 | `pnpm db:test` | Run pgTAP tests |
 | `pnpm db:types` | Regenerate `backend/types/database.types.ts` |
-| `pnpm --filter web dev` / `pnpm --filter admin dev` | Run an app |
+| `pnpm --filter <school> dev` / `pnpm --filter admin dev` | Run an app |
 | `pnpm -r typecheck` / `pnpm -r lint` / `pnpm -r test` | Quality gates; zero errors and zero warnings |
 
 ## Where this project overrides the handoff design docs

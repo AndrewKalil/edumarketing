@@ -1,16 +1,15 @@
 # Ticket 19 — QA checklist
 
-- [ ] `pnpm db:reset` applies `0019` without error
-- [ ] As `anon`: `select * from public.events` is denied; `select * from public_api.events` works
-- [ ] Archived and hidden events do not appear; a past event has `is_past = true`
-- [ ] `get_upcoming_events('sunland', 3)` returns at most 3 future events in start order
-- [ ] A future-dated or expired announcement is absent; a pinned one is flagged
-- [ ] Student visible only with consent, in the current school year, not archived and `show_on_site`
-- [ ] Setting a school `is_active = false` removes it from every view and from `get_school_by_hostname`
-- [ ] Decorative image yields an empty `image_alt`, not null
-- [ ] `get_current_lunch_week`: `current` midweek, `next` on a weekend if published, otherwise `last`, otherwise null
-- [ ] The lunch rule uses the school's timezone (test with `Pacific/Auckland`)
-- [ ] `announcement_attachment` documents are not in the public document list
-- [ ] No `public_api` view has a `created_by` or `updated_by` column
-- [ ] `pnpm db:types` includes the `public_api` schema types
-- [ ] `pnpm db:test` passes
+- [ ] `pnpm db:reset` applies the migration without error
+- [ ] As anon, `select * from public.events` is denied
+- [ ] As anon, `public_api.events` returns the school's events
+- [ ] Archived and hidden events are absent
+- [ ] A past event has `is_past = true`
+- [ ] A future-dated or expired announcement is absent
+- [ ] An announcement with an attached document exposes its name and path
+- [ ] A student without recorded consent, or from a past year, is absent
+- [ ] A staff member with "show on site" on is present
+- [ ] An inactive school appears in no view and `get_school_by_hostname` returns nothing for it
+- [ ] A decorative image has an empty `image_alt`
+- [ ] No view exposes `created_by`, `updated_by` or consent columns
+- [ ] The admin app still signs in and loads content
