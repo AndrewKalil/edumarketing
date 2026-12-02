@@ -59,3 +59,6 @@ export default { rules: { "color-no-hex": true }, overrides: [
   { files: ["packages/domain/**/*.test.ts", "apps/**/semantic.scss"], rules: { "color-no-hex": null } } ] };
 ```
 Semantic colours live in one file (`apps/*/src/styles/semantic.scss`) that is exempt.
+
+## As built
+Tests and the `color-no-hex` stylelint rule are deferred (testing is paused; stylelint is not installed). Parity with `theme.js` was checked once by a throwaway script on 509 inputs: identical tokens, no contrast problems. The contrast function is exported as `getContrastRatio`.
