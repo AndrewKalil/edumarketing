@@ -1,0 +1,7 @@
+.link {
+  @apply sr-only;
+
+  &:focus {
+    @apply not-sr-only absolute left-3 top-3 z-50 bg-white px-4 py-3 font-semibold;
+  }
+}

@@ -1,0 +1,3 @@
+.placeholder {
+  @apply flex h-full w-full flex-col items-center justify-center gap-2 border border-dashed border-placeholder-border bg-placeholder-bg text-[13px] font-semibold text-placeholder-icon;
+}

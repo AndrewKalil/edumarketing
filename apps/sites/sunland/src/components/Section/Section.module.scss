@@ -1,0 +1,15 @@
+.section {
+  @apply py-[104px] narrow:py-16;
+}
+
+.white {
+  @apply bg-white;
+}
+
+.tint {
+  @apply bg-tint-1;
+}
+
+.grey {
+  @apply bg-tint-2;
+}
