@@ -1321,6 +1321,20 @@ isOneToOne: false
       referencedColumns: ["school_id"]
     }
                   ]
+                },"documents": {
+                  Row: {
+                    "description": string | null,"file_path": string,"grade": string | null,"id": string,"is_current_year": boolean | null,"mime_type": string,"name": string,"school_id": string,"school_slug": string,"school_year_label": string | null,"size_bytes": number,"sort_order": number,"type": Database["public"]['Enums']["document_type"]
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "documents_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
                 },"events": {
                   Row: {
                     "category": Database["public"]['Enums']["event_category"],"description_md": string | null,"document_path": string | null,"ends_at": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"is_all_day": boolean,"is_past": boolean | null,"link_label": string | null,"link_url": string | null,"place": string | null,"school_id": string,"school_slug": string,"starts_at": string,"team_id": string | null,"team_name": string | null,"title": string
@@ -1357,10 +1371,61 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"terms": {
+                  Row: {
+                    "ends_on": string | null,"id": string,"is_current_year": boolean,"midterm_note": string | null,"name": string,"school_id": string,"school_slug": string,"school_year_label": string,"sort_order": number,"starts_on": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "terms_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"uniform_groups": {
+                  Row: {
+                    "id": string,"label": string,"rules_md": string | null,"school_id": string,"school_slug": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "uniform_groups_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"uniform_options": {
+                  Row: {
+                    "caption": string,"group_id": string,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"school_id": string,"school_slug": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "uniform_options_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "uniform_groups"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "uniform_options_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
                 }
           }
           Functions: {
-            "get_school_by_hostname":
+            "get_current_lunch_week":
+{ Args: { "p_school_slug": string }; Returns: Json
+                           },
+"get_school_by_hostname":
 { Args: { "p_hostname": string }; Returns: string
                            },
 "get_site_version":

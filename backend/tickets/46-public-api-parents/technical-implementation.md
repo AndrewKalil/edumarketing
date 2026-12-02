@@ -93,3 +93,6 @@ grant execute on all functions in schema public_api to anon, authenticated;
 
 ## Commands
 `pnpm db:reset && pnpm db:types && pnpm -r typecheck`
+
+## As built
+Applied to the local database with `supabase migration up --local` (no reset, local content kept), then `pnpm db:types`. The SQL ran unchanged.
