@@ -1,5 +1,6 @@
 import type { HistoryItem, JsonValue, Principle, Reason } from "@edumarketing/domain";
 
+import { AboutTab } from "./AboutPage.constants";
 import type { NormalizeHistoryItemInput, NormalizePrincipleInput, NormalizeReasonInput } from "./AboutPage.types";
 
 export const normalizeReason = (row: NormalizeReasonInput): Reason => ({
@@ -73,3 +74,6 @@ export const getPrincipleValues = (row: Principle, sortOrder: number): Record<st
 export const getReasonName = (row: Reason): string => row.title || "new reason";
 export const getHistoryItemName = (row: HistoryItem): string => row.yearLabel || "new moment";
 export const getPrincipleName = (row: Principle): string => row.title || "new principle";
+
+export const parseAboutTab = (value: string | null): AboutTab =>
+  Object.values(AboutTab).find((tab) => tab === value) ?? AboutTab.Reasons;

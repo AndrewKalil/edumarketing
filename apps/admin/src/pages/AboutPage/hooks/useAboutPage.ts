@@ -10,7 +10,7 @@ import {
   getReasons,
 } from "~services";
 
-import { HISTORY_COLUMNS, PRINCIPLE_COLUMNS, REASON_COLUMNS } from "../AboutPage.constants";
+import { AboutTab, HISTORY_COLUMNS, PRINCIPLE_COLUMNS, REASON_COLUMNS } from "../AboutPage.constants";
 import { normalizeHistoryItem, normalizePrinciple, normalizeReason } from "../AboutPage.utils";
 
 // The three lists behind the website's About page, plus the counts the topbar shows.
@@ -41,10 +41,12 @@ export const useAboutPage = () => {
   });
 
   const itemCount = reasons.rows.length + history.rows.length + principles.rows.length;
-  const unconfirmedCount =
-    countNeedingConfirmation(reasons.rows, REASON_COLUMNS) +
-    countNeedingConfirmation(history.rows, HISTORY_COLUMNS) +
-    countNeedingConfirmation(principles.rows, PRINCIPLE_COLUMNS);
+  const unconfirmedByTab: Record<AboutTab, number> = {
+    [AboutTab.Reasons]: countNeedingConfirmation(reasons.rows, REASON_COLUMNS),
+    [AboutTab.History]: countNeedingConfirmation(history.rows, HISTORY_COLUMNS),
+    [AboutTab.Principles]: countNeedingConfirmation(principles.rows, PRINCIPLE_COLUMNS),
+  };
+  const unconfirmedCount = Object.values(unconfirmedByTab).reduce((total, count) => total + count, 0);
 
   return {
     isLoading: reasons.isLoading || history.isLoading || principles.isLoading,
@@ -53,5 +55,6 @@ export const useAboutPage = () => {
     principles,
     itemCount,
     unconfirmedCount,
+    unconfirmedByTab,
   };
 };

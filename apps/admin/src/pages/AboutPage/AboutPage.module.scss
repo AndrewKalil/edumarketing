@@ -1,0 +1,4 @@
+// The tab bar stays under the top bar while the list scrolls. The doubled class outranks antd's own nav position.
+.tabs.tabs > :global(.ant-tabs-nav) {
+  @apply sticky top-[var(--topbar-height)] z-10 bg-[color:var(--color-tint-2)];
+}

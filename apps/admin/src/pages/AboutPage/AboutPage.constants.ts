@@ -10,11 +10,22 @@ const FIELD_FULL = "basis-full";
 // 110 px, semibold tabular numerals so the years line up like a timeline.
 const FIELD_YEAR = "w-28 shrink-0 [&_input]:font-semibold [&_input]:tabular-nums";
 
+export enum AboutTab {
+  Reasons = "reasons",
+  History = "history",
+  Principles = "principles",
+}
+
+export const ABOUT_TAB_PARAM = "tab";
+
 export const ABOUT_PAGE_COPY = {
   title: "About",
   loading: "Loading about",
   description:
     "Drag to change the order each list appears in on the website. Everything saves to your draft as you type. Text shows exactly as typed.",
+  tabReasons: "Why us?",
+  tabHistory: "History",
+  tabPrinciples: "Principles",
   reasonsTitle: "Why families choose Sunland",
   reasonsDescription: "One short reason per row: a title and a sentence or two.",
   historyTitle: "Our history",
