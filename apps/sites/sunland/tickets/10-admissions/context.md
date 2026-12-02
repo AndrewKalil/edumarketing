@@ -1,7 +1,7 @@
-# Ticket 07 — Admissions
+# Sunland site 10 — Admissions
 
 ## Parent
-`tickets/05-public-site/context.md`
+`tickets/49-sunland-site/context.md`
 
 ## Why this ticket exists
 `/admissions`: how to apply (numbered steps), key dates, documents to bring, fees, questions with a link to Contact.
@@ -10,7 +10,7 @@
 The page head, steps, dates, bring list, fees table, questions box, with the "How to apply" area never hidden (design system §6.1) and free-text dates/fees shown as written, including `[to be confirmed]`.
 
 ## What this builds on
-Tickets 00–03, 05; backend 12, 15, plus the application form PDF (documents of type `application_form`).
+Tickets 00–04, 07 (`EmptyNote`, `documents` service); backend 46, 47.
 
 ## Key concepts
 **Free text is content.** Amounts and dates are strings; never parsed or formatted.
@@ -24,3 +24,6 @@ Tickets 00–03, 05; backend 12, 15, plus the application form PDF (documents of
 - `sunland-website-project/docs/03_DESIGN_SPEC.md` §4.4, §3.11, §3.12
 - `sunland-website-project/docs/07_DESIGN_SYSTEM.md` §6.6, §3.2, §13.1
 - `sunland-design-pdfs/01_public-site/06_admissions.pdf`
+
+## Fixed copy and year
+Page intro, headings, fees note and questions box are written into the site. The title uses the school's admissions year label and omits it when empty.
