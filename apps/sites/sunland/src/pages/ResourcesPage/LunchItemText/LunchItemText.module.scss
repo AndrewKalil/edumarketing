@@ -1,0 +1,15 @@
+.item:not(:last-child)::after {
+  content: ", ";
+}
+
+.price {
+  @apply text-muted;
+}
+
+.special {
+  @apply ml-1.5 text-[13px] font-semibold text-accent-dark;
+}
+
+.diet {
+  @apply text-[13px] text-muted;
+}

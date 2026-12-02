@@ -1,0 +1,11 @@
+.heading {
+  @apply mb-2 mt-0 text-[18px] font-semibold text-primary;
+}
+
+.notes {
+  @apply mb-3 text-sm text-muted;
+}
+
+.days > li {
+  @apply grid-cols-[120px_minmax(0,1fr)] narrow:grid-cols-1;
+}
