@@ -1,0 +1,15 @@
+.date {
+  @apply mr-1 font-semibold;
+}
+
+.past {
+  @apply text-muted;
+
+  .date {
+    @apply font-normal;
+  }
+}
+
+.row {
+  @apply text-[15px];
+}
