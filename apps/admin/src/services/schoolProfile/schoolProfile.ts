@@ -1,0 +1,11 @@
+import { executeQuery } from "@kalortech/shared-logic";
+import type { SchoolProfile } from "@edumarketing/domain";
+
+import { supabase } from "~integrations/supabase";
+
+import { SCHOOL_PROFILES_TABLE } from "./schoolProfile.constants";
+
+export const getSchoolProfile = (schoolId: string): Promise<SchoolProfile | null> =>
+  executeQuery<SchoolProfile | null>(
+    supabase.from(SCHOOL_PROFILES_TABLE).select("school_id, admissions_year_label").eq("school_id", schoolId).maybeSingle(),
+  );
