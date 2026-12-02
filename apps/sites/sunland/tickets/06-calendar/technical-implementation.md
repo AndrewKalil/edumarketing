@@ -9,3 +9,9 @@ Add `terms`; extend `events`.
 
 ## Team link
 `EventCard` takes `teamLink` computed with `getEventTeamLink`; react-router-dom `Link`; copy constants in `src/constants/copy/`. Events also show their link and document when set.
+
+## As built
+- Links on events (team, web address, document) are one shared `EventLinks` component, used here and by Home's Coming up.
+- Holidays are listed only in the holidays section, as in `design-reference/calendar.html`.
+- Events with no confirmed date ("TBC") are not supported: `events.starts_at` is required and there is no month hint column.
+- `services/documents` was added here for the calendar download.

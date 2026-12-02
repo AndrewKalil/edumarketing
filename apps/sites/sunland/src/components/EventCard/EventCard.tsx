@@ -4,6 +4,7 @@ import { COMING_UP_COPY } from "~constants/copy/home";
 import { useNow } from "~hooks";
 import { useSchool } from "~providers";
 
+import { EventLinks } from "../EventLinks";
 import styles from "./EventCard.module.scss";
 import { getEventLabels } from "./EventCard.utils";
 import type { EventCardProps } from "./EventCard.types";
@@ -23,7 +24,10 @@ export const EventCard = (props: EventCardProps) => {
         )}
         {date}
       </b>
-      <span>{time ? `${event.title}, ${time}` : event.title}</span>
+      <span>
+        {time ? `${event.title}, ${time}` : event.title}
+        <EventLinks event={event} />
+      </span>
     </li>
   );
 };

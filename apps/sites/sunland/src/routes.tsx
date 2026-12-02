@@ -5,11 +5,13 @@ import { AppRoute, ROOT_ROUTE_ID } from "~constants";
 import {
   AnnouncementDetailPage,
   AnnouncementsPage,
+  CalendarPage,
   HomePage,
   PlaceholderPage,
   getAnnouncementTitle,
   loadAnnouncementDetail,
   loadAnnouncementsPage,
+  loadCalendarPage,
   loadHomePage,
 } from "~pages";
 import { getAnnouncements, getSchool } from "~services";
@@ -36,7 +38,7 @@ export const routes: RouteObject[] = [
       placeholder(AppRoute.Academics, "Academics"),
       placeholder(AppRoute.Admissions, "Admissions"),
       placeholder(AppRoute.Athletics, "Athletics"),
-      placeholder(AppRoute.Calendar, "Calendar"),
+      { path: AppRoute.Calendar, element: <CalendarPage />, loader: loadCalendarPage, handle: { title: "Calendar" } },
       placeholder(AppRoute.Resources, "Parent resources"),
       {
         path: AppRoute.Announcements,

@@ -2,6 +2,7 @@ export * from "./DownloadLink";
 export * from "./EmptyNote";
 export * from "./ErrorBlock";
 export * from "./EventCard";
+export * from "./EventLinks";
 export * from "./Markdown";
 export * from "./PageHead";
 export * from "./PageLayout";
