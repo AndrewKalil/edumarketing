@@ -1307,10 +1307,93 @@ isOneToOne: false
             [_ in never]: never
           }
           Views: {
-            [_ in never]: never
+            "announcements": {
+                  Row: {
+                    "attachment_name": string | null,"attachment_path": string | null,"attachment_size_bytes": number | null,"body_md": string,"expires_at": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"is_pinned": boolean,"link_url": string | null,"publish_at": string,"school_id": string,"school_slug": string,"slug": string,"title": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "announcements_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"events": {
+                  Row: {
+                    "category": Database["public"]['Enums']["event_category"],"description_md": string | null,"document_path": string | null,"ends_at": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"is_all_day": boolean,"is_past": boolean | null,"link_label": string | null,"link_url": string | null,"place": string | null,"school_id": string,"school_slug": string,"starts_at": string,"team_id": string | null,"team_name": string | null,"title": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "events_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"people": {
+                  Row: {
+                    "category": Database["public"]['Enums']["person_category"],"display_title": string | null,"division": Database["public"]['Enums']["person_division"] | null,"full_name": string,"gender": Database["public"]['Enums']["person_gender"],"honorific": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_slug": string,"school_year_label": string | null,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "people_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"schools": {
+                  Row: {
+                    "address": string | null,"admissions_year_label": string | null,"athletics_name": string | null,"brand_accent": string | null,"brand_primary": string | null,"contact_topics": (string)[] | null,"crest_alt": string | null,"crest_path": string | null,"email": string | null,"facebook_url": string | null,"hero_image_alt": string | null,"hero_image_path": string | null,"hero_image_position": string | null,"map_embed_url": string | null,"motto": string | null,"name": string,"office_hours": string | null,"phone": string | null,"school_id": string,"school_slug": string,"school_year_ends_on": string | null,"school_year_label": string | null,"school_year_starts_on": string | null,"share_image_path": string | null,"short_name": string,"tagline": string | null,"theme_overrides": Json | null,"theme_reference": string | null,"theme_text": string | null,"theme_tokens": Json | null,"timezone": string,"wordmark_line1": string | null,"wordmark_line2": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                }
           }
           Functions: {
-            [_ in never]: never
+            "get_school_by_hostname":
+{ Args: { "p_hostname": string }; Returns: string
+                           },
+"get_site_version":
+{ Args: { "p_school_slug": string }; Returns: number
+                           },
+"get_upcoming_events":
+{ Args: { "p_limit"?: number,"p_school_slug": string }; Returns: {
+              "category": Database["public"]['Enums']["event_category"],
+"description_md": string | null,
+"document_path": string | null,
+"ends_at": string | null,
+"id": string,
+"image_alt": string | null,
+"image_path": string | null,
+"image_position": string | null,
+"is_all_day": boolean,
+"is_past": boolean | null,
+"link_label": string | null,
+"link_url": string | null,
+"place": string | null,
+"school_id": string,
+"school_slug": string,
+"starts_at": string,
+"team_id": string | null,
+"team_name": string | null,
+"title": string
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "events"
+        isOneToOne: false
+        isSetofReturn: true
+      } }
           }
           Enums: {
             [_ in never]: never

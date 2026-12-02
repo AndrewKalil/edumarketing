@@ -25,7 +25,7 @@ create view public_api.schools as
 select s.id as school_id, s.slug as school_slug, s.name, s.short_name, s.timezone,
        p.motto, p.tagline, p.athletics_name, p.address, p.phone, p.email, p.office_hours,
        p.facebook_url, p.map_embed_url, p.contact_topics, p.admissions_year_label,
-       b.brand_primary, b.brand_accent, b.theme_tokens, b.wordmark_line1, b.wordmark_line2,
+       b.brand_primary, b.brand_accent, b.theme_tokens, b.theme_overrides, b.wordmark_line1, b.wordmark_line2,
        crest.path as crest_path, crest.alt_text as crest_alt, share.path as share_image_path,
        y.label as school_year_label, y.starts_on as school_year_starts_on, y.ends_on as school_year_ends_on,
        y.theme_text, y.theme_reference, hero.path as hero_image_path,
@@ -105,4 +105,7 @@ alter default privileges in schema public_api grant select on tables to anon, au
 ```
 
 ## Commands
-`pnpm db:reset && pnpm db:types && pnpm -r typecheck`
+`supabase migration up --local` (from `backend/`; keeps local content), then `pnpm db:types && pnpm -r typecheck`
+
+## As built
+`public_api.schools` also exposes `theme_overrides`, so a site that derives its colours (no stored tokens) honours pinned values. A decorative crest has `crest_alt = ''`. `get_site_version` counts only active schools.
