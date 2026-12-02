@@ -1,0 +1,56 @@
+.menu {
+  @apply ml-auto hidden narrow:block;
+
+  .closeIcon {
+    @apply hidden;
+  }
+
+  &[open] > .button .openIcon {
+    @apply hidden;
+  }
+
+  &[open] > .button .closeIcon {
+    @apply block;
+  }
+}
+
+.button {
+  @apply flex min-h-[44px] cursor-pointer list-none items-center gap-2 border border-solid border-primary px-3.5 text-base font-semibold text-primary;
+
+  &::-webkit-details-marker {
+    @apply hidden;
+  }
+}
+
+// Hangs below the brand row; the menu bar is the positioning parent.
+.panel {
+  @apply absolute left-0 right-0 top-full max-h-[calc(100vh-72px)] overflow-y-auto border-0 border-y border-solid border-line bg-white pb-6 pt-2;
+}
+
+.group {
+  @apply border-0 border-b border-solid border-line;
+
+  &[open] .chevron {
+    @apply rotate-180;
+  }
+}
+
+.heading {
+  @apply flex cursor-pointer list-none items-center justify-between py-3 text-[19px] font-semibold text-primary;
+
+  &::-webkit-details-marker {
+    @apply hidden;
+  }
+}
+
+.links {
+  @apply mb-3 mt-0 list-none p-0;
+
+  a {
+    @apply flex min-h-[44px] items-center no-underline;
+  }
+}
+
+.single {
+  @apply block border-0 border-b border-solid border-line py-3 text-[19px] font-semibold text-primary no-underline;
+}

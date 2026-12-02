@@ -1,0 +1,44 @@
+@use "../navItem" as nav;
+
+.item {
+  @apply relative;
+}
+
+.trigger {
+  @include nav.trigger;
+}
+
+.active {
+  @include nav.active;
+}
+
+.chevron {
+  transition: transform 0.2s ease;
+}
+
+.chevronUp {
+  @apply rotate-180;
+}
+
+.panel {
+  @apply absolute left-0 top-full z-[5] m-0 min-w-[240px] list-none border border-solid border-line bg-white px-0 py-2;
+
+  box-shadow: 0 18px 36px rgb(var(--color-primary-rgb) / 0.14);
+
+  &[hidden] {
+    @apply hidden;
+  }
+}
+
+.alignRight {
+  @apply left-auto right-0;
+}
+
+.link {
+  @apply block px-5 py-2.5 text-base text-ink no-underline;
+
+  &:hover,
+  &:focus-visible {
+    @apply bg-tint-1 text-primary;
+  }
+}

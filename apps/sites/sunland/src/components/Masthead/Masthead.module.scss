@@ -1,0 +1,15 @@
+.masthead {
+  @apply sticky top-0 z-40 border-0 border-b border-solid border-line bg-white;
+}
+
+.row {
+  @apply flex h-[88px] items-center gap-7 compact:gap-3 narrow:h-[72px];
+}
+
+.desktop {
+  @apply ml-auto flex items-center narrow:hidden;
+}
+
+.admissions {
+  @apply ml-2.5 compact:px-4;
+}
