@@ -1,0 +1,39 @@
+.dialog {
+  @apply max-h-[90vh] w-[calc(100%-32px)] max-w-[520px] overflow-y-auto rounded-[2px] border border-solid border-primary bg-white p-7 text-left narrow:p-5;
+
+  &::backdrop {
+    @apply bg-black/50;
+  }
+}
+
+.heading {
+  @apply mb-3 mt-0 text-[26px] font-semibold leading-[1.3] text-primary;
+}
+
+.text {
+  @apply mb-5 mt-0 text-ink-2;
+}
+
+.choices {
+  @apply flex flex-col gap-3;
+}
+
+.copy {
+  @apply mt-5 flex gap-3 narrow:flex-col;
+}
+
+.link {
+  @apply min-h-[48px] min-w-0 flex-1 rounded-[2px] border border-solid border-line px-3 text-sm text-ink-2;
+}
+
+.note {
+  @apply mb-0 mt-4 text-sm text-muted;
+}
+
+.footer {
+  @apply mt-6 flex justify-end;
+}
+
+.choices > a {
+  @apply text-center;
+}
