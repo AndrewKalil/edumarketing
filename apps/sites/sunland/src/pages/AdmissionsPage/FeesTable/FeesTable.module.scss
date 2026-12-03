@@ -1,0 +1,38 @@
+.table {
+  @apply w-full border-collapse text-left;
+
+  th,
+  td {
+    @apply border-0 border-b border-solid border-line py-3.5 pr-4 align-top;
+  }
+
+  th {
+    @apply border-primary text-[15px] font-semibold text-primary;
+  }
+
+  @screen narrow {
+    thead {
+      @apply sr-only;
+    }
+
+    tr {
+      @apply block border-0 border-b border-solid border-line py-3;
+    }
+
+    td {
+      @apply block border-0 p-0;
+    }
+
+    td:last-child {
+      @apply font-semibold;
+    }
+  }
+}
+
+.rowNote {
+  @apply block text-[15px] font-normal text-muted;
+}
+
+.note {
+  @apply mb-0 mt-3.5 text-[15px] text-muted;
+}

@@ -1,0 +1,11 @@
+.icon {
+  @apply h-[18px] w-[18px] shrink-0;
+}
+
+.size {
+  @apply text-sm font-normal;
+}
+
+.noForm {
+  @apply m-0 w-full text-[15px] text-muted;
+}
