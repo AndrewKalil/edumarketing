@@ -1,0 +1,7 @@
+.lede {
+  @apply mb-12 mt-0 max-w-[36em] text-[21px] leading-[1.6] text-ink-2 narrow:text-[19px];
+}
+
+.staff {
+  @apply grid grid-cols-3 gap-x-8 gap-y-10 narrow:grid-cols-1;
+}
