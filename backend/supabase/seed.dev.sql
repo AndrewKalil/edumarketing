@@ -23,10 +23,13 @@ insert into school_domains (hostname, school_id, is_primary) values
   ('demo.localhost',  '10000000-0000-0000-0000-000000000002', true)
 on conflict (hostname) do nothing;
 
-insert into school_branding (school_id, brand_primary, brand_accent, wordmark_line1, wordmark_line2) values
-  ('10000000-0000-0000-0000-000000000001', '#1f4e79', '#c9a227', 'Sunland',      'Baptist Academy'),
-  ('10000000-0000-0000-0000-000000000002', '#7a1f3d', null,      'Demo',         'Academy'),
-  ('10000000-0000-0000-0000-000000000003', '#444444', null,      'Closed',       'School')
+-- Sunland carries its approved palette; it applies while the brand colours equal the pinned ones.
+insert into school_branding (school_id, brand_primary, brand_accent, theme_overrides, wordmark_line1, wordmark_line2) values
+  ('10000000-0000-0000-0000-000000000001', '#173F2A', '#B8892B',
+   '{"--color-primary":"#173F2A","--color-primary-hover":"#0E2A1B","--color-primary-deep":"#0E2A1B","--color-accent":"#B8892B","--color-accent-light":"#D9C08A","--color-accent-dark":"#6B5A2E","--color-tint-1":"#E3EFE6","--color-tint-1-border":"#CFE0D4","--color-tint-2":"#F3F5F4","--color-ink":"#1A1F1C","--color-ink-2":"#3A4540","--color-muted":"#5A6560","--color-line":"#DCE3DE","--color-placeholder-bg":"#EEF0EF","--color-placeholder-border":"#A9B6AE","--color-on-primary-soft":"#E3EFE6","--color-footer-text":"#D3E2D8","--color-footer-base":"#B5CABC"}',
+   'Sunland', 'Baptist Academy'),
+  ('10000000-0000-0000-0000-000000000002', '#7a1f3d', null, '{}', 'Demo',   'Academy'),
+  ('10000000-0000-0000-0000-000000000003', '#444444', null, '{}', 'Closed', 'School')
 on conflict (school_id) do nothing;
 
 insert into school_profiles (school_id, admissions_year_label) values
