@@ -7,3 +7,4 @@ export * from "./ResourcesPage";
 export * from "./AboutPage";
 export * from "./AcademicsPage";
 export * from "./AdmissionsPage";
+export * from "./AthleticsPage";

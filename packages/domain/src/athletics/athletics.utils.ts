@@ -4,7 +4,7 @@ import { ATHLETICS_PATH, NUMERIC_YEAR_PATTERN, PLACEHOLDER_PATTERN, TEAM_ANCHOR_
 import type {
   EventTeamLink,
   EventTeamSource,
-  Honour,
+  HonourOrderSource,
   HonourYearGroup,
   Team,
   TeamCoachPerson,
@@ -24,7 +24,7 @@ const compareYearLabels = (first: string, second: string): number => {
   return first.localeCompare(second);
 };
 
-export const groupHonoursByYear = <THonour extends Honour>(honours: THonour[]): HonourYearGroup<THonour>[] => {
+export const groupHonoursByYear = <THonour extends HonourOrderSource>(honours: THonour[]): HonourYearGroup<THonour>[] => {
   const groups = new Map<string, THonour[]>();
   for (const honour of honours) {
     const group = groups.get(honour.yearLabel);

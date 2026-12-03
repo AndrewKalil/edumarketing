@@ -25,7 +25,10 @@ export interface Honour {
   publishedAt: string | null;
 }
 
-export interface HonourYearGroup<THonour extends Honour = Honour> {
+// What grouping reads from an honour. The public view has no draft fields.
+export type HonourOrderSource = Pick<Honour, "yearLabel" | "sortOrder">;
+
+export interface HonourYearGroup<THonour extends HonourOrderSource = Honour> {
   yearLabel: string;
   honours: THonour[];
 }
