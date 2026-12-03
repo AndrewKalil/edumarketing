@@ -1,0 +1,41 @@
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import type { SchoolDetails, SchoolProfile } from "@edumarketing/domain";
+
+import { useOverlayRows } from "~providers";
+import { SCHOOL_PROFILES_TABLE, SCHOOL_PROFILE_QUERY_KEYS, getSchoolProfile } from "~services";
+
+import { useCurrentSchool } from "../useCurrentSchool";
+import type { UseSchoolDetailsResult } from "./useSchoolDetails.types";
+
+// The school's profile as I see it: the live row plus my draft.
+export const useSchoolDetails = (): UseSchoolDetailsResult => {
+  const { school } = useCurrentSchool();
+  const schoolId = school?.id ?? "";
+
+  const { data: liveProfile, isLoading } = useQuery({
+    queryKey: SCHOOL_PROFILE_QUERY_KEYS.bySchool(schoolId),
+    queryFn: () => getSchoolProfile(schoolId),
+    enabled: schoolId !== "",
+    refetchOnWindowFocus: false,
+  });
+
+  const liveProfiles = useMemo(() => (liveProfile ? [liveProfile] : []), [liveProfile]);
+  const rows = useOverlayRows<SchoolProfile>({
+    liveRows: liveProfiles,
+    tableName: SCHOOL_PROFILES_TABLE,
+    keyField: "schoolId",
+  });
+  const profile = rows[0]?.row ?? null;
+
+  const phone = profile?.phone ?? null;
+  const email = profile?.email ?? null;
+  const officeHours = profile?.officeHours ?? null;
+  const address = profile?.address ?? null;
+  const details = useMemo<SchoolDetails>(
+    () => ({ phone, email, officeHours, address }),
+    [phone, email, officeHours, address],
+  );
+
+  return { schoolId, profile, details, isLoading };
+};

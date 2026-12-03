@@ -2,6 +2,10 @@ export const SCHOOL_PROFILES_TABLE = "school_profiles";
 
 export enum SchoolProfileField {
   AdmissionsYearLabel = "admissions_year_label",
+  Phone = "phone",
+  Email = "email",
+  OfficeHours = "office_hours",
+  Address = "address",
 }
 
 export const ADMISSIONS_YEAR_MAX_LENGTH = 20;

@@ -1,9 +1,10 @@
 import { Spin } from "antd";
 
 import { SettingsPage as SettingsLayout } from "~components";
-import { useSetPageTitle } from "~hooks";
+import { useSchoolDetails, useSetPageTitle } from "~hooks";
 
 import { BrandColoursCard } from "./BrandColoursCard";
+import { ContactDetailsCard } from "./ContactDetailsCard";
 import { useBrandColourSettings, useSchoolYearSettings } from "./hooks";
 import { SchoolYearCard } from "./SchoolYearCard";
 import { SETTINGS_PAGE_COPY } from "./SettingsPage.constants";
@@ -12,11 +13,13 @@ export const SettingsPage = () => {
   useSetPageTitle(SETTINGS_PAGE_COPY.title);
   const { isLoading, schoolId, years, admissionsYearLabel, onCurrentYearChangeHandler } = useSchoolYearSettings();
   const { isBrandingLoading, branding } = useBrandColourSettings();
+  const { details } = useSchoolDetails();
 
   if (isLoading || isBrandingLoading) return <Spin aria-label={SETTINGS_PAGE_COPY.loading} />;
 
   return (
     <SettingsLayout description={SETTINGS_PAGE_COPY.description}>
+      <ContactDetailsCard schoolId={schoolId} details={details} />
       <SchoolYearCard
         schoolId={schoolId}
         years={years}

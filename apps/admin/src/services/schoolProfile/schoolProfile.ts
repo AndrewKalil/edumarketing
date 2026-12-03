@@ -7,5 +7,5 @@ import { SCHOOL_PROFILES_TABLE } from "./schoolProfile.constants";
 
 export const getSchoolProfile = (schoolId: string): Promise<SchoolProfile | null> =>
   executeQuery<SchoolProfile | null>(
-    supabase.from(SCHOOL_PROFILES_TABLE).select("school_id, admissions_year_label").eq("school_id", schoolId).maybeSingle(),
+    supabase.from(SCHOOL_PROFILES_TABLE).select("school_id, admissions_year_label, phone, email, office_hours, address").eq("school_id", schoolId).maybeSingle(),
   );
