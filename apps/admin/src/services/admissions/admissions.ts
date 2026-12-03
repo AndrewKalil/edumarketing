@@ -6,9 +6,10 @@ import {
   ADMISSION_DATES_TABLE,
   ADMISSION_STEPS_TABLE,
   FEES_TABLE,
+  PAYMENT_METHODS_TABLE,
   REQUIRED_DOCUMENTS_TABLE,
 } from "./admissions.constants";
-import type { AdmissionDate, AdmissionStep, Fee, RequiredDocument } from "./admissions.types";
+import type { AdmissionDate, AdmissionStep, Fee, PaymentMethod, RequiredDocument } from "./admissions.types";
 
 // Every live row of the school, archived included. The page hides the archived ones.
 export const getAdmissionSteps = (schoolId: string): Promise<AdmissionStep[]> =>
@@ -30,6 +31,15 @@ export const getRequiredDocuments = (schoolId: string): Promise<RequiredDocument
   executeQuery<RequiredDocument[]>(
     supabase
       .from(REQUIRED_DOCUMENTS_TABLE)
+      .select("*")
+      .eq("school_id", schoolId)
+      .order("sort_order", { ascending: true }),
+  );
+
+export const getPaymentMethods = (schoolId: string): Promise<PaymentMethod[]> =>
+  executeQuery<PaymentMethod[]>(
+    supabase
+      .from(PAYMENT_METHODS_TABLE)
       .select("*")
       .eq("school_id", schoolId)
       .order("sort_order", { ascending: true }),

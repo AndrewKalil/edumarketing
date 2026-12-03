@@ -3,7 +3,13 @@ import { Spin } from "antd";
 
 import { BoardPage, RepeaterCard } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
-import { ADMISSION_DATES_TABLE, ADMISSION_STEPS_TABLE, FEES_TABLE, REQUIRED_DOCUMENTS_TABLE } from "~services";
+import {
+  ADMISSION_DATES_TABLE,
+  ADMISSION_STEPS_TABLE,
+  FEES_TABLE,
+  PAYMENT_METHODS_TABLE,
+  REQUIRED_DOCUMENTS_TABLE,
+} from "~services";
 
 import { AdmissionsBadges } from "./AdmissionsBadges";
 import { AdmissionsInfoStrip } from "./AdmissionsInfoStrip";
@@ -15,6 +21,8 @@ import {
   DATE_COLUMNS,
   FEES_COPY,
   FEE_COLUMNS,
+  PAYMENTS_COPY,
+  PAYMENT_COLUMNS,
   STEPS_COPY,
   STEP_COLUMNS,
 } from "./AdmissionsPage.constants";
@@ -25,8 +33,11 @@ import {
   getFeeValues,
   getNewDateValues,
   getNewFeeValues,
+  getNewPaymentMethodValues,
   getNewRequiredDocumentValues,
   getNewStepValues,
+  getPaymentMethodName,
+  getPaymentMethodValues,
   getRequiredDocumentName,
   getRequiredDocumentValues,
   getStepName,
@@ -35,10 +46,10 @@ import {
 import { ApplicationFormCard } from "./ApplicationFormCard";
 import { useAdmissionsPage } from "./hooks";
 
-// The four lists and the application form behind the website's Admissions page. Everything autosaves into my draft.
+// The admissions lists, the payment methods and the application form. Everything autosaves into my draft.
 export const AdmissionsPage = () => {
   useSetPageTitle(ADMISSIONS_PAGE_COPY.title);
-  const { isLoading, steps, dates, fees, bring, itemCount, unconfirmedCount } = useAdmissionsPage();
+  const { isLoading, steps, dates, fees, bring, payments, itemCount, unconfirmedCount } = useAdmissionsPage();
 
   const titleBadge = useMemo(
     () => createElement(AdmissionsBadges, { itemCount, unconfirmedCount }),
@@ -105,6 +116,18 @@ export const AdmissionsPage = () => {
               getRowName={getFeeName}
               getInitialValues={getNewFeeValues}
               getRowValues={getFeeValues}
+            />
+            <RepeaterCard
+              title={ADMISSIONS_PAGE_COPY.paymentsTitle}
+              description={ADMISSIONS_PAGE_COPY.paymentsDescription}
+              tableName={PAYMENT_METHODS_TABLE}
+              rows={payments.rows}
+              newRowIds={payments.newRowIds}
+              columns={PAYMENT_COLUMNS}
+              copy={PAYMENTS_COPY}
+              getRowName={getPaymentMethodName}
+              getInitialValues={getNewPaymentMethodValues}
+              getRowValues={getPaymentMethodValues}
             />
           </div>
         </div>

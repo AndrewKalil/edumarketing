@@ -1,6 +1,12 @@
-import type { AdmissionDate, AdmissionStep, Fee, RequiredDocument } from "@edumarketing/domain";
+import type { AdmissionDate, AdmissionStep, Fee, PaymentMethod, RequiredDocument } from "@edumarketing/domain";
 
-import { AdmissionDateField, AdmissionStepField, FeeField, RequiredDocumentField } from "~services";
+import {
+  AdmissionDateField,
+  AdmissionStepField,
+  FeeField,
+  PaymentMethodField,
+  RequiredDocumentField,
+} from "~services";
 import type { RepeaterColumn, RepeaterCopy } from "~components";
 
 export const APPLICATION_FORM_ICON_SIZE = 20;
@@ -27,6 +33,8 @@ export const ADMISSIONS_PAGE_COPY = {
   bringDescription: "Documents a family hands in with the form.",
   feesTitle: "Fees",
   feesDescription: "Amounts are shown exactly as typed, e.g. '$1,250 per term'.",
+  paymentsTitle: "How to pay",
+  paymentsDescription: "Shown under Fees and payment on the Resources page.",
   itemCount: (count: number) => `${count} ${count === 1 ? "item" : "items"}`,
   unconfirmedCount: (count: number) => `${count} need confirming`,
   stripPlaceholder: "Text in [square brackets] shows as a placeholder on the website.",
@@ -79,6 +87,15 @@ export const FEES_COPY: RepeaterCopy = {
   emptyTitle: "No fees yet",
   emptyHint: "Add one line for each grade level or fee.",
   removed: "Fee removed.",
+  longList: ADMISSIONS_LONG_LIST_WARNING,
+};
+
+export const PAYMENTS_COPY: RepeaterCopy = {
+  itemLabel: "payment method",
+  addLabel: "Add a payment method",
+  emptyTitle: "No payment methods yet",
+  emptyHint: "Say how families can pay, for example at the school office.",
+  removed: "Payment method removed.",
   longList: ADMISSIONS_LONG_LIST_WARNING,
 };
 
@@ -155,5 +172,23 @@ export const FEE_COLUMNS: RepeaterColumn<Fee>[] = [
     placeholder: "Per child",
     className: FIELD_FULL,
     getValue: (row) => row.note,
+  },
+];
+
+export const PAYMENT_COLUMNS: RepeaterColumn<PaymentMethod>[] = [
+  {
+    field: PaymentMethodField.Title,
+    label: "Method",
+    placeholder: "Bank transfer",
+    className: FIELD_FULL,
+    getValue: (row) => row.title,
+  },
+  {
+    field: PaymentMethodField.Details,
+    label: "Details",
+    placeholder: "[Bank], account [number].",
+    className: FIELD_FULL,
+    isMultiline: true,
+    getValue: (row) => row.details,
   },
 ];

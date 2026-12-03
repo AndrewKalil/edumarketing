@@ -10,6 +10,8 @@ import {
   EVENTS_TABLE,
   HONOURS_QUERY_KEYS,
   HONOURS_TABLE,
+  ADMISSIONS_QUERY_KEYS,
+  PAYMENT_METHODS_TABLE,
   PEOPLE_QUERY_KEYS,
   PEOPLE_TABLE,
   TEAMS_QUERY_KEYS,
@@ -20,6 +22,7 @@ import {
   getDocuments,
   getEvents,
   getHonours,
+  getPaymentMethods,
   getPeople,
   getTeams,
   getTerms,
@@ -79,6 +82,12 @@ export const useLiveRowNames = (): Record<string, string> => {
     enabled: isEnabled,
     refetchOnWindowFocus: false,
   });
+  const { data: paymentMethods = [] } = useQuery({
+    queryKey: ADMISSIONS_QUERY_KEYS.paymentMethods(schoolId),
+    queryFn: () => getPaymentMethods(schoolId),
+    enabled: isEnabled,
+    refetchOnWindowFocus: false,
+  });
 
   return useMemo(() => {
     const names: Record<string, string> = {};
@@ -103,6 +112,9 @@ export const useLiveRowNames = (): Record<string, string> => {
     honours.forEach((honour) => {
       names[`${HONOURS_TABLE}:${honour.id}`] = honour.title;
     });
+    paymentMethods.forEach((method) => {
+      names[`${PAYMENT_METHODS_TABLE}:${method.id}`] = method.title;
+    });
     return names;
-  }, [announcements, documents, events, terms, people, teams, honours]);
+  }, [announcements, documents, events, terms, people, teams, honours, paymentMethods]);
 };

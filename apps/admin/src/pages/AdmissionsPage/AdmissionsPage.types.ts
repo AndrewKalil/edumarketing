@@ -1,4 +1,4 @@
-import type { AdmissionDate, AdmissionStep, Fee, RequiredDocument } from "@edumarketing/domain";
+import type { AdmissionDate, AdmissionStep, Fee, PaymentMethod, RequiredDocument } from "@edumarketing/domain";
 
 // A row created in my draft only carries the fields I set; the rest default as the database would.
 export interface NormalizeAdmissionStepInput extends Partial<AdmissionStep> {
@@ -14,6 +14,10 @@ export interface NormalizeFeeInput extends Partial<Fee> {
 }
 
 export interface NormalizeRequiredDocumentInput extends Partial<RequiredDocument> {
+  id: string;
+}
+
+export interface NormalizePaymentMethodInput extends Partial<PaymentMethod> {
   id: string;
 }
 

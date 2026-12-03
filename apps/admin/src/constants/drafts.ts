@@ -15,6 +15,7 @@ export const CHANGE_TABLE_LABELS: Record<string, string> = {
   lunch_days: "Lunch day",
   lunch_items: "Lunch item",
   people: "Person",
+  payment_methods: "Payment method",
 };
 
 export const DEFAULT_TABLE_LABEL = "Item";

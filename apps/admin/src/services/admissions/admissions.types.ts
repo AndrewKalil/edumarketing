@@ -1,1 +1,1 @@
-export type { AdmissionDate, AdmissionStep, Fee, RequiredDocument } from "@edumarketing/domain";
+export type { AdmissionDate, AdmissionStep, Fee, PaymentMethod, RequiredDocument } from "@edumarketing/domain";
