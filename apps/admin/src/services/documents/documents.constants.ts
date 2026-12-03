@@ -31,6 +31,9 @@ export const DOCUMENT_TYPE_ORDER: DocumentType[] = [
   DocumentType.Other,
 ];
 
+// The website builds these itself now. Existing files stay listed; no new ones can be made.
+export const RETIRED_DOCUMENT_TYPES: DocumentType[] = [DocumentType.Calendar];
+
 export const DOCUMENT_TYPE_LABELS: Record<DocumentType, string> = {
   [DocumentType.BookList]: "Book lists",
   [DocumentType.UniformGuide]: "Uniform guide",
@@ -54,7 +57,7 @@ export const DOCUMENT_TYPE_PAGE_AREAS: Record<DocumentType, string | null> = {
   [DocumentType.PermissionForm]: null,
   [DocumentType.AthleticsForm]: "Athletics",
   [DocumentType.LunchMenu]: "Lunch menus",
-  [DocumentType.Calendar]: "Events",
+  [DocumentType.Calendar]: null,
   [DocumentType.Handbook]: null,
   [DocumentType.AnnouncementAttachment]: null,
   [DocumentType.Other]: null,
