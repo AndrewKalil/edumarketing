@@ -33,6 +33,8 @@ export const DETAIL_FIELD_KEYS: Record<string, SchoolDetailKey> = {
   [SchoolProfileField.Email]: SchoolDetailKey.Email,
   [SchoolProfileField.OfficeHours]: SchoolDetailKey.OfficeHours,
   [SchoolProfileField.Address]: SchoolDetailKey.Address,
+  [SchoolProfileField.BankName]: SchoolDetailKey.BankName,
+  [SchoolProfileField.BankAccountNumber]: SchoolDetailKey.BankAccountNumber,
 };
 
 export const DETAIL_USAGE_SOURCES: DetailUsageSource[] = [

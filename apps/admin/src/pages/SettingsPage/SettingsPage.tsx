@@ -3,6 +3,7 @@ import { Spin } from "antd";
 import { SettingsPage as SettingsLayout } from "~components";
 import { useSchoolDetails, useSetPageTitle } from "~hooks";
 
+import { BankDetailsCard } from "./BankDetailsCard";
 import { BrandColoursCard } from "./BrandColoursCard";
 import { ContactDetailsCard } from "./ContactDetailsCard";
 import { useBrandColourSettings, useSchoolYearSettings } from "./hooks";
@@ -20,6 +21,7 @@ export const SettingsPage = () => {
   return (
     <SettingsLayout description={SETTINGS_PAGE_COPY.description}>
       <ContactDetailsCard schoolId={schoolId} details={details} />
+      <BankDetailsCard schoolId={schoolId} details={details} />
       <SchoolYearCard
         schoolId={schoolId}
         years={years}

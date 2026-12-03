@@ -44,5 +44,7 @@ export const countDetailUsage = (options: CountDetailUsageOptions): Record<Schoo
     [SchoolDetailKey.Email]: getUsage(SchoolDetailKey.Email),
     [SchoolDetailKey.OfficeHours]: getUsage(SchoolDetailKey.OfficeHours),
     [SchoolDetailKey.Address]: getUsage(SchoolDetailKey.Address),
+    [SchoolDetailKey.BankName]: getUsage(SchoolDetailKey.BankName),
+    [SchoolDetailKey.BankAccountNumber]: getUsage(SchoolDetailKey.BankAccountNumber),
   };
 };

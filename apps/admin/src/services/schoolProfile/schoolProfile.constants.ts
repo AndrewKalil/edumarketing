@@ -6,6 +6,8 @@ export enum SchoolProfileField {
   Email = "email",
   OfficeHours = "office_hours",
   Address = "address",
+  BankName = "bank_name",
+  BankAccountNumber = "bank_account_number",
 }
 
 export const ADMISSIONS_YEAR_MAX_LENGTH = 20;

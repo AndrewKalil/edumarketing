@@ -32,9 +32,11 @@ export const useSchoolDetails = (): UseSchoolDetailsResult => {
   const email = profile?.email ?? null;
   const officeHours = profile?.officeHours ?? null;
   const address = profile?.address ?? null;
+  const bankName = profile?.bankName ?? null;
+  const bankAccountNumber = profile?.bankAccountNumber ?? null;
   const details = useMemo<SchoolDetails>(
-    () => ({ phone, email, officeHours, address }),
-    [phone, email, officeHours, address],
+    () => ({ phone, email, officeHours, address, bankName, bankAccountNumber }),
+    [phone, email, officeHours, address, bankName, bankAccountNumber],
   );
 
   return { schoolId, profile, details, isLoading };
