@@ -1,0 +1,18 @@
+# QA checklist
+- [ ] Focusing payment details containing `[hours]` offers the office hours link
+- [ ] Tab accepts: the bracket becomes `{office hours}` and focus stays in the field
+- [ ] The next Tab moves to the next control
+- [ ] The accepted text saves on blur and survives a reload
+- [ ] Clicking the suggestion accepts it
+- [ ] Esc dismisses it, and Tab then moves on
+- [ ] Shift+Tab always moves back
+- [ ] A new row titled "Office hours" offers the link in its empty details field
+- [ ] A field containing the saved phone number typed by hand offers to link it
+- [ ] Nothing changes in a field unless the suggestion is accepted
+- [ ] Tab accepts in a Markdown field (application step text)
+- [ ] A linked field shows "Shows as:" with the current value
+- [ ] Changing the value in Settings updates "Shows as:" without editing the row
+- [ ] A link to an empty or bracketed detail marks the row "Needs confirming" and counts in the topbar
+- [ ] No suggestion appears when the detail has no value
+- [ ] At 390 px the suggestion can be tapped and nothing scrolls horizontally
+- [ ] Typecheck and lint pass with zero warnings
