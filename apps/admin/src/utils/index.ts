@@ -15,3 +15,5 @@ export * from "./groupDocuments";
 export * from "./getStorageBreakdown";
 export * from "./runWithConcurrency";
 export * from "./checkUploadAllowed";
+export * from "./theme";
+export * from "./brandColourChanges";

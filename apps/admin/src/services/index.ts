@@ -19,3 +19,4 @@ export * from "./admissions";
 export * from "./academics";
 export * from "./about";
 export * from "./schoolProfile";
+export * from "./schoolBranding";

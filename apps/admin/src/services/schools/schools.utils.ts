@@ -1,8 +1,7 @@
 import type { TenantProviderProps } from "@kalortech/shared-components";
 
-import type { School } from "./schools.types";
+import type { School, SchoolBranding, SchoolBrandingRow, SchoolRow } from "./schools.types";
 
-// Brand tokens are passed through as stored; mapping them to an antd theme is the theming ticket's job.
 export const toTenantConfig = (
   school: School,
 ): NonNullable<TenantProviderProps["tenant"]> => ({
@@ -10,5 +9,24 @@ export const toTenantConfig = (
   name: school.name,
   slug: school.slug,
   isActive: school.isActive,
-  brandTokens: school.schoolBranding?.themeTokens,
+});
+
+const toSchoolBranding = (row: SchoolBrandingRow): SchoolBranding => ({
+  brandPrimary: row.brand_primary,
+  brandAccent: row.brand_accent,
+  themeTokens: row.theme_tokens,
+  themeOverrides: row.theme_overrides,
+  wordmarkLine1: row.wordmark_line1,
+  wordmarkLine2: row.wordmark_line2,
+});
+
+export const toSchool = (row: SchoolRow): School => ({
+  id: row.id,
+  slug: row.slug,
+  name: row.name,
+  shortName: row.short_name,
+  isActive: row.is_active,
+  plan: row.plan,
+  timezone: row.timezone,
+  schoolBranding: row.school_branding ? toSchoolBranding(row.school_branding) : null,
 });

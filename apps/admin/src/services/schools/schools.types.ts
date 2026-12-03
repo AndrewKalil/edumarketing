@@ -1,5 +1,3 @@
-import type { ThemeConfig } from "antd";
-
 export interface SchoolSummary {
   id: string;
   slug: string;
@@ -11,7 +9,8 @@ export interface SchoolSummary {
 export interface SchoolBranding {
   brandPrimary: string;
   brandAccent: string | null;
-  themeTokens: NonNullable<ThemeConfig["token"]>;
+  themeTokens: Record<string, string>;
+  themeOverrides: Record<string, string>;
   wordmarkLine1: string;
   wordmarkLine2: string | null;
 }
@@ -20,4 +19,24 @@ export interface School extends SchoolSummary {
   plan: string;
   timezone: string;
   schoolBranding: SchoolBranding | null;
+}
+
+export interface SchoolBrandingRow {
+  brand_primary: string;
+  brand_accent: string | null;
+  theme_tokens: Record<string, string>;
+  theme_overrides: Record<string, string>;
+  wordmark_line1: string;
+  wordmark_line2: string | null;
+}
+
+export interface SchoolRow {
+  id: string;
+  slug: string;
+  name: string;
+  short_name: string;
+  is_active: boolean;
+  plan: string;
+  timezone: string;
+  school_branding: SchoolBrandingRow | null;
 }
