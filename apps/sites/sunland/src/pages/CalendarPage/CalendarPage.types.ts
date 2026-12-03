@@ -1,22 +1,8 @@
-import type { SchoolDocument, SchoolEvent, Term } from "~services";
+import type { SchoolEvent, Term } from "~services";
 
 export interface CalendarData {
   terms: Term[];
   events: SchoolEvent[];
-  documents: SchoolDocument[];
-}
-
-export interface CalendarContext {
-  now: Date;
-  timezone: string;
-  // YYYY-MM-DD, both empty while there is no current school year.
-  yearStartsOn: string | null;
-  yearEndsOn: string | null;
-}
-
-export interface YearRange {
-  from: string;
-  to: string;
 }
 
 export interface CalendarEvent extends SchoolEvent {
@@ -35,5 +21,4 @@ export interface CalendarView {
   months: CalendarMonth[];
   hasUpcoming: boolean;
   holidays: SchoolEvent[];
-  calendarDocument: SchoolDocument | null;
 }
