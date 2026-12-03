@@ -379,6 +379,9 @@ erDiagram
   required_documents { uuid id PK "★"
     text label
     text note }
+  payment_methods { uuid id PK "★"
+    text title
+    text details }
   course_levels { uuid id PK "★"
     text heading "Grades 7 to 9 (BJC)" }
   course_subjects { uuid id PK "★"

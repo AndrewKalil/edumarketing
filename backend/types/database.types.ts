@@ -653,6 +653,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"payment_methods": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"details": string,"id": string,"published_at": string | null,"school_id": string,"sort_order": number,"title": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"details": string,"id"?: string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"title": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"details"?: string,"id"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"title"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "payment_methods_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"people": {
                   Row: {
                     "archived_at": string | null,"category": Database["public"]['Enums']["person_category"],"consent_note": string | null,"consent_recorded_at": string | null,"consent_recorded_by": string | null,"created_at": string,"created_by": string | null,"display_title": string | null,"division": Database["public"]['Enums']["person_division"] | null,"full_name": string,"gender": Database["public"]['Enums']["person_gender"],"honorific": string | null,"id": string,"image_media_id": string | null,"published_at": string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_year_id": string | null,"show_on_site": boolean,"sort_order": number,"updated_at": string,"updated_by": string | null
@@ -1481,6 +1501,20 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "honours_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"payment_methods": {
+                  Row: {
+                    "details": string,"id": string,"school_id": string,"school_slug": string,"sort_order": number,"title": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "payment_methods_school_id_fkey"
       columns: ["school_id"]
 isOneToOne: false
       referencedRelation: "schools"
