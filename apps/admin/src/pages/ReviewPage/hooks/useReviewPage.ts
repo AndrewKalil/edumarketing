@@ -1,6 +1,6 @@
 import { createElement, useCallback, useMemo, useState } from "react";
 
-import { useLiveRowNames, useSetPageTitle, useSetTopBarActions } from "~hooks";
+import { isDetailChange, useDetailUsage, useLiveRowNames, useSetPageTitle, useSetTopBarActions } from "~hooks";
 import { SaveStatusState, useDraftStatus } from "~providers";
 
 import { REVIEW_COPY } from "../ReviewPage.constants";
@@ -24,6 +24,8 @@ export const useReviewPage = () => {
   const [isUndoneShown, setIsUndoneShown] = useState(false);
 
   const rowNames = useLiveRowNames();
+  const changesDetails = pendingChanges.some(isDetailChange);
+  const detailUsage = useDetailUsage(pendingChanges, changesDetails);
   const selection = useReviewSelection({ pendingChanges });
   const { selectedIds, pendingUnselect } = selection;
   const actions = useReviewActions({
@@ -109,6 +111,7 @@ export const useReviewPage = () => {
     pendingUnselect,
     errorMessagesByChange: actions.errorMessagesByChange,
     rowNames,
+    detailUsage,
     onToggleSelection: selection.onToggleSelectionHandler,
     onToggleGroup: selection.onToggleGroupHandler,
     onConfirmUnselect: selection.onConfirmUnselectHandler,

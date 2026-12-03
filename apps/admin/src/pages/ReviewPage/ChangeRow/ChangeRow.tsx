@@ -10,7 +10,7 @@ import { REVIEW_ROW_ID_PREFIX } from "../ReviewPage.constants";
 import { CHANGE_ROW_COPY, CHANGE_ROW_ICON_SIZE, MOVED_TO_POSITION_COPY } from "./ChangeRow.constants";
 import { useChangeRow } from "./ChangeRow.hooks";
 import styles from "./ChangeRow.module.scss";
-import { getFieldLabel, getMovedPosition } from "./ChangeRow.utils";
+import { getDetailUsageNote, getFieldLabel, getMovedPosition } from "./ChangeRow.utils";
 import { ChangeRowActions } from "./ChangeRowActions";
 import { ChangeValue } from "./ChangeValue";
 import { UnselectConfirm } from "./UnselectConfirm";
@@ -19,7 +19,7 @@ import type { ChangeRowProps } from "./ChangeRow.types";
 // One field change: checkbox, what changed (old → new), who and when, and Undo / Restore to here.
 export const ChangeRow = (props: ChangeRowProps) => {
   const { change, shared, isUndone = false } = props;
-  const { authorLabel, canEditDraft, isBusy, rowNames, onConfirmUnselect, onCancelUnselect } = shared;
+  const { authorLabel, canEditDraft, isBusy, rowNames, detailUsage, onConfirmUnselect, onCancelUnselect } = shared;
   const {
     isSelected,
     undoState,
@@ -31,6 +31,7 @@ export const ChangeRow = (props: ChangeRowProps) => {
     onRestoreHandler,
   } = useChangeRow(props);
   const movedPosition = getMovedPosition(change);
+  const detailUsageNote = isUndone ? null : getDetailUsageNote(change, detailUsage);
 
   return (
     <li
@@ -52,6 +53,7 @@ export const ChangeRow = (props: ChangeRowProps) => {
             </span>
           ) : null}
         </div>
+        {detailUsageNote ? <span className={styles.meta}>{detailUsageNote}</span> : null}
         <span className={styles.meta}>
           {`${authorLabel} · ${formatDateTime(change.createdAt)}${isUndone ? ` · ${CHANGE_ROW_COPY.undone}` : ""}`}
         </span>

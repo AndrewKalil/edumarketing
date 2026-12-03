@@ -1,4 +1,6 @@
-import type { DraftChange } from "@edumarketing/domain";
+import type { DraftChange, SchoolDetailKey } from "@edumarketing/domain";
+
+import type { DetailUsage } from "~hooks";
 
 import type { PendingUnselect } from "../ReviewPage.types";
 
@@ -13,6 +15,8 @@ export interface ChangeRowShared {
   errorMessagesByChange: Record<string, string[]>;
   // Live names of rows, keyed `${tableName}:${rowId}`.
   rowNames: Record<string, string>;
+  // The list items linking to each school detail, with this draft applied.
+  detailUsage: Record<SchoolDetailKey, DetailUsage[]>;
   onToggleSelection: (changeId: string) => void;
   onToggleGroup: (changeIds: string[]) => void;
   onConfirmUnselect: () => void;

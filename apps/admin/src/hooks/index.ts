@@ -29,3 +29,4 @@ export * from "./useDocumentModalParams";
 export * from "./useDocumentUploadFlow";
 export * from "./useOverlayTable";
 export * from "./useSchoolDetails";
+export * from "./useDetailUsage";
