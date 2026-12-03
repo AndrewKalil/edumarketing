@@ -18,7 +18,7 @@ In: `apps/admin` shell and dashboards. Out: draft workflow (ticket 07) and conte
 Tickets 01, 02, 04.
 
 ## Children (all under `apps/admin/tickets/`)
-`00-app-setup`, `01-auth-login-states`, `02-tenant-school-picker`, `03-app-shell-sidebar`, `04-role-nav-permissions`, `05-admin-theming`, `06-dashboards-per-role`, `07-first-run-checklist`
+`00-app-setup`, `01-auth-login-states`, `02-tenant-school-picker`, `03-app-shell-sidebar`, `04-role-nav-permissions`, `05-admin-theming` (moved to `tickets/50-school-colours`), `06-dashboards-per-role`, `07-first-run-checklist`
 
 ## References
 - `sunland-design-pdfs/03_admin/01_login-states.pdf` … `07_dashboard-first-run.pdf`, `23_system-states.pdf`, `24_phone-gallery.pdf`
