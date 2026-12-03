@@ -44,11 +44,8 @@ export const LUNCH_COPY = {
 export const FEES_COPY = {
   heading: "Fees and payment",
   intro: "Tuition is due on the first day of each term.",
-  methods: [
-    { title: "At the school office", body: "Cash, cheque or debit card, [hours]." },
-    { title: "Bank transfer", body: "[Bank], account [number]. Use your child's name and grade as the reference." },
-    { title: "Payment plans", body: "Speak to the bursar on [242-XXX-XXXX]." },
-  ],
+  emptyTitle: "Fees and payment",
+  emptyText: "Contact the office about fees and payment.",
 };
 
 export const FORMS_COPY = {

@@ -7,9 +7,17 @@ import {
   ADMISSION_DATES_VIEW,
   ADMISSION_STEPS_VIEW,
   FEES_VIEW,
+  PAYMENT_METHODS_VIEW,
   REQUIRED_DOCUMENTS_VIEW,
 } from "./admissions.constants";
-import type { AdmissionDate, AdmissionStep, AdmissionsViewName, Fee, RequiredDocument } from "./admissions.types";
+import type {
+  AdmissionDate,
+  AdmissionStep,
+  AdmissionsViewName,
+  Fee,
+  PaymentMethod,
+  RequiredDocument,
+} from "./admissions.types";
 
 const getList = <TRow>(view: AdmissionsViewName): Promise<TRow[]> =>
   executeQuery<TRow[]>(supabase.from(view).select("*").eq("school_slug", SCHOOL_SLUG).order("sort_order"));
@@ -21,3 +29,5 @@ export const getAdmissionDates = (): Promise<AdmissionDate[]> => getList<Admissi
 export const getFees = (): Promise<Fee[]> => getList<Fee>(FEES_VIEW);
 
 export const getRequiredDocuments = (): Promise<RequiredDocument[]> => getList<RequiredDocument>(REQUIRED_DOCUMENTS_VIEW);
+
+export const getPaymentMethods = (): Promise<PaymentMethod[]> => getList<PaymentMethod>(PAYMENT_METHODS_VIEW);

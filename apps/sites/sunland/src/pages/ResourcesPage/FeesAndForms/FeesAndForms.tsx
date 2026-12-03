@@ -11,21 +11,27 @@ import styles from "./FeesAndForms.module.scss";
 import type { FeesAndFormsProps } from "./FeesAndForms.types";
 
 export const FeesAndForms = (props: FeesAndFormsProps) => {
-  const { forms } = props;
+  const { forms, paymentMethods } = props;
 
   return (
     <Section band={Band.Tint} className={ui.grid2} id={ResourcesSectionId.Fees}>
       <div>
         <h2 className={ui.h2}>{FEES_COPY.heading}</h2>
-        <p>{FEES_COPY.intro}</p>
-        <ul className={cn(ui.rows, styles.methods)}>
-          {FEES_COPY.methods.map((method) => (
-            <li key={method.title}>
-              <h3 className={styles.method}>{method.title}</h3>
-              <span>{method.body}</span>
-            </li>
-          ))}
-        </ul>
+        {paymentMethods.length > 0 ? (
+          <>
+            <p>{FEES_COPY.intro}</p>
+            <ul className={cn(ui.rows, styles.methods)}>
+              {paymentMethods.map((method) => (
+                <li key={method.id}>
+                  <h3 className={styles.method}>{method.title}</h3>
+                  <span>{method.details}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <EmptyNote isOnTint text={FEES_COPY.emptyText} title={FEES_COPY.emptyTitle} />
+        )}
       </div>
       <div className={styles.anchor} id={ResourcesSectionId.Forms}>
         <h2 className={ui.h2}>{FORMS_COPY.heading}</h2>
