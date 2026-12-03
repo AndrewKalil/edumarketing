@@ -8,7 +8,7 @@ import type { SchoolProviderProps } from "./SchoolProvider.types";
 // Rendered by the root route, whose loader reads the school row.
 export const SchoolProvider = (props: SchoolProviderProps) => {
   const { children } = props;
-  const school = usePageData({ queryKey: SCHOOL_QUERY_KEYS.current, queryFn: getSchool });
+  const school = usePageData({ queryKey: SCHOOL_QUERY_KEYS.current, queryFn: getSchool, handlesFailure: true });
 
   if (!school) return <p className="p-8">{UNAVAILABLE_MESSAGE}</p>;
 

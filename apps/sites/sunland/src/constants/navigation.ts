@@ -67,3 +67,10 @@ export const getNavigationGroups = (athleticsLabel: string): NavGroup[] => [
 
 export const CONTACT_LINK: NavLinkItem = { label: "Contact", to: AppRoute.Contact };
 export const ADMISSIONS_LINK: NavLinkItem = { label: "Admissions", to: AppRoute.Admissions };
+
+export const NOT_FOUND_LINKS: NavLinkItem[] = [
+  { label: "Home", to: AppRoute.Home },
+  ADMISSIONS_LINK,
+  { label: "Calendar", to: AppRoute.Calendar },
+  CONTACT_LINK,
+];

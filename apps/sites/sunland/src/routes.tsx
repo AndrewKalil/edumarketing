@@ -1,7 +1,8 @@
 import { generatePath } from "react-router-dom";
 import type { RouteObject } from "react-router-dom";
 
-import { AppRoute, ROOT_ROUTE_ID } from "~constants";
+import { PageError } from "~components";
+import { AppRoute, NOT_FOUND_PRERENDER_PATH, ROOT_ROUTE_ID } from "~constants";
 import {
   AboutPage,
   AcademicsPage,
@@ -11,6 +12,7 @@ import {
   AthleticsPage,
   CalendarPage,
   HomePage,
+  NotFoundPage,
   PlaceholderPage,
   ResourcesPage,
   getAnnouncementTitle,
@@ -44,36 +46,42 @@ export const routes: RouteObject[] = [
     loader: createPageLoader(getSchool),
     hydrateFallbackElement: <></>,
     children: [
-      { index: true, element: <HomePage />, loader: loadHomePage },
-      { path: AppRoute.About, element: <AboutPage />, loader: loadAboutPage, handle: { title: "About us" } },
-      { path: AppRoute.Academics, element: <AcademicsPage />, loader: loadAcademicsPage, handle: { title: "Academics" } },
-      { path: AppRoute.Admissions, element: <AdmissionsPage />, loader: loadAdmissionsPage, handle: { title: "Admissions" } },
       {
-        path: AppRoute.Athletics,
-        element: <AthleticsPage />,
-        loader: loadAthleticsPage,
-        handle: { title: "Athletics", getTitle: getAthleticsTitle },
+        errorElement: <PageError />,
+        children: [
+          { index: true, element: <HomePage />, loader: loadHomePage },
+          { path: AppRoute.About, element: <AboutPage />, loader: loadAboutPage, handle: { title: "About us" } },
+          { path: AppRoute.Academics, element: <AcademicsPage />, loader: loadAcademicsPage, handle: { title: "Academics" } },
+          { path: AppRoute.Admissions, element: <AdmissionsPage />, loader: loadAdmissionsPage, handle: { title: "Admissions" } },
+          {
+            path: AppRoute.Athletics,
+            element: <AthleticsPage />,
+            loader: loadAthleticsPage,
+            handle: { title: "Athletics", getTitle: getAthleticsTitle },
+          },
+          { path: AppRoute.Calendar, element: <CalendarPage />, loader: loadCalendarPage, handle: { title: "Calendar" } },
+          {
+            path: AppRoute.Resources,
+            element: <ResourcesPage />,
+            loader: loadResourcesPage,
+            handle: { title: "Parent resources" },
+          },
+          {
+            path: AppRoute.Announcements,
+            element: <AnnouncementsPage />,
+            loader: loadAnnouncementsPage,
+            handle: { title: "Announcements" },
+          },
+          {
+            path: AppRoute.AnnouncementDetail,
+            element: <AnnouncementDetailPage />,
+            loader: loadAnnouncementDetail,
+            handle: { title: "Announcements", getTitle: getAnnouncementTitle },
+          },
+          placeholder(AppRoute.Contact, "Contact"),
+          { path: AppRoute.NotFound, element: <NotFoundPage />, handle: { title: "Page not found" } },
+        ],
       },
-      { path: AppRoute.Calendar, element: <CalendarPage />, loader: loadCalendarPage, handle: { title: "Calendar" } },
-      {
-        path: AppRoute.Resources,
-        element: <ResourcesPage />,
-        loader: loadResourcesPage,
-        handle: { title: "Parent resources" },
-      },
-      {
-        path: AppRoute.Announcements,
-        element: <AnnouncementsPage />,
-        loader: loadAnnouncementsPage,
-        handle: { title: "Announcements" },
-      },
-      {
-        path: AppRoute.AnnouncementDetail,
-        element: <AnnouncementDetailPage />,
-        loader: loadAnnouncementDetail,
-        handle: { title: "Announcements", getTitle: getAnnouncementTitle },
-      },
-      placeholder(AppRoute.Contact, "Contact"),
     ],
   },
 ];
@@ -93,5 +101,5 @@ const FIXED_PATHS: string[] = [
 // Every page that is written to disk at build time. Announcements published later open in the browser.
 export const getPrerenderPaths = async (): Promise<string[]> => {
   const announcements = await getAnnouncements();
-  return [...FIXED_PATHS, ...announcements.map(({ slug }) => generatePath(AppRoute.AnnouncementDetail, { slug }))];
+  return [...FIXED_PATHS, NOT_FOUND_PRERENDER_PATH, ...announcements.map(({ slug }) => generatePath(AppRoute.AnnouncementDetail, { slug }))];
 };

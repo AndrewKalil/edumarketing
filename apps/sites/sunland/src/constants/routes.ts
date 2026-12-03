@@ -9,7 +9,11 @@ export enum AppRoute {
   Announcements = "/announcements",
   AnnouncementDetail = "/announcements/:slug",
   Contact = "/contact",
+  NotFound = "*",
 }
+
+// Any unknown address would do: this one is rendered at build time into 404.html.
+export const NOT_FOUND_PRERENDER_PATH = "/404";
 
 export const ROOT_ROUTE_ID = "root";
 export const MAIN_CONTENT_ID = "main";

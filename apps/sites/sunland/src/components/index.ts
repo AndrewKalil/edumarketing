@@ -10,3 +10,4 @@ export * from "./PersonPortrait";
 export * from "./Photo";
 export * from "./Section";
 export * from "./SmartImage";
+export * from "./PageError";

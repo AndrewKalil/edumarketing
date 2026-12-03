@@ -8,15 +8,15 @@ const fromRoot = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url))
 const { getPrerenderPaths, render } = await import(new URL("../dist-server/entry-server.js", import.meta.url).href);
 const template = await readFile(fromRoot("dist/index.html"), "utf8");
 
-// React puts image preloads in front of the markup; they belong in the head.
-const LEADING_PRELOADS = /^(?:<link rel="preload"[^>]*\/>)+/;
+// React puts image preloads and meta tags in front of the markup; they belong in the head.
+const LEADING_HEAD_TAGS = /^(?:<(?:link rel="preload"|meta )[^>]*\/>)+/;
 
 const toDocument = (path, page) => {
-  const preloads = page.html.match(LEADING_PRELOADS)?.[0] ?? "";
+  const headTags = page.html.match(LEADING_HEAD_TAGS)?.[0] ?? "";
   return template
-    .replace("<!--app-head-->", () => page.head + preloads)
+    .replace("<!--app-head-->", () => page.head + headTags)
     .replace('<div id="root"><!--app-html--></div>', () => {
-      const markup = page.html.slice(preloads.length);
+      const markup = page.html.slice(headTags.length);
       return `<div id="root" data-path="${path}">${markup}</div>${page.hydration}`;
     });
 };
