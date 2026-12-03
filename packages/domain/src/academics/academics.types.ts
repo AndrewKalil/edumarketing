@@ -46,10 +46,19 @@ export interface TimetableSlot {
   publishedAt: string | null;
 }
 
-export interface BuildCourseGridParams {
-  levels: CourseLevel[];
-  subjects: CourseSubject[];
-  cells: CourseCell[];
+// What the grid builder reads. The public views leave out archived rows and so omit archivedAt.
+export interface CourseGridAxisSource {
+  id: string;
+  sortOrder: number;
+  archivedAt?: string | null;
+}
+
+export type CourseGridCellSource = Pick<CourseCell, "id" | "subjectId" | "levelId" | "text">;
+
+export interface BuildCourseGridParams<TLevel extends CourseGridAxisSource, TSubject extends CourseGridAxisSource> {
+  levels: TLevel[];
+  subjects: TSubject[];
+  cells: CourseGridCellSource[];
 }
 
 export interface CourseGridCell {
@@ -57,12 +66,15 @@ export interface CourseGridCell {
   text: string;
 }
 
-export interface CourseGridRow {
-  subject: CourseSubject;
+export interface CourseGridRow<TSubject extends CourseGridAxisSource = CourseSubject> {
+  subject: TSubject;
   cells: Record<string, CourseGridCell>;
 }
 
-export interface CourseGrid {
-  levels: CourseLevel[];
-  rows: CourseGridRow[];
+export interface CourseGrid<
+  TLevel extends CourseGridAxisSource = CourseLevel,
+  TSubject extends CourseGridAxisSource = CourseSubject,
+> {
+  levels: TLevel[];
+  rows: CourseGridRow<TSubject>[];
 }

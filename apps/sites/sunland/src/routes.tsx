@@ -4,6 +4,7 @@ import type { RouteObject } from "react-router-dom";
 import { AppRoute, ROOT_ROUTE_ID } from "~constants";
 import {
   AboutPage,
+  AcademicsPage,
   AnnouncementDetailPage,
   AnnouncementsPage,
   CalendarPage,
@@ -12,6 +13,7 @@ import {
   ResourcesPage,
   getAnnouncementTitle,
   loadAboutPage,
+  loadAcademicsPage,
   loadAnnouncementDetail,
   loadAnnouncementsPage,
   loadCalendarPage,
@@ -39,7 +41,7 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <HomePage />, loader: loadHomePage },
       { path: AppRoute.About, element: <AboutPage />, loader: loadAboutPage, handle: { title: "About us" } },
-      placeholder(AppRoute.Academics, "Academics"),
+      { path: AppRoute.Academics, element: <AcademicsPage />, loader: loadAcademicsPage, handle: { title: "Academics" } },
       placeholder(AppRoute.Admissions, "Admissions"),
       placeholder(AppRoute.Athletics, "Athletics"),
       { path: AppRoute.Calendar, element: <CalendarPage />, loader: loadCalendarPage, handle: { title: "Calendar" } },

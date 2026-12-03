@@ -1,5 +1,6 @@
 import type {
   BuildCourseGridParams,
+  CourseGridAxisSource,
   CourseGrid,
   CourseGridCell,
 } from "./academics.types";
@@ -30,7 +31,9 @@ export const splitCourseItems = (text: string | null | undefined): string[] => {
 const bySortOrder = <T extends { sortOrder: number }>(a: T, b: T): number =>
   a.sortOrder - b.sortOrder;
 
-export const buildCourseGrid = (params: BuildCourseGridParams): CourseGrid => {
+export const buildCourseGrid = <TLevel extends CourseGridAxisSource, TSubject extends CourseGridAxisSource>(
+  params: BuildCourseGridParams<TLevel, TSubject>,
+): CourseGrid<TLevel, TSubject> => {
   const { levels, subjects, cells } = params;
   const liveLevels = levels.filter((level) => !level.archivedAt).sort(bySortOrder);
   const cellsBySubjectAndLevel = new Map(
