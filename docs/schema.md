@@ -153,6 +153,8 @@ erDiagram
     text phone
     text email
     text office_hours
+    text bank_name "optional"
+    text bank_account_number "optional, public once published"
     text facebook_url
     text map_embed_url
     text_array contact_topics
