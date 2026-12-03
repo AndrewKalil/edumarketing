@@ -1,0 +1,43 @@
+.box {
+  @apply relative min-h-[190px] overflow-hidden border border-solid border-line bg-white p-9 narrow:px-[22px] narrow:py-[26px];
+
+  &:hover .background,
+  &:focus-within .background,
+  &:focus .background {
+    @apply opacity-20;
+  }
+
+  @media (hover: none) {
+    .background {
+      @apply opacity-[0.12];
+    }
+  }
+}
+
+.targeted {
+  @apply border-primary;
+
+  .background {
+    @apply opacity-20;
+  }
+}
+
+.background {
+  @apply pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 motion-reduce:transition-none;
+
+  img {
+    @apply h-full w-full object-cover;
+  }
+}
+
+.text {
+  @apply relative;
+}
+
+.name {
+  @apply mb-2 mt-0 text-2xl font-semibold leading-[1.3] text-primary;
+}
+
+.line {
+  @apply m-0;
+}
