@@ -1,5 +1,5 @@
 .box {
-  @apply relative min-h-[190px] overflow-hidden border border-solid border-line bg-white p-9 narrow:px-[22px] narrow:py-[26px];
+  @apply relative min-h-[190px] scroll-mt-[120px] overflow-hidden border border-solid border-line bg-white p-9 narrow:px-[22px] narrow:py-[26px];
 
   &:hover .background,
   &:focus-within .background,
