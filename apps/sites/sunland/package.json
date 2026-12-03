@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000",
-    "build": "tsc -p tsconfig.app.json --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.js",
-    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "build": "pnpm typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.js",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p functions/tsconfig.json --noEmit",
     "lint": "eslint . --max-warnings=0",
-    "preview": "vite preview --port=3000"
+    "preview": "vite preview --port=3000",
+    "preview:functions": "wrangler pages dev dist --port=3000"
   },
   "dependencies": {
     "@edumarketing/domain": "workspace:*",
@@ -18,6 +19,7 @@
     "classnames": "^2.5.1",
     "formik": "^2.4.9",
     "humps": "^2.0.1",
+    "jspdf": "^4.2.1",
     "lucide-react": "^1.18.0",
     "ramda": "^0.32.0",
     "ramda-adjunct": "^6.1.0",
@@ -41,6 +43,7 @@
     "sass": "^1.101.0",
     "tailwindcss": "^3.4.19",
     "typescript": "~5.7.2",
-    "vite": "^6.3.1"
+    "vite": "^6.3.1",
+    "wrangler": "^4.170.0"
   }
 }
