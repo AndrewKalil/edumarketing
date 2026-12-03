@@ -11,6 +11,8 @@ export interface School {
   phone: string | null;
   email: string | null;
   officeHours: string | null;
+  bankName: string | null;
+  bankAccountNumber: string | null;
   facebookUrl: string | null;
   mapEmbedUrl: string | null;
   contactTopics: string[] | null;
