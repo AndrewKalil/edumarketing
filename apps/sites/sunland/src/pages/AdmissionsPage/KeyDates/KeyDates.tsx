@@ -1,0 +1,25 @@
+import cn from "classnames";
+
+import ui from "~styles/ui.module.scss";
+
+import styles from "./KeyDates.module.scss";
+import { getKeyDatesHeading } from "./KeyDates.utils";
+import type { KeyDatesProps } from "./KeyDates.types";
+
+export const KeyDates = (props: KeyDatesProps) => {
+  const { dates, yearLabel } = props;
+
+  return (
+    <div className={styles.box}>
+      <h2 className={styles.heading}>{getKeyDatesHeading(yearLabel)}</h2>
+      <ul className={cn(ui.rows, styles.list)}>
+        {dates.map((date) => (
+          <li className={styles.row} key={date.id}>
+            <span>{date.label}</span>
+            <b>{date.dateText}</b>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};

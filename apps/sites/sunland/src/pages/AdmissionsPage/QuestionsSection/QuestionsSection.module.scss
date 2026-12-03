@@ -1,0 +1,7 @@
+.split {
+  @apply grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-[72px] narrow:grid-cols-1 narrow:gap-4;
+}
+
+.heading {
+  @apply m-0 text-[36px] font-bold leading-[1.2] tracking-[-0.015em] text-primary narrow:text-[32px];
+}

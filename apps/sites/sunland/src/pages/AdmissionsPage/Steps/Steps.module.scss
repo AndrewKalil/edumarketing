@@ -1,0 +1,21 @@
+.steps {
+  @apply m-0 list-none border-0 border-t border-solid border-primary p-0;
+
+  counter-reset: step;
+}
+
+.step {
+  @apply grid grid-cols-[56px_minmax(0,1fr)] gap-5 border-0 border-b border-solid border-line py-[22px];
+
+  counter-increment: step;
+
+  &::before {
+    @apply text-[28px] font-bold leading-none text-accent;
+
+    content: counter(step);
+  }
+}
+
+.title {
+  @apply mb-1.5 mt-0 text-xl font-semibold leading-[1.35] text-primary;
+}
