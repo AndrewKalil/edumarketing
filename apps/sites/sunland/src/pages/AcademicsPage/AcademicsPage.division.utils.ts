@@ -1,5 +1,4 @@
 import { PersonCategory, PersonGender, PersonRole, getPersonDisplayName, getPersonTitle } from "@edumarketing/domain";
-import type { PersonDivision } from "@edumarketing/domain";
 
 import type { Person } from "~services";
 
