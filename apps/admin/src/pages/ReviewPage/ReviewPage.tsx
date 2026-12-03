@@ -1,6 +1,7 @@
 import { Button } from "antd";
 
 import { DiscardDraftModal, SendBackModal, SubmitModal } from "~components";
+import { isHiddenChange } from "~utils";
 
 import { ChangeGroup } from "./ChangeGroup";
 import { ChangeRow } from "./ChangeRow";
@@ -92,7 +93,7 @@ export const ReviewPage = () => {
         <section className={styles.undone}>
           <h2 className={styles.undoneHeading}>{REVIEW_COPY.undoneHeading}</h2>
           <ul className={styles.undoneList}>
-            {sortChangesNewestFirst(undoneChanges).map((change) => (
+            {sortChangesNewestFirst(undoneChanges.filter((change) => !isHiddenChange(change))).map((change) => (
               <ChangeRow key={change.id} change={change} shared={shared} isUndone />
             ))}
           </ul>

@@ -15,7 +15,7 @@ import {
 import type { PublishError } from "~services";
 
 import { REVIEW_COPY, REVIEW_ROW_ID_PREFIX } from "../ReviewPage.constants";
-import { formatPublishedMessage, getTransitiveDependents, toSummaryItems } from "../ReviewPage.utils";
+import { formatPublishedMessage, getUndoOrder, toSummaryItems } from "../ReviewPage.utils";
 import type { UseReviewActionsOptions } from "../ReviewPage.types";
 
 const toErrorMessage = (error: unknown): string => (error instanceof Error ? error.message : REVIEW_COPY.actionFailed);
@@ -72,36 +72,38 @@ export const useReviewActions = (options: UseReviewActionsOptions) => {
     [invalidate],
   );
 
-  // Everything Undo all removes: the selection plus whatever builds on it, newest first so no change is undone before its dependents.
-  const undoAllIds = useMemo(() => {
-    const byId = new Map<string, DraftChange>();
-    selectedIds.forEach((id) => {
-      const change = pendingChanges.find((candidate) => candidate.id === id);
-      if (!change) return;
-      byId.set(id, change);
-      getTransitiveDependents(id, pendingChanges).forEach((dependent) => byId.set(dependent.id, dependent));
-    });
-    return [...byId.values()].sort((first, second) => second.seq - first.seq).map((change) => change.id);
-  }, [selectedIds, pendingChanges]);
+  // Everything Undo all removes: the selection plus whatever builds on it.
+  const undoAllIds = useMemo(() => getUndoOrder(selectedIds, pendingChanges), [selectedIds, pendingChanges]);
 
-  const onUndoSelectedHandler = useCallback(() => {
-    const ids = undoAllIds;
-    setIsWorking(true);
-    void (async () => {
-      try {
-        // One at a time: each undo is checked by the database against what is left.
-        for (const changeId of ids) {
-           
-          await undoChange(changeId);
+  const undoInOrder = useCallback(
+    (ids: string[], successMessage: string) => {
+      setIsWorking(true);
+      void (async () => {
+        try {
+          // One at a time: each undo is checked by the database against what is left.
+          for (const changeId of ids) {
+            await undoChange(changeId);
+          }
+          message.success(successMessage);
+        } catch (error) {
+          message.error(toErrorMessage(error));
         }
-        message.success(REVIEW_COPY.undoneAll);
-      } catch (error) {
-        message.error(toErrorMessage(error));
-      }
-      await invalidate();
-      setIsWorking(false);
-    })();
-  }, [undoAllIds, invalidate]);
+        await invalidate();
+        setIsWorking(false);
+      })();
+    },
+    [invalidate],
+  );
+
+  const onUndoSelectedHandler = useCallback(
+    () => undoInOrder(undoAllIds, REVIEW_COPY.undoneAll),
+    [undoAllIds, undoInOrder],
+  );
+
+  const onUndoManyHandler = useCallback(
+    (changeIds: string[]) => undoInOrder(getUndoOrder(changeIds, pendingChanges), REVIEW_COPY.undone),
+    [pendingChanges, undoInOrder],
+  );
 
   const onRestoreOpenHandler = useCallback((change: DraftChange) => setRestoreTarget(change), []);
   const onRestoreCancelHandler = useCallback(() => setRestoreTarget(null), []);
@@ -211,6 +213,7 @@ export const useReviewActions = (options: UseReviewActionsOptions) => {
     undoAllCount: undoAllIds.length,
     onUndoHandler,
     onUndoSelectedHandler,
+    onUndoManyHandler,
     onRestoreOpenHandler,
     onRestoreCancelHandler,
     onRestoreConfirmHandler,

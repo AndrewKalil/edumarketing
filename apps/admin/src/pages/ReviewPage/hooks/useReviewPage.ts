@@ -114,6 +114,7 @@ export const useReviewPage = () => {
     onConfirmUnselect: selection.onConfirmUnselectHandler,
     onCancelUnselect: selection.onCancelUnselectHandler,
     onUndo: actions.onUndoHandler,
+    onUndoMany: actions.onUndoManyHandler,
     onRestore: actions.onRestoreOpenHandler,
   };
 

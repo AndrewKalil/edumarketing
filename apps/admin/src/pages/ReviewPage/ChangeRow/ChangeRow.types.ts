@@ -18,6 +18,8 @@ export interface ChangeRowShared {
   onConfirmUnselect: () => void;
   onCancelUnselect: () => void;
   onUndo: (changeId: string) => void;
+  // Several changes that only make sense together.
+  onUndoMany: (changeIds: string[]) => void;
   onRestore: (change: DraftChange) => void;
 }
 

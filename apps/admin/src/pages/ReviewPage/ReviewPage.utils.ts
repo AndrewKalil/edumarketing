@@ -59,6 +59,18 @@ export const getTransitiveDependents = (changeId: string, changes: DraftChange[]
   return [...found.values()];
 };
 
+// The changes plus everything built on them, newest first so no change is undone before its dependents.
+export const getUndoOrder = (changeIds: string[], pendingChanges: DraftChange[]): string[] => {
+  const byId = new Map<string, DraftChange>();
+  changeIds.forEach((id) => {
+    const change = pendingChanges.find((candidate) => candidate.id === id);
+    if (!change) return;
+    byId.set(id, change);
+    getTransitiveDependents(id, pendingChanges).forEach((dependent) => byId.set(dependent.id, dependent));
+  });
+  return [...byId.values()].sort((first, second) => second.seq - first.seq).map((change) => change.id);
+};
+
 // Newest first everywhere on screen: changes inside an item, and the items themselves by their latest change.
 export const sortChangesNewestFirst = (changes: DraftChange[]): DraftChange[] =>
   [...changes].sort((first, second) => second.seq - first.seq);
