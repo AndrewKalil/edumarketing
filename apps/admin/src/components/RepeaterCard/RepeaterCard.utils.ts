@@ -1,15 +1,26 @@
-import { hasPlaceholderText } from "@edumarketing/domain";
+import { hasPlaceholderText, resolveSchoolDetails } from "@edumarketing/domain";
 
-import type { MoveItemOptions, RepeaterColumn, RepeaterInputIdOptions, RepeaterRowBase } from "./RepeaterCard.types";
+import type {
+  ConfirmationCountOptions,
+  MoveItemOptions,
+  RepeaterInputIdOptions,
+  RepeaterRowBase,
+  RowConfirmationOptions,
+} from "./RepeaterCard.types";
 
-// A row needs confirming while any of its text still holds a [placeholder].
-export const rowNeedsConfirming = <TRow extends RepeaterRowBase>(row: TRow, columns: RepeaterColumn<TRow>[]): boolean =>
-  columns.some((column) => hasPlaceholderText(column.getValue(row)));
+// A row needs confirming while any of its text, as visitors would read it, still holds a [placeholder].
+export const rowNeedsConfirming = <TRow extends RepeaterRowBase>(options: RowConfirmationOptions<TRow>): boolean => {
+  const { row, columns, details } = options;
+  return columns.some((column) => {
+    const text = column.getValue(row);
+    return text !== null && hasPlaceholderText(resolveSchoolDetails({ text, details }));
+  });
+};
 
-export const countNeedingConfirmation = <TRow extends RepeaterRowBase>(
-  rows: TRow[],
-  columns: RepeaterColumn<TRow>[],
-): number => rows.filter((row) => rowNeedsConfirming(row, columns)).length;
+export const countNeedingConfirmation = <TRow extends RepeaterRowBase>(options: ConfirmationCountOptions<TRow>): number => {
+  const { rows, columns, details } = options;
+  return rows.filter((row) => rowNeedsConfirming({ row, columns, details })).length;
+};
 
 export const moveItem = <TItem>(options: MoveItemOptions<TItem>): TItem[] => {
   const { items, from, to } = options;

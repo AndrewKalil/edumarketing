@@ -1,5 +1,5 @@
 import { countNeedingConfirmation } from "~components";
-import { useCurrentSchool } from "~hooks";
+import { useCurrentSchool, useSchoolDetails } from "~hooks";
 import {
   ADMISSIONS_QUERY_KEYS,
   ADMISSION_DATES_TABLE,
@@ -28,6 +28,7 @@ import { useAdmissionTable } from "./useAdmissionTable";
 export const useAdmissionsPage = () => {
   const { school } = useCurrentSchool();
   const schoolId = school?.id ?? "";
+  const { details } = useSchoolDetails();
 
   const steps = useAdmissionTable({
     tableName: ADMISSION_STEPS_TABLE,
@@ -68,11 +69,11 @@ export const useAdmissionsPage = () => {
   const itemCount =
     steps.rows.length + dates.rows.length + fees.rows.length + bring.rows.length + payments.rows.length;
   const unconfirmedCount =
-    countNeedingConfirmation(steps.rows, STEP_COLUMNS) +
-    countNeedingConfirmation(dates.rows, DATE_COLUMNS) +
-    countNeedingConfirmation(fees.rows, FEE_COLUMNS) +
-    countNeedingConfirmation(bring.rows, BRING_COLUMNS) +
-    countNeedingConfirmation(payments.rows, PAYMENT_COLUMNS);
+    countNeedingConfirmation({ rows: steps.rows, columns: STEP_COLUMNS, details }) +
+    countNeedingConfirmation({ rows: dates.rows, columns: DATE_COLUMNS, details }) +
+    countNeedingConfirmation({ rows: fees.rows, columns: FEE_COLUMNS, details }) +
+    countNeedingConfirmation({ rows: bring.rows, columns: BRING_COLUMNS, details }) +
+    countNeedingConfirmation({ rows: payments.rows, columns: PAYMENT_COLUMNS, details });
 
   return {
     isLoading: steps.isLoading || dates.isLoading || fees.isLoading || bring.isLoading || payments.isLoading,

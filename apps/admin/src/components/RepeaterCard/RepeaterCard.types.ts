@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { JsonValue } from "@edumarketing/domain";
+import type { JsonValue, SchoolDetails } from "@edumarketing/domain";
 
 export interface RepeaterRowBase {
   id: string;
@@ -16,6 +16,8 @@ export interface RepeaterColumn<TRow extends RepeaterRowBase> {
   isMultiline?: boolean;
   // A Markdown field (toolbar editor) instead of a plain input.
   isMarkdown?: boolean;
+  // A body-like field that may be offered a link to a school detail while empty.
+  canFillFromDetails?: boolean;
   getValue: (row: TRow) => string | null;
 }
 
@@ -68,6 +70,19 @@ export interface RepeaterRowProps<TRow extends RepeaterRowBase> {
   onMove: (row: TRow, delta: number) => void;
   onDuplicate: (row: TRow) => void;
   onRemove: (row: TRow) => void;
+}
+
+export interface RowConfirmationOptions<TRow extends RepeaterRowBase> {
+  row: TRow;
+  columns: RepeaterColumn<TRow>[];
+  // The school's details, so a link to an unset one counts as a placeholder.
+  details: SchoolDetails;
+}
+
+export interface ConfirmationCountOptions<TRow extends RepeaterRowBase> {
+  rows: TRow[];
+  columns: RepeaterColumn<TRow>[];
+  details: SchoolDetails;
 }
 
 export interface MoveItemOptions<TItem> {

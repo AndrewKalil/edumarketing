@@ -1,5 +1,5 @@
 import { countNeedingConfirmation } from "~components";
-import { useCurrentSchool, useOverlayTable } from "~hooks";
+import { useCurrentSchool, useOverlayTable, useSchoolDetails } from "~hooks";
 import {
   ABOUT_QUERY_KEYS,
   ABOUT_REASONS_TABLE,
@@ -17,6 +17,7 @@ import { normalizeHistoryItem, normalizePrinciple, normalizeReason } from "../Ab
 export const useAboutPage = () => {
   const { school } = useCurrentSchool();
   const schoolId = school?.id ?? "";
+  const { details } = useSchoolDetails();
 
   const reasons = useOverlayTable({
     tableName: ABOUT_REASONS_TABLE,
@@ -42,9 +43,9 @@ export const useAboutPage = () => {
 
   const itemCount = reasons.rows.length + history.rows.length + principles.rows.length;
   const unconfirmedByTab: Record<AboutTab, number> = {
-    [AboutTab.Reasons]: countNeedingConfirmation(reasons.rows, REASON_COLUMNS),
-    [AboutTab.History]: countNeedingConfirmation(history.rows, HISTORY_COLUMNS),
-    [AboutTab.Principles]: countNeedingConfirmation(principles.rows, PRINCIPLE_COLUMNS),
+    [AboutTab.Reasons]: countNeedingConfirmation({ rows: reasons.rows, columns: REASON_COLUMNS, details }),
+    [AboutTab.History]: countNeedingConfirmation({ rows: history.rows, columns: HISTORY_COLUMNS, details }),
+    [AboutTab.Principles]: countNeedingConfirmation({ rows: principles.rows, columns: PRINCIPLE_COLUMNS, details }),
   };
   const unconfirmedCount = Object.values(unconfirmedByTab).reduce((total, count) => total + count, 0);
 

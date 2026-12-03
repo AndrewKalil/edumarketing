@@ -113,6 +113,7 @@ export const STEP_COLUMNS: RepeaterColumn<AdmissionStep>[] = [
     placeholder: "Call the office to arrange a tour.",
     className: FIELD_FULL,
     isMultiline: true,
+    canFillFromDetails: true,
     getValue: (row) => row.bodyMd,
   },
 ];
@@ -147,6 +148,7 @@ export const BRING_COLUMNS: RepeaterColumn<RequiredDocument>[] = [
     label: "Note (optional)",
     placeholder: "Original, not a copy",
     className: FIELD_GROW,
+    canFillFromDetails: true,
     getValue: (row) => row.note,
   },
 ];
@@ -171,6 +173,7 @@ export const FEE_COLUMNS: RepeaterColumn<Fee>[] = [
     label: "Note (optional)",
     placeholder: "Per child",
     className: FIELD_FULL,
+    canFillFromDetails: true,
     getValue: (row) => row.note,
   },
 ];
@@ -189,6 +192,7 @@ export const PAYMENT_COLUMNS: RepeaterColumn<PaymentMethod>[] = [
     placeholder: "[Bank], account [number].",
     className: FIELD_FULL,
     isMultiline: true,
+    canFillFromDetails: true,
     getValue: (row) => row.details,
   },
 ];

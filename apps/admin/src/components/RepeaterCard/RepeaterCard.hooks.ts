@@ -1,7 +1,7 @@
 import { createElement, useCallback, useState } from "react";
 import { message } from "antd";
 
-import { useAutosaveList, useAutosaveRow, useIsReadOnly } from "~hooks";
+import { useAutosaveList, useAutosaveRow, useIsReadOnly, useSchoolDetails } from "~hooks";
 
 import { UndoToast } from "../UndoToast";
 import { REPEATER_COPY, REPEATER_TOAST_KEY, REPEATER_TOAST_SECONDS } from "./RepeaterCard.constants";
@@ -14,6 +14,7 @@ export const useRepeaterCard = <TRow extends RepeaterRowBase>(props: RepeaterCar
   const { tableName, rows, newRowIds, columns, copy, isNumbered = false, getInitialValues, getRowValues, getRowName } =
     props;
   const isReadOnly = useIsReadOnly();
+  const { details } = useSchoolDetails();
   const { createRow, archiveRow, restoreRow, deleteRow } = useAutosaveRow();
   const { reorder } = useAutosaveList();
   const [focusRowId, setFocusRowId] = useState<string | null>(null);
@@ -97,7 +98,7 @@ export const useRepeaterCard = <TRow extends RepeaterRowBase>(props: RepeaterCar
         columns,
         isNumbered,
         isReadOnly,
-        needsConfirming: rowNeedsConfirming(row, columns),
+        needsConfirming: rowNeedsConfirming({ row, columns, details }),
         shouldFocus: focusRowId === row.id,
         name: getRowName(row),
         onFocused: onFocusedHandler,
@@ -109,6 +110,7 @@ export const useRepeaterCard = <TRow extends RepeaterRowBase>(props: RepeaterCar
       rows,
       tableName,
       columns,
+      details,
       isNumbered,
       isReadOnly,
       focusRowId,

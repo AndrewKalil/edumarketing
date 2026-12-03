@@ -51,6 +51,10 @@ export const RepeaterRow = <TRow extends RepeaterRowBase>(props: RepeaterRowProp
               inputId,
               effectiveValue: column.getValue(row),
               placeholder: column.placeholder,
+              detailContext: {
+                rowTexts: columns.filter((other) => other.field !== column.field).map((other) => other.getValue(row)),
+                canFillEmpty: column.canFillFromDetails ?? false,
+              },
             };
             return (
               <div key={column.field} className={column.className}>

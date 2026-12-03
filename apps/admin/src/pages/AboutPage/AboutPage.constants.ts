@@ -79,6 +79,7 @@ export const REASON_COLUMNS: RepeaterColumn<Reason>[] = [
     placeholder: "One or two sentences.",
     className: FIELD_FULL,
     isMarkdown: true,
+    canFillFromDetails: true,
     getValue: (row) => row.bodyMd,
   },
 ];
@@ -97,6 +98,7 @@ export const HISTORY_COLUMNS: RepeaterColumn<HistoryItem>[] = [
     placeholder: "What happened that year.",
     className: FIELD_FULL,
     isMarkdown: true,
+    canFillFromDetails: true,
     getValue: (row) => row.bodyMd,
   },
 ];
@@ -115,6 +117,7 @@ export const PRINCIPLE_COLUMNS: RepeaterColumn<Principle>[] = [
     placeholder: "One or two sentences.",
     className: FIELD_FULL,
     isMarkdown: true,
+    canFillFromDetails: true,
     getValue: (row) => row.bodyMd,
   },
 ];
