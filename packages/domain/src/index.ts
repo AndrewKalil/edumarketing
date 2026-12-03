@@ -13,5 +13,6 @@ export * from "./admissions";
 export * from "./academics";
 export * from "./about";
 export * from "./school";
+export * from "./schoolDetails";
 export * from "./theme";
 export * from "./text";
