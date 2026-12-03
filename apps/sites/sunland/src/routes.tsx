@@ -3,6 +3,7 @@ import type { RouteObject } from "react-router-dom";
 
 import { AppRoute, ROOT_ROUTE_ID } from "~constants";
 import {
+  AboutPage,
   AnnouncementDetailPage,
   AnnouncementsPage,
   CalendarPage,
@@ -10,6 +11,7 @@ import {
   PlaceholderPage,
   ResourcesPage,
   getAnnouncementTitle,
+  loadAboutPage,
   loadAnnouncementDetail,
   loadAnnouncementsPage,
   loadCalendarPage,
@@ -36,7 +38,7 @@ export const routes: RouteObject[] = [
     hydrateFallbackElement: <></>,
     children: [
       { index: true, element: <HomePage />, loader: loadHomePage },
-      placeholder(AppRoute.About, "About us"),
+      { path: AppRoute.About, element: <AboutPage />, loader: loadAboutPage, handle: { title: "About us" } },
       placeholder(AppRoute.Academics, "Academics"),
       placeholder(AppRoute.Admissions, "Admissions"),
       placeholder(AppRoute.Athletics, "Athletics"),

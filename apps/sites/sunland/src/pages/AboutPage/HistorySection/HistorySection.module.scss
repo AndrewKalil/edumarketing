@@ -1,0 +1,7 @@
+.row {
+  @apply grid grid-cols-[120px_minmax(0,1fr)] items-baseline gap-6 narrow:grid-cols-1 narrow:gap-1.5;
+}
+
+.year {
+  @apply text-2xl font-bold leading-[1.1] text-primary;
+}

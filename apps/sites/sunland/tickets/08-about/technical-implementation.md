@@ -9,3 +9,10 @@
 
 ## Services
 `about` (reasons, history, principles).
+
+## As built
+- `EmptyNote` already takes `title` and `text`; copy lives in `src/constants/copy/about.ts`.
+- `ThemeQuote`, `StaffCard` (square portrait, initials tile when there is no photo) and the four sections live in `pages/AboutPage/`.
+- The wide photo is the site's own file (`/images/home/beach.jpg`) in a `Photo` with the hero ratio; there is no `WidePhoto` or `PhotoFrame`.
+- Leadership order is `getStaffLeaders` in `~utils`.
+- The page head quote is fixed copy, so the "no quote" layout is not built.

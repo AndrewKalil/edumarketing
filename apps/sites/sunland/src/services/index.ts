@@ -7,3 +7,4 @@ export * from "./terms";
 export * from "./media";
 export * from "./people";
 export * from "./school";
+export * from "./about";

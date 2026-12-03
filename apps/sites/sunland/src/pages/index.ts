@@ -4,3 +4,4 @@ export * from "./CalendarPage";
 export * from "./HomePage";
 export * from "./PlaceholderPage";
 export * from "./ResourcesPage";
+export * from "./AboutPage";
