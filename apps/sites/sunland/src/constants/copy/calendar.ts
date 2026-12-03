@@ -1,7 +1,35 @@
 export const CALENDAR_COPY = {
   title: "Calendar",
   lede: "Term dates, public holidays and the main events of the year.",
-  download: "Download the calendar",
+};
+
+export const SUBSCRIBE_COPY = {
+  button: "Subscribe to calendar",
+  moreOptions: "More calendar options",
+  heading: "Subscribe to the school calendar",
+  intro: "Add it once and the dates update by themselves. Your calendar app may take a day or more to show a change.",
+  apple: "Apple Calendar (iPhone, iPad, Mac)",
+  google: "Google Calendar",
+  outlook: "Outlook.com",
+  copy: "Copy link",
+  copied: "Link copied",
+  linkLabel: "Calendar link",
+  androidNote: "On an Android phone, if the Google button does not work, add the calendar from a computer.",
+  workNote: "For a work or school Outlook account, or any other app, copy the link and add it as a calendar from the web.",
+  close: "Close",
+};
+
+export const PDF_COPY = {
+  button: "Download printable calendar",
+  busy: "Making your PDF…",
+  failed: "We couldn't make the PDF. Please try again.",
+  disclaimerStart: "Dates may change. This printed calendar does not update and may be out of date. For the latest dates, visit",
+  disclaimerEnd: "or subscribe there.",
+  printed: "Printed",
+  more: "more",
+  allEntries: "all entries",
+  midterm: "mid-term break:",
+  documentTitle: "calendar",
 };
 
 export const TERMS_COPY = {
