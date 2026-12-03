@@ -3,6 +3,9 @@
 ## Parent
 `tickets/08-admin-content-screens/context.md`
 
+## Note
+Brand colours (pickers, preview, adjustment note, generated colours) moved to `apps/admin/tickets/70-brand-colours` (`tickets/50-school-colours`). Skip those parts here; crest and wordmark stay.
+
 ## Why this ticket exists
 School admins maintain contact details, the theme of the year, brand colours with crest and wordmark, the current school year and the default share image. Colour changes must be safe: contrast is checked and adjusted automatically.
 
