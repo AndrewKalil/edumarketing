@@ -2,6 +2,7 @@ import cn from "classnames";
 
 import { DownloadLink, EmptyNote, Section } from "~components";
 import { FEES_COPY, FORMS_COPY } from "~constants/copy/resources";
+import { useDetailText } from "~hooks";
 import { getDocumentUrl } from "~services";
 import ui from "~styles/ui.module.scss";
 import { Band } from "~utils";
@@ -12,6 +13,7 @@ import type { FeesAndFormsProps } from "./FeesAndForms.types";
 
 export const FeesAndForms = (props: FeesAndFormsProps) => {
   const { forms, paymentMethods } = props;
+  const { toText } = useDetailText();
 
   return (
     <Section band={Band.Tint} className={ui.grid2} id={ResourcesSectionId.Fees}>
@@ -23,8 +25,8 @@ export const FeesAndForms = (props: FeesAndFormsProps) => {
             <ul className={cn(ui.rows, styles.methods)}>
               {paymentMethods.map((method) => (
                 <li key={method.id}>
-                  <h3 className={styles.method}>{method.title}</h3>
-                  <span>{method.details}</span>
+                  <h3 className={styles.method}>{toText(method.title)}</h3>
+                  <span>{method.details && toText(method.details)}</span>
                 </li>
               ))}
             </ul>

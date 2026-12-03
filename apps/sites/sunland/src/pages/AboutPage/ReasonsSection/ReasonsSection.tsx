@@ -1,5 +1,6 @@
 import { EmptyNote, Markdown, Section } from "~components";
 import { REASONS_COPY } from "~constants/copy/about";
+import { useDetailText } from "~hooks";
 import ui from "~styles/ui.module.scss";
 
 import { AboutSectionId } from "../AboutPage.constants";
@@ -8,6 +9,7 @@ import type { ReasonsSectionProps } from "./ReasonsSection.types";
 
 export const ReasonsSection = (props: ReasonsSectionProps) => {
   const { reasons } = props;
+  const { toText, toMarkdown } = useDetailText();
 
   return (
     <Section className={ui.split48} id={AboutSectionId.Why}>
@@ -16,8 +18,8 @@ export const ReasonsSection = (props: ReasonsSectionProps) => {
         <ul className={ui.rows}>
           {reasons.map((reason) => (
             <li key={reason.id}>
-              <h3 className={styles.title}>{reason.title}</h3>
-              {reason.bodyMd && <Markdown text={reason.bodyMd} />}
+              <h3 className={styles.title}>{toText(reason.title)}</h3>
+              {reason.bodyMd && <Markdown text={toMarkdown(reason.bodyMd)} />}
             </li>
           ))}
         </ul>

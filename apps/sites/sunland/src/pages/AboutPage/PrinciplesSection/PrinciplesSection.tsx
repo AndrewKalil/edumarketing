@@ -1,5 +1,6 @@
 import { EmptyNote, Markdown, Section } from "~components";
 import { PRINCIPLES_COPY } from "~constants/copy/about";
+import { useDetailText } from "~hooks";
 import ui from "~styles/ui.module.scss";
 import { Band } from "~utils";
 
@@ -9,6 +10,7 @@ import type { PrinciplesSectionProps } from "./PrinciplesSection.types";
 
 export const PrinciplesSection = (props: PrinciplesSectionProps) => {
   const { principles } = props;
+  const { toText, toMarkdown } = useDetailText();
 
   return (
     <Section band={Band.Grey} id={AboutSectionId.Principles}>
@@ -19,8 +21,8 @@ export const PrinciplesSection = (props: PrinciplesSectionProps) => {
           <div className={styles.columns}>
             {principles.map((principle) => (
               <div className={styles.principle} key={principle.id}>
-                <h3 className={styles.title}>{principle.title}</h3>
-                {principle.bodyMd && <Markdown text={principle.bodyMd} />}
+                <h3 className={styles.title}>{toText(principle.title)}</h3>
+                {principle.bodyMd && <Markdown text={toMarkdown(principle.bodyMd)} />}
               </div>
             ))}
           </div>

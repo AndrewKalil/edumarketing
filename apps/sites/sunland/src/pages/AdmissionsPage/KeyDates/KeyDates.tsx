@@ -1,5 +1,6 @@
 import cn from "classnames";
 
+import { useDetailText } from "~hooks";
 import ui from "~styles/ui.module.scss";
 
 import styles from "./KeyDates.module.scss";
@@ -8,6 +9,7 @@ import type { KeyDatesProps } from "./KeyDates.types";
 
 export const KeyDates = (props: KeyDatesProps) => {
   const { dates, yearLabel } = props;
+  const { toText } = useDetailText();
 
   return (
     <div className={styles.box}>
@@ -15,8 +17,8 @@ export const KeyDates = (props: KeyDatesProps) => {
       <ul className={cn(ui.rows, styles.list)}>
         {dates.map((date) => (
           <li className={styles.row} key={date.id}>
-            <span>{date.label}</span>
-            <b>{date.dateText}</b>
+            <span>{toText(date.label)}</span>
+            <b>{toText(date.dateText)}</b>
           </li>
         ))}
       </ul>

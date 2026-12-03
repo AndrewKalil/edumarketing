@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 import { ADMISSION_FEES_COPY } from "~constants/copy/admissions";
+import { useDetailText } from "~hooks";
 import ui from "~styles/ui.module.scss";
 
 import { FEES_LINK } from "./FeesTable.constants";
@@ -9,6 +10,7 @@ import type { FeesTableProps } from "./FeesTable.types";
 
 export const FeesTable = (props: FeesTableProps) => {
   const { fees } = props;
+  const { toText } = useDetailText();
   const { columns } = ADMISSION_FEES_COPY;
 
   return (
@@ -26,10 +28,10 @@ export const FeesTable = (props: FeesTableProps) => {
             {fees.map((fee) => (
               <tr key={fee.id}>
                 <td>
-                  {fee.level}
-                  {fee.note && <span className={styles.rowNote}>{fee.note}</span>}
+                  {toText(fee.level)}
+                  {fee.note && <span className={styles.rowNote}>{toText(fee.note)}</span>}
                 </td>
-                <td>{fee.amountText}</td>
+                <td>{toText(fee.amountText)}</td>
               </tr>
             ))}
           </tbody>
