@@ -6,6 +6,8 @@ export enum SchoolDetailKey {
   Email = "email",
   OfficeHours = "officeHours",
   Address = "address",
+  BankName = "bankName",
+  BankAccountNumber = "bankAccountNumber",
 }
 
 export enum DetailSuggestionReason {
@@ -39,6 +41,19 @@ export const SCHOOL_DETAILS: Record<SchoolDetailKey, SchoolDetailDefinition> = {
     label: "School address",
     placeholderPattern: /\[(?:address|street address|school address)\]/i,
     keywordPattern: /\baddress\b/i,
+  },
+  [SchoolDetailKey.BankName]: {
+    token: "{bank}",
+    label: "Bank name",
+    placeholderPattern: /\[(?:bank|bank name)\]/i,
+    keywordPattern: /\bbank\b/i,
+  },
+  [SchoolDetailKey.BankAccountNumber]: {
+    token: "{account number}",
+    label: "Bank account number",
+    // A bare "[number]" only counts directly after the word "account".
+    placeholderPattern: /\[(?:account number|bank account number)\]|(?<=\baccount\s+)\[number\]/i,
+    keywordPattern: /\baccount\b/i,
   },
 };
 

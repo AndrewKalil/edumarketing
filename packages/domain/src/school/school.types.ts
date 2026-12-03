@@ -4,6 +4,8 @@ export interface SchoolDetails {
   email: string | null;
   officeHours: string | null;
   address: string | null;
+  bankName: string | null;
+  bankAccountNumber: string | null;
 }
 
 export interface SchoolProfile extends SchoolDetails {
