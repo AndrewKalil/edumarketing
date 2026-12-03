@@ -1,0 +1,13 @@
+.theme {
+  @apply m-0 border-0 border-l-[3px] border-solid border-accent pl-7;
+}
+
+.quote {
+  @apply block text-[28px] font-semibold leading-[1.3] text-primary narrow:text-[22px];
+
+  quotes: none;
+}
+
+.source {
+  @apply mt-2.5 block text-[15px] text-muted;
+}

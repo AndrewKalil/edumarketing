@@ -1,0 +1,15 @@
+.card {
+  @apply grid grid-cols-[120px_minmax(0,1fr)] items-center gap-5;
+
+  figcaption {
+    @apply p-0;
+  }
+}
+
+.name {
+  @apply block text-lg font-semibold leading-[1.25] text-primary;
+}
+
+.role {
+  @apply block text-[15px] text-muted;
+}
