@@ -1,0 +1,11 @@
+# QA checklist
+- [ ] Settings shows a "Bank details" card saying the values are public once published
+- [ ] Each field saves on blur, survives a reload and can be cleared
+- [ ] The changes appear on Review & publish with readable field names
+- [ ] Focusing payment details `[Bank], account [number].` offers the bank link; Tab, then Tab again, links both; a third Tab moves on
+- [ ] A linked row shows "Shows as:" with the current values
+- [ ] A link to an empty or bracketed value marks the row "Needs confirming"
+- [ ] Review & publish lists the rows that use a changed bank detail
+- [ ] A non-admin cannot open Settings
+- [ ] At 390 px nothing scrolls horizontally
+- [ ] Typecheck and lint pass with zero warnings
