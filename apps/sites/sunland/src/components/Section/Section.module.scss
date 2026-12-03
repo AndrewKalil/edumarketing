@@ -17,3 +17,7 @@
 .afterHead {
   @apply pt-6 narrow:pt-4;
 }
+
+.compact {
+  @apply py-[72px] narrow:py-12;
+}

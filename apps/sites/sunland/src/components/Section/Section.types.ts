@@ -10,4 +10,6 @@ export interface SectionProps {
   className?: string;
   // Follows a page head, so the top padding is small.
   isAfterHead?: boolean;
+  // A short band with less padding.
+  isCompact?: boolean;
 }

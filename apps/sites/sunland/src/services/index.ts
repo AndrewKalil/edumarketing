@@ -9,3 +9,4 @@ export * from "./people";
 export * from "./school";
 export * from "./about";
 export * from "./academics";
+export * from "./admissions";
