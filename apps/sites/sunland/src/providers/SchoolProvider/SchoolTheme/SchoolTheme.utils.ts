@@ -1,4 +1,4 @@
-import { deriveTheme, toCssVariables } from "@edumarketing/domain";
+import { resolveBrandTheme, toCssVariables } from "@edumarketing/domain";
 import type { ThemeTokens } from "@edumarketing/domain";
 
 import { getImageUrl } from "~services";
@@ -25,7 +25,7 @@ export const getThemeTokens = (school: School): ThemeTokens => {
   if (!school.brandPrimary) throw new Error(MISSING_BRAND_ERROR);
   // eslint-disable-next-line no-console
   console.warn(DERIVED_THEME_WARNING);
-  const { tokens } = deriveTheme({
+  const { tokens } = resolveBrandTheme({
     primary: school.brandPrimary,
     accent: school.brandAccent,
     overrides: school.themeOverrides,
