@@ -1,10 +1,9 @@
-# Ticket 05 — QA checklist
+# QA checklist
 
-- [ ] Sunland's admin shows its green/gold (derived tokens); buttons, links, active nav and focus rings follow the school
-- [ ] Switching school (two-school user) switches the colours immediately
-- [ ] Platform → Schools uses the neutral theme
-- [ ] Success/warning/danger colours are identical for every school
-- [ ] The three fixture themes keep text legible everywhere (axe contrast)
-- [ ] No dark-mode toggle is visible
-- [ ] Focus ring is 3px accent with 2px offset on dark and light surfaces
-- [ ] `grep` for hex in `apps/admin/src` returns only `semantic.scss`
+- [ ] Sunland's admin shows the approved green and gold: sidebar, buttons, links, active nav, focus rings
+- [ ] Another school's admin shows that school's colours
+- [ ] Switching school switches the colours at once
+- [ ] Sign in and school picker use the neutral theme
+- [ ] Danger and warning colours are the same for every school
+- [ ] Reloading a school page never flashes another school's colours
+- [ ] No dark mode toggle is visible

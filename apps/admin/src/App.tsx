@@ -3,11 +3,11 @@ import { ConfigProvider } from "antd";
 import { BrowserRouter } from "react-router-dom";
 
 import { ReloginModal } from "~components";
-import { ADMIN_FONT_FAMILY } from "~constants";
+import { ADMIN_FONT_FAMILY, PLATFORM_ANTD_TOKENS } from "~constants";
 import { AuthProvider } from "~providers";
 import { AppRoutes } from "~routes";
 
-const THEME = { token: { fontFamily: ADMIN_FONT_FAMILY } };
+const THEME = { token: { ...PLATFORM_ANTD_TOKENS, fontFamily: ADMIN_FONT_FAMILY } };
 
 export const App = () => (
   <BrowserRouter>
