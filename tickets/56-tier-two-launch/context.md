@@ -40,7 +40,7 @@ In: the children below, in order. Out: Tier 3 integrations (payments, RenWeb, au
 | 11b | deferred | Public snapshot builder (`buildPublicSnapshot`, `getPreviewTables`, contract test vs `public_api`). Prerequisite of row 12, missing from the original plan | `packages/domain/tickets/08-public-snapshot` |
 | 12 | deferred | Edge: preview-snapshot (needs row 11b) | `backend/tickets/32-edge-preview-snapshot` |
 | 13 | deferred | Preview | `apps/admin/tickets/13-preview` |
-| 14 | partial | First-run checklist. Built with 6 items (the "Theme of the year" item is dropped: no screen edits `theme_text` yet); lint and typecheck clean. QA items that need a running stack with a real empty school (empty-school layout, draft ticks item 1, hide per user, all done shows normal dashboard) left unticked | `apps/admin/tickets/07-first-run-checklist` |
+| 14 | partial | First-run checklist. Built with 7 items (Theme of the year added back once Settings could edit it, ticket 57); lint and typecheck clean. QA items that need a running stack with a real empty school (empty-school layout, draft ticks item 1, hide per user, all done shows normal dashboard) left unticked | `apps/admin/tickets/07-first-run-checklist` |
 | 15 | todo | Year rollover | `apps/admin/tickets/33-year-rollover` |
 | 16 | todo | Platform schools / create school | `apps/admin/tickets/32-platform-schools` |
 | 17 | todo | Staff training guide | `apps/admin/tickets/79-staff-training-guide` |
