@@ -1,0 +1,28 @@
+name: deploy-staging
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    environment: staging
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.STAGING_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+      - run: supabase link --project-ref ${{ secrets.STAGING_PROJECT_REF }}
+        working-directory: backend
+      - run: supabase db push
+        working-directory: backend
+      - run: supabase functions deploy
+        working-directory: backend
+      # Cloudflare Pages builds the site and the admin through its own git integration.
+      - run: >
+          bash scripts/ci/smoke.sh
+          "https://${{ secrets.STAGING_PROJECT_REF }}.supabase.co/functions/v1"
+          "${{ vars.STAGING_WEB_URL }}"
+          "${{ vars.STAGING_ADMIN_URL }}"

@@ -779,6 +779,26 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"rebuild_state": {
+                  Row: {
+                    "consecutive_failures": number,"last_fired_at": string | null,"last_status": number | null,"pending": boolean,"requested_at": string | null,"school_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "consecutive_failures"?: number,"last_fired_at"?: string | null,"last_status"?: number | null,"pending"?: boolean,"requested_at"?: string | null,"school_id": string
+                  }
+                  Update: {
+                    "consecutive_failures"?: number,"last_fired_at"?: string | null,"last_status"?: number | null,"pending"?: boolean,"requested_at"?: string | null,"school_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "rebuild_state_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: true
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"required_documents": {
                   Row: {
                     "archived_at": string | null,"created_at": string,"created_by": string | null,"id": string,"label": string,"note": string | null,"published_at": string | null,"school_id": string,"sort_order": number,"updated_at": string,"updated_by": string | null
@@ -1184,6 +1204,9 @@ isOneToOne: false
 "assert_value_castable":
 { Args: { "p_field": string,"p_op": Database["public"]['Enums']["change_op"],"p_table": string,"p_value": Json }; Returns: undefined
                            },
+"call_trigger_rebuild":
+{ Args: { "p_mode": string }; Returns: undefined
+                           },
 "can_edit":
 { Args: { "p_school": string,"p_section": Database["public"]['Enums']["section_key"] }; Returns: boolean
                            },
@@ -1195,6 +1218,9 @@ isOneToOne: false
                            },
 "column_exists":
 { Args: { "p_column": string,"p_table": string }; Returns: boolean
+                           },
+"contact_recent_count":
+{ Args: { "p_ip_hash": string,"p_school": string }; Returns: number
                            },
 "copy_lunch_week_to_draft":
 { Args: { "p_source": string,"p_target_monday": string }; Returns: string
@@ -1314,6 +1340,15 @@ isOneToOne: false
 "purge_old_messages":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"rebuild_claim_all":
+{ Args: Record<PropertyKey, never>; Returns: string[]
+                           },
+"rebuild_claim_due":
+{ Args: { "p_quiet_minutes": number }; Returns: string[]
+                           },
+"rebuild_record_result":
+{ Args: { "p_schools": (string)[],"p_status": number }; Returns: undefined
+                           },
 "recall_draft":
 { Args: { "p_draft": string }; Returns: undefined
                            },
@@ -1328,6 +1363,9 @@ isOneToOne: false
                            },
 "repeat_lunch_week_to_draft":
 { Args: { "p_source": string,"p_until": string }; Returns: Json
+                           },
+"request_rebuild":
+{ Args: { "p_school": string }; Returns: undefined
                            },
 "resolve_conflict":
 { Args: { "p_change": string,"p_choice": string }; Returns: undefined
@@ -1361,6 +1399,26 @@ isOneToOne: false
 "undo_change":
 { Args: { "p_change": string }; Returns: undefined
                            },
+"unsent_messages":
+{ Args: { "p_limit"?: number }; Returns: {
+              "body": string,
+"created_at": string,
+"email": string,
+"id": string,
+"ip_hash": string | null,
+"name": string,
+"phone": string | null,
+"read_at": string | null,
+"school_id": string,
+"topic": string,
+"was_emailed": boolean
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "messages"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
 "update_member":
 { Args: { "p_member": string,"p_role": Database["public"]['Enums']["member_role"],"p_sections": (Database["public"]['Enums']["section_key"])[] }; Returns: undefined
                            },
