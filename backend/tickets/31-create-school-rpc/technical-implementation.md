@@ -22,8 +22,14 @@ exception when unique_violation then
 end $$;
 
 create function set_school_active(p_school uuid, p_active boolean) returns void
-language sql security definer set search_path = public as $$
-  update schools set is_active = p_active, updated_at = now() where id = p_school and is_platform_admin() $$;
+language plpgsql security definer set search_path = public as $$
+begin
+  if not is_platform_admin() then raise exception 'FORBIDDEN' using errcode = '42501'; end if;
+  update schools set is_active = p_active, updated_at = now() where id = p_school;
+  if not found then raise exception 'SCHOOL_NOT_FOUND' using errcode = 'P0001'; end if;
+  perform request_rebuild(p_school);   -- the public site must refresh
+end $$;
+revoke all on function create_school(...), set_school_active(uuid, boolean), platform_school_overview() from public, anon;
 grant execute on function create_school(text,text,text,school_plan,text,text,text,text,jsonb,text,text,text,date,date),
   set_school_active(uuid, boolean) to authenticated;
 ```
@@ -45,7 +51,7 @@ grant execute on function platform_school_overview() to authenticated;
 ```
 Returns zero rows for anyone who is not a platform admin (the `where is_platform_admin()` guard); tested.
 
-## Tests
+## Tests (paused, see CLAUDE.md; verified by hand in the local DB)
 - Only the platform admin can call either function; school admins and editors get FORBIDDEN
 - Creates all rows; a second call with the same slug or hostname fails with `SLUG_OR_DOMAIN_TAKEN` and leaves nothing behind (atomic)
 - New school appears in `public_api.schools` with its brand tokens; with `set_school_active(false)` it disappears

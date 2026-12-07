@@ -1239,6 +1239,9 @@ isOneToOne: false
 "copy_lunch_week_to_draft":
 { Args: { "p_source": string,"p_target_monday": string }; Returns: string
                            },
+"create_school":
+{ Args: { "p_brand_accent": string,"p_brand_primary": string,"p_hostname": string,"p_name": string,"p_plan": Database["public"]['Enums']["school_plan"],"p_short_name": string,"p_slug": string,"p_theme_tokens": Json,"p_timezone": string,"p_wordmark_line1": string,"p_wordmark_line2": string,"p_year_ends_on": string,"p_year_label": string,"p_year_starts_on": string }; Returns: string
+                           },
 "current_actor":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
@@ -1359,6 +1362,11 @@ isOneToOne: false
 "platform_health":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"platform_school_overview":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "bytes_used": number,"is_active": boolean,"last_publish_at": string,"member_count": number,"name": string,"plan": Database["public"]['Enums']["school_plan"],"primary_hostname": string,"school_id": string,"slug": string
+            }[]
+                           },
 "preview_school_year_rollover":
 { Args: { "p_options": Json,"p_school": string }; Returns: Json
                            },
@@ -1423,6 +1431,9 @@ isOneToOne: false
                            },
 "send_back_draft":
 { Args: { "p_draft": string,"p_note"?: string }; Returns: undefined
+                           },
+"set_school_active":
+{ Args: { "p_active": boolean,"p_school": string }; Returns: undefined
                            },
 "start_school_year_to_draft":
 { Args: { "p_ends_on": string,"p_label": string,"p_options": Json,"p_school": string,"p_starts_on": string }; Returns: string
