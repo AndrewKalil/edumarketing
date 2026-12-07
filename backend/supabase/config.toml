@@ -432,3 +432,6 @@ enabled = true
 
 [functions.contact]
 verify_jwt = false
+
+[functions.trigger-rebuild]
+verify_jwt = true

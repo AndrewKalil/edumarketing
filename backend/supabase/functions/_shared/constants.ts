@@ -66,3 +66,6 @@ export const SECTION_KEYS = [
 ] as const;
 
 export const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export const ENV_CF_DEPLOY_HOOK_URL = "CF_DEPLOY_HOOK_URL";
+export const BEARER_PREFIX = "Bearer ";

@@ -13,7 +13,7 @@ The public site is pre-rendered. After a publish, the static HTML must be rebuil
 - A `pg_cron` schedule: tick every minute (fires a pending rebuild once the quiet period has passed) and one daily rebuild at 05:00 America/Nassau
 
 ## What this builds on
-Tickets 17–18 (`site_versions`), 23 (`_shared`).
+Tickets 17–18 (`site_versions`), 23 (`_shared`), 24 (`contact` shows the function layout: `index.ts` wires deps, `handler.ts` holds logic, `constants.ts`, `handler.types.ts`).
 
 ## Key concepts
 **Why not call it from the admin app.** A user could close the tab right after publishing. The webhook is database-driven, so it fires reliably for every publish regardless of the client.
@@ -22,11 +22,13 @@ Tickets 17–18 (`site_versions`), 23 (`_shared`).
 
 **Per-school vs one build.** While there is one Pages project, a single hook rebuilds everything. Store `school_id` in `rebuild_state` anyway and keep the hook URL in a per-school setting later (`CF_DEPLOY_HOOK_URL` env for now), so adding a second school's own Pages project is configuration, not a rewrite.
 
-**The site must work if the rebuild is late or fails**: pages refresh data on the client after hydration (ticket `apps/web/01-services-public-api`).
+**The site must work if the rebuild is late or fails**: pages refresh data on the client after hydration (public API reads in `apps/sites/sunland`).
 
 ## Affected files
-- `backend/supabase/functions/trigger-rebuild/{index.ts,handler.ts,handler.test.ts}`
-- `backend/supabase/migrations/0023_rebuild_state.sql` (table, webhook trigger, cron schedule)
+- `backend/supabase/functions/trigger-rebuild/{index.ts,handler.ts,handler.types.ts,constants.ts,deploy.ts}`
+- `backend/supabase/functions/_shared/auth.ts` (adds `assertServiceRole`), `_shared/constants.ts`
+- `backend/supabase/config.toml` (`[functions.trigger-rebuild] verify_jwt = true`)
+- `backend/supabase/migrations/20260101006600_rebuild_state.sql` (table, claim/record RPCs, publish trigger, guarded cron)
 
 ## References
 - `sunland-website-project/docs/04_TECHNICAL_DESIGN.md` §3 (rebuild rules), §7 (Cloudflare limits), §13
