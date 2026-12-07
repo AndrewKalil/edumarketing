@@ -745,6 +745,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"platform_status": {
+                  Row: {
+                    "key": string,"updated_at": string,"value": NonNullable<Json>
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "key": string,"updated_at"?: string,"value": NonNullable<Json>
+                  }
+                  Update: {
+                    "key"?: string,"updated_at"?: string,"value"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"principles": {
                   Row: {
                     "archived_at": string | null,"body_md": string,"created_at": string,"created_by": string | null,"id": string,"published_at": string | null,"school_id": string,"sort_order": number,"title": string,"updated_at": string,"updated_by": string | null
@@ -1334,10 +1348,24 @@ isOneToOne: false
 "open_draft_for_caller":
 { Args: { "p_school": string }; Returns: string
                            },
+"orphan_media":
+{ Args: { "p_school"?: string }; Returns: {
+              "created_at": string,"media_id": string,"path": string,"school_id": string,"size_bytes": number
+            }[]
+                           },
+"orphan_media_grace_days":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"platform_health":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "publish_changes":
 { Args: { "p_change_ids": (string)[],"p_draft": string,"p_dry_run"?: boolean }; Returns: Json
                            },
 "purge_old_messages":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"purge_undone_changes":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
 "rebuild_claim_all":
@@ -1357,6 +1385,9 @@ isOneToOne: false
                            },
 "record_changes":
 { Args: { "p_changes": Json,"p_school": string }; Returns: (string)[]
+                           },
+"record_platform_status":
+{ Args: { "p_key": string,"p_value": Json }; Returns: undefined
                            },
 "release_lock":
 { Args: { "p_school": string }; Returns: undefined
@@ -1398,6 +1429,9 @@ isOneToOne: false
                            },
 "undo_change":
 { Args: { "p_change": string }; Returns: undefined
+                           },
+"undone_change_retention_days":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "unsent_messages":
 { Args: { "p_limit"?: number }; Returns: {
