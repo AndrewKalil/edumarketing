@@ -1,0 +1,29 @@
+.bar {
+  @apply sticky top-0 z-20 flex items-center gap-3 border-b border-solid px-8;
+  height: var(--topbar-height);
+  @apply border-[color:var(--color-line)] bg-[color:var(--color-white)];
+
+  @media (max-width: 960px) {
+    @apply h-14 px-3;
+  }
+}
+
+.menuButton {
+  @apply hidden shrink-0;
+
+  @media (max-width: 960px) {
+    @apply inline-flex;
+  }
+}
+
+.title {
+  @apply min-w-0 truncate text-sm font-semibold text-[color:var(--color-ink)];
+}
+
+.adornment {
+  @apply flex shrink-0 items-center;
+}
+
+.actions {
+  @apply ml-auto flex shrink-0 items-center gap-4;
+}

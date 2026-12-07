@@ -1,0 +1,27 @@
+.shell {
+  @apply grid min-h-screen grid-cols-[248px_minmax(0,1fr)] bg-[color:var(--color-tint-2)];
+
+  @media (max-width: 960px) {
+    @apply grid-cols-1;
+  }
+}
+
+.sidebar {
+  @apply sticky top-0 z-30 h-dvh overflow-hidden;
+
+  @media (max-width: 960px) {
+    @apply hidden;
+  }
+}
+
+.main {
+  @apply flex min-w-0 flex-col;
+}
+
+.content {
+  @apply mx-auto w-full max-w-[1184px] p-8;
+
+  @media (max-width: 960px) {
+    @apply p-4;
+  }
+}
