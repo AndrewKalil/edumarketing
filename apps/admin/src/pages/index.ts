@@ -25,3 +25,4 @@ export * from "./AcademicsPage";
 export * from "./AboutPage";
 export * from "./SettingsPage";
 export * from "./UsersPage";
+export * from "./MessagesPage";

@@ -1,5 +1,3 @@
-import { Capability } from "@edumarketing/domain";
-
 import { SchoolRoutePath } from "~constants";
 
 import type { SchoolScreenRoute } from "./AppRoutes.types";
@@ -8,7 +6,6 @@ import type { SchoolScreenRoute } from "./AppRoutes.types";
 // capability are open to every member (the dashboard is routed separately). Each screen's own
 // ticket replaces its placeholder; the requirement stays here.
 export const SCHOOL_SCREEN_ROUTES: SchoolScreenRoute[] = [
-  { path: SchoolRoutePath.Messages, title: "Messages", capability: Capability.SeeMessages },
   { path: SchoolRoutePath.Activity, title: "Activity" },
   { path: SchoolRoutePath.Profile, title: "Your profile" },
 ];

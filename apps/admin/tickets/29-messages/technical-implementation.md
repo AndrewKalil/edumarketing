@@ -1,8 +1,17 @@
-# Ticket 29 â€” Technical implementation
+# Ticket 29 — Technical implementation
 
-`useMessages(filter)` queries `messages` (RLS: admin/editor), ordered unread first then newest; filter in the URL. `onMarkHandledHandler` / `onMarkUnhandledHandler` call the RPCs and invalidate `MESSAGES_QUERY_KEYS` and the dashboard counts. `buildReplyMailto(message, school)` builds `mailto:` with `subject=Re: your message to {school.name}` (URL-encoded, tested). Relative time via domain `formatRelative`.
+## Service (`src/services/messages/`)
+`getMessages({ schoolId, filter })` selects from `messages` (RLS: admin/editor), filter `unhandled` (`read_at is null`) / `handled` / `all`, newest first, limit 500. `getUnreadMessageCount(schoolId)` is a head-only count. `markMessageHandled` / `markMessageUnhandled` call `mark_message_read` / `mark_message_unread`. Query keys and `MESSAGE_RETENTION_MONTHS` (mirror of `message_retention_months()`) live in `messages.constants.ts`.
 
-The nav badge (unread count) uses a head-only count query refreshed every 60 s and on focus.
+## Page (`src/pages/MessagesPage/`)
+- `useMessagesParams`: `?filter=` (default Unhandled) and `?open=<id>` are URL state.
+- `useMessagesPage`: query + `sortMessagesUnreadFirst` (unread first, then newest). `useMessageMutations` invalidates `MESSAGES_QUERY_KEYS.all` (list and unread count).
+- `MessagesFilters` (Segmented), `MessagesTable` / `MessageRow` (`admin-table`, unread bold), `MessagePanel` (Drawer: details, plain text body with `whitespace-pre-wrap`, Reply by email, Mark as handled/unhandled).
+- `buildReplyMailto({ message, schoolName })` returns `mailto:<email>?subject=Re%3A your message to <school name>` (URL-encoded).
+- Route: dedicated `RequireScreen capability={Capability.SeeMessages}` route; removed from `SCHOOL_SCREEN_ROUTES`.
 
-## Tests
-Filter/ordering; handled toggle; mailto building with special characters; plain-text rendering (script tags shown as text); empty state copy; non-admin/editor route guard; unread badge updates; axe; 390px.
+## Unread count
+`useUnreadMessageCount` (`src/hooks/`): head-only count, refresh every 60 s and on focus, skipped for people who cannot see Messages. Feeds the nav badge (`useNavigation`, keyed by the Messages path) and the dashboard "Unread messages" item (`useNeedsAttention`).
+
+## Not in this ticket
+Auto-marking on open, delete (RPC `delete_message` exists, no UI), tests (paused, see CLAUDE.md).
