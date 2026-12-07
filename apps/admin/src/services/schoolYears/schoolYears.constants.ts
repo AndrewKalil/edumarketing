@@ -7,4 +7,6 @@ export const SCHOOL_YEARS_QUERY_KEYS = {
 
 export enum SchoolYearField {
   IsCurrent = "is_current",
+  ThemeText = "theme_text",
+  ThemeReference = "theme_reference",
 }

@@ -6,6 +6,8 @@ export interface SchoolYear {
   startsOn: string;
   endsOn: string;
   isCurrent: boolean;
+  themeText: string | null;
+  themeReference: string | null;
   sortOrder: number;
   archivedAt: string | null;
 }

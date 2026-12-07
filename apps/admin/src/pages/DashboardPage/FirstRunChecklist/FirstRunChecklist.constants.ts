@@ -2,6 +2,7 @@ import { SchoolRoutePath } from "~constants";
 
 export enum ChecklistKey {
   SchoolDetails = "school-details",
+  Theme = "theme",
   TermDates = "term-dates",
   Staff = "staff",
   Lunch = "lunch",
@@ -11,6 +12,7 @@ export enum ChecklistKey {
 
 export const CHECKLIST_ORDER: ChecklistKey[] = [
   ChecklistKey.SchoolDetails,
+  ChecklistKey.Theme,
   ChecklistKey.TermDates,
   ChecklistKey.Staff,
   ChecklistKey.Lunch,
@@ -20,6 +22,7 @@ export const CHECKLIST_ORDER: ChecklistKey[] = [
 
 export const CHECKLIST_LABELS: Record<ChecklistKey, string> = {
   [ChecklistKey.SchoolDetails]: "Add your school details",
+  [ChecklistKey.Theme]: "Add the theme of the year",
   [ChecklistKey.TermDates]: "Add term dates",
   [ChecklistKey.Staff]: "Add your staff",
   [ChecklistKey.Lunch]: "Post this week's lunch menu",
@@ -29,6 +32,7 @@ export const CHECKLIST_LABELS: Record<ChecklistKey, string> = {
 
 export const CHECKLIST_PATHS: Record<ChecklistKey, SchoolRoutePath> = {
   [ChecklistKey.SchoolDetails]: SchoolRoutePath.Settings,
+  [ChecklistKey.Theme]: SchoolRoutePath.Settings,
   [ChecklistKey.TermDates]: SchoolRoutePath.TermDates,
   [ChecklistKey.Staff]: SchoolRoutePath.People,
   [ChecklistKey.Lunch]: SchoolRoutePath.Lunch,

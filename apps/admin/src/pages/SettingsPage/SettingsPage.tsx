@@ -10,6 +10,7 @@ import { useBrandColourSettings, useSchoolYearSettings } from "./hooks";
 import { SchoolLogoCard } from "./SchoolLogoCard";
 import { SchoolYearCard } from "./SchoolYearCard";
 import { SETTINGS_PAGE_COPY } from "./SettingsPage.constants";
+import { ThemeOfYearCard } from "./ThemeOfYearCard";
 
 export const SettingsPage = () => {
   useSetPageTitle(SETTINGS_PAGE_COPY.title);
@@ -29,6 +30,7 @@ export const SettingsPage = () => {
         admissionsYearLabel={admissionsYearLabel}
         onCurrentYearChange={onCurrentYearChangeHandler}
       />
+      <ThemeOfYearCard currentYear={years.find((year) => year.isCurrent) ?? null} />
       {branding ? <SchoolLogoCard branding={branding} /> : null}
       {branding ? <BrandColoursCard branding={branding} /> : null}
     </SettingsLayout>
