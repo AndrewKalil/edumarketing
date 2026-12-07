@@ -11,3 +11,4 @@ export * from "./about";
 export * from "./academics";
 export * from "./admissions";
 export * from "./athletics";
+export * from "./contact";
