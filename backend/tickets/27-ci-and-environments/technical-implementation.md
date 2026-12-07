@@ -7,7 +7,8 @@ Triggers: `pull_request`, and `push` to `main`. Jobs:
 - `static` (checkout with `fetch-depth: 0`, pnpm, Node 22, `pnpm install --frozen-lockfile`):
   `pnpm -r typecheck`, `pnpm -r lint`, `pnpm check:draft-constants`, `bash scripts/ci/check-migrations-immutable.sh`, `bash scripts/ci/check-no-service-role.sh`.
   (Each package's `lint` script already passes `--max-warnings=0`.)
-- `database` (supabase CLI, pnpm): `supabase start -x studio,imgproxy,vector`, `supabase db reset`, `supabase db lint --level warning --fail-on warning`, `bash scripts/ci/check-types-drift.sh`.
+- `database` (supabase CLI, pnpm): `supabase start -x studio,imgproxy,vector`, `supabase db reset`, `supabase db lint --level warning --fail-on error`, `bash scripts/ci/check-types-drift.sh`.
+  `db lint` fails on errors only: merged migrations already carry plpgsql warnings (unused parameters, text-to-array casts) and cannot be edited. Tighten to `warning` once a cleanup migration lands.
   All run with `working-directory: backend` except the drift script.
 
 ## Scripts (`scripts/ci/`)

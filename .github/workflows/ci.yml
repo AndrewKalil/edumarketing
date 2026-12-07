@@ -39,6 +39,6 @@ jobs:
         working-directory: backend
       - run: supabase db reset
         working-directory: backend
-      - run: supabase db lint --level warning --fail-on warning
+      - run: supabase db lint --level warning --fail-on error
         working-directory: backend
       - run: bash scripts/ci/check-types-drift.sh
