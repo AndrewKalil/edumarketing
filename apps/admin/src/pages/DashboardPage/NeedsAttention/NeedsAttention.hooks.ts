@@ -3,7 +3,7 @@ import { PersonCategory } from "@edumarketing/domain";
 import { skipToken, useQuery } from "@tanstack/react-query";
 
 import { MS_PER_DAY, STALE_DRAFT_DAYS } from "~constants";
-import { useDocumentOverlay } from "~hooks";
+import { useDocumentOverlay, useUnreadMessageCount } from "~hooks";
 import { useOverlayRows } from "~providers";
 import {
   DASHBOARD_QUERY_KEYS,
@@ -23,9 +23,9 @@ import { getNeedsAttention, getNextLunchMonday } from "./NeedsAttention.utils";
 import type { NeedsAttentionItem, UseNeedsAttentionOptions } from "./NeedsAttention.types";
 
 // Five small queries. A failed one leaves its input unknown, so its rule stays off instead of breaking the card.
-// Messages have no source yet: their input is null.
 export const useNeedsAttention = (options: UseNeedsAttentionOptions) => {
   const { schoolId, timeZone } = options;
+  const unreadMessageCount = useUnreadMessageCount();
   const { entries: documentEntries } = useDocumentOverlay();
   const incompleteDocumentCount = documentEntries.filter((entry) => entry.isIncomplete && entry.document.archivedAt === null).length;
 
@@ -89,7 +89,7 @@ export const useNeedsAttention = (options: UseNeedsAttentionOptions) => {
           staleDraftCount: stale.data ?? null,
           storage: storage.data ?? null,
           currentYear: currentYear.data,
-          unreadMessageCount: null,
+          unreadMessageCount: unreadMessageCount ?? null,
           isNextLunchWeekMissing:
             lunchWeeks.data === undefined
               ? null
@@ -99,7 +99,7 @@ export const useNeedsAttention = (options: UseNeedsAttentionOptions) => {
         },
         { now: new Date(), timeZone },
       ),
-    [submitted.data, stale.data, storage.data, currentYear.data, lunchWeeks.data, timeZone, incompleteDocumentCount, studentsNeedingConsentCount],
+    [submitted.data, stale.data, storage.data, currentYear.data, lunchWeeks.data, timeZone, incompleteDocumentCount, studentsNeedingConsentCount, unreadMessageCount],
   );
 
   return { items, isLoading };

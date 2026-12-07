@@ -32,3 +32,4 @@ export * from "./useSchoolDetails";
 export * from "./useDetailUsage";
 export * from "./useSchoolFavicon";
 export * from "./useSchoolLogoUrl";
+export * from "./useUnreadMessageCount";

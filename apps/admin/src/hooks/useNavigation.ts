@@ -1,17 +1,18 @@
 import { useMemo } from "react";
 import { getLandingRoute, getNavigation } from "@edumarketing/domain";
 
-import { NAVIGATION_ITEM_META } from "~constants";
+import { NAVIGATION_ITEM_META, SchoolRoutePath } from "~constants";
 import { useMembership } from "~providers";
 import type { NavigationBadges, NavigationGroupView } from "~types";
 
-// No badges until the messages ticket supplies counts.
-const NO_BADGES: NavigationBadges = {};
+import { useUnreadMessageCount } from "./useUnreadMessageCount";
 
 export const useNavigation = () => {
   const { membership } = useMembership();
+  const unreadMessageCount = useUnreadMessageCount();
 
   return useMemo(() => {
+    const badges: NavigationBadges = unreadMessageCount ? { [SchoolRoutePath.Messages]: unreadMessageCount } : {};
     const { groups, isFlat } = getNavigation(membership);
     const groupViews: NavigationGroupView[] = groups.map((group) => ({
       ...group,
@@ -21,8 +22,8 @@ export const useNavigation = () => {
     return {
       groups: groupViews,
       isFlat,
-      badges: NO_BADGES,
+      badges,
       landingPath: NAVIGATION_ITEM_META[getLandingRoute(membership)].path,
     };
-  }, [membership]);
+  }, [membership, unreadMessageCount]);
 };
