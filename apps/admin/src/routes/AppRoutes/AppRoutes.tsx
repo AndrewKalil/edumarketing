@@ -41,6 +41,7 @@ const AboutPage = lazy(() => import("~pages").then((module) => ({ default: modul
 const SettingsPage = lazy(() => import("~pages").then((module) => ({ default: module.SettingsPage })));
 const PeoplePage = lazy(() => import("~pages").then((module) => ({ default: module.PeoplePage })));
 const MessagesPage = lazy(() => import("~pages").then((module) => ({ default: module.MessagesPage })));
+const ActivityPage = lazy(() => import("~pages").then((module) => ({ default: module.ActivityPage })));
 const ProfilePage = lazy(() => import("~pages").then((module) => ({ default: module.ProfilePage })));
 const UsersPage = lazy(() => import("~pages").then((module) => ({ default: module.UsersPage })));
 const DocumentsPage = lazy(() => import("~pages").then((module) => ({ default: module.DocumentsPage })));
@@ -223,6 +224,7 @@ export const AppRoutes = () => (
                 </RequireScreen>
               }
             />
+            <Route path={SchoolRoutePath.Activity} element={<ActivityPage />} />
             <Route path={SchoolRoutePath.Profile} element={<ProfilePage />} />
             {SCHOOL_SCREEN_ROUTES.map((screen) => (
               <Route
