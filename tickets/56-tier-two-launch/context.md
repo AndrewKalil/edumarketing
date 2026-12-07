@@ -36,7 +36,7 @@ In: the children below, in order. Out: Tier 3 integrations (payments, RenWeb, au
 | 8 | done | Edge: health. All QA checked against the local stack (public, service role, 405, 204, 503 with DB stopped, degraded). `platform_health()` moved to row 10 (needs `platform_status`). Not typechecked with Deno (not installed) |
 | 9 | partial | CI and environments. Workflows, scripts and runbooks written; scripts checked locally (types drift, `service_role` grep). Workflow QA items need a GitHub remote and real staging/prod projects; the production apply step also needs row 10's backup script. Note: `check-migrations-immutable` flags the branch's rename of `002100_events_link_document` to `002150_...` against `main`; resolve before the first merge | `backend/tickets/27-ci-and-environments` |
 | 10 | partial | Backups and keep-alive. Migrations (housekeeping + cron, `platform_status`, `platform_health()`), scripts, workflows and restore runbook done; SQL checked in local DB. Workflow, encryption, R2 sync and restore-drill QA items need `age`, a GitHub remote, R2 and real projects. Closes the row 9 gap: `backup:before-promotion` exists | `backend/tickets/28-backups-and-keepalive` |
-| 11 | todo | Conflict resolver | `apps/admin/tickets/12-conflict-resolver` |
+| 11 | partial | Conflict resolver. Page, service, route, Approvals "Resolve" link, banner link and dropped-changes note built; lint and typecheck clean. 8 QA items need a running stack with two real drafts (not run here) | `apps/admin/tickets/12-conflict-resolver` |
 | 12 | todo | Edge: preview-snapshot | `backend/tickets/32-edge-preview-snapshot` |
 | 13 | todo | Preview | `apps/admin/tickets/13-preview` |
 | 14 | todo | First-run checklist | `apps/admin/tickets/07-first-run-checklist` |

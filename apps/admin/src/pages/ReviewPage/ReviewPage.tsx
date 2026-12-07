@@ -5,6 +5,7 @@ import { isHiddenChange } from "~utils";
 
 import { ChangeGroup } from "./ChangeGroup";
 import { ChangeRow } from "./ChangeRow";
+import { DroppedChangesNote } from "./DroppedChangesNote";
 import { useReviewPage } from "./hooks";
 import { RestoreModal, RESTORE_MODAL_MAX_LINES, getRestoreLines } from "./RestoreModal";
 import { ReviewerHeader } from "./ReviewerHeader";
@@ -69,6 +70,7 @@ export const ReviewPage = () => {
   return (
     <div className={styles.page}>
       {isReviewer && review ? <ReviewerHeader ownerName={review.ownerName} note={review.submitNote} /> : null}
+      {review && !isReviewer ? <DroppedChangesNote draftId={review.draftId} /> : null}
       {summaryItems.length > 0 ? (
         <ValidationSummary items={summaryItems} onGoToChange={onGoToChangeHandler} />
       ) : null}

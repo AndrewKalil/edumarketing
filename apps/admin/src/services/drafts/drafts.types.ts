@@ -1,5 +1,7 @@
 import type { ChangeOp, DraftChange, DraftStatus, JsonValue } from "@edumarketing/domain";
 
+import type { ConflictChoice } from "./drafts.constants";
+
 
 // One change as the app describes it. `field` is the snake_case column; `value` is the DB-shaped jsonb value.
 export interface DraftChangeInput {
@@ -162,3 +164,25 @@ export interface SendBackDraftInput {
   draftId: string;
   note: string;
 }
+
+export interface ResolveConflictInput {
+  changeId: string;
+  choice: ConflictChoice;
+}
+
+// A draft in a clash, with the changes that clash (state = conflicted), oldest first.
+export interface ConflictedDraft {
+  draftId: string;
+  ownerId: string;
+  ownerName: string | null;
+  status: DraftStatus;
+  changes: DraftChange[];
+}
+
+export interface GetLiveRowsOptions {
+  schoolId: string;
+  changes: DraftChange[];
+}
+
+// A live row as read from its table (camelized keys), or null when it no longer exists. Keyed `${tableName}:${rowId}`.
+export type LiveRows = Record<string, Record<string, JsonValue> | null>;

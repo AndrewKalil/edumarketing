@@ -34,6 +34,7 @@ export enum SchoolRoutePath {
   Profile = "profile",
   Review = "review",
   Approvals = "approvals",
+  Conflicts = "conflicts",
 }
 
 export const SCHOOL_SLUG_PARAM = "schoolSlug";

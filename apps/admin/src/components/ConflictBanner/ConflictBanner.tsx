@@ -1,7 +1,9 @@
 import { Button } from "antd";
+import { Link } from "react-router-dom";
 
 import { DiscardDraftModal } from "~components/DiscardDraftModal";
 import { LOCK_BANNER_TYPE, LockBanner } from "~components/LockBanner";
+import { SchoolRoutePath } from "~constants";
 
 import { CONFLICT_COPY } from "./ConflictBanner.constants";
 import { useConflictBanner } from "./ConflictBanner.hooks";
@@ -16,9 +18,12 @@ export const ConflictBanner = () => {
         type={LOCK_BANNER_TYPE.warning}
         title={title}
         action={
-          <Button size="small" onClick={onOpenHandler}>
-            {CONFLICT_COPY.startOver}
-          </Button>
+          <>
+            <Link to={`../${SchoolRoutePath.Conflicts}`}>{CONFLICT_COPY.seeClashes}</Link>
+            <Button size="small" onClick={onOpenHandler}>
+              {CONFLICT_COPY.startOver}
+            </Button>
+          </>
         }
       />
       <DiscardDraftModal

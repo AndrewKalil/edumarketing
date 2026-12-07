@@ -1,0 +1,15 @@
+.page {
+  @apply flex flex-col gap-4;
+}
+
+.hint {
+  @apply m-0 text-[color:var(--color-ink-2)];
+}
+
+.list {
+  @apply m-0 list-none overflow-hidden rounded-lg border border-solid border-[color:var(--color-line)] bg-[color:var(--color-white)] p-0;
+}
+
+.actions {
+  @apply flex items-center gap-3;
+}

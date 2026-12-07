@@ -18,6 +18,12 @@ Verified against `20260101001400_draft_merge.sql`, `…001200_draft_lifecycle.sq
 ## Resolver (`~pages/ConflictsPage/`, route `SchoolRoutePath.Conflicts`, capability publish)
 `ConflictRow` shows item label, field label, the **published** value, the **draft** value and two radio options (`RadioGroup` from shared-components); only **Use published** for a deleted row. `useConflicts(draftId)`: conflicted changes + live values. `onResolveHandler` calls `resolve_conflict` per chosen change; "Resolve all" is a sequence with progress; when none remain, invalidate `DRAFT_QUERY_KEYS.all` and the approvals list.
 
+## As built (differs from the plan above)
+- Route `conflicts` (`SchoolRoutePath.Conflicts`) is open to any member: an admin passes `?draft=<id>` and gets the choices; the owner of a conflicted draft opens it from `ConflictBanner` ("See what clashed") and gets a read-only list. No `~/components/ConflictRow`: `ConflictRow` is a sibling of `ConflictsPage`.
+- "Resolve all" is the only submit: pick a choice on every row, then one button settles them in sequence ("Resolving 2 of 5").
+- Published values come from `getLiveRows` (one `select *` per table, singleton tables keyed by `school_id`); shown with domain `formatValue`.
+- The "already published" note is `DroppedChangesNote` on the Review screen (owner only), from `getDroppedChangeCount`; dismissed locally.
+
 ## Verification (no tests)
 `pnpm --filter admin typecheck`, `pnpm --filter admin lint` (zero warnings), then QA with two drafts and scratchpad SQL.
 

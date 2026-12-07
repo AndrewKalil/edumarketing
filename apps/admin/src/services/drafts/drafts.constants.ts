@@ -17,6 +17,7 @@ export enum DraftRpc {
   SendBackDraft = "send_back_draft",
   DiscardDraft = "discard_draft",
   DismissReviewNote = "dismiss_review_note",
+  ResolveConflict = "resolve_conflict",
 }
 
 export const DRAFT_QUERY_KEYS = {
@@ -24,6 +25,9 @@ export const DRAFT_QUERY_KEYS = {
   current: (schoolId: string) => ["drafts", "current", schoolId],
   approvals: (schoolId: string) => ["drafts", "approvals", schoolId],
   reviews: ["drafts", "review"],
+  conflicts: (draftId: string) => ["drafts", "conflicts", draftId],
+  conflictLiveRows: (draftId: string) => ["drafts", "conflicts", draftId, "live"],
+  droppedCount: (draftId: string) => ["drafts", "dropped", draftId],
   review: (draftId: string) => ["drafts", "review", draftId],
 };
 
@@ -70,3 +74,13 @@ export const OWNER_DRAFT_STATUSES: `${DraftStatus}`[] = [
   `${DraftStatus.Submitted}`,
   `${DraftStatus.Conflicted}`,
 ];
+
+// What an admin decides for one clashing change: the draft value wins, or the published one stays.
+export enum ConflictChoice {
+  KeepMine = "keep_mine",
+  UsePublished = "use_published",
+}
+
+// Live rows are looked up by id, except the per-school singletons (profile, branding) whose key is the school id.
+export const LIVE_ROW_KEY = "id";
+export const LIVE_SINGLETON_KEY = "school_id";

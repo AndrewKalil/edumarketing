@@ -17,6 +17,9 @@ import { SCHOOL_SCREEN_ROUTES } from "./AppRoutes.constants";
 const DashboardPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.DashboardPage })),
 );
+const ConflictsPage = lazy(() =>
+  import("~pages").then((module) => ({ default: module.ConflictsPage })),
+);
 const ApprovalsPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.ApprovalsPage })),
 );
@@ -88,6 +91,7 @@ export const AppRoutes = () => (
             <Route index element={<SchoolIndexRedirect />} />
             <Route path={SchoolRoutePath.Dashboard} element={<DashboardPage />} />
             <Route path={SchoolRoutePath.Review} element={<ReviewPage />} />
+            <Route path={SchoolRoutePath.Conflicts} element={<ConflictsPage />} />
             <Route
               path={SchoolRoutePath.Approvals}
               element={

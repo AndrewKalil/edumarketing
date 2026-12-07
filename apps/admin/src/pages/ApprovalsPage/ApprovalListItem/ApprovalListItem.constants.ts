@@ -19,5 +19,6 @@ export const APPROVAL_STATUS_TAG_COLORS: Record<DraftStatus, string> = {
 export const APPROVAL_LIST_COPY = {
   someone: "Someone",
   review: "Review",
+  resolve: "Resolve",
   note: "Note:",
 } as const;

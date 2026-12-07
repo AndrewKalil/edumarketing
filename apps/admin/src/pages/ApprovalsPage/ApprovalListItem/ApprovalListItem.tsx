@@ -29,6 +29,11 @@ export const ApprovalListItem = (props: ApprovalListItemProps) => {
           {APPROVAL_LIST_COPY.review}
         </Link>
       ) : null}
+      {status === DraftStatus.Conflicted ? (
+        <Link className={styles.link} to={`../${SchoolRoutePath.Conflicts}?${REVIEW_DRAFT_QUERY_PARAM}=${id}`}>
+          {APPROVAL_LIST_COPY.resolve}
+        </Link>
+      ) : null}
     </li>
   );
 };

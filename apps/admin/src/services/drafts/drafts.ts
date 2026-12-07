@@ -10,6 +10,8 @@ import {
   DRAFT_CHANGES_TABLE,
   DRAFTS_TABLE,
   DraftRpc,
+  LIVE_ROW_KEY,
+  LIVE_SINGLETON_KEY,
   PROFILES_TABLE,
   OWNER_DRAFT_STATUSES,
 } from "./drafts.constants";
@@ -24,9 +26,13 @@ import type {
   ApprovalDraft,
   ApprovalDraftRow,
   CurrentDraft,
+  ConflictedDraft,
   CurrentDraftRow,
   GetApprovalDraftsOptions,
   GetCurrentDraftOptions,
+  GetLiveRowsOptions,
+  LiveRows,
+  ResolveConflictInput,
   ProfileNameRow,
   PublishChangesInput,
   PublishResult,
@@ -227,4 +233,82 @@ export const getApprovalDrafts = async (options: GetApprovalDraftsOptions): Prom
     profiles,
     staleBefore: new Date(Date.now() - STALE_DRAFT_DAYS * MS_PER_DAY).toISOString(),
   });
+};
+
+// Admin only: settles every clashing change of the same field and row. "Keep mine" is refused when the live row is gone.
+export const resolveConflict = async (input: ResolveConflictInput): Promise<void> => {
+  const { changeId, choice } = input;
+  const { error } = await supabase.rpc(DraftRpc.ResolveConflict, { p_change: changeId, p_choice: choice });
+  if (error) throw toDraftRpcError(error);
+};
+
+// The changes that clash in one draft. getCurrentDraft and getDraftForReview only read pending and undone ones.
+export const getConflictedChanges = async (draftId: string): Promise<ConflictedDraft> => {
+  const draft = await executeQuery<ReviewDraftRow>(
+    supabase.from(DRAFTS_TABLE).select("id, owner_id, status, submit_note, review_note, submitted_at").eq("id", draftId).single(),
+  );
+  const [changes, profiles] = await Promise.all([
+    executeQuery<DraftChange[]>(
+      supabase
+        .from(DRAFT_CHANGES_TABLE)
+        .select("*")
+        .eq("draft_id", draftId)
+        .eq("state", `${ChangeState.Conflicted}`)
+        .order("seq"),
+    ),
+    executeQuery<ProfileNameRow[]>(
+      supabase.from(PROFILES_TABLE).select("user_id, full_name").eq("user_id", draft.ownerId),
+    ),
+  ]);
+  return {
+    draftId: draft.id,
+    ownerId: draft.ownerId,
+    ownerName: profiles[0]?.fullName ?? null,
+    status: draft.status,
+    changes,
+  };
+};
+
+// How many of my changes were dropped because the same value was already published meanwhile.
+export const getDroppedChangeCount = async (draftId: string): Promise<number> => {
+  const { count, error } = await supabase
+    .from(DRAFT_CHANGES_TABLE)
+    .select("id", { count: "exact", head: true })
+    .eq("draft_id", draftId)
+    .eq("state", `${ChangeState.Dropped}`);
+  if (error) throw new Error(error.message);
+  return count ?? 0;
+};
+
+// The published rows behind a set of changes, one read per table. A missing row comes back as null.
+// The table name is data here, so it is narrowed to one real table name for the typed client; every content table
+// has the id and school_id columns that are filtered on.
+export const getLiveRows = async (options: GetLiveRowsOptions): Promise<LiveRows> => {
+  const { schoolId, changes } = options;
+  const idsByTable = new Map<string, Set<string>>();
+  changes.forEach((change) => {
+    const ids = idsByTable.get(change.tableName) ?? new Set<string>();
+    ids.add(change.rowId);
+    idsByTable.set(change.tableName, ids);
+  });
+
+  const result: LiveRows = {};
+  await Promise.all(
+    [...idsByTable.entries()].map(async ([tableName, ids]) => {
+      const rowIds = [...ids];
+      const isSingleton = rowIds.every((rowId) => rowId === schoolId);
+      const keyColumn = isSingleton ? LIVE_SINGLETON_KEY : LIVE_ROW_KEY;
+      const rows = await executeQuery<Record<string, JsonValue>[]>(
+        supabase
+          .from(tableName as "events")
+          .select("*")
+          .eq("school_id", schoolId)
+          .in(keyColumn as "id", rowIds),
+      );
+      rowIds.forEach((rowId) => {
+        result[`${tableName}:${rowId}`] = rows.find((row) => (isSingleton ? row.schoolId : row.id) === rowId) ?? null;
+      });
+    }),
+  );
+  return result;
 };
