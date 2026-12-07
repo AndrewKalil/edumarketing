@@ -7,7 +7,6 @@ export const UsersTable = (props: UsersTableProps) => {
   const { columns } = USERS_PAGE_COPY;
 
   return (
-    <div className="overflow-x-auto">
     <table className="admin-table admin-table--clickable">
       <thead>
         <tr>
@@ -25,6 +24,5 @@ export const UsersTable = (props: UsersTableProps) => {
         ))}
       </tbody>
     </table>
-    </div>
   );
 };

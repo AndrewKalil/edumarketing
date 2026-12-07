@@ -11,4 +11,4 @@
 - [x] Editors and section editors cannot open Users
 - [x] Empty state "It's just you so far" appears for a new school
 
-Browser-tested 2026-12-07 with headless Chrome against the local stack (admin, editor, coach accounts); invite email seen in Inbucket; the "added" email needs Resend, which is not configured locally. 390px: table scrolls horizontally.
+Browser-tested 2026-12-07 with headless Chrome against the local stack (admin, editor, coach accounts); invite email seen in Inbucket; the "added" email needs Resend, which is not configured locally. 390px: the table is wider than the screen (no horizontal-scroll wrapper, because one breaks the sticky header shared with other list pages); a proper narrow-screen layout is not done.
