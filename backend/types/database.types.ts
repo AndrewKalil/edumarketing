@@ -1359,6 +1359,9 @@ isOneToOne: false
 "platform_health":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"preview_school_year_rollover":
+{ Args: { "p_options": Json,"p_school": string }; Returns: Json
+                           },
 "publish_changes":
 { Args: { "p_change_ids": (string)[],"p_draft": string,"p_dry_run"?: boolean }; Returns: Json
                            },
@@ -1407,6 +1410,9 @@ isOneToOne: false
 "restore_to_change":
 { Args: { "p_change": string }; Returns: (string)[]
                            },
+"rollover_option":
+{ Args: { "p_key": string,"p_options": Json }; Returns: boolean
+                           },
 "school_storage_usage":
 { Args: { "p_school": string }; Returns: {
               "bytes_limit": number,"bytes_used": number
@@ -1417,6 +1423,9 @@ isOneToOne: false
                            },
 "send_back_draft":
 { Args: { "p_draft": string,"p_note"?: string }; Returns: undefined
+                           },
+"start_school_year_to_draft":
+{ Args: { "p_ends_on": string,"p_label": string,"p_options": Json,"p_school": string,"p_starts_on": string }; Returns: string
                            },
 "storage_path_school":
 { Args: { "p_name": string }; Returns: string
