@@ -8,3 +8,4 @@ export * from "./RequireSection";
 export * from "./SchoolIndexRedirect";
 export * from "./SchoolResolverRoute";
 export * from "./SchoolRoute";
+export * from "./PlatformRoute";

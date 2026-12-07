@@ -5,6 +5,7 @@ import { Route, Routes } from "react-router-dom";
 
 import { AppRoute, SchoolRoutePath } from "~constants";
 
+import { PlatformRoute } from "../PlatformRoute";
 import { PublicOnlyRoute } from "../PublicOnlyRoute";
 import { RequireAuth } from "../RequireAuth";
 import { RequireMembership } from "../RequireMembership";
@@ -14,6 +15,9 @@ import { SchoolResolverRoute } from "../SchoolResolverRoute";
 import { SchoolRoute } from "../SchoolRoute";
 import { SCHOOL_SCREEN_ROUTES } from "./AppRoutes.constants";
 
+const SchoolsPage = lazy(() => import("~pages").then((module) => ({ default: module.SchoolsPage })));
+const CreateSchoolPage = lazy(() => import("~pages").then((module) => ({ default: module.CreateSchoolPage })));
+const SchoolDetailPage = lazy(() => import("~pages").then((module) => ({ default: module.SchoolDetailPage })));
 const DashboardPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.DashboardPage })),
 );
@@ -88,6 +92,11 @@ export const AppRoutes = () => (
         <Route element={<RequireMembership />}>
           <Route path={AppRoute.Root} element={<SchoolResolverRoute />} />
           <Route path={AppRoute.PickSchool} element={<SchoolPickerPage />} />
+          <Route element={<PlatformRoute />}>
+            <Route path={AppRoute.PlatformSchools} element={<SchoolsPage />} />
+            <Route path={AppRoute.PlatformSchoolNew} element={<CreateSchoolPage />} />
+            <Route path={AppRoute.PlatformSchoolDetail} element={<SchoolDetailPage />} />
+          </Route>
           <Route path={AppRoute.School} element={<SchoolRoute />}>
             <Route index element={<SchoolIndexRedirect />} />
             <Route path={SchoolRoutePath.Dashboard} element={<DashboardPage />} />

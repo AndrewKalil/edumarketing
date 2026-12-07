@@ -30,3 +30,6 @@ export * from "./UsersPage";
 export * from "./MessagesPage";
 export * from "./ActivityPage";
 export * from "./YearRolloverPage";
+export * from "./SchoolsPage";
+export * from "./CreateSchoolPage";
+export * from "./SchoolDetailPage";
