@@ -32,7 +32,7 @@ In: the children below, in order. Out: Tier 3 integrations (payments, RenWeb, au
 | 4 | partial | Messages screen. Built; 3 QA items need a running stack with a real contact submission (form message appears, handled toggle moves it, badge updates) | `apps/admin/tickets/29-messages` |
 | 5 | done | Your profile | `apps/admin/tickets/31-profile` |
 | 6 | partial | Edge: trigger-rebuild. Migration and function done; SQL claim/retry/daily logic checked in local DB. Remaining QA items need Deno (not installed here) and a served function with a real or fake deploy hook; also the publish-trigger path needs a real publish | `backend/tickets/25-edge-trigger-rebuild` |
-| 7 | todo | Activity feed | `apps/admin/tickets/30-activity` |
+| 7 | partial | Activity feed. Built, lint and typecheck clean, title columns checked against the local DB. QA items need a running stack with a real publish and role fixtures (editor vs canteen manager), left unticked | `apps/admin/tickets/30-activity` |
 | 8 | todo | Edge: health | `backend/tickets/26-edge-health` |
 | 9 | todo | CI and environments | `backend/tickets/27-ci-and-environments` |
 | 10 | todo | Backups and keep-alive | `backend/tickets/28-backups-and-keepalive` |
