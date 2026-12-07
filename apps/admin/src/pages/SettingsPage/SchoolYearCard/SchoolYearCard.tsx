@@ -1,4 +1,5 @@
 import { FormControlLabel, Select } from "@kalortech/shared-components";
+import { Button } from "antd";
 import { Link } from "react-router-dom";
 
 import { CardSection, TextField } from "~components";
@@ -17,10 +18,11 @@ export const SchoolYearCard = (props: SchoolYearCardProps) => {
   return (
     <CardSection
       title={SCHOOL_YEAR_CARD_COPY.title}
-      footer={
-        <>
-          <Link to={`../${SchoolRoutePath.YearRollover}`}>{SCHOOL_YEAR_CARD_COPY.startNewYear}</Link>. {SCHOOL_YEAR_CARD_COPY.startNewYearHint}
-        </>
+      description={SCHOOL_YEAR_CARD_COPY.startNewYearHint}
+      action={
+        <Link to={`../${SchoolRoutePath.YearRollover}`}>
+          <Button type="primary">{SCHOOL_YEAR_CARD_COPY.startNewYear}</Button>
+        </Link>
       }
     >
       <FormControlLabel label={SCHOOL_YEAR_CARD_COPY.currentYear} name={CURRENT_YEAR_FIELD_NAME} layout="vertical">
