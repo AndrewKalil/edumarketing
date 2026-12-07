@@ -33,3 +33,6 @@ export * from "./DocumentPicker";
 export * from "./DocumentSetupDialog";
 export * from "./UndoToast";
 export * from "./RepeaterCard";
+export * from "./BrandPreview";
+export * from "./ColourField";
+export * from "./PlatformShell";

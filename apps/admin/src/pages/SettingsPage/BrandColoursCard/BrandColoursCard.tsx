@@ -1,7 +1,7 @@
 import { Alert, Button, Tooltip } from "antd";
 import { RotateCcw, X } from "lucide-react";
 
-import { CardSection } from "~components";
+import { BrandPreview, CardSection, ColourField } from "~components";
 
 import { AdjustmentNote } from "./AdjustmentNote";
 import {
@@ -11,8 +11,6 @@ import {
   REMOVE_ICON_SIZE,
 } from "./BrandColoursCard.constants";
 import { useBrandColoursCard } from "./BrandColoursCard.hooks";
-import { BrandPreview } from "./BrandPreview";
-import { ColourField } from "./ColourField";
 import { TokenDisclosure } from "./TokenDisclosure";
 import type { BrandColoursCardProps } from "./BrandColoursCard.types";
 
