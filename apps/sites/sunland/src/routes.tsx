@@ -11,9 +11,9 @@ import {
   AnnouncementsPage,
   AthleticsPage,
   CalendarPage,
+  ContactPage,
   HomePage,
   NotFoundPage,
-  PlaceholderPage,
   ResourcesPage,
   getAnnouncementTitle,
   getAthleticsTitle,
@@ -31,12 +31,6 @@ import { getAnnouncements, getSchool } from "~services";
 import { createPageLoader } from "~utils";
 
 import { App } from "./App";
-
-const placeholder = (path: AppRoute, title: string): RouteObject => ({
-  path,
-  element: <PlaceholderPage />,
-  handle: { title },
-});
 
 export const routes: RouteObject[] = [
   {
@@ -78,7 +72,7 @@ export const routes: RouteObject[] = [
             loader: loadAnnouncementDetail,
             handle: { title: "Announcements", getTitle: getAnnouncementTitle },
           },
-          placeholder(AppRoute.Contact, "Contact"),
+          { path: AppRoute.Contact, element: <ContactPage />, handle: { title: "Contact us" } },
           { path: AppRoute.NotFound, element: <NotFoundPage />, handle: { title: "Page not found" } },
         ],
       },

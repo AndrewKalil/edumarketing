@@ -1,0 +1,11 @@
+.field {
+  @apply mb-5 flex flex-col gap-1.5;
+}
+
+.label {
+  @apply text-sm font-semibold text-ink;
+}
+
+.error {
+  @apply m-0 text-[13px] text-[color:var(--color-danger)];
+}

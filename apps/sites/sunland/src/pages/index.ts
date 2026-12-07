@@ -1,6 +1,7 @@
 export * from "./AnnouncementDetailPage";
 export * from "./AnnouncementsPage";
 export * from "./CalendarPage";
+export * from "./ContactPage";
 export * from "./HomePage";
 export * from "./PlaceholderPage";
 export * from "./ResourcesPage";

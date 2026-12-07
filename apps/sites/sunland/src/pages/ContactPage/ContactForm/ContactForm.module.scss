@@ -1,0 +1,44 @@
+.box {
+  @apply rounded-[2px] border border-solid border-tint-1-border bg-tint-1 p-8 narrow:p-5;
+}
+
+.title {
+  @apply mb-5;
+}
+
+.control {
+  @apply min-h-[48px] w-full rounded-[2px] border border-solid border-input-border bg-white px-3 py-2 text-base text-ink;
+
+  &[aria-invalid="true"] {
+    @apply border-[color:var(--color-danger)] bg-[color:var(--color-danger-bg)];
+  }
+
+  &:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+textarea.control {
+  @apply resize-y;
+}
+
+.summary {
+  @apply mb-5 rounded-[2px] border border-solid border-[color:var(--color-danger-border)] bg-[color:var(--color-danger-bg)] p-4;
+}
+
+.summaryTitle {
+  @apply m-0 font-semibold text-[color:var(--color-danger)];
+}
+
+.summaryList {
+  @apply mb-0 mt-2 pl-5;
+}
+
+.notice {
+  @apply mb-5 mt-0 rounded-[2px] border border-solid border-[color:var(--color-danger-border)] bg-[color:var(--color-danger-bg)] p-4 text-[color:var(--color-danger)];
+}
+
+// Off-screen, not display: none, which some bots detect.
+.honeypot {
+  @apply absolute -left-[9999px] h-px w-px overflow-hidden;
+}

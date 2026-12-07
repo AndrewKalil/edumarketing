@@ -1,0 +1,15 @@
+.box {
+  @apply rounded-[2px] border border-solid border-[color:var(--color-success-border)] bg-[color:var(--color-success-bg)] p-6;
+}
+
+.title {
+  @apply mb-1.5 mt-0 text-lg font-semibold text-[color:var(--color-success)];
+}
+
+.text {
+  @apply m-0 text-ink-2;
+}
+
+.another {
+  @apply mt-4 cursor-pointer border-0 bg-transparent p-0 text-base text-primary;
+}

@@ -1,0 +1,11 @@
+.frame {
+  @apply aspect-[3/2] w-full overflow-hidden rounded-[2px] border border-solid border-line bg-tint-1;
+}
+
+.iframe {
+  @apply h-full w-full border-0;
+}
+
+.link {
+  @apply mb-0 mt-3 text-sm;
+}
