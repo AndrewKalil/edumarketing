@@ -30,7 +30,7 @@ In: the children below, in order. Out: Tier 3 integrations (payments, RenWeb, au
 | 3a | partial | `messages` table + read-state RPCs (ticket 16 was never built; prerequisite of row 3, missing from the original plan). Table, RPCs and purge done; role-based QA items need pgTAP-style fixtures, left unticked | `backend/tickets/16-messages-activity` |
 | 3 | partial | Edge: contact. Function, migration and config done; 3 QA items need a real email service or a deployed gateway (email content/reply-to, script escaping, CORS header) | `backend/tickets/24-edge-contact` |
 | 4 | partial | Messages screen. Built; 3 QA items need a running stack with a real contact submission (form message appears, handled toggle moves it, badge updates) | `apps/admin/tickets/29-messages` |
-| 5 | partial | Your profile. Built; 4 QA items need a running stack (sidebar/Users name refresh, password policy + other-session sign-out, email confirmation mail, sign out everywhere) | `apps/admin/tickets/31-profile` |
+| 5 | done | Your profile | `apps/admin/tickets/31-profile` |
 | 6 | todo | Edge: trigger-rebuild | `backend/tickets/25-edge-trigger-rebuild` |
 | 7 | todo | Activity feed | `apps/admin/tickets/30-activity` |
 | 8 | todo | Edge: health | `backend/tickets/26-edge-health` |
