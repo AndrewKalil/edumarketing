@@ -29,4 +29,4 @@ Tickets 17, 18, 19, 23 (`_shared`); `packages/domain/tickets/08-public-snapshot`
 ## References
 - `docs/schema.md` §2.11, §2.12
 - `sunland-website-project/docs/07_DESIGN_SYSTEM.md` §11.22
-- `packages/domain/tickets/08-public-snapshot`, `apps/web/tickets/16-preview-mode`, `apps/admin/tickets/13-preview`
+- `packages/domain/tickets/08-public-snapshot`, `apps/sites/sunland/tickets/15-preview-mode`, `apps/admin/tickets/13-preview`
