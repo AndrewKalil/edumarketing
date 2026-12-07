@@ -22,6 +22,7 @@ export const HTTP_METHOD_NOT_ALLOWED = 405;
 export const HTTP_CONFLICT = 409;
 export const HTTP_UNPROCESSABLE = 422;
 export const HTTP_SERVER_ERROR = 500;
+export const HTTP_SERVICE_UNAVAILABLE = 503;
 
 export const POSTGRES_UNIQUE_VIOLATION = "23505";
 export const POSTGRES_CHECK_VIOLATION = "23514";

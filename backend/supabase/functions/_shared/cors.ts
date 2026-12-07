@@ -10,7 +10,7 @@ export const corsHeaders = (request?: Request): Record<string, string> => {
   const origin = request?.headers.get("Origin") ?? "";
   const headers: Record<string, string> = {
     "Access-Control-Allow-Headers": ALLOWED_HEADERS,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     Vary: "Origin",
   };
   if (allowed.includes(origin)) {

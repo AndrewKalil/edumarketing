@@ -12,6 +12,16 @@ export const assertPost = (request: Request): void => {
   }
 };
 
+export const assertGet = (request: Request): void => {
+  if (request.method !== "GET") {
+    throw new HttpError(
+      HTTP_METHOD_NOT_ALLOWED,
+      ErrorCode.MethodNotAllowed,
+      "Use GET",
+    );
+  }
+};
+
 export const readJsonBody = async (request: Request): Promise<unknown> => {
   try {
     return await request.json();

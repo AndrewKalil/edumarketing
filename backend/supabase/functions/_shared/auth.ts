@@ -46,13 +46,17 @@ export const assertSignedIn = async (
 };
 
 // Callers that are the platform itself (cron), not a person. The token must be the service role key.
-export const assertServiceRole = (request: Request): void => {
+export const isServiceRole = (request: Request): boolean => {
   const header = request.headers.get("Authorization") ?? "";
   const token = header.startsWith(BEARER_PREFIX)
     ? header.slice(BEARER_PREFIX.length)
     : "";
   const expected = Deno.env.get(ENV_SUPABASE_SERVICE_ROLE_KEY) ?? "";
-  if (!token || !expected || token !== expected) {
+  return Boolean(token) && Boolean(expected) && token === expected;
+};
+
+export const assertServiceRole = (request: Request): void => {
+  if (!isServiceRole(request)) {
     throw new HttpError(HTTP_FORBIDDEN, ErrorCode.Forbidden, "Not allowed");
   }
 };

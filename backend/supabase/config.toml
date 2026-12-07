@@ -435,3 +435,6 @@ verify_jwt = false
 
 [functions.trigger-rebuild]
 verify_jwt = true
+
+[functions.health]
+verify_jwt = false
