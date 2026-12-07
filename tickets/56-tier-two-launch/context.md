@@ -33,7 +33,7 @@ In: the children below, in order. Out: Tier 3 integrations (payments, RenWeb, au
 | 5 | done | Your profile | `apps/admin/tickets/31-profile` |
 | 6 | partial | Edge: trigger-rebuild. Migration and function done; SQL claim/retry/daily logic checked in local DB. Remaining QA items need Deno (not installed here) and a served function with a real or fake deploy hook; also the publish-trigger path needs a real publish | `backend/tickets/25-edge-trigger-rebuild` |
 | 7 | partial | Activity feed. Built, lint and typecheck clean, title columns checked against the local DB. QA items need a running stack with a real publish and role fixtures (editor vs canteen manager), left unticked | `apps/admin/tickets/30-activity` |
-| 8 | partial | Edge: health. Function, config and shared GET/service-role helpers written; no Deno here so it is not run or typechecked, all QA items need a served function. `platform_health()` moved to row 10 (needs `platform_status`) | `backend/tickets/26-edge-health` |
+| 8 | done | Edge: health. All QA checked against the local stack (public, service role, 405, 204, 503 with DB stopped, degraded). `platform_health()` moved to row 10 (needs `platform_status`). Not typechecked with Deno (not installed) |
 | 9 | todo | CI and environments | `backend/tickets/27-ci-and-environments` |
 | 10 | todo | Backups and keep-alive | `backend/tickets/28-backups-and-keepalive` |
 | 11 | todo | Conflict resolver | `apps/admin/tickets/12-conflict-resolver` |
