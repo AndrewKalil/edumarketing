@@ -1137,6 +1137,9 @@ isOneToOne: false
 "acquire_lock":
 { Args: { "p_school": string }; Returns: string
                            },
+"add_member":
+{ Args: { "p_role": Database["public"]['Enums']["member_role"],"p_school": string,"p_sections": (Database["public"]['Enums']["section_key"])[],"p_user": string }; Returns: string
+                           },
 "announcement_default_expiry_days":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
@@ -1194,8 +1197,14 @@ isOneToOne: false
 "effective_value":
 { Args: { "p_draft": string,"p_field": string,"p_row_id": string,"p_table": string }; Returns: Json
                            },
+"end_user_sessions":
+{ Args: { "p_user": string }; Returns: undefined
+                           },
 "event_is_past":
 { Args: { "p_all_day": boolean,"p_ends_at": string,"p_starts_at": string,"p_tz": string }; Returns: boolean
+                           },
+"find_user_by_email":
+{ Args: { "p_email": string }; Returns: string
                            },
 "finish_media_cleanup":
 { Args: { "p_media": (string)[],"p_school": string }; Returns: number
@@ -1217,6 +1226,11 @@ isOneToOne: false
                            },
 "link_dependencies":
 { Args: { "p_change": string }; Returns: undefined
+                           },
+"list_school_users":
+{ Args: { "p_school": string }; Returns: {
+              "email": string,"full_name": string,"invitation_id": string,"invite_expires_at": string,"invited_at": string,"invited_by_name": string,"last_sign_in_at": string,"member_id": string,"role": Database["public"]['Enums']["member_role"],"sections": (Database["public"]['Enums']["section_key"])[],"status": Database["public"]['Enums']["school_user_status"],"user_id": string
+            }[]
                            },
 "live_row_exists":
 { Args: { "p_row_id": string,"p_school": string,"p_table": string }; Returns: boolean
@@ -1312,12 +1326,15 @@ isOneToOne: false
 "undo_change":
 { Args: { "p_change": string }; Returns: undefined
                            },
+"update_member":
+{ Args: { "p_member": string,"p_role": Database["public"]['Enums']["member_role"],"p_sections": (Database["public"]['Enums']["section_key"])[] }; Returns: undefined
+                           },
 "validate_publish":
 { Args: { "p_change_ids": (string)[],"p_draft": string }; Returns: Json
                            }
           }
           Enums: {
-            "activity_action": "create"|"update"|"publish"|"unpublish"|"archive"|"delete","change_op": "create"|"update"|"archive"|"restore"|"delete","change_state": "pending"|"published"|"undone"|"conflicted"|"dropped","document_type": "book_list"|"uniform_guide"|"application_form"|"medical_form"|"permission_form"|"athletics_form"|"lunch_menu"|"calendar"|"handbook"|"announcement_attachment"|"other","draft_status": "open"|"submitted"|"published"|"conflicted"|"discarded","event_category": "school"|"athletics"|"chapel"|"holiday"|"exam"|"other","lunch_item_kind": "main"|"side"|"drink"|"dessert"|"snack","media_bucket": "images"|"documents","member_role": "school_admin"|"editor"|"section_editor","page_key": "home"|"about"|"academics"|"admissions"|"athletics"|"calendar"|"resources"|"contact","permission_kind": "section"|"admin"|"any_editor","person_category": "staff"|"student","person_division": "high_school"|"lower_school"|"whole_school","person_gender": "female"|"male"|"unspecified","person_role": "principal"|"vice_principal"|"senior_master"|"lead_teacher"|"teacher"|"coach"|"office"|"other"|"head_prefect"|"deputy_head_prefect"|"prefect","school_plan": "tier1"|"tier2","section_key": "announcements"|"events"|"terms"|"lunch"|"documents"|"people"|"athletics"|"uniforms"|"admissions"|"academics"|"about"|"pages"
+            "activity_action": "create"|"update"|"publish"|"unpublish"|"archive"|"delete","change_op": "create"|"update"|"archive"|"restore"|"delete","change_state": "pending"|"published"|"undone"|"conflicted"|"dropped","document_type": "book_list"|"uniform_guide"|"application_form"|"medical_form"|"permission_form"|"athletics_form"|"lunch_menu"|"calendar"|"handbook"|"announcement_attachment"|"other","draft_status": "open"|"submitted"|"published"|"conflicted"|"discarded","event_category": "school"|"athletics"|"chapel"|"holiday"|"exam"|"other","lunch_item_kind": "main"|"side"|"drink"|"dessert"|"snack","media_bucket": "images"|"documents","member_role": "school_admin"|"editor"|"section_editor","page_key": "home"|"about"|"academics"|"admissions"|"athletics"|"calendar"|"resources"|"contact","permission_kind": "section"|"admin"|"any_editor","person_category": "staff"|"student","person_division": "high_school"|"lower_school"|"whole_school","person_gender": "female"|"male"|"unspecified","person_role": "principal"|"vice_principal"|"senior_master"|"lead_teacher"|"teacher"|"coach"|"office"|"other"|"head_prefect"|"deputy_head_prefect"|"prefect","school_plan": "tier1"|"tier2","school_user_status": "active"|"invited"|"invite_expired"|"turned_off","section_key": "announcements"|"events"|"terms"|"lunch"|"documents"|"people"|"athletics"|"uniforms"|"admissions"|"academics"|"about"|"pages"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1825,7 +1842,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "activity_action": ["create", "update", "publish", "unpublish", "archive", "delete"],"change_op": ["create", "update", "archive", "restore", "delete"],"change_state": ["pending", "published", "undone", "conflicted", "dropped"],"document_type": ["book_list", "uniform_guide", "application_form", "medical_form", "permission_form", "athletics_form", "lunch_menu", "calendar", "handbook", "announcement_attachment", "other"],"draft_status": ["open", "submitted", "published", "conflicted", "discarded"],"event_category": ["school", "athletics", "chapel", "holiday", "exam", "other"],"lunch_item_kind": ["main", "side", "drink", "dessert", "snack"],"media_bucket": ["images", "documents"],"member_role": ["school_admin", "editor", "section_editor"],"page_key": ["home", "about", "academics", "admissions", "athletics", "calendar", "resources", "contact"],"permission_kind": ["section", "admin", "any_editor"],"person_category": ["staff", "student"],"person_division": ["high_school", "lower_school", "whole_school"],"person_gender": ["female", "male", "unspecified"],"person_role": ["principal", "vice_principal", "senior_master", "lead_teacher", "teacher", "coach", "office", "other", "head_prefect", "deputy_head_prefect", "prefect"],"school_plan": ["tier1", "tier2"],"section_key": ["announcements", "events", "terms", "lunch", "documents", "people", "athletics", "uniforms", "admissions", "academics", "about", "pages"]
+            "activity_action": ["create", "update", "publish", "unpublish", "archive", "delete"],"change_op": ["create", "update", "archive", "restore", "delete"],"change_state": ["pending", "published", "undone", "conflicted", "dropped"],"document_type": ["book_list", "uniform_guide", "application_form", "medical_form", "permission_form", "athletics_form", "lunch_menu", "calendar", "handbook", "announcement_attachment", "other"],"draft_status": ["open", "submitted", "published", "conflicted", "discarded"],"event_category": ["school", "athletics", "chapel", "holiday", "exam", "other"],"lunch_item_kind": ["main", "side", "drink", "dessert", "snack"],"media_bucket": ["images", "documents"],"member_role": ["school_admin", "editor", "section_editor"],"page_key": ["home", "about", "academics", "admissions", "athletics", "calendar", "resources", "contact"],"permission_kind": ["section", "admin", "any_editor"],"person_category": ["staff", "student"],"person_division": ["high_school", "lower_school", "whole_school"],"person_gender": ["female", "male", "unspecified"],"person_role": ["principal", "vice_principal", "senior_master", "lead_teacher", "teacher", "coach", "office", "other", "head_prefect", "deputy_head_prefect", "prefect"],"school_plan": ["tier1", "tier2"],"school_user_status": ["active", "invited", "invite_expired", "turned_off"],"section_key": ["announcements", "events", "terms", "lunch", "documents", "people", "athletics", "uniforms", "admissions", "academics", "about", "pages"]
           }
         },"public_api": {
           Enums: {

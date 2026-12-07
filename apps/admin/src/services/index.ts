@@ -20,3 +20,4 @@ export * from "./academics";
 export * from "./about";
 export * from "./schoolProfile";
 export * from "./schoolBranding";
+export * from "./users";
