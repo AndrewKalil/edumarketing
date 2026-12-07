@@ -1,0 +1,14 @@
+name: keepalive
+
+# Supabase free projects pause after seven days idle. A failed run emails the repository owner.
+on:
+  schedule:
+    - cron: "0 12 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl --fail --silent --show-error "https://${{ secrets.PROD_PROJECT_REF }}.supabase.co/functions/v1/health"
+      - run: curl --fail --silent --show-error "https://${{ secrets.STAGING_PROJECT_REF }}.supabase.co/functions/v1/health"

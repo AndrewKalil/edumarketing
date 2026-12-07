@@ -1,0 +1,45 @@
+name: backup-nightly
+
+on:
+  schedule:
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    environment: production-backup
+    env:
+      SUPABASE_URL: ${{ vars.PROD_SUPABASE_URL }}
+      SERVICE_ROLE_KEY: ${{ secrets.PROD_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: supabase/setup-cli@v1
+      - run: sudo apt-get update && sudo apt-get install -y age
+      - run: bash scripts/backup/backup.sh
+        env:
+          SUPABASE_DB_URL: ${{ secrets.PROD_DB_URL }}
+          AGE_PUBLIC_KEY: ${{ vars.BACKUP_AGE_PUBLIC_KEY }}
+      - run: node scripts/backup/storage-sync.ts
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_KEY: ${{ secrets.R2_KEY }}
+          R2_SECRET: ${{ secrets.R2_SECRET }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db-backup-${{ github.run_id }}
+          path: |
+            backup/*.age
+            backup/manifest-*.json
+          retention-days: 30
+      # Success or failure, so a failed backup shows red on the platform dashboard.
+      - if: success()
+        run: node scripts/backup/record-status.ts last_backup ok "$(cat backup/*.age | wc -c)"
+      - if: failure()
+        run: node scripts/backup/record-status.ts last_backup fail

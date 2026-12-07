@@ -13,3 +13,6 @@ backend/seed-assets/
 # Cloudflare Pages Functions, local run
 .dev.vars
 .wrangler/
+
+# Encrypted backups produced by scripts/backup
+/backup/
