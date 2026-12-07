@@ -6,13 +6,16 @@ import {
   HTTP_UNPROCESSABLE,
   MemberRole,
   SECTION_KEYS,
+  UUID_PATTERN,
 } from "./constants.ts";
 import { HttpError } from "./errors.ts";
 
 export const emailField = () =>
   string().trim().lowercase().email("Enter a valid email address").required();
 
-export const uuidField = () => string().uuid().required();
+// Matches what Postgres accepts; yup's .uuid() also demands an RFC version digit.
+export const uuidField = () =>
+  string().matches(UUID_PATTERN, "${path} must be a valid UUID").required();
 
 export const roleField = () =>
   mixed<MemberRole>().oneOf(Object.values(MemberRole)).required();

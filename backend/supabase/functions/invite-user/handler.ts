@@ -130,6 +130,27 @@ const deleteInvitation = async (
   await deps.service.from("invitations").delete().eq("id", invitationId);
 };
 
+const assertNoPendingInvite = async (
+  deps: InviteUserDeps,
+  request: InviteUserRequest,
+): Promise<void> => {
+  const { data, error } = await deps.service
+    .from("invitations")
+    .select("id")
+    .eq("school_id", request.schoolId)
+    .eq("email", request.email)
+    .is("accepted_at", null)
+    .maybeSingle();
+  if (error) throw error;
+  if (data) {
+    throw new HttpError(
+      HTTP_CONFLICT,
+      ErrorCode.AlreadyInvited,
+      MESSAGE_ALREADY_INVITED,
+    );
+  }
+};
+
 const assertNotMember = async (
   deps: InviteUserDeps,
   schoolId: string,
@@ -169,6 +190,7 @@ const addExistingUser = async (
   invitedBy: string,
   userId: string,
 ): Promise<InviteStatus> => {
+  await assertNoPendingInvite(deps, request);
   await assertNotMember(deps, request.schoolId, userId);
   const invitationId = await insertInvitation(
     deps,

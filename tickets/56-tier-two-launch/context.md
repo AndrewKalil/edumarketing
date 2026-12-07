@@ -24,7 +24,7 @@ In: the children below, in order. Out: Tier 3 integrations (payments, RenWeb, au
 ## Children (build order)
 | # | Status | Ticket | Folder |
 |---|---|---|---|
-| 1 | partial | Edge shared code + invite-user / deactivate-user (built, typechecked, migration applied; live `functions:serve` QA items still open) | `backend/tickets/23-edge-invite-user` |
+| 1 | done | Edge shared code + invite-user / deactivate-user | `backend/tickets/23-edge-invite-user` |
 | 2 | todo | Users and invitations screen | `apps/admin/tickets/28-users-invite` |
 | 3 | todo | Edge: contact | `backend/tickets/24-edge-contact` |
 | 4 | todo | Messages screen | `apps/admin/tickets/29-messages` |
