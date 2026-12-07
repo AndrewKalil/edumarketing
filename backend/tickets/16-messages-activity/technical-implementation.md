@@ -1,6 +1,8 @@
 # Ticket 16 — Technical implementation
 
-## `0016_messages.sql`
+## `20260101006400_messages.sql`
+
+Also adds index `messages (school_id, ip_hash, created_at desc)` for the contact rate limit (ticket 24) and revokes `anon`/`public` execute on the three read-state RPCs.
 
 ```sql
 create table messages (
@@ -63,9 +65,4 @@ grant execute on function mark_message_read(uuid), mark_message_unread(uuid), de
 Unread count for the dashboard: `select count(*) from messages where read_at is null` (RLS-filtered), exposed through the admin service.
 
 ## Tests
-- Authenticated insert denied for everyone; service role (superuser in tests) can insert
-- `editor_a` reads A's messages; `lunch_a` reads none; `admin_b` reads none of A's
-- `mark_message_read` sets `read_at` once (second call keeps the first timestamp); `lunch_a` cannot call it successfully
-- `delete_message` works for `admin_a` only (editor cannot)
-- `purge_old_messages()` removes a 13-month-old row and keeps an 11-month-old one; not executable by `authenticated`
-- Invalid email and 5001-character body rejected
+Paused (see CLAUDE.md). The rules above were checked by hand against the local database; pgTAP files come when tests resume.

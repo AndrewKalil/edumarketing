@@ -27,6 +27,7 @@ In: the children below, in order. Out: Tier 3 integrations (payments, RenWeb, au
 | 1 | done | Edge shared code + invite-user / deactivate-user | `backend/tickets/23-edge-invite-user` |
 | 1b | done | List school users + `update_member` RPCs (prerequisite of row 2, missing from the original plan) | `backend/tickets/30-list-school-users-rpc` |
 | 2 | done | Users and invitations screen | `apps/admin/tickets/28-users-invite` |
+| 3a | partial | `messages` table + read-state RPCs (ticket 16 was never built; prerequisite of row 3, missing from the original plan). Table, RPCs and purge done; role-based QA items need pgTAP-style fixtures, left unticked | `backend/tickets/16-messages-activity` |
 | 3 | todo | Edge: contact | `backend/tickets/24-edge-contact` |
 | 4 | todo | Messages screen | `apps/admin/tickets/29-messages` |
 | 5 | todo | Your profile | `apps/admin/tickets/31-profile` |

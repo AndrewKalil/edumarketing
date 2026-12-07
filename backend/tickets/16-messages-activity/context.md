@@ -9,7 +9,7 @@ Contact-form submissions are stored so the school can read them in the admin (an
 The `activity_log` table was moved into ticket 04 (the content-conventions migration), because `apply_content_policies` attaches the activity trigger to every content table. This ticket covers messages only; the filename keeps its original number.
 
 ## What you will have at the end
-Migration `0016_messages.sql`:
+Migration `backend/supabase/migrations/20260101006400_messages.sql`:
 - `messages` table (written only by the `contact` edge function using the service role)
 - RPCs `mark_message_read`, `mark_message_unread`, `delete_message`
 - Retention helper (`purge_old_messages`, 12 months) for the keep-alive/cron job
@@ -27,8 +27,8 @@ Tickets 02–04; consumed by ticket 24 (edge-contact).
 **Privacy.** `ip_hash` is a salted hash, never a raw IP. Messages older than 12 months are purged; the retention period is a named constant.
 
 ## Affected files
-- `backend/supabase/migrations/0016_messages.sql`
-- `backend/supabase/tests/database/0016_messages.test.sql`
+- `backend/supabase/migrations/20260101006400_messages.sql`
+- `backend/types/database.types.ts` (regenerated)
 
 ## References
 - `docs/schema.md` §2.10

@@ -653,6 +653,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"messages": {
+                  Row: {
+                    "body": string,"created_at": string,"email": string,"id": string,"ip_hash": string | null,"name": string,"phone": string | null,"read_at": string | null,"school_id": string,"topic": string,"was_emailed": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body": string,"created_at"?: string,"email": string,"id"?: string,"ip_hash"?: string | null,"name": string,"phone"?: string | null,"read_at"?: string | null,"school_id": string,"topic": string,"was_emailed"?: boolean
+                  }
+                  Update: {
+                    "body"?: string,"created_at"?: string,"email"?: string,"id"?: string,"ip_hash"?: string | null,"name"?: string,"phone"?: string | null,"read_at"?: string | null,"school_id"?: string,"topic"?: string,"was_emailed"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "messages_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"payment_methods": {
                   Row: {
                     "archived_at": string | null,"created_at": string,"created_by": string | null,"details": string,"id": string,"published_at": string | null,"school_id": string,"sort_order": number,"title": string,"updated_at": string,"updated_by": string | null
@@ -1182,6 +1202,9 @@ isOneToOne: false
 "current_actor":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"delete_message":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
 "denylisted_fields":
 { Args: { "p_table": string }; Returns: (string)[]
                            },
@@ -1256,6 +1279,12 @@ isOneToOne: false
 "lunch_week_exists":
 { Args: { "p_draft": string,"p_monday": string,"p_school": string }; Returns: boolean
                            },
+"mark_message_read":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"mark_message_unread":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
 "media_cleanup_pending":
 { Args: { "p_school": string }; Returns: {
               "bucket": Database["public"]['Enums']["media_bucket"],"media_id": string,"path": string
@@ -1270,6 +1299,9 @@ isOneToOne: false
 "merge_open_drafts":
 { Args: { "p_published_draft": string,"p_school": string }; Returns: Json
                            },
+"message_retention_months":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "next_seq":
 { Args: { "p_draft": string }; Returns: number
                            },
@@ -1278,6 +1310,9 @@ isOneToOne: false
                            },
 "publish_changes":
 { Args: { "p_change_ids": (string)[],"p_draft": string,"p_dry_run"?: boolean }; Returns: Json
+                           },
+"purge_old_messages":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "recall_draft":
 { Args: { "p_draft": string }; Returns: undefined
