@@ -1,3 +1,4 @@
+import { FirstRunChecklist } from "../FirstRunChecklist";
 import { NeedsAttention } from "../NeedsAttention";
 import { PlatformCard } from "../PlatformCard";
 import { QuickActions } from "../QuickActions";
@@ -11,6 +12,7 @@ export const SchoolAdminDashboard = (props: DashboardBodyProps) => {
   return (
     <>
       {hasPlatformCard ? <PlatformCard /> : null}
+      <FirstRunChecklist />
       <NeedsAttention />
       <QuickActions sections={quickActionSections} />
       <RecentActivity />
