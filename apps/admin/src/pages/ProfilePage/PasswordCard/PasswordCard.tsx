@@ -9,13 +9,24 @@ import { usePasswordCard } from "./PasswordCard.hooks";
 export const PasswordCard = () => {
   const { values, errors, onChange, handleSubmit, isSubmitting, isDisabled, formError, strengthLabel } =
     usePasswordCard();
-  const { password, confirmPassword } = values;
-  const { password: passwordError, confirmPassword: confirmPasswordError } = errors;
+  const { currentPassword, password, confirmPassword } = values;
+  const { currentPassword: currentPasswordError, password: passwordError, confirmPassword: confirmPasswordError } = errors;
 
   return (
     <CardSection title={PASSWORD_CARD_COPY.title} description={PASSWORD_CARD_COPY.description}>
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
         {formError && <AuthNotice tone="danger">{formError}</AuthNotice>}
+        <FormControlLabel label={PASSWORD_CARD_COPY.currentPassword} name="currentPassword" layout="vertical">
+          <Input
+            id="currentPassword"
+            name="currentPassword"
+            type="password"
+            autoComplete="current-password"
+            value={currentPassword}
+            error={currentPasswordError}
+            onChange={onChange}
+          />
+        </FormControlLabel>
         <FormControlLabel label={PASSWORD_CARD_COPY.password} name="password" layout="vertical">
           <Input
             id="password"

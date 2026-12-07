@@ -3,7 +3,7 @@ import { supabase } from "~integrations/supabase";
 
 import { toAuthServiceError } from "../auth/auth.utils";
 import { ACCOUNT_PROFILES_TABLE } from "./profile.constants";
-import type { UpdateProfileNameInput } from "./profile.types";
+import type { ChangePasswordInput, UpdateProfileNameInput } from "./profile.types";
 
 // A person's own profile is not school content: it is written directly, never as a draft.
 // The auth metadata is updated too because the sidebar user block reads it.
@@ -25,8 +25,12 @@ export const changeEmail = async (email: string): Promise<void> => {
 };
 
 // Changing the password does not end other sessions on its own (secure_password_change is off), so do it here.
-export const changePassword = async (password: string): Promise<void> => {
-  const { error } = await supabase.auth.updateUser({ password });
+// The current password is checked first so someone at an unlocked computer cannot take over the account.
+export const changePassword = async (input: ChangePasswordInput): Promise<void> => {
+  const { email, currentPassword, newPassword } = input;
+  const { error: verifyError } = await supabase.auth.signInWithPassword({ email, password: currentPassword });
+  if (verifyError) throw toAuthServiceError(verifyError);
+  const { error } = await supabase.auth.updateUser({ password: newPassword });
   if (error) throw toAuthServiceError(error);
   const { error: signOutError } = await supabase.auth.signOut({ scope: "others" });
   if (signOutError) throw toAuthServiceError(signOutError);
