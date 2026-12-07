@@ -7,6 +7,7 @@ import { BankDetailsCard } from "./BankDetailsCard";
 import { BrandColoursCard } from "./BrandColoursCard";
 import { ContactDetailsCard } from "./ContactDetailsCard";
 import { useBrandColourSettings, useSchoolYearSettings } from "./hooks";
+import { SchoolLogoCard } from "./SchoolLogoCard";
 import { SchoolYearCard } from "./SchoolYearCard";
 import { SETTINGS_PAGE_COPY } from "./SettingsPage.constants";
 
@@ -28,6 +29,7 @@ export const SettingsPage = () => {
         admissionsYearLabel={admissionsYearLabel}
         onCurrentYearChange={onCurrentYearChangeHandler}
       />
+      {branding ? <SchoolLogoCard branding={branding} /> : null}
       {branding ? <BrandColoursCard branding={branding} /> : null}
     </SettingsLayout>
   );

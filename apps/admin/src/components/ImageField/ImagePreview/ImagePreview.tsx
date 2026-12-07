@@ -19,7 +19,8 @@ export const ImagePreview = (props: ImagePreviewProps) => {
 
   if (row === null || imageUrl === null) return <Spin />;
 
-  const isCompact = variant === ImageInputVariant.Compact;
+  const isCompact = variant !== ImageInputVariant.Wide;
+  const isLogo = variant === ImageInputVariant.Logo;
   const buttonSize = isCompact ? "small" : "middle";
 
   return (
@@ -27,7 +28,7 @@ export const ImagePreview = (props: ImagePreviewProps) => {
       <img
         src={imageUrl}
         alt={row.isDecorative ? "" : (row.altText ?? "")}
-        className={cn("rounded-lg object-cover", isCompact ? "w-28 shrink-0" : "w-full")}
+        className={cn("rounded-lg", isLogo ? "object-contain" : "object-cover", isCompact ? "w-28 shrink-0" : "w-full")}
         style={{ aspectRatio, objectPosition: row.focalPoint ?? undefined }}
       />
       <div className={cn("flex flex-col gap-3", isCompact && "min-w-0 flex-1")}>
@@ -53,7 +54,7 @@ export const ImagePreview = (props: ImagePreviewProps) => {
               aria-hidden="true"
               onChange={onInputChangeHandler}
             />
-            <Button size={buttonSize} onClick={onFocusOpenHandler}>{IMAGE_PREVIEW_COPY.setFocusPoint}</Button>
+            {!isLogo && <Button size={buttonSize} onClick={onFocusOpenHandler}>{IMAGE_PREVIEW_COPY.setFocusPoint}</Button>}
             <Button size={buttonSize} onClick={onOpenHandler}>{IMAGE_FIELD_COPY.replace}</Button>
             <Button danger size={buttonSize} onClick={onRemove}>
               {IMAGE_FIELD_COPY.remove}

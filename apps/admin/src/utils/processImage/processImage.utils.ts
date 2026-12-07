@@ -1,4 +1,4 @@
-import { FULL_LANDSCAPE_MAX_SIDE, FULL_PORTRAIT_MAX_SIDE, IMAGE_ENCODE_QUALITY, JPEG_MIME_TYPE, WEBP_MIME_TYPE } from "./processImage.constants";
+import { FULL_LANDSCAPE_MAX_SIDE, FULL_PORTRAIT_MAX_SIDE, IMAGE_ENCODE_QUALITY, JPEG_BACKGROUND, JPEG_MIME_TYPE, WEBP_MIME_TYPE } from "./processImage.constants";
 import type { EncodedImage, ImageSize } from "./processImage.types";
 
 // Longest side 2000 px (1200 px for portraits); never upscales.
@@ -32,6 +32,10 @@ export const encodeImage = async (bitmap: ImageBitmap, size: ImageSize): Promise
 
   const webp = await canvasToBlob(canvas, WEBP_MIME_TYPE);
   if (webp !== null && webp.type === WEBP_MIME_TYPE) return { blob: webp, ...size };
+  // JPEG has no transparency: paint white behind the picture, or clear areas would come out black.
+  context.globalCompositeOperation = "destination-over";
+  context.fillStyle = JPEG_BACKGROUND;
+  context.fillRect(0, 0, size.width, size.height);
   const jpeg = await canvasToBlob(canvas, JPEG_MIME_TYPE);
   if (jpeg === null) throw new Error("Could not encode image");
   return { blob: jpeg, ...size };

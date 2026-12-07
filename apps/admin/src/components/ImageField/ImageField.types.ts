@@ -12,6 +12,8 @@ export enum ImageAspectRatio {
 export enum ImageInputVariant {
   Wide = "wide",
   Compact = "compact",
+  // A school logo: laid out like compact, but shown whole.
+  Logo = "logo",
 }
 
 export interface ImageFieldProps extends AutosaveFieldBaseProps {

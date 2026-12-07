@@ -13,16 +13,21 @@ export const ImageAltForm = (props: ImageAltFormProps) => {
   const { values, errors, onChange, handleSubmit } = useImageAltForm({ onConfirm });
   const { altText, isDecorative } = values;
   const { altText: altTextError } = errors;
+  const isLogo = variant === ImageInputVariant.Logo;
 
   return (
     <form className="flex flex-col gap-3" noValidate onSubmit={handleSubmit}>
       <img
         src={pendingImage.previewUrl}
         alt=""
-        className={cn("rounded-lg object-cover opacity-70", variant === ImageInputVariant.Compact ? "w-28" : "w-full")}
+        className={cn(
+          "rounded-lg opacity-70",
+          isLogo ? "object-contain" : "object-cover",
+          variant === ImageInputVariant.Wide ? "w-full" : "w-28",
+        )}
         style={{ aspectRatio }}
       />
-      {pendingImage.isSmall && <Alert type="warning" showIcon title={IMAGE_ALT_FORM_COPY.smallPhoto} />}
+      {pendingImage.isSmall && !isLogo && <Alert type="warning" showIcon title={IMAGE_ALT_FORM_COPY.smallPhoto} />}
       {!isDecorative && (
         <FormControlLabel label={IMAGE_ALT_FORM_COPY.altLabel} name="altText">
           <Input

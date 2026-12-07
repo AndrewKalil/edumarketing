@@ -12,7 +12,8 @@ export const ImageDropzone = (props: ImageDropzoneProps) => {
     onFileSelected,
   });
 
-  const isCompact = variant === ImageInputVariant.Compact;
+  const isCompact = variant !== ImageInputVariant.Wide;
+  const title = variant === ImageInputVariant.Logo ? IMAGE_FIELD_COPY.logoDropzoneTitle : IMAGE_FIELD_COPY.dropzoneTitle;
 
   return (
     <>
@@ -40,7 +41,7 @@ export const ImageDropzone = (props: ImageDropzoneProps) => {
       >
         <ImagePlus aria-hidden="true" />
         <span className="flex flex-col items-start">
-          <span className="font-medium">{IMAGE_FIELD_COPY.dropzoneTitle}</span>
+          <span className="font-medium">{title}</span>
           <span className="text-sm">{IMAGE_FIELD_COPY.dropzoneHint}</span>
         </span>
       </button>
