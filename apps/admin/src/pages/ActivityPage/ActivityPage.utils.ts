@@ -9,7 +9,8 @@ const lowerFirst = (text: string): string => text.charAt(0).toLowerCase() + text
 export const buildActivitySentence = (options: BuildActivitySentenceOptions): string => {
   const { entry, actorNames, titles, sectionLabels } = options;
   const { userId, action, summary, tableName, rowId, section } = entry;
-  const person = userId ? (actorNames[userId] ?? ACTIVITY_PAGE_COPY.someone) : ACTIVITY_PAGE_COPY.someone;
+  // No user = the system acted (seed, migrations); a user whose profile cannot be read is "Someone".
+  const person = userId ? (actorNames[userId] ?? ACTIVITY_PAGE_COPY.someone) : ACTIVITY_PAGE_COPY.system;
 
   if (action === ACTIVITY_PUBLISH_ACTION && summary) return `${person} ${lowerFirst(summary)}`;
 

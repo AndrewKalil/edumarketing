@@ -26,6 +26,7 @@ export const ACTIVITY_PAGE_COPY = {
   everyone: "Everyone",
   clearFilters: "Clear filters",
   someone: "Someone",
+  system: "System",
   anItem: "an item",
 } as const;
 
