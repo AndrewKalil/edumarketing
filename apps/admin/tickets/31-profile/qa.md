@@ -7,3 +7,4 @@
 - [ ] "Sign out everywhere" ends all my sessions
 - [x] I cannot edit another person's profile (try via the API: denied) — `profiles_update_self` allows only `user_id = auth.uid()`; verified by reading the policy, not by a live call
 - [ ] Password change asks for my current password and rejects a wrong one without changing anything
+- [ ] Email change asks for my current password and rejects a wrong one without sending anything

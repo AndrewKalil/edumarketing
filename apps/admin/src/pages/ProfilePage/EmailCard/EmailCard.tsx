@@ -9,8 +9,8 @@ import { useEmailCard } from "./EmailCard.hooks";
 export const EmailCard = () => {
   const { values, errors, onChange, handleSubmit, isSubmitting, isDisabled, currentEmail, pendingEmail, formError } =
     useEmailCard();
-  const { email } = values;
-  const { email: emailError } = errors;
+  const { email, currentPassword } = values;
+  const { email: emailError, currentPassword: currentPasswordError } = errors;
 
   return (
     <CardSection title={EMAIL_CARD_COPY.title} description={EMAIL_CARD_COPY.description}>
@@ -28,6 +28,17 @@ export const EmailCard = () => {
             autoComplete="email"
             value={email}
             error={emailError}
+            onChange={onChange}
+          />
+        </FormControlLabel>
+        <FormControlLabel label={EMAIL_CARD_COPY.currentPassword} name="currentPassword" layout="vertical">
+          <Input
+            id="emailCurrentPassword"
+            name="currentPassword"
+            type="password"
+            autoComplete="current-password"
+            value={currentPassword}
+            error={currentPasswordError}
             onChange={onChange}
           />
         </FormControlLabel>
