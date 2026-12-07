@@ -40,6 +40,7 @@ const AcademicsPage = lazy(() => import("~pages").then((module) => ({ default: m
 const AboutPage = lazy(() => import("~pages").then((module) => ({ default: module.AboutPage })));
 const SettingsPage = lazy(() => import("~pages").then((module) => ({ default: module.SettingsPage })));
 const PeoplePage = lazy(() => import("~pages").then((module) => ({ default: module.PeoplePage })));
+const UsersPage = lazy(() => import("~pages").then((module) => ({ default: module.UsersPage })));
 const DocumentsPage = lazy(() => import("~pages").then((module) => ({ default: module.DocumentsPage })));
 const LoginPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.LoginPage })),
@@ -201,6 +202,14 @@ export const AppRoutes = () => (
               element={
                 <RequireScreen capability={Capability.ManageSettings}>
                   <SettingsPage />
+                </RequireScreen>
+              }
+            />
+            <Route
+              path={SchoolRoutePath.Users}
+              element={
+                <RequireScreen capability={Capability.ManageUsers}>
+                  <UsersPage />
                 </RequireScreen>
               }
             />
