@@ -25,6 +25,7 @@ In: the children below, in order. Out: Tier 3 integrations (payments, RenWeb, au
 | # | Status | Ticket | Folder |
 |---|---|---|---|
 | 1 | done | Edge shared code + invite-user / deactivate-user | `backend/tickets/23-edge-invite-user` |
+| 1b | done | List school users + `update_member` RPCs (prerequisite of row 2, missing from the original plan) | `backend/tickets/30-list-school-users-rpc` |
 | 2 | todo | Users and invitations screen | `apps/admin/tickets/28-users-invite` |
 | 3 | todo | Edge: contact | `backend/tickets/24-edge-contact` |
 | 4 | todo | Messages screen | `apps/admin/tickets/29-messages` |
