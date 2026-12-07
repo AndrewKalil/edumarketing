@@ -19,6 +19,11 @@
   @apply bg-[color:var(--color-accent)] text-[color:var(--color-on-primary)];
 }
 
+// Shown as the school made it, with nothing behind it.
+.logo {
+  @apply h-10 w-10 shrink-0 object-contain;
+}
+
 .names {
   @apply flex min-w-0 flex-col leading-tight;
 }

@@ -42,7 +42,7 @@ export const FIELD_LABELS: Record<string, string> = {
   brandAccent: "accent colour",
   wordmarkLine1: "wordmark line 1",
   wordmarkLine2: "wordmark line 2",
-  crestMediaId: "crest",
+  crestMediaId: "school logo",
   shareImageMediaId: "share image",
   startsOn: "start date",
   endsOn: "end date",

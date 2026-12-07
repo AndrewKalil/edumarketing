@@ -6,6 +6,9 @@ export enum SchoolBrandingField {
   ThemeTokens = "theme_tokens",
 }
 
+// Changes on its own, so it is not one of the colour columns below.
+export const SCHOOL_BRANDING_CREST_FIELD = "crest_media_id";
+
 // The three columns that only ever change together.
 export const BRAND_COLOUR_FIELDS: string[] = Object.values(SchoolBrandingField);
 

@@ -13,6 +13,7 @@ export interface SchoolBranding {
   themeOverrides: Record<string, string>;
   wordmarkLine1: string;
   wordmarkLine2: string | null;
+  crestPath: string | null;
 }
 
 export interface School extends SchoolSummary {
@@ -28,6 +29,7 @@ export interface SchoolBrandingRow {
   theme_overrides: Record<string, string>;
   wordmark_line1: string;
   wordmark_line2: string | null;
+  crest: { path: string } | null;
 }
 
 export interface SchoolRow {

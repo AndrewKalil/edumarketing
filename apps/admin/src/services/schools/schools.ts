@@ -8,7 +8,7 @@ import type { School, SchoolRow, SchoolSummary } from "./schools.types";
 
 const SCHOOL_SUMMARY_COLUMNS = "id, slug, name, short_name, is_active";
 
-const SCHOOL_COLUMNS = `${SCHOOL_SUMMARY_COLUMNS}, plan, timezone, school_branding(brand_primary, brand_accent, theme_tokens, theme_overrides, wordmark_line1, wordmark_line2)`;
+const SCHOOL_COLUMNS = `${SCHOOL_SUMMARY_COLUMNS}, plan, timezone, school_branding(brand_primary, brand_accent, theme_tokens, theme_overrides, wordmark_line1, wordmark_line2, crest:media!crest_media_id(path))`;
 
 // Platform admins only get a full list back; for everyone else RLS limits it to their schools.
 export const getAllSchools = (): Promise<SchoolSummary[]> =>

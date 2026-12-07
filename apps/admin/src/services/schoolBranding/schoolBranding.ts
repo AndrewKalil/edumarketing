@@ -10,7 +10,7 @@ export const getSchoolBrandColours = async (schoolId: string): Promise<SchoolBra
   const row = await executeQuery<SchoolBrandColoursRow | null>(
     supabase
       .from(SCHOOL_BRANDING_TABLE)
-      .select("school_id, brand_primary, brand_accent, theme_overrides")
+      .select("school_id, brand_primary, brand_accent, theme_overrides, crest_media_id")
       .eq("school_id", schoolId)
       .maybeSingle(),
     { camelize: false },
@@ -21,5 +21,6 @@ export const getSchoolBrandColours = async (schoolId: string): Promise<SchoolBra
     brandPrimary: row.brand_primary,
     brandAccent: row.brand_accent,
     themeOverrides: row.theme_overrides,
+    crestMediaId: row.crest_media_id,
   };
 };

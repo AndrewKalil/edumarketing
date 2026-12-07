@@ -10,14 +10,18 @@ import type { SidebarHeaderProps } from "./SidebarHeader.types";
 
 export const SidebarHeader = (props: SidebarHeaderProps) => {
   const { onClose } = props;
-  const { shortName, crestInitial } = useSidebarHeader();
+  const { shortName, crestInitial, logoUrl, onLogoErrorHandler } = useSidebarHeader();
 
   return (
     <header className={styles.header}>
       <div className={styles.brand}>
-        <span className={styles.crest} aria-hidden>
-          {crestInitial}
-        </span>
+        {logoUrl ? (
+          <img alt="" className={styles.logo} src={logoUrl} onError={onLogoErrorHandler} />
+        ) : (
+          <span className={styles.crest} aria-hidden>
+            {crestInitial}
+          </span>
+        )}
         <div className={styles.names}>
           <strong className={styles.name}>{shortName}</strong>
           <small className={styles.subtitle}>{SIDEBAR_HEADER_COPY.subtitle}</small>

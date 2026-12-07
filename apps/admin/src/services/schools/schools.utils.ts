@@ -18,6 +18,7 @@ const toSchoolBranding = (row: SchoolBrandingRow): SchoolBranding => ({
   themeOverrides: row.theme_overrides,
   wordmarkLine1: row.wordmark_line1,
   wordmarkLine2: row.wordmark_line2,
+  crestPath: row.crest?.path ?? null,
 });
 
 export const toSchool = (row: SchoolRow): School => ({

@@ -30,3 +30,5 @@ export * from "./useDocumentUploadFlow";
 export * from "./useOverlayTable";
 export * from "./useSchoolDetails";
 export * from "./useDetailUsage";
+export * from "./useSchoolFavicon";
+export * from "./useSchoolLogoUrl";
