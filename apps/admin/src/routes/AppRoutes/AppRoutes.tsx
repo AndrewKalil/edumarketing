@@ -20,6 +20,7 @@ const DashboardPage = lazy(() =>
 const ConflictsPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.ConflictsPage })),
 );
+const YearRolloverPage = lazy(() => import("~pages").then((module) => ({ default: module.YearRolloverPage })));
 const ApprovalsPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.ApprovalsPage })),
 );
@@ -97,6 +98,14 @@ export const AppRoutes = () => (
               element={
                 <RequireScreen capability={Capability.PublishDraft}>
                   <ApprovalsPage />
+                </RequireScreen>
+              }
+            />
+            <Route
+              path={SchoolRoutePath.YearRollover}
+              element={
+                <RequireScreen capability={Capability.PublishDraft}>
+                  <YearRolloverPage />
                 </RequireScreen>
               }
             />

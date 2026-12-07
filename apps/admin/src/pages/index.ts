@@ -29,3 +29,4 @@ export * from "./SettingsPage";
 export * from "./UsersPage";
 export * from "./MessagesPage";
 export * from "./ActivityPage";
+export * from "./YearRolloverPage";

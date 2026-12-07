@@ -1,6 +1,8 @@
 import { FormControlLabel, Select } from "@kalortech/shared-components";
+import { Link } from "react-router-dom";
 
 import { CardSection, TextField } from "~components";
+import { SchoolRoutePath } from "~constants";
 import { ADMISSIONS_YEAR_MAX_LENGTH, SCHOOL_PROFILES_TABLE, SchoolProfileField } from "~services";
 
 import { CURRENT_YEAR_FIELD_NAME, SCHOOL_YEAR_CARD_COPY } from "./SchoolYearCard.constants";
@@ -13,7 +15,14 @@ export const SchoolYearCard = (props: SchoolYearCardProps) => {
   const { options, currentYearId, onChangeHandler } = useSchoolYearCard(props);
 
   return (
-    <CardSection title={SCHOOL_YEAR_CARD_COPY.title}>
+    <CardSection
+      title={SCHOOL_YEAR_CARD_COPY.title}
+      footer={
+        <>
+          <Link to={`../${SchoolRoutePath.YearRollover}`}>{SCHOOL_YEAR_CARD_COPY.startNewYear}</Link>. {SCHOOL_YEAR_CARD_COPY.startNewYearHint}
+        </>
+      }
+    >
       <FormControlLabel label={SCHOOL_YEAR_CARD_COPY.currentYear} name={CURRENT_YEAR_FIELD_NAME} layout="vertical">
         <Select<string | null>
           id={CURRENT_YEAR_FIELD_NAME}
