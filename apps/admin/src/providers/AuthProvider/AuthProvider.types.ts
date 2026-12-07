@@ -7,6 +7,8 @@ export interface AuthContextValue {
   isLoading: boolean;
   isSessionExpired: boolean;
   onSignOutHandler: () => Promise<void>;
+  // Ends every session of this account on every device.
+  onSignOutEverywhereHandler: () => Promise<void>;
   onDeactivatedHandler: () => Promise<void>;
 }
 

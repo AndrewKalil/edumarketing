@@ -22,3 +22,4 @@ export * from "./schoolProfile";
 export * from "./schoolBranding";
 export * from "./users";
 export * from "./messages";
+export * from "./profile";

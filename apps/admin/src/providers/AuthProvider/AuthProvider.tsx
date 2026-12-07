@@ -4,7 +4,7 @@ import type { Session } from "@supabase/supabase-js";
 
 import { AppRoute, LoginReason, REASON_PARAM } from "~constants";
 import { supabase } from "~integrations/supabase";
-import { getSession, signOut } from "~services";
+import { getSession, signOut, signOutEverywhere } from "~services";
 
 import { AuthContext } from "./AuthProvider.constants";
 import type { AuthProviderProps } from "./AuthProvider.types";
@@ -45,10 +45,10 @@ export const AuthProvider = (props: AuthProviderProps) => {
     return () => data.subscription.unsubscribe();
   }, []);
 
-  const endSession = useCallback(async () => {
+  const endSession = useCallback(async (isEverywhere = false) => {
     isIntentionalSignOutRef.current = true;
     try {
-      await signOut();
+      await (isEverywhere ? signOutEverywhere() : signOut());
     } catch {
       // The session may already be revoked server-side; clear it locally.
       await supabase.auth.signOut({ scope: "local" });
@@ -59,6 +59,11 @@ export const AuthProvider = (props: AuthProviderProps) => {
 
   const onSignOutHandler = useCallback(async () => {
     await endSession();
+    navigate(AppRoute.Login, { replace: true });
+  }, [endSession, navigate]);
+
+  const onSignOutEverywhereHandler = useCallback(async () => {
+    await endSession(true);
     navigate(AppRoute.Login, { replace: true });
   }, [endSession, navigate]);
 
@@ -76,9 +81,10 @@ export const AuthProvider = (props: AuthProviderProps) => {
       isLoading,
       isSessionExpired,
       onSignOutHandler,
+      onSignOutEverywhereHandler,
       onDeactivatedHandler,
     }),
-    [session, isLoading, isSessionExpired, onSignOutHandler, onDeactivatedHandler],
+    [session, isLoading, isSessionExpired, onSignOutHandler, onSignOutEverywhereHandler, onDeactivatedHandler],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
