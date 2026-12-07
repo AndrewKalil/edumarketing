@@ -133,6 +133,9 @@ The breadcrumb is the **only** title surface. Page patterns (`EditPage`, `ListPa
 ### Document cards
 The Documents list (`apps/admin/tickets/19-documents`) shows flat cards grouped by type instead of a table: 1px `var(--color-line)` border, white background, no shadow, hover tint only. A card is a single clickable surface; its overflow menu is the one allowed exception to "icon buttons, never a menu" because there is no topbar for list items. Documents are uploaded and edited in modals (`apps/admin/tickets/47-document-upload-modal`, `48-document-setup-modal`), not on a separate edit page; fields still autosave and the modal has no Save button.
 
+### Mobile
+Every admin screen must work at 360–390px with no sideways page scroll. Tables use `admin-table` (it scrolls inside its own box below 768px, and the sticky header is dropped there). A topbar that cannot fit its controls keeps only the primary ones and moves the rest into the page body below `md` (see `CalendarMobileToolbar`, `LunchMenuActions`). Check new screens at 390px before closing the ticket.
+
 ### What not to add
 - No hex literals in component files â€” only `var(--color-*)` tokens
 - No inline background gradients or decorative shadows on cards

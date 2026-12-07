@@ -30,7 +30,7 @@ export const CalendarTopBarActions = (props: CalendarTopBarActionsProps) => {
       <Button size="small" onClick={onToday}>Today</Button>
       <Button size="small" icon={<ChevronLeft size={ICON_SIZE} />} onClick={onPrev} aria-label="Previous" />
       <Button size="small" icon={<ChevronRight size={ICON_SIZE} />} onClick={onNext} aria-label="Next" />
-      <span className="min-w-36 text-sm font-medium text-[color:var(--color-ink)]">
+      <span className="min-w-36 text-sm max-md:hidden font-medium text-[color:var(--color-ink)]">
         {currentLabel}
       </span>
       <Select
@@ -38,6 +38,7 @@ export const CalendarTopBarActions = (props: CalendarTopBarActionsProps) => {
         options={EVENT_CATEGORY_OPTIONS}
         onChange={onCategorySelect}
         size="small"
+        className="max-md:!hidden"
         style={{ width: 160 }}
       />
       <Select<CalendarViewType>
@@ -45,6 +46,7 @@ export const CalendarTopBarActions = (props: CalendarTopBarActionsProps) => {
         options={CALENDAR_VIEW_OPTIONS}
         onChange={onViewSelect}
         size="small"
+        className="max-md:!hidden"
         style={{ width: 100 }}
       />
       <Tooltip title={EVENTS_PAGE_COPY.create} placement="bottomRight">

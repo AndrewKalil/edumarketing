@@ -3,6 +3,7 @@ import { Spin } from "antd";
 
 import { useSetPageTitle, useSetTopBarActions } from "~hooks";
 
+import { CalendarMobileToolbar } from "./CalendarMobileToolbar";
 import { CalendarTopBarActions } from "./CalendarTopBarActions";
 import { CalendarView } from "./CalendarView";
 import { EventQuickAdd } from "./EventQuickAdd";
@@ -72,6 +73,13 @@ export const EventsPage = () => {
 
   return (
     <>
+      <CalendarMobileToolbar
+        calendarView={calendarView}
+        currentLabel={currentLabel}
+        categoryFilter={categoryFilter ?? ALL_CATEGORIES}
+        onViewSelect={onViewChangeHandler}
+        onCategorySelect={onCategorySelectHandler}
+      />
       {calendarView === "year" ? (
         <YearView
           year={currentYear}

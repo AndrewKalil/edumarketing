@@ -9,7 +9,9 @@
 // Thead is made sticky only when inside a .list-page container so it doesn't affect
 // tables in modals or other contexts.
 .list-page .admin-table thead th {
-  position: sticky;
+  @media (min-width: 768px) {
+    position: sticky;
+  }
   top: calc(var(--topbar-height) + var(--list-filters-height, 0px));
   background: var(--color-tint-2);
   z-index: 2;
@@ -46,6 +48,18 @@
 
     &:last-child td {
       border-bottom: none;
+    }
+  }
+
+  // Phones: every admin table scrolls sideways inside its own box instead of widening the page. The sticky header is
+  // dropped here because a scroll box and a sticky header cannot both work.
+  @media (max-width: 767px) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+
+    td {
+      white-space: nowrap;
     }
   }
 

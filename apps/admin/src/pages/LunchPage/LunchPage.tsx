@@ -6,6 +6,7 @@ import { BoardPage, DocumentSetupDialog, DocumentUploadDialog } from "~component
 import { LunchBoard } from "./LunchBoard";
 import { LunchEmptyWeek } from "./LunchEmptyWeek";
 import { LunchItemDrawer } from "./LunchItemDrawer";
+import { LunchMenuActions } from "./LunchMenuActions";
 import { LUNCH_PAGE_COPY } from "./LunchPage.constants";
 import { useLunchPage } from "./LunchPage.hooks";
 import { LunchWeekSummaryBar } from "./LunchWeekSummaryBar";
@@ -38,6 +39,9 @@ export const LunchPage = () => {
     isBannerShown,
     canCopyLast,
     isWorking,
+    canUploadMenu,
+    onRepeatOpenHandler,
+    onUploadOpenHandler,
     isMobile,
     topBarActions,
     termMenu,
@@ -60,6 +64,20 @@ export const LunchPage = () => {
   return (
     <BoardPage actions={topBarActions}>
       <div className="flex min-w-0 flex-col gap-6">
+        {isCompact ? (
+          <div className="flex justify-end">
+            <LunchMenuActions
+              isEmptyWeek={weekView === null}
+              canCopyLast={canCopyLast}
+              isWorking={isWorking}
+              canUploadMenu={canUploadMenu}
+              onCopyLast={onCopyLastWeekHandler}
+              onCopyNext={onCopyNextWeekHandler}
+              onRepeat={onRepeatOpenHandler}
+              onUploadMenu={onUploadOpenHandler}
+            />
+          </div>
+        ) : null}
         {isBannerShown ? <NextWeekBanner isWorking={isWorking} onCopy={onCopyNextWeekHandler} /> : null}
         {weekView ? null : (
           <LunchEmptyWeek canCopyLast={canCopyLast} isWorking={isWorking} onCopyLast={onCopyLastWeekHandler} />

@@ -2,8 +2,9 @@ import { useCallback } from "react";
 import { DatePicker } from "@kalortech/shared-components";
 import { useDisclosure } from "@kalortech/shared-logic";
 import { Button, Tooltip } from "antd";
-import { CalendarCheck, CalendarDays, ChevronLeft, ChevronRight, Copy, CopyPlus, FileUp, Repeat } from "lucide-react";
+import { CalendarCheck, CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 
+import { LunchMenuActions } from "../LunchMenuActions";
 import { LUNCH_PAGE_COPY } from "../LunchPage.constants";
 import { LUNCH_TOP_BAR_ICON_SIZE, LUNCH_WEEK_PICKER_CLASS_NAMES, LUNCH_WEEK_PICKER_NAME } from "./LunchTopBarActions.constants";
 import type { LunchTopBarActionsProps } from "./LunchTopBarActions.types";
@@ -82,53 +83,17 @@ export const LunchTopBarActions = (props: LunchTopBarActionsProps) => {
           onChange={onWeekPick}
         />
       </div>
-      {canUploadMenu && (
-        <Tooltip title={LUNCH_PAGE_COPY.uploadMenu} placement="bottomRight">
-          <Button
-            type="text"
-            icon={<FileUp size={LUNCH_TOP_BAR_ICON_SIZE} />}
-            aria-label={LUNCH_PAGE_COPY.uploadMenu}
-            onClick={onUploadMenu}
-          />
-        </Tooltip>
-      )}
-      {isEmptyWeek ? (
-        <Tooltip title={canCopyLast ? LUNCH_PAGE_COPY.copyLastWeek : LUNCH_PAGE_COPY.copyLastWeekUnavailable} placement="bottomRight">
-          <span>
-            <Button
-              type="text"
-              disabled={!canCopyLast || isWorking}
-              icon={<Copy size={LUNCH_TOP_BAR_ICON_SIZE} />}
-              aria-label={LUNCH_PAGE_COPY.copyLastWeek}
-              onClick={onCopyLast}
-            />
-          </span>
-        </Tooltip>
-      ) : (
-        <>
-          <Tooltip title={LUNCH_PAGE_COPY.copyNextWeek} placement="bottomRight">
-            <span>
-              <Button
-                type="text"
-                disabled={isWorking}
-                icon={<CopyPlus size={LUNCH_TOP_BAR_ICON_SIZE} />}
-                aria-label={LUNCH_PAGE_COPY.copyNextWeek}
-                onClick={onCopyNext}
-              />
-            </span>
-          </Tooltip>
-          <Tooltip title={LUNCH_PAGE_COPY.repeatWeek} placement="bottomRight">
-            <span>
-              <Button
-                type="text"
-                disabled={isWorking}
-                icon={<Repeat size={LUNCH_TOP_BAR_ICON_SIZE} />}
-                aria-label={LUNCH_PAGE_COPY.repeatWeek}
-                onClick={onRepeat}
-              />
-            </span>
-          </Tooltip>
-        </>
+      {isCompact ? null : (
+        <LunchMenuActions
+          isEmptyWeek={isEmptyWeek}
+          canCopyLast={canCopyLast}
+          isWorking={isWorking}
+          canUploadMenu={canUploadMenu}
+          onCopyLast={onCopyLast}
+          onCopyNext={onCopyNext}
+          onRepeat={onRepeat}
+          onUploadMenu={onUploadMenu}
+        />
       )}
     </div>
   );
