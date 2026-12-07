@@ -18,3 +18,5 @@ export const SCHOOLS_PAGE_COPY = {
   statusLive: "Live",
   statusOff: "Website off",
 };
+
+export const SCHOOL_ROW_CHEVRON_SIZE = 14;

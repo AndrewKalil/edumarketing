@@ -11,3 +11,5 @@ export const SCHOOL_LINKS = [
   { path: SchoolRoutePath.Users, label: "Users: resend an invitation" },
   { path: SchoolRoutePath.Activity, label: "Activity" },
 ];
+
+export const SCHOOL_LINKS_ARROW_SIZE = 14;

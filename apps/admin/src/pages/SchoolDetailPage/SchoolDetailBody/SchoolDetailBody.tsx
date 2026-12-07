@@ -15,7 +15,7 @@ export const SchoolDetailBody = (props: SchoolDetailBodyProps) => {
   const { slug, name, plan, isActive, primaryHostname } = school;
 
   return (
-    <div className="flex max-w-3xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
       <div className="flex items-center gap-3">
         <Link to={AppRoute.PlatformSchools}>{SCHOOL_DETAIL_COPY.back}</Link>
         <Tag color={isActive ? "success" : "default"}>

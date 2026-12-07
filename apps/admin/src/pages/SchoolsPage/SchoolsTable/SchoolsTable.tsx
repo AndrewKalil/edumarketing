@@ -7,7 +7,7 @@ export const SchoolsTable = (props: SchoolsTableProps) => {
   const { columns } = SCHOOLS_PAGE_COPY;
 
   return (
-    <table className="admin-table">
+    <table className="admin-table admin-table--clickable">
       <thead>
         <tr>
           <th scope="col">{columns.name}</th>
@@ -16,6 +16,7 @@ export const SchoolsTable = (props: SchoolsTableProps) => {
           <th scope="col">{columns.storage}</th>
           <th scope="col">{columns.status}</th>
           <th scope="col">{columns.lastPublish}</th>
+          <th scope="col" aria-hidden="true" />
         </tr>
       </thead>
       <tbody>
