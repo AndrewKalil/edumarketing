@@ -7,5 +7,4 @@ import type { SchoolScreenRoute } from "./AppRoutes.types";
 // ticket replaces its placeholder; the requirement stays here.
 export const SCHOOL_SCREEN_ROUTES: SchoolScreenRoute[] = [
   { path: SchoolRoutePath.Activity, title: "Activity" },
-  { path: SchoolRoutePath.Profile, title: "Your profile" },
 ];

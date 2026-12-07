@@ -19,6 +19,7 @@ export * from "./LunchPage";
 export * from "./DocumentsPage";
 export * from "./UniformsPage";
 export * from "./PeoplePage";
+export * from "./ProfilePage";
 export * from "./AthleticsPage";
 export * from "./AdmissionsPage";
 export * from "./AcademicsPage";
