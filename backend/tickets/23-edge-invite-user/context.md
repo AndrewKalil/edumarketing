@@ -10,7 +10,7 @@ Inviting a person means creating an auth user and sending an email, which needs 
 - `functions/_shared/` (cors, auth guard, typed errors, schema helpers, email client; reused by tickets 24–26)
 - `functions/invite-user/` handling **invite** and **resend**
 - `functions/deactivate-user/`
-- Deno tests for both
+- (Tests paused per CLAUDE.md: no Deno or pgTAP files in this ticket. Handlers still take injected deps so tests can be added later.)
 - A DB trigger that marks an invitation accepted on first sign-in
 
 ## What this builds on
@@ -33,10 +33,11 @@ Tickets 02, 03.
 **No secrets in responses.** Never return the action link or tokens to the browser.
 
 ## Affected files
-- `backend/supabase/functions/_shared/{cors,auth,errors,schema,email}.ts` and tests
-- `backend/supabase/functions/invite-user/{index.ts,handler.ts,schema.ts,handler.test.ts}`
-- `backend/supabase/functions/deactivate-user/{index.ts,handler.ts,schema.ts,handler.test.ts}`
-- `backend/supabase/migrations/0021_invitation_accept.sql`
+- `backend/supabase/functions/_shared/{cors,auth,errors,schema,email}.ts`
+- `backend/supabase/functions/invite-user/{index.ts,handler.ts,schema.ts}`
+- `backend/supabase/functions/deactivate-user/{index.ts,handler.ts,schema.ts}`
+- `backend/supabase/migrations/20260101006200_invitation_accept.sql (migrations use timestamp names, next after 20260101006100)
+- `backend/supabase/config.toml`: `otp_expiry = 86400` (currently 3600), `[functions.*]` entries not needed`
 
 ## References
 - `sunland-website-project/docs/04_TECHNICAL_DESIGN.md` §5.3, §5.6

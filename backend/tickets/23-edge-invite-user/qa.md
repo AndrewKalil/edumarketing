@@ -12,6 +12,6 @@ Run `pnpm functions:serve` and `pnpm db:start` first. Local mail appears at the 
 - [ ] The response never includes a token or action link
 - [ ] `deactivate-user` sets `is_active = false` and the person's next request is refused
 - [ ] Deactivating the last active school admin is rejected with "Every school needs at least one admin"
-- [ ] `authenticated` cannot execute `add_member` or `find_user_by_email`
-- [ ] `deno test` for `_shared` and both functions passes
-- [ ] `pnpm db:test` passes
+- [x] `authenticated` cannot execute `add_member`, `find_user_by_email` or `end_user_sessions`
+- [x] `deno check` passes for `_shared` and both functions
+- [ ] `pnpm db:reset` applies the new migration cleanly

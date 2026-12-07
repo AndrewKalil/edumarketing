@@ -9,12 +9,10 @@ supabase/functions/
     errors.ts          # HttpError(status, code, message); toResponse(error)
     schema.ts          # yup helpers (email, uuid, sections) + validate(schema, body)
     email.ts           # sendEmail({to, subject, html, replyTo?}) over Resend's HTTP API
-    *.test.ts
   invite-user/
     index.ts           # Deno.serve(handler) wiring only
     handler.ts         # pure-ish function (req, deps) => Response; deps injected for tests
     schema.ts          # request schema
-    handler.test.ts
 ```
 Use `npm:yup` (matches the project's validator). Dependencies are injected (`deps = { caller, service, sendEmail, now }`) so tests run without network.
 
@@ -37,10 +35,10 @@ Response: `{ ok: true, status: 'invited' | 'added' | 'resent' }`; errors `{ ok: 
 `POST { memberId }`
 1. Guard `can_publish(member.school_id)`; load member
 2. Update `school_members.is_active = false` through the caller's client (RLS and the last-admin trigger apply)
-3. If the user has no other active membership: `service.auth.admin.signOut(userJwtOrId, 'global')` to revoke refresh tokens
+3. If the user has no other active membership: service RPC `end_user_sessions(p_user)` (deletes `auth.sessions`, which cascades to refresh tokens). `auth.admin.signOut` needs the user's own JWT, which the function does not have
 4. 200 `{ ok: true }`. Reactivation is a plain `update` by the admin app (no function needed).
 
-## `0021_invitation_accept.sql`
+## `20260101006200_invitation_accept.sql`
 ```sql
 create function mark_invitation_accepted() returns trigger
 language plpgsql security definer set search_path = public as $$
@@ -71,9 +69,18 @@ begin
   return v_id;
 end $$;
 revoke all on function add_member(uuid, uuid, member_role, section_key[]) from public, anon, authenticated;
+
+create function end_user_sessions(p_user uuid) returns void
+language sql security definer set search_path = public, auth as $$
+  delete from auth.sessions where user_id = p_user $$;
+revoke all on function end_user_sessions(uuid) from public, anon, authenticated;
 ```
 `add_member` is callable only by the service role (the function), never by browsers, so a section editor cannot make themselves an admin.
 
-## Tests
+## Config
+`config.toml`: set `otp_expiry = 86400` (was 3600) so the link lifetime matches `invitations.expires_at`. Constants: `INVITE_VALID_HOURS = 24` in `_shared/constants.ts`; the DB default stays `interval '24 hours'`.
+
+## Tests (PAUSED, CLAUDE.md)
+No test files in this ticket. The list below is the future backlog:
 - **Deno (`handler.test.ts`)**: non-admin caller → 403; invalid role/sections combination → 422; existing-user path adds membership and sends the "added" email; new-user path calls `inviteUserByEmail` once; duplicate pending invite → 409; resend resets expiry; no response body contains a token or link
-- **pgTAP (`0021_invitation_accept.test.sql`)**: confirming an auth user's email marks the matching invitation accepted; `add_member` and `find_user_by_email` are not executable by `authenticated`; `add_member` for a `section_editor` with no sections fails the deferred constraint
+- **pgTAP (`invitation_accept.test.sql`)**: confirming an auth user's email marks the matching invitation accepted; `add_member` and `find_user_by_email` are not executable by `authenticated`; `add_member` for a `section_editor` with no sections fails the deferred constraint

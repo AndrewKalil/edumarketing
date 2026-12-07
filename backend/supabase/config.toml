@@ -83,6 +83,7 @@ sql_paths = [
   "../seed-assets/academics/academics.sql",
   "../seed-assets/about/about.sql",
   "../seed-assets/school/contact.sql",
+  "../seed-assets/school/crest.sql",
 ]
 
 [db.network_restrictions]
@@ -245,8 +246,8 @@ secure_password_change = false
 max_frequency = "1s"
 # Number of characters used in the email OTP.
 otp_length = 6
-# Number of seconds before the email OTP expires (defaults to 1 hour).
-otp_expiry = 3600
+# Seconds before the email OTP or invite link expires. 86400 (24 h) is the Supabase maximum and matches invitations.expires_at.
+otp_expiry = 86400
 
 # Use a production-ready SMTP server
 # [auth.email.smtp]
