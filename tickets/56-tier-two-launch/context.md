@@ -1,0 +1,52 @@
+# 56 — Tier 2 launch: close the gaps
+
+## Summary
+Everything the Sunland proposal promises for Tier 2 (School-Managed Website) that is not built yet. Most child tickets already exist from earlier planning; this parent puts them in build order, adds the two missing ones, and tracks status.
+
+## Why
+The proposal promises staff accounts with per-section permissions, a working contact form, a site that refreshes after publishing, and staff training. Today Users, Messages, Activity and Profile are placeholders and `backend/supabase/functions/` does not exist.
+
+## Goals
+- Admin staff can be invited, limited to sections, and turned off.
+- The contact form stores and emails messages; staff read them in Messages.
+- Publishing rebuilds the public site (search and Facebook previews stay fresh).
+- Staging and production deploy from CI with backups.
+- Office staff are trained and have a written guide.
+
+## Scope
+In: the children below, in order. Out: Tier 3 integrations (payments, RenWeb, auto-Facebook), tests (paused, see CLAUDE.md).
+
+## Rules for every agent session
+- Existing child tickets were written earlier. Before coding, re-read the ticket against current code and fix the ticket first if it is stale. Do not code from a stale ticket.
+- Take the first row below whose status is not `done`. Do one child per session. Finish it, tick `qa.md`, update the status here, commit per the project convention.
+- If a child needs something from a later row, stop and say so.
+
+## Children (build order)
+| # | Status | Ticket | Folder |
+|---|---|---|---|
+| 1 | partial | Edge shared code + invite-user / deactivate-user (built, typechecked, migration applied; live `functions:serve` QA items still open) | `backend/tickets/23-edge-invite-user` |
+| 2 | todo | Users and invitations screen | `apps/admin/tickets/28-users-invite` |
+| 3 | todo | Edge: contact | `backend/tickets/24-edge-contact` |
+| 4 | todo | Messages screen | `apps/admin/tickets/29-messages` |
+| 5 | todo | Your profile | `apps/admin/tickets/31-profile` |
+| 6 | todo | Edge: trigger-rebuild | `backend/tickets/25-edge-trigger-rebuild` |
+| 7 | todo | Activity feed | `apps/admin/tickets/30-activity` |
+| 8 | todo | Edge: health | `backend/tickets/26-edge-health` |
+| 9 | todo | CI and environments | `backend/tickets/27-ci-and-environments` |
+| 10 | todo | Backups and keep-alive | `backend/tickets/28-backups-and-keepalive` |
+| 11 | todo | Conflict resolver | `apps/admin/tickets/12-conflict-resolver` |
+| 12 | todo | Edge: preview-snapshot | `backend/tickets/32-edge-preview-snapshot` |
+| 13 | todo | Preview | `apps/admin/tickets/13-preview` |
+| 14 | todo | First-run checklist | `apps/admin/tickets/07-first-run-checklist` |
+| 15 | todo | Year rollover | `apps/admin/tickets/33-year-rollover` |
+| 16 | todo | Platform schools / create school | `apps/admin/tickets/32-platform-schools` |
+| 17 | todo | Staff training guide | `apps/admin/tickets/79-staff-training-guide` |
+
+Rows 1–6 block launch. 7–10 before go-live. 11–16 can follow launch (the proposal puts the admin and training at end of January). Row 17 can run any time after row 2.
+
+## Go-live checklist (not code, owner does these)
+- [ ] School confirms every `[square bracket]` placeholder in the seed
+- [ ] Domain registered in the school's name, owner added as administrator
+- [ ] Parental permission confirmed for every published student name or photo
+- [ ] Production Supabase project and Cloudflare project created (ticket 9)
+- [ ] Board minute recording approval (proposal section 9)
