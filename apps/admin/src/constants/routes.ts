@@ -35,6 +35,7 @@ export enum SchoolRoutePath {
   Review = "review",
   Approvals = "approvals",
   Conflicts = "conflicts",
+  YearRollover = "year-rollover",
 }
 
 export const SCHOOL_SLUG_PARAM = "schoolSlug";

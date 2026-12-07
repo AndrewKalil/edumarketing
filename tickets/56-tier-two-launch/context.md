@@ -42,7 +42,7 @@ In: the children below, in order. Out: Tier 3 integrations (payments, RenWeb, au
 | 13 | deferred | Preview | `apps/admin/tickets/13-preview` |
 | 14 | partial | First-run checklist. Built with 7 items (Theme of the year added back once Settings could edit it, ticket 57); lint and typecheck clean. QA items that need a running stack with a real empty school (empty-school layout, draft ticks item 1, hide per user, all done shows normal dashboard) left unticked | `apps/admin/tickets/07-first-run-checklist` |
 | 15a | partial | Year rollover RPCs (backend 29 was never built; prerequisite of row 15, missing from the original plan). Migration `20260101007000` applied and checked by hand in the local DB (preview counts, draft contents, undo, publish, forbidden for editor, label collision). Left unticked: `db:reset` from scratch, partial-term-date rejection, `db:test` (paused). Found and fixed: publish folds `is_current=true` into the year insert, so the old year is cleared first | `backend/tickets/29-year-rollover-rpc` |
-| 15 | todo | Year rollover | `apps/admin/tickets/33-year-rollover` |
+| 15 | partial | Year rollover wizard. Built (4 steps, success screen, Settings entry link, route guarded by PublishDraft); lint and typecheck clean. Only the publish-outcome item is ticked (checked in SQL under 15a). The other 7 QA items need a running admin with a real draft and role fixtures, left unticked. Hero photo dropped from the wizard (ticket updated) | `apps/admin/tickets/33-year-rollover` |
 | 16 | todo | Platform schools / create school | `apps/admin/tickets/32-platform-schools` |
 | 17 | todo | Staff training guide | `apps/admin/tickets/79-staff-training-guide` |
 

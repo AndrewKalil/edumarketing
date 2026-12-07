@@ -53,6 +53,8 @@ export const CONSTRAINT_MESSAGES: Record<string, string> = {
   student_consent: "Can't be published until parental consent is recorded.",
   student_has_year: "Choose a school year for this student.",
   people_full_name_check: "Add a name.",
+  school_years_school_id_label_key: "A school year with that name already exists.",
+  years_no_overlap: "The new school year overlaps another year's dates.",
   announcements_school_id_slug_key: "This address is already used by another announcement.",
 };
 
