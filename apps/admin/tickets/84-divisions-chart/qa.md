@@ -20,4 +20,4 @@
 - [ ] The top-bar plus adds a top-level division; the title badge counts divisions.
 - [ ] At 390px the chart becomes an indented list; ⋯ offers Add above, Add beside, Add under and Edit; the floating button adds a division; no sideways scroll.
 - [ ] With read-only access (lock held by someone else) the plus buttons and dialog fields are disabled.
-- [ ] Typecheck and lint pass with zero warnings.
+- [x] Typecheck and lint pass with zero warnings.

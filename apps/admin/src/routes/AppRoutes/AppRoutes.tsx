@@ -50,6 +50,7 @@ const AcademicsLayout = lazy(() => import("~pages").then((module) => ({ default:
 const AcademicsIndexRedirect = lazy(() =>
   import("~pages").then((module) => ({ default: module.AcademicsIndexRedirect })),
 );
+const DivisionsSection = lazy(() => import("~pages").then((module) => ({ default: module.DivisionsSection })));
 const AcademicsPlaceholderSection = lazy(() =>
   import("~pages").then((module) => ({ default: module.AcademicsPlaceholderSection })),
 );
@@ -221,7 +222,7 @@ export const AppRoutes = () => (
                 path={AcademicsSection.Divisions}
                 element={
                   <RequireScreen section={SectionKey.Academics}>
-                    <AcademicsPlaceholderSection section={AcademicsSection.Divisions} />
+                    <DivisionsSection />
                   </RequireScreen>
                 }
               />

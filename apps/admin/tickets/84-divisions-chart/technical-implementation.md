@@ -1,10 +1,11 @@
 # Technical implementation
 
-## Service: `apps/admin/src/services/divisions/`
-Extend the service from 83:
-- `divisions.types.ts`: `DivisionRow` (domain `Division` + `leaderName`, `leaderImagePath` resolved for display), `DivisionInsert`, `DivisionUpdate`.
-- `divisions.ts`: `getDivisions`, plus draft writes through the existing `record_change` helpers the other sections use (follow `services/people` and `services/academics` timetable writes): `createDivision`, `updateDivisionField`, `archiveDivision`, `deleteDivision`, `reorderDivisions`.
-- `divisions.constants.ts`: `DIVISIONS_TABLE = "divisions"`, `DIVISIONS_QUERY_KEYS`.
+## Services (read only)
+Draft writes do not go through services: every section writes with `useDraftStatus().enqueue` (via `useAutosaveField`, `useAutosaveRow`, or a direct batch), as People and School day do. Services only read live rows.
+- `services/divisions/` (from 83): add `DivisionField` (snake_case column names) to `divisions.constants.ts`. Leader name and photo are resolved on screen from the people overlay, not stored on a `DivisionRow`.
+- `services/grades/` (new, read only; ticket 85 extends it): `getGrades(schoolId)`, `GRADES_TABLE`, `GRADES_QUERY_KEYS`, `Grade` from domain.
+- `hooks/useGrades/` (new, mirrors `useDivisions`): the school's grades as I see them (live + my draft, archived hidden). Needed here for the grade range and the Archive/Delete gate; Grades (85) reuses it.
+- `components/fields/SelectField`: optional `normalize` prop passed to `useAutosaveField`, so a "No leader" option (`""`) is stored as `null`.
 
 ## Inserting around a node (`DivisionsSection.utils.ts`, pure)
 ```ts
@@ -12,7 +13,7 @@ export const getInsertAbove = (divisions, target): DivisionPlan;   // new row: p
 export const getInsertBeside = (divisions, target, side: InsertSide): DivisionPlan; // new row: parentId = target.parentId; shift sortOrder of later siblings
 export const getInsertBelow = (divisions, target): DivisionPlan;   // new row: parentId = target.id, sortOrder = last child + 1
 ```
-`DivisionPlan` = `{ create: DivisionInsert; updates: { id; field; value }[] }`. Record the create first, then the updates, in one batch so the draft keeps parent-before-child order. `InsertSide` is an enum (`Before`, `After`) in `.constants.ts`.
+Each takes a params object (`divisions`, `target`, `newId`, and `side` for beside); `getInsertTopLevel` adds a root at the end. `DivisionPlan` = `{ create: { id; values }; updates: { id; field; value }[] }`. Record the create first, then the updates, in one `enqueue` batch so the draft keeps parent-before-child order. `InsertSide` is an enum (`Before`, `After`) in `.constants.ts`. "Sits under" writes `parent_id` and a `sort_order` at the end of the new parent's children in one batch (`DivisionParentField`).
 
 ## Components: `apps/admin/src/pages/AcademicsPage/DivisionsSection/`
 ```
@@ -21,11 +22,13 @@ DivisionsSection/
   DivisionsSection.hooks.ts     # data, selection state, insert handlers, top-bar plus, title badge
   DivisionsSection.utils.ts     # insert plans (above)
   DivisionsSection.constants.ts # copy, InsertSide
+  DivisionAvatar/               # round photo (override, else leader), initials, or dashed empty circle
   DivisionChart/                # recursive tree, CSS connectors (module.scss)
-    DivisionNode/               # card + 4 add buttons when selected
+  DivisionNode/                 # card + 4 add buttons when selected
   DivisionList/                 # phone: indented rows, ⋯ Dropdown, floating add button
   DivisionDialog/               # antd Modal, destroyOnHidden
     DivisionDialogHeader/       # Archive, Delete (disabled + tooltip), Close
+    DivisionParentField/        # "Sits under" select; writes parent and sort order together
     DivisionLeaderFields/       # leader title + leader select + "Also leads" note
     DivisionPreview/            # "On the About page" panel + photo override
     DivisionGradesLink/
