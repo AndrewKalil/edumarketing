@@ -1,18 +1,9 @@
-import type { CourseCell, CourseLevel, CourseSubject, TimetableSchedule, TimetableSlot } from "@edumarketing/domain";
+import type { SectionKey, TimetableSchedule, TimetableSlot } from "@edumarketing/domain";
+import type { LucideIcon } from "lucide-react";
+
+import type { AcademicsSection } from "~constants";
 
 // A row created in my draft only carries the fields I set; the rest default as the database would.
-export interface NormalizeCourseLevelInput extends Partial<CourseLevel> {
-  id: string;
-}
-
-export interface NormalizeCourseSubjectInput extends Partial<CourseSubject> {
-  id: string;
-}
-
-export interface NormalizeCourseCellInput extends Partial<CourseCell> {
-  id: string;
-}
-
 export interface NormalizeTimetableScheduleInput extends Partial<TimetableSchedule> {
   id: string;
 }
@@ -31,16 +22,16 @@ export interface UseAcademicsTableOptions<TRow extends { id: string }> {
   prepare?: (rows: TRow[]) => TRow[];
 }
 
-export interface AcademicsBadgesProps {
-  subjectCount: number;
-  slotCount: number;
-  unconfirmedCount: number;
+export interface AcademicsSectionItem {
+  section: AcademicsSection;
+  label: string;
+  icon: LucideIcon;
+  // The permission that opens the section.
+  sectionKey: SectionKey;
 }
 
-export interface CountUnconfirmedOptions {
-  levels: CourseLevel[];
-  subjects: CourseSubject[];
-  cells: CourseCell[];
-  schedules: TimetableSchedule[];
-  slots: TimetableSlot[];
+// The menu and the phone sheet draw the same list.
+export interface AcademicsSectionListProps {
+  items: AcademicsSectionItem[];
+  activeSection: AcademicsSection | null;
 }

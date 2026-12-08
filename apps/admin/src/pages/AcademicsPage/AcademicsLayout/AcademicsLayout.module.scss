@@ -1,0 +1,19 @@
+.layout {
+  @apply grid grid-cols-[minmax(0,1fr)_220px] items-start gap-6;
+
+  @media (max-width: 960px) {
+    @apply grid-cols-1;
+  }
+}
+
+.content {
+  @apply min-w-0;
+}
+
+.menu {
+  @apply sticky top-[calc(var(--topbar-height)+0.5rem)];
+
+  @media (max-width: 960px) {
+    @apply hidden;
+  }
+}

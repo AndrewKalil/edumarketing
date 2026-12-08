@@ -1,40 +1,14 @@
-import { hasPlaceholderText } from "@edumarketing/domain";
-import type { CourseCell, CourseLevel, CourseSubject, JsonValue, TimetableSchedule, TimetableSlot } from "@edumarketing/domain";
+import type { JsonValue, TimetableSchedule, TimetableSlot } from "@edumarketing/domain";
 
+import { SchoolRoutePath } from "~constants";
+import type { AcademicsSection } from "~constants";
+
+import { PATH_SEPARATOR } from "./AcademicsPage.constants";
 import type {
-  CountUnconfirmedOptions,
-  NormalizeCourseCellInput,
-  NormalizeCourseLevelInput,
-  NormalizeCourseSubjectInput,
+  AcademicsSectionItem,
   NormalizeTimetableScheduleInput,
   NormalizeTimetableSlotInput,
 } from "./AcademicsPage.types";
-
-export const normalizeCourseLevel = (row: NormalizeCourseLevelInput): CourseLevel => ({
-  id: row.id,
-  schoolId: row.schoolId ?? "",
-  heading: row.heading ?? "",
-  sortOrder: row.sortOrder ?? 0,
-  archivedAt: row.archivedAt ?? null,
-  publishedAt: row.publishedAt ?? null,
-});
-
-export const normalizeCourseSubject = (row: NormalizeCourseSubjectInput): CourseSubject => ({
-  id: row.id,
-  schoolId: row.schoolId ?? "",
-  name: row.name ?? "",
-  sortOrder: row.sortOrder ?? 0,
-  archivedAt: row.archivedAt ?? null,
-  publishedAt: row.publishedAt ?? null,
-});
-
-export const normalizeCourseCell = (row: NormalizeCourseCellInput): CourseCell => ({
-  id: row.id,
-  schoolId: row.schoolId ?? "",
-  subjectId: row.subjectId ?? "",
-  levelId: row.levelId ?? "",
-  text: row.text ?? "",
-});
 
 export const normalizeTimetableSchedule = (row: NormalizeTimetableScheduleInput): TimetableSchedule => ({
   id: row.id,
@@ -81,20 +55,10 @@ export const getSlotValues = (row: TimetableSlot, sortOrder: number): Record<str
 
 export const getSlotName = (row: TimetableSlot): string => row.activity || row.timeText || "new time";
 
-// A subject row, column heading, cell, time or activity holding [square brackets] still needs the school's input.
-export const countUnconfirmed = (options: CountUnconfirmedOptions): number => {
-  const { levels, subjects, cells, schedules, slots } = options;
-  const liveScheduleIds = new Set(schedules.map((schedule) => schedule.id));
-  const liveLevelIds = new Set(levels.map((level) => level.id));
-  const cellsBySubject = new Map<string, boolean>();
-  cells
-    .filter((cell) => liveLevelIds.has(cell.levelId) && hasPlaceholderText(cell.text))
-    .forEach((cell) => cellsBySubject.set(cell.subjectId, true));
-  return (
-    subjects.filter((subject) => hasPlaceholderText(subject.name) || cellsBySubject.has(subject.id)).length +
-    levels.filter((level) => hasPlaceholderText(level.heading)).length +
-    schedules.filter((schedule) => hasPlaceholderText(schedule.heading)).length +
-    slots.filter((slot) => liveScheduleIds.has(slot.scheduleId))
-      .filter((slot) => hasPlaceholderText(slot.timeText) || hasPlaceholderText(slot.activity)).length
-  );
+// The section the page is on: the path segment right after "academics".
+export const getActiveSection = (pathname: string, items: AcademicsSectionItem[]): AcademicsSection | null => {
+  const segments = pathname.split(PATH_SEPARATOR);
+  const academicsIndex = segments.indexOf(SchoolRoutePath.Academics);
+  const segment = academicsIndex === -1 ? undefined : segments[academicsIndex + 1];
+  return items.find((item) => item.section === segment)?.section ?? null;
 };

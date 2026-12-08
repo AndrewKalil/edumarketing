@@ -1,18 +1,31 @@
+import { SectionKey } from "@edumarketing/domain";
+import { BookOpen, Clock, GraduationCap, Network, Users } from "lucide-react";
 import type { TimetableSlot } from "@edumarketing/domain";
 
+import { AcademicsSection } from "~constants";
 import { TimetableSlotField } from "~services";
 import type { RepeaterColumn, RepeaterCopy } from "~components";
+
+import type { AcademicsSectionItem } from "./AcademicsPage.types";
 
 export const ACADEMICS_PAGE_COPY = {
   title: "Academics",
   loading: "Loading academics",
-  description:
-    "Drag to change the order subjects and times appear in on the website. Everything saves to your draft as you type. Text shows exactly as typed.",
-  subjectCount: (count: number) => `${count} ${count === 1 ? "subject" : "subjects"}`,
-  slotCount: (count: number) => `${count} ${count === 1 ? "time" : "times"}`,
-  unconfirmedCount: (count: number) => `${count} need confirming`,
-  stripPlaceholder: "Text in [square brackets] shows as a placeholder on the website.",
+  menuLabel: "Academics sections",
+  placeholder: "This section is built in a later ticket.",
 };
+
+export const ACADEMICS_MENU_ICON_SIZE = 18;
+export const PATH_SEPARATOR = "/";
+
+// The order of the section menu. People keeps its own permission; the rest need Academics.
+export const ACADEMICS_SECTIONS: AcademicsSectionItem[] = [
+  { section: AcademicsSection.Divisions, label: "Divisions", icon: Network, sectionKey: SectionKey.Academics },
+  { section: AcademicsSection.Grades, label: "Grades", icon: GraduationCap, sectionKey: SectionKey.Academics },
+  { section: AcademicsSection.Courses, label: "Courses", icon: BookOpen, sectionKey: SectionKey.Academics },
+  { section: AcademicsSection.People, label: "People", icon: Users, sectionKey: SectionKey.People },
+  { section: AcademicsSection.SchoolDay, label: "School day", icon: Clock, sectionKey: SectionKey.Academics },
+];
 
 export const TIMETABLE_COPY_TEXT = {
   title: "School day",
