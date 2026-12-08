@@ -1,0 +1,21 @@
+# QA
+
+- [ ] `supabase migration up` applies 007200 to 007600 on a local database with data, without errors.
+- [ ] Each school that had people with a division enum now has "Whole school" at the root and the used "High school" / "Elementary" nodes under it.
+- [ ] The principal leads Whole school with title "Principal"; each division's senior master leads it with title "Senior master". A node with no matching person has no leader.
+- [ ] Every person with an enum division has the matching `division_id`; people without one stay null.
+- [ ] Setting a division's parent to one of its own subdivisions is refused at publish.
+- [ ] A division, grade, course or course grade pointing at another school's row is refused.
+- [ ] Deleting or archiving a division that has active subdivisions or grades is refused at publish.
+- [ ] Deleting a grade linked to a course is refused.
+- [ ] Two courses in one school with the same slug are refused; the same slug in two schools works.
+- [ ] Deleting a course removes its `course_grades` rows.
+- [ ] Removing a grade from a course (deleting the `course_grades` row) removes that grade's book list and curriculum link.
+- [ ] Archiving the linked curriculum document hides the download in `public_api.course_grades`; deleting it clears the link.
+- [ ] As anon: archived or hidden divisions, grades and courses are not in the public views; a grade under a hidden division is not either.
+- [ ] As anon: a division whose leader is hidden shows no leader name and no leader photo; with a photo override, the override shows.
+- [ ] `public_api.people` returns `division_id` and `division_name`, and every column it returned before.
+- [ ] A staff member with only the Academics section can create, edit and archive each new table through drafts; publish applies them.
+- [ ] A draft that creates a new division above an existing one and re-points the child publishes in one go.
+- [ ] `pnpm db:types` output includes the new tables and views.
+- [ ] `docs/schema.md` describes the new tables and rules.

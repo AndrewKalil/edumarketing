@@ -1,0 +1,56 @@
+# 60 — Academics structure: divisions, grades, courses
+
+## Summary
+The admin Academics page today is a course grid (subject × level → text) plus the school day (`apps/admin/src/pages/AcademicsPage/`). This ticket replaces the grid with real structure:
+
+- **Divisions**: how the school is led, as a tree. Each division has a leader (a person from People), a leader's title, a description and an optional photo override. One person can lead several divisions.
+- **Grades**: each belongs to one division. Title, description, photo.
+- **Courses**: each in one category ("Languages", "Sciences"). Name, description, optional photo, the grades it is taught in, and **per grade** a book list and a linked curriculum document.
+- **People** moves under Academics (the sidebar link stays as a shortcut) and each person gets a division.
+- **School day** becomes its own section.
+
+Academics gets an in-page section menu: on the right of the content on desktop, behind a button (bottom sheet) on phones.
+
+The website reads the new data: the Academics page shows each division with its grades and a filterable course list, each course gets its own page, and About shows the leadership list.
+
+## Why
+The grid cannot say which grades a course is taught in, has no place for books or curricula, and the website's division text and leaders are hard-coded copy plus a fixed `person_division` enum. Schools need to describe their own structure.
+
+## Design
+Canvas: https://claude.ai/artifact/TBPFvuhVrw3zpGNRvyD71q (boards "Admin · …" and "Website · …").
+
+Owner decisions (2026-12-08):
+- Start empty. The course grid is **not** converted; it is retired.
+- One category per course. Book lists are free text, one book per line.
+- Books **and** curriculum are set per grade. Stored only per grade; the website hides the grade tabs when every grade has the same books and curriculum. The admin offers "Copy to other grades".
+- A course is edited on its own page (`/academics/courses/:id`), not in a dialog.
+- Curriculum is a link to a row in Documents. The website offers a download only when one is linked.
+- The leadership list lives on the About page. Grades on the Academics page filter the course list; there is no grade page.
+- The admin look of these screens follows the cleaner "Google apps" direction on the canvas. Applying that look to the rest of the admin is its own ticket (88), so Academics may differ from older pages until it ships.
+
+## Goals
+- Staff build the division tree visually and assign leaders.
+- Grades and courses are lists with drag ordering, autosave into the draft, Review & publish as everywhere else.
+- Nothing school-specific in code: division names, titles, grade names and categories are data.
+- The website's Academics menu, division sections, course list and leadership list come from data.
+
+## Scope
+In: the children below. Out: timetable changes (School day only moves to its own tab); grouping the same subject across grades (later); student enrolment.
+
+## Order
+52 → 23 (domain) → 83 → 84 → 85 → 86 → 87 → site 23 → site 24 → 53. Ticket 88 is independent.
+
+## Children
+| Ticket | Folder |
+|---|---|
+| Divisions, grades, courses tables, people.division_id, public views | `backend/tickets/52-academics-structure` |
+| Retire the course grid and the person_division enum | `backend/tickets/53-retire-course-grid` |
+| Shared types, labels and helpers | `packages/domain/tickets/23-academics-structure` |
+| Academics sections, section menu, School day and People tabs | `apps/admin/tickets/83-academics-sections` |
+| Divisions chart and division dialog | `apps/admin/tickets/84-divisions-chart` |
+| Grades list and grade dialog | `apps/admin/tickets/85-grades` |
+| Course list and categories | `apps/admin/tickets/86-course-catalog` |
+| Course page with per-grade books and curriculum | `apps/admin/tickets/87-course-page` |
+| Cleaner admin look (rounded sheets, pill controls) across the app | `apps/admin/tickets/88-google-apps-restyle` |
+| Academics page from data, course pages | `apps/sites/sunland/tickets/23-academics-catalog` |
+| About leadership list from divisions | `apps/sites/sunland/tickets/24-about-leadership-chart` |
