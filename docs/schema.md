@@ -328,7 +328,8 @@ erDiagram
     text display_title "manual override"
     text honorific "Mrs."
     text full_name
-    person_division division
+    person_division division "retired in backend 53"
+    uuid division_id FK "divisions row"
     uuid image_media_id FK
     uuid school_year_id FK "required for students"
     timestamptz consent_recorded_at "required to publish a student"
@@ -405,7 +406,61 @@ erDiagram
     text body_md }
 ```
 
-The **course grid** used to be `course_rows.cells text[]`, which could silently fall out of step with the columns. Now each cell is a real row: `subject × level → text`.
+The **course grid** used to be `course_rows.cells text[]`, which could silently fall out of step with the columns. Now each cell is a real row: `subject × level → text`. The grid is being replaced by the academics structure below and is retired in backend 53.
+
+### Academics structure (divisions, grades, courses)
+
+```mermaid
+erDiagram
+  divisions |o--o{ divisions : "parent_id"
+  people |o--o{ divisions : leads
+  divisions ||--o{ grades : has
+  people }o--o| divisions : "division_id"
+  course_categories ||--o{ courses : groups
+  courses ||--o{ course_grades : "taught in"
+  grades ||--o{ course_grades : ""
+  documents |o--o{ course_grades : curriculum
+
+  divisions { uuid id PK "★"
+    uuid parent_id FK "tree, no cycles"
+    text name "High school"
+    text leader_title "Senior mistress"
+    uuid leader_person_id FK
+    uuid image_media_id FK "overrides the leader's photo"
+    text description
+    bool show_on_site }
+  grades { uuid id PK "★"
+    uuid division_id FK
+    text title "Grade 10"
+    text description
+    uuid image_media_id FK
+    bool show_on_site }
+  course_categories { uuid id PK "★"
+    text name "Sciences" }
+  courses { uuid id PK "★"
+    uuid category_id FK "one each"
+    text name "Biology"
+    text slug "unique per school"
+    text description
+    uuid image_media_id FK
+    bool show_on_site }
+  course_grades { uuid id PK
+    uuid course_id FK
+    uuid grade_id FK
+    text book_list "one book per line"
+    uuid curriculum_document_id FK }
+```
+
+All five tables are drafts in the `academics` section; `course_grades` is a child table (no own activity entry, no archive). `people.division_id` replaces the `person_division` enum (backfilled into "Whole school" → "High school" / "Elementary"; the enum column stays until backend 53).
+
+Rules the database enforces (checked at commit, so one publish may re-shape the tree):
+- A division's parent, leader, grades and photo belong to the same school; so do a course's category, a course grade's course, grade and curriculum document, and a person's division.
+- No cycles in the division tree, and at most `division_max_depth()` (20) levels.
+- A division with live subdivisions or grades cannot be archived; with any subdivisions or grades it cannot be deleted.
+- A grade linked to a course cannot be deleted. Deleting a course deletes its `course_grades`; deleting a `course_grades` row drops that grade's books and curriculum link. Deleting the document clears the link.
+- Course slugs are URL-safe and unique per school.
+
+Public views: `public_api.divisions` (leader name and photo only when the leader is visible; the division photo overrides the leader's), `grades` (only under a visible division), `course_categories`, `courses`, `course_grades` (only for a visible course and grade; the curriculum download only while the document is live). A child of a hidden division still appears in `public_api.divisions`; the site's tree builder drops it. `public_api.people` adds `division_id` and `division_name`.
 
 ## 2.10 Operations
 

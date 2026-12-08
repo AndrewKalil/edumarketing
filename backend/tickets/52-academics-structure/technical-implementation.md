@@ -2,6 +2,23 @@
 
 All files in `backend/supabase/migrations/`. One concern per file. Audit columns match the existing content tables (`created_at/by`, `updated_at/by`).
 
+## As built (2026-12-08): where the code differs from the sketches below
+The migration files are the source of truth. Differences from the SQL sketched below:
+- **Audit stamping:** no separate `updated_at` trigger. `apply_content_policies` already adds the `stamp` trigger (`stamp_audit_columns`), as it does for the course grid tables.
+- **Commit-time checks:** every cross-row check is a `deferrable initially deferred` constraint trigger that **reads the row again by id**, and does nothing if the row is gone. This covers `assert_division_tree`, `assert_academics_same_school`, `assert_division_archivable` and `assert_people_division_school`. A publish that creates, re-points or deletes rows in any order is checked against the final state. The FKs to `divisions`, `course_categories`, `courses` and `grades` are deferrable too.
+- **Media:** `image_media_id` on divisions, grades and courses reuses `assert_same_school_media`.
+- **Depth limit:** the limit is `division_max_depth()` (20). Domain 23 mirrors it as `DIVISION_MAX_DEPTH`.
+- **Indexes:** extra plain indexes on `divisions(parent_id)`, `grades(division_id)`, `courses(category_id)` and `course_grades(curriculum_document_id)`, for the FK checks.
+- **Backfill (007500):**
+  - The `activity` triggers on divisions and people, and the `stamp` trigger on people, are disabled while the backfill runs. It is a data move, not an edit.
+  - `set constraints all immediate; set constraints all deferred;` flushes the queued checks before the triggers are re-enabled, because Postgres refuses `ALTER TABLE` with pending trigger events.
+  - The division leader's title follows `PERSON_TITLE_TABLE` gender wording: "Senior mistress", "Senior master" or "Senior teacher" (the last also when there is no leader).
+- **Views (007600):**
+  - In the divisions view, the comment no longer swallows `d.description, d.sort_order`.
+  - `public_api.course_grades` joins `public_api.courses` and `public_api.grades`. A course grade under a hidden division or an archived category is therefore hidden too.
+  - The curriculum's name comes from `documents.name`.
+
+
 ## `20260101007200_divisions_table.sql`
 ```sql
 -- Ticket 52-academics-structure. How a school is led, as a tree.

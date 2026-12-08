@@ -143,6 +143,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"course_categories": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"id": string,"name": string,"published_at": string | null,"school_id": string,"sort_order": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"name": string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"name"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "course_categories_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"course_cells": {
                   Row: {
                     "id": string,"level_id": string,"school_id": string,"subject_id": string,"text": string
@@ -172,6 +192,44 @@ isOneToOne: false
       columns: ["subject_id"]
 isOneToOne: false
       referencedRelation: "course_subjects"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"course_grades": {
+                  Row: {
+                    "book_list": string | null,"course_id": string,"curriculum_document_id": string | null,"grade_id": string,"id": string,"school_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "book_list"?: string | null,"course_id": string,"curriculum_document_id"?: string | null,"grade_id": string,"id"?: string,"school_id": string
+                  }
+                  Update: {
+                    "book_list"?: string | null,"course_id"?: string,"curriculum_document_id"?: string | null,"grade_id"?: string,"id"?: string,"school_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "course_grades_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_grades_curriculum_document_id_fkey"
+      columns: ["curriculum_document_id"]
+isOneToOne: false
+      referencedRelation: "documents"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_grades_grade_id_fkey"
+      columns: ["grade_id"]
+isOneToOne: false
+      referencedRelation: "grades"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_grades_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
       referencedColumns: ["id"]
     }
                   ]
@@ -209,6 +267,76 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "course_subjects_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"courses": {
+                  Row: {
+                    "archived_at": string | null,"category_id": string,"created_at": string,"created_by": string | null,"description": string | null,"id": string,"image_media_id": string | null,"name": string,"published_at": string | null,"school_id": string,"show_on_site": boolean,"slug": string,"sort_order": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"category_id": string,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"image_media_id"?: string | null,"name": string,"published_at"?: string | null,"school_id": string,"show_on_site"?: boolean,"slug": string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"category_id"?: string,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"image_media_id"?: string | null,"name"?: string,"published_at"?: string | null,"school_id"?: string,"show_on_site"?: boolean,"slug"?: string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "courses_category_id_fkey"
+      columns: ["category_id"]
+isOneToOne: false
+      referencedRelation: "course_categories"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "courses_image_media_id_fkey"
+      columns: ["image_media_id"]
+isOneToOne: false
+      referencedRelation: "media"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "courses_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"divisions": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"description": string | null,"id": string,"image_media_id": string | null,"leader_person_id": string | null,"leader_title": string | null,"name": string,"parent_id": string | null,"published_at": string | null,"school_id": string,"show_on_site": boolean,"sort_order": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"image_media_id"?: string | null,"leader_person_id"?: string | null,"leader_title"?: string | null,"name": string,"parent_id"?: string | null,"published_at"?: string | null,"school_id": string,"show_on_site"?: boolean,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"image_media_id"?: string | null,"leader_person_id"?: string | null,"leader_title"?: string | null,"name"?: string,"parent_id"?: string | null,"published_at"?: string | null,"school_id"?: string,"show_on_site"?: boolean,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "divisions_image_media_id_fkey"
+      columns: ["image_media_id"]
+isOneToOne: false
+      referencedRelation: "media"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "divisions_leader_person_id_fkey"
+      columns: ["leader_person_id"]
+isOneToOne: false
+      referencedRelation: "people"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "divisions_parent_id_fkey"
+      columns: ["parent_id"]
+isOneToOne: false
+      referencedRelation: "divisions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "divisions_school_id_fkey"
       columns: ["school_id"]
 isOneToOne: false
       referencedRelation: "schools"
@@ -431,6 +559,38 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "fees_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"grades": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"description": string | null,"division_id": string,"id": string,"image_media_id": string | null,"published_at": string | null,"school_id": string,"show_on_site": boolean,"sort_order": number,"title": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"division_id": string,"id"?: string,"image_media_id"?: string | null,"published_at"?: string | null,"school_id": string,"show_on_site"?: boolean,"sort_order"?: number,"title": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"division_id"?: string,"id"?: string,"image_media_id"?: string | null,"published_at"?: string | null,"school_id"?: string,"show_on_site"?: boolean,"sort_order"?: number,"title"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "grades_division_id_fkey"
+      columns: ["division_id"]
+isOneToOne: false
+      referencedRelation: "divisions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "grades_image_media_id_fkey"
+      columns: ["image_media_id"]
+isOneToOne: false
+      referencedRelation: "media"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "grades_school_id_fkey"
       columns: ["school_id"]
 isOneToOne: false
       referencedRelation: "schools"
@@ -695,17 +855,23 @@ isOneToOne: false
                   ]
                 },"people": {
                   Row: {
-                    "archived_at": string | null,"category": Database["public"]['Enums']["person_category"],"consent_note": string | null,"consent_recorded_at": string | null,"consent_recorded_by": string | null,"created_at": string,"created_by": string | null,"display_title": string | null,"division": Database["public"]['Enums']["person_division"] | null,"full_name": string,"gender": Database["public"]['Enums']["person_gender"],"honorific": string | null,"id": string,"image_media_id": string | null,"published_at": string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_year_id": string | null,"show_on_site": boolean,"sort_order": number,"updated_at": string,"updated_by": string | null
+                    "archived_at": string | null,"category": Database["public"]['Enums']["person_category"],"consent_note": string | null,"consent_recorded_at": string | null,"consent_recorded_by": string | null,"created_at": string,"created_by": string | null,"display_title": string | null,"division": Database["public"]['Enums']["person_division"] | null,"division_id": string | null,"full_name": string,"gender": Database["public"]['Enums']["person_gender"],"honorific": string | null,"id": string,"image_media_id": string | null,"published_at": string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_year_id": string | null,"show_on_site": boolean,"sort_order": number,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"category": Database["public"]['Enums']["person_category"],"consent_note"?: string | null,"consent_recorded_at"?: string | null,"consent_recorded_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"display_title"?: string | null,"division"?: Database["public"]['Enums']["person_division"] | null,"full_name": string,"gender"?: Database["public"]['Enums']["person_gender"],"honorific"?: string | null,"id"?: string,"image_media_id"?: string | null,"published_at"?: string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_year_id"?: string | null,"show_on_site"?: boolean,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                    "archived_at"?: string | null,"category": Database["public"]['Enums']["person_category"],"consent_note"?: string | null,"consent_recorded_at"?: string | null,"consent_recorded_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"display_title"?: string | null,"division"?: Database["public"]['Enums']["person_division"] | null,"division_id"?: string | null,"full_name": string,"gender"?: Database["public"]['Enums']["person_gender"],"honorific"?: string | null,"id"?: string,"image_media_id"?: string | null,"published_at"?: string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_year_id"?: string | null,"show_on_site"?: boolean,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "archived_at"?: string | null,"category"?: Database["public"]['Enums']["person_category"],"consent_note"?: string | null,"consent_recorded_at"?: string | null,"consent_recorded_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"display_title"?: string | null,"division"?: Database["public"]['Enums']["person_division"] | null,"full_name"?: string,"gender"?: Database["public"]['Enums']["person_gender"],"honorific"?: string | null,"id"?: string,"image_media_id"?: string | null,"published_at"?: string | null,"role"?: Database["public"]['Enums']["person_role"],"school_id"?: string,"school_year_id"?: string | null,"show_on_site"?: boolean,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                    "archived_at"?: string | null,"category"?: Database["public"]['Enums']["person_category"],"consent_note"?: string | null,"consent_recorded_at"?: string | null,"consent_recorded_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"display_title"?: string | null,"division"?: Database["public"]['Enums']["person_division"] | null,"division_id"?: string | null,"full_name"?: string,"gender"?: Database["public"]['Enums']["person_gender"],"honorific"?: string | null,"id"?: string,"image_media_id"?: string | null,"published_at"?: string | null,"role"?: Database["public"]['Enums']["person_role"],"school_id"?: string,"school_year_id"?: string | null,"show_on_site"?: boolean,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
+      foreignKeyName: "people_division_id_fkey"
+      columns: ["division_id"]
+isOneToOne: false
+      referencedRelation: "divisions"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "people_image_media_id_fkey"
       columns: ["image_media_id"]
 isOneToOne: false
@@ -1257,6 +1423,9 @@ isOneToOne: false
 "dismiss_review_note":
 { Args: { "p_draft": string }; Returns: undefined
                            },
+"division_max_depth":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "edit_lock_ttl_minutes":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
@@ -1547,6 +1716,20 @@ isOneToOne: false
       referencedColumns: ["school_id"]
     }
                   ]
+                },"course_categories": {
+                  Row: {
+                    "id": string,"name": string,"school_id": string,"school_slug": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "course_categories_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
                 },"course_cells": {
                   Row: {
                     "id": string,"level_id": string,"school_id": string,"school_slug": string,"subject_id": string,"text": string
@@ -1573,6 +1756,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"course_grades": {
+                  Row: {
+                    "book_list": string | null,"course_id": string,"curriculum_mime_type": string | null,"curriculum_name": string | null,"curriculum_path": string | null,"grade_id": string,"id": string,"school_id": string,"school_slug": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "course_grades_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_grades_grade_id_fkey"
+      columns: ["grade_id"]
+isOneToOne: false
+      referencedRelation: "grades"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "course_grades_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
                 },"course_levels": {
                   Row: {
                     "heading": string,"id": string,"school_id": string,"school_slug": string,"sort_order": number
@@ -1595,6 +1804,46 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "course_subjects_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"courses": {
+                  Row: {
+                    "category_id": string,"description": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"name": string,"school_id": string,"school_slug": string,"slug": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "courses_category_id_fkey"
+      columns: ["category_id"]
+isOneToOne: false
+      referencedRelation: "course_categories"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "courses_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"divisions": {
+                  Row: {
+                    "description": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"leader_full_name": string | null,"leader_gender": Database["public"]['Enums']["person_gender"] | null,"leader_honorific": string | null,"leader_person_id": string | null,"leader_title": string | null,"name": string,"parent_id": string | null,"school_id": string,"school_slug": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "divisions_parent_id_fkey"
+      columns: ["parent_id"]
+isOneToOne: false
+      referencedRelation: "divisions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "divisions_school_id_fkey"
       columns: ["school_id"]
 isOneToOne: false
       referencedRelation: "schools"
@@ -1637,6 +1886,26 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "fees_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"grades": {
+                  Row: {
+                    "description": string | null,"division_id": string,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"school_id": string,"school_slug": string,"sort_order": number,"title": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "grades_division_id_fkey"
+      columns: ["division_id"]
+isOneToOne: false
+      referencedRelation: "divisions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "grades_school_id_fkey"
       columns: ["school_id"]
 isOneToOne: false
       referencedRelation: "schools"
@@ -1687,11 +1956,17 @@ isOneToOne: false
                   ]
                 },"people": {
                   Row: {
-                    "category": Database["public"]['Enums']["person_category"],"display_title": string | null,"division": Database["public"]['Enums']["person_division"] | null,"full_name": string,"gender": Database["public"]['Enums']["person_gender"],"honorific": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_slug": string,"school_year_label": string | null,"sort_order": number
+                    "category": Database["public"]['Enums']["person_category"],"display_title": string | null,"division": Database["public"]['Enums']["person_division"] | null,"division_id": string | null,"division_name": string | null,"full_name": string,"gender": Database["public"]['Enums']["person_gender"],"honorific": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_slug": string,"school_year_label": string | null,"sort_order": number
                   }
                   ComputedFields: never
                   Relationships: [
                     {
+      foreignKeyName: "people_division_id_fkey"
+      columns: ["division_id"]
+isOneToOne: false
+      referencedRelation: "divisions"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "people_school_id_fkey"
       columns: ["school_id"]
 isOneToOne: false

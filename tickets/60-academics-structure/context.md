@@ -41,16 +41,16 @@ In: the children below. Out: timetable changes (School day only moves to its own
 52 → 23 (domain) → 83 → 84 → 85 → 86 → 87 → site 23 → site 24 → 53. Ticket 88 is independent.
 
 ## Children
-| Ticket | Folder |
-|---|---|
-| Divisions, grades, courses tables, people.division_id, public views | `backend/tickets/52-academics-structure` |
-| Retire the course grid and the person_division enum | `backend/tickets/53-retire-course-grid` |
-| Shared types, labels and helpers | `packages/domain/tickets/23-academics-structure` |
-| Academics sections, section menu, School day and People tabs | `apps/admin/tickets/83-academics-sections` |
-| Divisions chart and division dialog | `apps/admin/tickets/84-divisions-chart` |
-| Grades list and grade dialog | `apps/admin/tickets/85-grades` |
-| Course list and categories | `apps/admin/tickets/86-course-catalog` |
-| Course page with per-grade books and curriculum | `apps/admin/tickets/87-course-page` |
-| Cleaner admin look (rounded sheets, pill controls) across the app | `apps/admin/tickets/88-google-apps-restyle` |
-| Academics page from data, course pages | `apps/sites/sunland/tickets/23-academics-catalog` |
-| About leadership list from divisions | `apps/sites/sunland/tickets/24-about-leadership-chart` |
+| Status | Ticket | Folder |
+|---|---|---|
+| done | Divisions, grades, courses tables, people.division_id, public views | `backend/tickets/52-academics-structure` |
+| todo | Retire the course grid and the person_division enum | `backend/tickets/53-retire-course-grid` |
+| todo | Shared types, labels and helpers | `packages/domain/tickets/23-academics-structure` |
+| todo | Academics sections, section menu, School day and People tabs | `apps/admin/tickets/83-academics-sections` |
+| todo | Divisions chart and division dialog | `apps/admin/tickets/84-divisions-chart` |
+| todo | Grades list and grade dialog | `apps/admin/tickets/85-grades` |
+| todo | Course list and categories | `apps/admin/tickets/86-course-catalog` |
+| todo | Course page with per-grade books and curriculum | `apps/admin/tickets/87-course-page` |
+| todo | Cleaner admin look (rounded sheets, pill controls) across the app | `apps/admin/tickets/88-google-apps-restyle` |
+| todo | Academics page from data, course pages | `apps/sites/sunland/tickets/23-academics-catalog` |
+| todo | About leadership list from divisions | `apps/sites/sunland/tickets/24-about-leadership-chart` |
