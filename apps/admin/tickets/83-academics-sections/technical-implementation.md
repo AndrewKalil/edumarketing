@@ -60,3 +60,17 @@ Add to `AcademicsLayout.constants.ts`: section labels "Divisions", "Grades", "Co
 
 ## Checks
 `pnpm --filter admin typecheck`, `npx eslint --fix` on changed files, check every new screen at 390px.
+
+## As built (differences from the plan above)
+- Section list is `ACADEMICS_SECTIONS` in `AcademicsPage.constants.ts` (used by layout, menu, sheet, index redirect and placeholders), not `AcademicsLayout.constants.ts`. Menu and sheet share one `SectionLink` component.
+- The index route redirects to the first section the person can open (Divisions, or People for a People-only editor), so a People-only user never lands on the no-access screen.
+- Gate for the layout: new `routes/RequireAnySection` (`sections={[Academics, People]}`); each child keeps `RequireScreen`.
+- `SchoolRoutePath.AcademicsPeople = "academics/people"` is the sidebar People path; `/people` renders `PeopleRedirect` (keeps the query string). Dashboard and rollover links point at the new path directly.
+- New util `utils/isNavigationPathActive` (school paths match after `/s/:slug`). The breadcrumb takes the **shortest** matching menu path as its parent crumb ("Academics / People"); the sidebar highlights the **longest** (People, not Academics). `SidebarNavItem` takes `isActive` from the menu (`Link` + `aria-current`) instead of `NavLink`.
+- Phone title button: `TopBarActionsProvider` gained `titleMenuHandler`; pages set it with `useSetTitleMenu(handler)`. The breadcrumb shows a button with a chevron below 960px when a handler is set.
+- Divisions, Grades, Courses and `courses/:courseId` render one `AcademicsPlaceholderSection` (sets the page title) until 84 to 87.
+- The course grid's `GridInput` moved to `TimetableCard/ScheduleHeadingInput` (the timetable used it). `ACADEMICS_QUERY_KEYS` keeps only slots and schedules.
+- Divisions are read by a shared hook `hooks/useDivisions` (live + draft via `useOverlayTable`, archived hidden) that also returns the indented tree options. 84 extends it.
+- The Division select is the project `SelectField` (autosaves `division_id` on change), placeholder "Choose a division"; there is no "none" option. New people still get the old enum default until backend 53; adding while the Division filter is set puts the person in that division.
+- Division filter is URL state (`?division=`) and includes sub-divisions; drag reorder is off while it is set.
+- The leads link sits in the row's right-hand cluster (it cannot nest in the row's open button) and under the dialog fields (`PersonLeadsNote`).
