@@ -18,6 +18,7 @@ export * from "./honours";
 export * from "./admissions";
 export * from "./academics";
 export * from "./divisions";
+export * from "./grades";
 export * from "./about";
 export * from "./schoolProfile";
 export * from "./schoolBranding";

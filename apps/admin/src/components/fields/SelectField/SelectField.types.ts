@@ -6,4 +6,6 @@ export interface SelectFieldProps<TValue extends string | number> extends Autosa
   effectiveValue: TValue | null;
   options: SelectProps<TValue | null>["options"];
   placeholder?: string;
+  // Makes the compared and sent value canonical, e.g. a "None" option ("") stored as null.
+  normalize?: (value: TValue | null) => TValue | null;
 }

@@ -35,3 +35,4 @@ export * from "./useSchoolFavicon";
 export * from "./useSchoolLogoUrl";
 export * from "./useUnreadMessageCount";
 export * from "./useDivisions";
+export * from "./useGrades";

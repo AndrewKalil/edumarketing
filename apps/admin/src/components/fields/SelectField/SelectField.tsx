@@ -5,7 +5,7 @@ import { AutosaveMode, useAutosaveField , useIsReadOnly } from "~hooks";
 import type { SelectFieldProps } from "./SelectField.types";
 
 export const SelectField = <TValue extends string | number>(props: SelectFieldProps<TValue>) => {
-  const { label, tableName, rowId, field, effectiveValue, options, isReadOnly, isRequired, placeholder } = props;
+  const { label, tableName, rowId, field, effectiveValue, options, isReadOnly, isRequired, placeholder, normalize } = props;
   const isContextReadOnly = useIsReadOnly();
   const { value, error, onChange } = useAutosaveField<TValue | null>({
     tableName,
@@ -13,6 +13,7 @@ export const SelectField = <TValue extends string | number>(props: SelectFieldPr
     field,
     effectiveValue,
     mode: AutosaveMode.Change,
+    normalize,
   });
 
   return (
