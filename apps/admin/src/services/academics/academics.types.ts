@@ -1,1 +1,1 @@
-export type { CourseCell, CourseLevel, CourseSubject, TimetableSchedule, TimetableSlot } from "@edumarketing/domain";
+export type { TimetableSchedule, TimetableSlot } from "@edumarketing/domain";

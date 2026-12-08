@@ -11,7 +11,7 @@ export enum PersonField {
   FullName = "full_name",
   Role = "role",
   Gender = "gender",
-  Division = "division",
+  DivisionId = "division_id",
   DisplayTitle = "display_title",
   ImageMediaId = "image_media_id",
   SchoolYearId = "school_year_id",

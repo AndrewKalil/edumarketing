@@ -9,7 +9,9 @@ export interface Person {
   displayTitle: string | null;
   honorific: string | null;
   fullName: string;
+  // The old fixed division; retired in backend 53. Screens use divisionId.
   division: PersonDivision | null;
+  divisionId: string | null;
   gender: PersonGender;
   imageMediaId: string | null;
   // Required for students.
