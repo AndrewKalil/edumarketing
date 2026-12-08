@@ -14,6 +14,7 @@ export const PERSON_DIALOG_COPY = {
   roleHint: "Worded by gender: Head girl / Head boy.",
   genderLabel: "Gender",
   divisionLabel: "Division",
+  divisionPlaceholder: "Choose a division",
   schoolYearLabel: "School year",
   showOnSiteLabel: "Show on website",
   photoLabel: "Photo",

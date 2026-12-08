@@ -5,7 +5,17 @@ import type { PeopleFiltersProps } from "./PeopleFilters.types";
 
 // The shared Select hands its handlers an event; the page works with plain values.
 export const usePeopleFilters = (props: PeopleFiltersProps) => {
-  const { staffCount, studentCount, schoolYears, needsConsentOnly, onTabChange, onYearChange, onNeedsConsentChange } = props;
+  const {
+    staffCount,
+    studentCount,
+    schoolYears,
+    needsConsentOnly,
+    divisionOptions,
+    onTabChange,
+    onYearChange,
+    onNeedsConsentChange,
+    onDivisionChange,
+  } = props;
 
   const tabOptions = useMemo(
     () => [
@@ -19,6 +29,11 @@ export const usePeopleFilters = (props: PeopleFiltersProps) => {
     [schoolYears],
   );
 
+  const divisionFilterOptions = useMemo(
+    () => [{ value: "", label: PEOPLE_PAGE_COPY.allDivisions }, ...divisionOptions],
+    [divisionOptions],
+  );
+
   const onTabChangeHandler = useCallback(
     (value: string | number) => onTabChange(value === PeopleTab.Students ? PeopleTab.Students : PeopleTab.Staff),
     [onTabChange],
@@ -27,10 +42,23 @@ export const usePeopleFilters = (props: PeopleFiltersProps) => {
     (event: { target: { value: string } }) => onYearChange(event.target.value),
     [onYearChange],
   );
+  const onDivisionChangeHandler = useCallback(
+    (event: { target: { value: string } }) => onDivisionChange(event.target.value),
+    [onDivisionChange],
+  );
   const onToggleConsentHandler = useCallback(
     () => onNeedsConsentChange(!needsConsentOnly),
     [onNeedsConsentChange, needsConsentOnly],
   );
 
-  return { tabOptions, yearOptions, onTabChangeHandler, onYearChangeHandler, onToggleConsentHandler };
+  return {
+    tabOptions,
+    yearOptions,
+    divisionFilterOptions,
+    hasDivisions: divisionOptions.length > 0,
+    onTabChangeHandler,
+    onYearChangeHandler,
+    onDivisionChangeHandler,
+    onToggleConsentHandler,
+  };
 };

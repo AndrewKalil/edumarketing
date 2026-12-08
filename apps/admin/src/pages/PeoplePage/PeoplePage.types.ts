@@ -21,6 +21,8 @@ export interface FilterPeopleOptions {
   isStaffTab: boolean;
   yearId: string;
   needsConsentOnly: boolean;
+  // The chosen division and everything under it; null shows every division.
+  divisionIds?: ReadonlySet<string> | null;
 }
 
 export interface GetPersonStatusOptions {

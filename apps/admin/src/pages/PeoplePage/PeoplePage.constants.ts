@@ -1,3 +1,5 @@
+import { AcademicsSection } from "~constants";
+
 export enum PeopleTab {
   Staff = "staff",
   Students = "students",
@@ -30,6 +32,7 @@ export const PEOPLE_PARAMS = {
   tab: "tab",
   year: "year",
   consent: "consent",
+  division: "division",
   edit: "edit",
   focus: "focus",
 };
@@ -38,6 +41,9 @@ export const PEOPLE_CONSENT_MISSING = "missing";
 export const PEOPLE_ICON_SIZE = 20;
 export const PEOPLE_SMALL_ICON_SIZE = 16;
 export const PEOPLE_INITIALS_LIMIT = 2;
+export const PEOPLE_META_SEPARATOR = ", ";
+// From a People route (academics/people) to its sibling section.
+export const DIVISIONS_LINK = `../${AcademicsSection.Divisions}`;
 
 export const PEOPLE_PAGE_COPY = {
   title: "People",
@@ -52,6 +58,10 @@ export const PEOPLE_PAGE_COPY = {
   needsConsentFilter: "Needs consent",
   needConsentBadge: (count: number) => `${count} ${count === 1 ? "student needs" : "students need"} consent`,
   notShownOnWebsite: "Not shown on the website.",
+  divisionFilterLabel: "Division",
+  allDivisions: "All divisions",
+  leadsOne: (name: string) => `Leads ${name}`,
+  leadsMany: (count: number) => `Leads ${count} divisions`,
   reorderLabel: (name: string) => `Reorder ${name}`,
   untitledStaff: "New staff member",
   untitledStudent: "New student leader",

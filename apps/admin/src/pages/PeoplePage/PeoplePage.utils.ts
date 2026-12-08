@@ -1,9 +1,10 @@
 import { PersonCategory, PersonDivision, PersonGender, PersonRole, getDuplicatePrincipal } from "@edumarketing/domain";
 
-import type { Person } from "~services";
+import type { Division, Person } from "~services";
 
 import {
   PEOPLE_INITIALS_LIMIT,
+  PEOPLE_PAGE_COPY,
   PERSON_ISSUE_COPY,
   PERSON_ISSUE_FOCUS,
   PersonIssueKind,
@@ -27,6 +28,7 @@ export const normalizePerson = (row: NormalizePersonInput): Person => ({
   honorific: row.honorific ?? null,
   fullName: row.fullName ?? "",
   division: row.division ?? PersonDivision.WholeSchool,
+  divisionId: row.divisionId ?? null,
   gender: row.gender ?? PersonGender.Unspecified,
   imageMediaId: row.imageMediaId ?? null,
   schoolYearId: row.schoolYearId ?? null,
@@ -77,11 +79,19 @@ export const getPersonIssues = (person: Person, people: Person[]): PersonIssue[]
   return issueKinds.map((kind) => ({ kind, label: PERSON_ISSUE_COPY[kind], focus: PERSON_ISSUE_FOCUS[kind] }));
 };
 
+// "Leads High school" or "Leads 3 divisions"; null when the person leads none.
+export const getLeadsLabel = (personId: string, divisions: Division[]): string | null => {
+  const led = divisions.filter((division) => division.leaderPersonId === personId);
+  if (led.length === 0) return null;
+  return led.length === 1 ? PEOPLE_PAGE_COPY.leadsOne(led[0].name) : PEOPLE_PAGE_COPY.leadsMany(led.length);
+};
+
 export const filterPeople = (entries: PersonEntry[], options: FilterPeopleOptions): PersonEntry[] => {
-  const { isStaffTab, yearId, needsConsentOnly } = options;
+  const { isStaffTab, yearId, needsConsentOnly, divisionIds = null } = options;
   return entries.filter((entry) => {
     const { person } = entry;
     if (person.archivedAt !== null) return false;
+    if (divisionIds !== null && (person.divisionId === null || !divisionIds.has(person.divisionId))) return false;
     if (isStaffTab) return !isStudent(person);
     if (!isStudent(person) || person.schoolYearId !== yearId) return false;
     return !needsConsentOnly || needsConsent(person);

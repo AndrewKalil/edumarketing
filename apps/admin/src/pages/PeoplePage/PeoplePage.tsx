@@ -25,6 +25,9 @@ export const PeoplePage = () => {
     schoolYears,
     isPastYear,
     needsConsentOnly,
+    divisionId,
+    divisions,
+    divisionOptions,
     staffCount,
     studentCount,
     needsConsentCount,
@@ -37,6 +40,7 @@ export const PeoplePage = () => {
     onTabChangeHandler,
     onYearChangeHandler,
     onNeedsConsentChangeHandler,
+    onDivisionChangeHandler,
     onOpenPersonHandler,
     onClosePersonHandler,
     onAddPersonHandler,
@@ -80,9 +84,12 @@ export const PeoplePage = () => {
             schoolYears={schoolYears}
             needsConsentCount={needsConsentCount}
             needsConsentOnly={needsConsentOnly}
+            divisionId={divisionId}
+            divisionOptions={divisionOptions}
             onTabChange={onTabChangeHandler}
             onYearChange={onYearChangeHandler}
             onNeedsConsentChange={onNeedsConsentChangeHandler}
+            onDivisionChange={onDivisionChangeHandler}
           />
         </div>
         {isPastYear && !isStaffTab && (
@@ -94,6 +101,7 @@ export const PeoplePage = () => {
           <PeopleList
             entries={visibleEntries}
             allPeople={activePeople}
+            divisions={divisions}
             isReorderDisabled={isReorderDisabled}
             onReorder={onReorderHandler}
             onOpen={onOpenPersonHandler}
@@ -105,6 +113,8 @@ export const PeoplePage = () => {
       <PersonDialog
         entry={editEntry}
         people={activePeople}
+        divisions={divisions}
+        divisionOptions={divisionOptions}
         schoolYears={schoolYears}
         isNewPerson={editEntry !== null && newPersonIds.has(editEntry.person.id)}
         focus={focus}

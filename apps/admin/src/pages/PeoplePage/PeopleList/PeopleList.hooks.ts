@@ -2,12 +2,17 @@ import { createElement, useCallback, useMemo } from "react";
 import { getPersonDisplayName } from "@edumarketing/domain";
 
 import { PEOPLE_PAGE_COPY } from "../PeoplePage.constants";
-import { getPersonIssues } from "../PeoplePage.utils";
+import { getLeadsLabel, getPersonIssues } from "../PeoplePage.utils";
 import { PersonRow } from "../PersonRow";
 import type { PeopleListProps, PersonListItem } from "./PeopleList.types";
 
 export const usePeopleList = (props: PeopleListProps) => {
-  const { entries, allPeople, onReorder, onOpen, onArchive, onRestore } = props;
+  const { entries, allPeople, divisions, onReorder, onOpen, onArchive, onRestore } = props;
+
+  const divisionNames = useMemo(
+    () => new Map(divisions.map((division) => [division.id, division.name])),
+    [divisions],
+  );
 
   const items = useMemo<PersonListItem[]>(() => entries.map((entry) => ({ ...entry, id: entry.person.id })), [entries]);
 
@@ -17,11 +22,13 @@ export const usePeopleList = (props: PeopleListProps) => {
       createElement(PersonRow, {
         entry: item,
         issues: getPersonIssues(item.person, allPeople),
+        divisionName: item.person.divisionId ? (divisionNames.get(item.person.divisionId) ?? null) : null,
+        leadsLabel: getLeadsLabel(item.person.id, divisions),
         onOpen,
         onArchive,
         onRestore,
       }),
-    [allPeople, onOpen, onArchive, onRestore],
+    [allPeople, divisionNames, divisions, onOpen, onArchive, onRestore],
   );
   const getHandleLabelHandler = useCallback(
     (item: PersonListItem) => PEOPLE_PAGE_COPY.reorderLabel(getPersonDisplayName(item.person) || PEOPLE_PAGE_COPY.title),
