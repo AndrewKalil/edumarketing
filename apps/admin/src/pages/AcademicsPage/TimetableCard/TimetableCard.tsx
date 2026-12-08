@@ -7,8 +7,7 @@ import { TIMETABLE_SCHEDULES_TABLE, TIMETABLE_SLOTS_TABLE, TimetableScheduleFiel
 
 import { TIMETABLE_COLUMNS, TIMETABLE_COPY_TEXT, getTimetableCopy } from "../AcademicsPage.constants";
 import { getNewSlotValues, getSlotName, getSlotValues } from "../AcademicsPage.utils";
-import { CourseGridLayout } from "../CourseGrid/CourseGrid.types";
-import { GridInput } from "../CourseGrid/GridInput";
+import { ScheduleHeadingInput } from "./ScheduleHeadingInput";
 import type { TimetableCardProps } from "./TimetableCard.types";
 
 // One schedule of the school day (for example elementary): an editable name and its ordered times.
@@ -26,16 +25,14 @@ export const TimetableCard = (props: TimetableCardProps) => {
   return (
     <RepeaterCard
       title={
-        <GridInput
+        <ScheduleHeadingInput
           tableName={TIMETABLE_SCHEDULES_TABLE}
           rowId={schedule.id}
           field={TimetableScheduleField.Heading}
           effectiveValue={schedule.heading}
           ariaLabel={TIMETABLE_COPY_TEXT.scheduleHeadingLabel}
           placeholder={TIMETABLE_COPY_TEXT.scheduleHeadingPlaceholder}
-          layout={CourseGridLayout.Desktop}
           isReadOnly={isReadOnly}
-          isStrong
           shouldFocus={shouldFocus}
           onFocused={onFocused}
         />
