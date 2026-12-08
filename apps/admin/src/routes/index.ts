@@ -5,6 +5,7 @@ export * from "./RequireCapability";
 export * from "./RequireMembership";
 export * from "./RequireScreen";
 export * from "./RequireSection";
+export * from "./RequireAnySection";
 export * from "./SchoolIndexRedirect";
 export * from "./SchoolResolverRoute";
 export * from "./SchoolRoute";

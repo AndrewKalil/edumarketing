@@ -3,17 +3,19 @@ import { Capability, SectionKey } from "@edumarketing/domain";
 import { Spin } from "antd";
 import { Route, Routes } from "react-router-dom";
 
-import { AppRoute, SchoolRoutePath } from "~constants";
+import { ACADEMICS_COURSE_PATH, AcademicsSection, AppRoute, SchoolRoutePath } from "~constants";
 
 import { PlatformRoute } from "../PlatformRoute";
 import { PublicOnlyRoute } from "../PublicOnlyRoute";
+import { RequireAnySection } from "../RequireAnySection";
 import { RequireAuth } from "../RequireAuth";
 import { RequireMembership } from "../RequireMembership";
 import { RequireScreen } from "../RequireScreen";
 import { SchoolIndexRedirect } from "../SchoolIndexRedirect";
 import { SchoolResolverRoute } from "../SchoolResolverRoute";
 import { SchoolRoute } from "../SchoolRoute";
-import { SCHOOL_SCREEN_ROUTES } from "./AppRoutes.constants";
+import { ACADEMICS_LAYOUT_SECTIONS, SCHOOL_SCREEN_ROUTES } from "./AppRoutes.constants";
+import { PeopleRedirect } from "./PeopleRedirect";
 
 const SchoolsPage = lazy(() => import("~pages").then((module) => ({ default: module.SchoolsPage })));
 const CreateSchoolPage = lazy(() => import("~pages").then((module) => ({ default: module.CreateSchoolPage })));
@@ -44,7 +46,14 @@ const LunchPage = lazy(() => import("~pages").then((module) => ({ default: modul
 const UniformsPage = lazy(() => import("~pages").then((module) => ({ default: module.UniformsPage })));
 const AthleticsPage = lazy(() => import("~pages").then((module) => ({ default: module.AthleticsPage })));
 const AdmissionsPage = lazy(() => import("~pages").then((module) => ({ default: module.AdmissionsPage })));
-const AcademicsPage = lazy(() => import("~pages").then((module) => ({ default: module.AcademicsPage })));
+const AcademicsLayout = lazy(() => import("~pages").then((module) => ({ default: module.AcademicsLayout })));
+const AcademicsIndexRedirect = lazy(() =>
+  import("~pages").then((module) => ({ default: module.AcademicsIndexRedirect })),
+);
+const AcademicsPlaceholderSection = lazy(() =>
+  import("~pages").then((module) => ({ default: module.AcademicsPlaceholderSection })),
+);
+const SchoolDaySection = lazy(() => import("~pages").then((module) => ({ default: module.SchoolDaySection })));
 const AboutPage = lazy(() => import("~pages").then((module) => ({ default: module.AboutPage })));
 const SettingsPage = lazy(() => import("~pages").then((module) => ({ default: module.SettingsPage })));
 const PeoplePage = lazy(() => import("~pages").then((module) => ({ default: module.PeoplePage })));
@@ -182,14 +191,7 @@ export const AppRoutes = () => (
                 </RequireScreen>
               }
             />
-            <Route
-              path={SchoolRoutePath.People}
-              element={
-                <RequireScreen section={SectionKey.People}>
-                  <PeoplePage />
-                </RequireScreen>
-              }
-            />
+            <Route path={SchoolRoutePath.People} element={<PeopleRedirect />} />
             <Route
               path={SchoolRoutePath.Athletics}
               element={
@@ -209,11 +211,61 @@ export const AppRoutes = () => (
             <Route
               path={SchoolRoutePath.Academics}
               element={
-                <RequireScreen section={SectionKey.Academics}>
-                  <AcademicsPage />
-                </RequireScreen>
+                <RequireAnySection sections={ACADEMICS_LAYOUT_SECTIONS}>
+                  <AcademicsLayout />
+                </RequireAnySection>
               }
-            />
+            >
+              <Route index element={<AcademicsIndexRedirect />} />
+              <Route
+                path={AcademicsSection.Divisions}
+                element={
+                  <RequireScreen section={SectionKey.Academics}>
+                    <AcademicsPlaceholderSection section={AcademicsSection.Divisions} />
+                  </RequireScreen>
+                }
+              />
+              <Route
+                path={AcademicsSection.Grades}
+                element={
+                  <RequireScreen section={SectionKey.Academics}>
+                    <AcademicsPlaceholderSection section={AcademicsSection.Grades} />
+                  </RequireScreen>
+                }
+              />
+              <Route
+                path={AcademicsSection.Courses}
+                element={
+                  <RequireScreen section={SectionKey.Academics}>
+                    <AcademicsPlaceholderSection section={AcademicsSection.Courses} />
+                  </RequireScreen>
+                }
+              />
+              <Route
+                path={ACADEMICS_COURSE_PATH}
+                element={
+                  <RequireScreen section={SectionKey.Academics}>
+                    <AcademicsPlaceholderSection section={AcademicsSection.Courses} />
+                  </RequireScreen>
+                }
+              />
+              <Route
+                path={AcademicsSection.People}
+                element={
+                  <RequireScreen section={SectionKey.People}>
+                    <PeoplePage />
+                  </RequireScreen>
+                }
+              />
+              <Route
+                path={AcademicsSection.SchoolDay}
+                element={
+                  <RequireScreen section={SectionKey.Academics}>
+                    <SchoolDaySection />
+                  </RequireScreen>
+                }
+              />
+            </Route>
             <Route
               path={SchoolRoutePath.About}
               element={
