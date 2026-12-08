@@ -1,0 +1,57 @@
+// A top-down tree: each level is a row of branches joined by 1.5px lines with rounded corners.
+.tree {
+  @apply relative m-0 flex list-none justify-center p-0 pt-6;
+}
+
+.root {
+  @apply mx-auto w-max min-w-full pt-0;
+}
+
+// The line from a parent card down to its children's row.
+.tree .tree::before {
+  @apply absolute left-1/2 top-0 h-6 border-0 border-l-[1.5px] border-solid border-[color:var(--color-line)] content-[''];
+}
+
+.branch {
+  @apply relative flex flex-col items-center px-3 pt-6;
+
+  &::before,
+  &::after {
+    @apply absolute right-1/2 top-0 h-6 w-1/2 border-0 border-t-[1.5px] border-solid border-[color:var(--color-line)] content-[''];
+  }
+
+  &::after {
+    @apply left-1/2 right-auto border-l-[1.5px];
+  }
+
+  &:first-child::before,
+  &:last-child::after {
+    @apply border-0;
+  }
+
+  &:last-child::before {
+    @apply rounded-tr-[10px] border-r-[1.5px];
+  }
+
+  &:first-child::after {
+    @apply rounded-tl-[10px];
+  }
+
+  &:only-child {
+    @apply pt-0;
+
+    &::before,
+    &::after {
+      @apply hidden;
+    }
+  }
+}
+
+.root > .branch {
+  @apply pt-0;
+
+  &::before,
+  &::after {
+    @apply hidden;
+  }
+}
