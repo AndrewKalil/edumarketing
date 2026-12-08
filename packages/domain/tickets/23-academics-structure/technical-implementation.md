@@ -113,7 +113,7 @@ export const getDivisionDescendantIds = (divisions: DivisionTreeSource[], id: st
 // Root to the division, e.g. ["Whole school", "High school", "Senior high school"] when mapped to names.
 export const getDivisionPath = <TDivision extends DivisionTreeSource>(divisions: TDivision[], id: string): TDivision[];
 
-// Grades in sort order. One grade: its title. A run of consecutive grades (by position in the
+// Grades in sort order. One grade: its title. A run of three or more consecutive grades (by position in the
 // school's full grade list): "<first> to <last>" with the shared word kept once when the titles
 // share a prefix ("Grades 7 to 9"), otherwise "<first title> to <last title>". Gaps: titles joined
 // with commas and "and".
@@ -122,14 +122,12 @@ export const getGradeRangeLabel = (selected: GradeLabelSource[], allGrades: Grad
 // One book per line; trims each line and drops empty ones. Display only.
 export const splitBookList = (text: string | null | undefined): string[];
 
-// True when every row has the same trimmed book list and the same curriculum key.
-export const hasSharedMaterials = <TRow>(
-  rows: TRow[],
-  getBookList: (row: TRow) => string | null,
-  getCurriculumKey: (row: TRow) => string | null,
-): boolean;
+// True when every row has the same book list (compared line by line via splitBookList) and the
+// same curriculum key. Takes one params object (lint allows at most 2 parameters):
+// HasSharedMaterialsParams<TRow> = { rows, getBookList, getCurriculumKey } in academics.types.ts.
+export const hasSharedMaterials = <TRow>(params: HasSharedMaterialsParams<TRow>): boolean;
 ```
-Plural prefix rule for `getGradeRangeLabel`: when both titles are "<Word> <number>" with the same word, write "<Word>s <a> to <b>". Do not hard-code "Grade"; derive the word from the titles. Kindergarten-style titles without a number fall back to "<first> to <last>".
+Plural prefix rule for `getGradeRangeLabel`: when both titles are "<Word> <number>" with the same word, write "<Word>s <a> to <b>". Do not hard-code "Grade"; derive the word from the titles. Kindergarten-style titles without a number fall back to "<first> to <last>". The shared word is also collapsed in lists ("Grades 7, 9 and 11"). Two consecutive grades read as a list ("Grades 7 and 8"), not a range. Joiners, the title pattern and the line break live in `academics.constants.ts`.
 
 Use ramda where it reads better (`sortBy`, `groupBy`). Keep each function pure.
 
