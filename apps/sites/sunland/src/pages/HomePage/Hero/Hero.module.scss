@@ -1,10 +1,13 @@
+// Fills the screen below the header. The fallback offset (top bar + masthead) applies until the page measures it.
 .hero {
-  @apply relative h-[640px] overflow-hidden bg-primary narrow:h-[520px];
+  @apply relative min-h-[440px] overflow-hidden bg-primary narrow:min-h-[380px];
+
+  height: calc(100svh - var(--hero-offset, 160px));
 }
 
-// The shade that keeps the text readable over a photo.
+// The photo is faded over the brand colour; the shade keeps the text readable.
 .photo {
-  @apply absolute inset-0;
+  @apply absolute inset-0 opacity-35;
 
   &::after {
     @apply absolute inset-0;
@@ -19,7 +22,13 @@
 }
 
 .text {
-  @apply absolute bottom-14 left-0 right-0 z-[2] text-white narrow:bottom-8;
+  @apply absolute left-0 right-0 z-[3] text-white;
+
+  bottom: max(theme("spacing.14"), 12vh);
+
+  @screen narrow {
+    bottom: max(theme("spacing.8"), 10vh);
+  }
 }
 
 .title {
