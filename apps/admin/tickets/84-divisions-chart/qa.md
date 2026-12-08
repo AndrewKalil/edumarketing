@@ -1,0 +1,23 @@
+# QA
+
+- [ ] After backend 52's backfill, Divisions shows Whole school at the top with High school and Elementary under it, connected by lines.
+- [ ] Each card shows the leader's photo (or initials), division name, leader title and name.
+- [ ] A division with no leader shows an empty circle and "Needs a leader".
+- [ ] A subdivision led by its parent's leader shows "Led by <name>" and its grade range.
+- [ ] Selecting a card highlights it and shows four plus buttons, each with a tooltip.
+- [ ] "Add above" creates a new division between the selected one and its parent; the chart redraws with the new level.
+- [ ] "Add beside" on the left and right inserts a sibling before and after.
+- [ ] "Add under" creates a subdivision at the end of its children.
+- [ ] Each add opens the new division's dialog with "New division" as the name.
+- [ ] The dialog autosaves every field into the draft; Done closes it.
+- [ ] "Sits under" does not list the division itself or anything under it; changing it moves the division and its subtree.
+- [ ] Choosing a leader updates the About page preview; "Also leads …" lists the person's other divisions.
+- [ ] "Use a different photo" replaces the preview photo; removing it falls back to the leader's photo.
+- [ ] Turning off Show on website keeps the division in the chart, marked hidden.
+- [ ] Archive and Delete are disabled with their tooltip while the division has subdivisions or grades.
+- [ ] With none, Delete asks to confirm and removes it; Archive removes it from the chart and, after publish, from the website.
+- [ ] Hiding a division hides its subdivisions and grades on the website after publish.
+- [ ] The top-bar plus adds a top-level division; the title badge counts divisions.
+- [ ] At 390px the chart becomes an indented list; ⋯ offers Add above, Add beside, Add under and Edit; the floating button adds a division; no sideways scroll.
+- [ ] With read-only access (lock held by someone else) the plus buttons and dialog fields are disabled.
+- [ ] Typecheck and lint pass with zero warnings.
