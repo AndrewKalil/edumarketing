@@ -9,4 +9,5 @@ export enum SchoolYearField {
   IsCurrent = "is_current",
   ThemeText = "theme_text",
   ThemeReference = "theme_reference",
+  HeroMediaId = "hero_media_id",
 }

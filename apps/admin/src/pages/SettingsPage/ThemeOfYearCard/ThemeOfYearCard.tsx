@@ -1,4 +1,4 @@
-import { CardSection, TextField } from "~components";
+import { CardSection, ImageAspectRatio, ImageField, TextField } from "~components";
 import { SCHOOL_YEARS_TABLE, SchoolYearField } from "~services";
 
 import { THEME_OF_YEAR_CARD_COPY } from "./ThemeOfYearCard.constants";
@@ -27,6 +27,14 @@ export const ThemeOfYearCard = (props: ThemeOfYearCardProps) => {
             field={SchoolYearField.ThemeReference}
             effectiveValue={currentYear.themeReference}
             placeholder={THEME_OF_YEAR_CARD_COPY.referencePlaceholder}
+          />
+          <ImageField
+            label={THEME_OF_YEAR_CARD_COPY.backgroundPhoto}
+            tableName={SCHOOL_YEARS_TABLE}
+            rowId={currentYear.id}
+            field={SchoolYearField.HeroMediaId}
+            effectiveValue={currentYear.heroMediaId}
+            aspectRatio={ImageAspectRatio.Wide}
           />
         </>
       ) : (

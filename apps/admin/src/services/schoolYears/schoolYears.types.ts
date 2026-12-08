@@ -8,6 +8,7 @@ export interface SchoolYear {
   isCurrent: boolean;
   themeText: string | null;
   themeReference: string | null;
+  heroMediaId: string | null;
   sortOrder: number;
   archivedAt: string | null;
 }
