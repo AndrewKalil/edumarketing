@@ -10,8 +10,8 @@ import type { StaffFieldsProps } from "./StaffFields.types";
 
 // Everything a staff card on the website is made of, in the order it reads.
 export const StaffFields = (props: StaffFieldsProps) => {
-  const { person } = props;
-  const { honorificOptions, roleOptions, genderOptions, divisionOptions, principalWarning } = useStaffFields(props);
+  const { person, divisionOptions } = props;
+  const { honorificOptions, roleOptions, genderOptions, principalWarning } = useStaffFields(props);
 
   return (
     <CardSection title={PERSON_DIALOG_COPY.detailsTitle}>
@@ -58,15 +58,16 @@ export const StaffFields = (props: StaffFieldsProps) => {
           options={genderOptions}
         />
       </div>
+      <TitleOverrideField person={person} />
       <SelectField<string>
         label={PERSON_DIALOG_COPY.divisionLabel}
         tableName={PEOPLE_TABLE}
         rowId={person.id}
-        field={PersonField.Division}
-        effectiveValue={person.division}
+        field={PersonField.DivisionId}
+        effectiveValue={person.divisionId}
         options={divisionOptions}
+        placeholder={PERSON_DIALOG_COPY.divisionPlaceholder}
       />
-      <TitleOverrideField person={person} />
       <div id={getPersonInputId(person.id, PersonFocusField.Visibility)}>
         <SwitchField
           label={PERSON_DIALOG_COPY.showOnSiteLabel}

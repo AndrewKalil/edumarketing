@@ -8,7 +8,7 @@ const parseTab = (value: string | null): PeopleTab => (value === PeopleTab.Stude
 const parseFocus = (value: string | null): PersonFocusField | null =>
   Object.values(PersonFocusField).find((focus) => focus === value) ?? null;
 
-// Tab, year, consent filter and the open person are all URL state, so a link from Review or the dashboard can open them.
+// Tab, year, consent and division filters and the open person are all URL state, so a link from Review or the dashboard can open them.
 export const usePeopleParams = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -53,6 +53,20 @@ export const usePeopleParams = () => {
     [setSearchParams],
   );
 
+  const setDivision = useCallback(
+    (divisionId: string) =>
+      setSearchParams(
+        (previous) => {
+          const next = new URLSearchParams(previous);
+          if (divisionId) next.set(PEOPLE_PARAMS.division, divisionId);
+          else next.delete(PEOPLE_PARAMS.division);
+          return next;
+        },
+        { replace: true },
+      ),
+    [setSearchParams],
+  );
+
   const openPerson = useCallback(
     (personId: string, focus?: PersonFocusField) =>
       setSearchParams((previous) => {
@@ -83,11 +97,13 @@ export const usePeopleParams = () => {
     tab: parseTab(searchParams.get(PEOPLE_PARAMS.tab)),
     yearId: searchParams.get(PEOPLE_PARAMS.year),
     needsConsentOnly: searchParams.get(PEOPLE_PARAMS.consent) === PEOPLE_CONSENT_MISSING,
+    divisionId: searchParams.get(PEOPLE_PARAMS.division) ?? "",
     editId: searchParams.get(PEOPLE_PARAMS.edit),
     focus: parseFocus(searchParams.get(PEOPLE_PARAMS.focus)),
     setTab,
     setYear,
     setNeedsConsentOnly,
+    setDivision,
     openPerson,
     closePerson,
   };

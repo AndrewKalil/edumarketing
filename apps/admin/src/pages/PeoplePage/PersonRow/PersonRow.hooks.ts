@@ -1,12 +1,12 @@
 import { useCallback, useMemo } from "react";
-import { PERSON_DIVISION_LABELS, PersonCategory, getPersonDisplayName, getPersonTitle } from "@edumarketing/domain";
+import { PersonCategory, getPersonDisplayName, getPersonTitle } from "@edumarketing/domain";
 
-import { PEOPLE_PAGE_COPY, PersonStatus } from "../PeoplePage.constants";
+import { PEOPLE_META_SEPARATOR, PEOPLE_PAGE_COPY, PersonStatus } from "../PeoplePage.constants";
 import type { PersonFocusField } from "../PeoplePage.constants";
 import type { PersonRowProps } from "./PersonRow.types";
 
 export const usePersonRow = (props: PersonRowProps) => {
-  const { entry, onOpen, onArchive, onRestore } = props;
+  const { entry, divisionName, onOpen, onArchive, onRestore } = props;
   const { person, status } = entry;
 
   const displayName = useMemo(() => {
@@ -17,9 +17,8 @@ export const usePersonRow = (props: PersonRowProps) => {
     return { text: placeholder, isPlaceholder: true };
   }, [person]);
 
-  // The title is what visitors read; staff also see their division, students are already filtered by year.
-  const websiteTitle = getPersonTitle(person);
-  const meta = person.category === PersonCategory.Staff && person.division ? PERSON_DIVISION_LABELS[person.division] : "";
+  // The title is what visitors read, then the division: "Teacher, High school".
+  const metaLine = [getPersonTitle(person), divisionName].filter(Boolean).join(PEOPLE_META_SEPARATOR);
 
   const onOpenHandler = useCallback(() => onOpen(person.id), [onOpen, person.id]);
   const onOpenIssueHandler = useCallback((focus: PersonFocusField) => onOpen(person.id, focus), [onOpen, person.id]);
@@ -28,8 +27,7 @@ export const usePersonRow = (props: PersonRowProps) => {
 
   return {
     displayName,
-    websiteTitle,
-    meta,
+    metaLine,
     isArchived: status === PersonStatus.Archived,
     onOpenHandler,
     onOpenIssueHandler,

@@ -1,8 +1,8 @@
 import { useCallback, useMemo } from "react";
-import { PersonCategory, PersonDivision, PersonGender, PersonRole } from "@edumarketing/domain";
+import { PersonCategory, PersonDivision, PersonGender, PersonRole, getDivisionDescendantIds } from "@edumarketing/domain";
 import { useQuery } from "@tanstack/react-query";
 
-import { useAutosaveList, useAutosaveRow, useCurrentSchool } from "~hooks";
+import { useAutosaveList, useAutosaveRow, useCurrentSchool, useDivisions } from "~hooks";
 import { useOverlayRows } from "~providers";
 import { PEOPLE_QUERY_KEYS, PEOPLE_TABLE, SCHOOL_YEARS_QUERY_KEYS, getPeople, getSchoolYears } from "~services";
 import type { Person } from "~services";
@@ -19,8 +19,21 @@ export const usePeoplePage = () => {
   const isEnabled = schoolId !== "";
   const { createRow, archiveRow, restoreRow, deleteRow } = useAutosaveRow();
   const { reorder } = useAutosaveList();
-  const { tab, yearId: yearParam, needsConsentOnly, editId, focus, setTab, setYear, setNeedsConsentOnly, openPerson, closePerson } =
-    usePeopleParams();
+  const {
+    tab,
+    yearId: yearParam,
+    needsConsentOnly,
+    divisionId,
+    editId,
+    focus,
+    setTab,
+    setYear,
+    setNeedsConsentOnly,
+    setDivision,
+    openPerson,
+    closePerson,
+  } = usePeopleParams();
+  const { divisions, divisionOptions, isLoading: isLoadingDivisions } = useDivisions();
 
   const { data: livePeople = [], isLoading: isLoadingPeople } = useQuery({
     queryKey: PEOPLE_QUERY_KEYS.list(schoolId),
@@ -76,9 +89,15 @@ export const usePeoplePage = () => {
     () => filterPeople(entries, { isStaffTab: false, yearId, needsConsentOnly: false }),
     [entries, yearId],
   );
+  // A division includes everything under it: High school also lists Junior high staff.
+  const divisionIds = useMemo(
+    () => (divisionId ? getDivisionDescendantIds(divisions, divisionId) : null),
+    [divisions, divisionId],
+  );
   const visibleEntries = useMemo(
-    () => filterPeople(entries, { isStaffTab, yearId, needsConsentOnly: !isStaffTab && needsConsentOnly }),
-    [entries, isStaffTab, yearId, needsConsentOnly],
+    () =>
+      filterPeople(entries, { isStaffTab, yearId, needsConsentOnly: !isStaffTab && needsConsentOnly, divisionIds }),
+    [entries, isStaffTab, yearId, needsConsentOnly, divisionIds],
   );
   const needsConsentCount = useMemo(
     () => studentEntries.filter((entry) => needsConsent(entry.person)).length,
@@ -86,7 +105,8 @@ export const usePeoplePage = () => {
   );
   const editEntry = useMemo(() => entries.find((entry) => entry.person.id === editId) ?? null, [entries, editId]);
 
-  const isReorderDisabled = !isStaffTab && (isPastYear || needsConsentOnly);
+  // Reordering a filtered list would shuffle people the filter hides.
+  const isReorderDisabled = divisionIds !== null || (!isStaffTab && (isPastYear || needsConsentOnly));
 
   // A new person opens in the modal straight away so the name and photo are filled in one go.
   const onAddPersonHandler = useCallback(() => {
@@ -100,10 +120,12 @@ export const usePeoplePage = () => {
         showOnSite: true,
         sortOrder: activePeople.length,
         ...(isStaffTab ? { division: PersonDivision.WholeSchool } : { schoolYearId: yearId }),
+        // Adding while filtered to a division puts the person in it.
+        ...(divisionId ? { divisionId } : {}),
       },
     });
     openPerson(personId);
-  }, [createRow, isStaffTab, activePeople.length, yearId, openPerson]);
+  }, [createRow, isStaffTab, activePeople.length, yearId, divisionId, openPerson]);
 
   const onReorderHandler = useCallback(
     (items: Person[]) =>
@@ -136,7 +158,7 @@ export const usePeoplePage = () => {
   );
 
   return {
-    isLoading: isLoadingPeople || isLoadingYears,
+    isLoading: isLoadingPeople || isLoadingYears || isLoadingDivisions,
     tab,
     isStaffTab,
     yearId,
@@ -144,6 +166,9 @@ export const usePeoplePage = () => {
     schoolYears,
     isPastYear,
     needsConsentOnly,
+    divisionId,
+    divisions,
+    divisionOptions,
     staffCount: staffEntries.length,
     studentCount: studentEntries.length,
     needsConsentCount,
@@ -157,6 +182,7 @@ export const usePeoplePage = () => {
     onTabChangeHandler: setTab,
     onYearChangeHandler: setYear,
     onNeedsConsentChangeHandler: setNeedsConsentOnly,
+    onDivisionChangeHandler: setDivision,
     onOpenPersonHandler: openPerson,
     onClosePersonHandler: closePerson,
     onAddPersonHandler,

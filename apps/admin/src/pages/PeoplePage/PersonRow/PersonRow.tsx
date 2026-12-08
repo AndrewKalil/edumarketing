@@ -1,7 +1,8 @@
 import { Button, Tooltip } from "antd";
 import { Archive, ArchiveRestore } from "lucide-react";
+import { Link } from "react-router-dom";
 
-import { PEOPLE_PAGE_COPY, PEOPLE_SMALL_ICON_SIZE } from "../PeoplePage.constants";
+import { DIVISIONS_LINK, PEOPLE_PAGE_COPY, PEOPLE_SMALL_ICON_SIZE } from "../PeoplePage.constants";
 import { PersonAvatar, PersonAvatarSize } from "../PersonAvatar";
 import { PersonIssueChips } from "../PersonIssueChips";
 import { PersonStatusBadge } from "../PersonStatusBadge";
@@ -11,9 +12,9 @@ import type { PersonRowProps } from "./PersonRow.types";
 // One person: photo, name, the exact title the website shows, and what still needs fixing. The whole row opens the
 // modal; the chips open it on the field they name; the icon archives (or restores) without opening it.
 export const PersonRow = (props: PersonRowProps) => {
-  const { entry, issues } = props;
+  const { entry, issues, leadsLabel } = props;
   const { person, status } = entry;
-  const { displayName, websiteTitle, meta, isArchived, onOpenHandler, onOpenIssueHandler, onArchiveHandler, onRestoreHandler } =
+  const { displayName, metaLine, isArchived, onOpenHandler, onOpenIssueHandler, onArchiveHandler, onRestoreHandler } =
     usePersonRow(props);
 
   return (
@@ -35,13 +36,15 @@ export const PersonRow = (props: PersonRowProps) => {
           >
             {displayName.text}
           </span>
-          <span className="truncate text-sm text-[color:var(--color-muted)]">
-            {websiteTitle}
-            {meta ? ` · ${meta}` : ""}
-          </span>
+          <span className="truncate text-sm text-[color:var(--color-muted)]">{metaLine}</span>
         </span>
       </button>
       <div className="flex flex-wrap items-center gap-2">
+        {leadsLabel && (
+          <Link to={DIVISIONS_LINK} className="text-sm text-[color:var(--color-primary)] hover:underline">
+            {leadsLabel}
+          </Link>
+        )}
         <PersonIssueChips issues={issues} onOpen={onOpenIssueHandler} />
         <PersonStatusBadge status={status} />
         <Tooltip title={isArchived ? PEOPLE_PAGE_COPY.restore : PEOPLE_PAGE_COPY.archive}>

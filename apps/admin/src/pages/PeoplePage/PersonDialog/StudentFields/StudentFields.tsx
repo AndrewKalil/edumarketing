@@ -9,7 +9,7 @@ import type { StudentFieldsProps } from "./StudentFields.types";
 
 // A student leader: name, gender, role (worded by gender) and school year. Consent has its own card below.
 export const StudentFields = (props: StudentFieldsProps) => {
-  const { person } = props;
+  const { person, divisionOptions } = props;
   const { roleOptions, genderOptions, yearOptions } = useStudentFields(props);
 
   return (
@@ -54,6 +54,15 @@ export const StudentFields = (props: StudentFieldsProps) => {
         field={PersonField.SchoolYearId}
         effectiveValue={person.schoolYearId}
         options={yearOptions}
+      />
+      <SelectField<string>
+        label={PERSON_DIALOG_COPY.divisionLabel}
+        tableName={PEOPLE_TABLE}
+        rowId={person.id}
+        field={PersonField.DivisionId}
+        effectiveValue={person.divisionId}
+        options={divisionOptions}
+        placeholder={PERSON_DIALOG_COPY.divisionPlaceholder}
       />
     </CardSection>
   );
