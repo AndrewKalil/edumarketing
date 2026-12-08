@@ -1,6 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import type { RefObject } from "react";
+
+import { isNavigationPathActive } from "~utils";
+import type { NavigationGroupView } from "~types";
 
 import { ACTIVE_ITEM_SELECTOR, SCROLL_EDGE_TOLERANCE_PX } from "./SidebarNav.constants";
 
@@ -37,4 +40,17 @@ export const useActiveItemIntoView = (scrollRef: RefObject<HTMLElement | null>) 
   useEffect(() => {
     scrollRef.current?.querySelector(ACTIVE_ITEM_SELECTOR)?.scrollIntoView({ block: "nearest" });
   }, [pathname, scrollRef]);
+};
+
+// The longest menu path the page sits under, so People (academics/people) wins over Academics there.
+export const useActiveNavigationPath = (groups: NavigationGroupView[]): string | null => {
+  const { pathname } = useLocation();
+
+  return useMemo(() => {
+    const matches = groups
+      .flatMap((group) => group.items.map((item) => item.path))
+      .filter((path) => isNavigationPathActive(pathname, path))
+      .sort((first, second) => second.length - first.length);
+    return matches[0] ?? null;
+  }, [groups, pathname]);
 };

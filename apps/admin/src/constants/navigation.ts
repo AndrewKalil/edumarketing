@@ -42,7 +42,7 @@ export const NAVIGATION_ITEM_META: Record<NavigationKey, NavigationItemMeta> = {
   [SectionKey.Lunch]: { path: SchoolRoutePath.Lunch, icon: Utensils },
   [SectionKey.Documents]: { path: SchoolRoutePath.Documents, icon: FileText },
   [SectionKey.Uniforms]: { path: SchoolRoutePath.Uniforms, icon: Shirt },
-  [SectionKey.People]: { path: SchoolRoutePath.People, icon: Users },
+  [SectionKey.People]: { path: SchoolRoutePath.AcademicsPeople, icon: Users },
   [SectionKey.Athletics]: { path: SchoolRoutePath.Athletics, icon: Trophy },
   [SectionKey.Admissions]: { path: SchoolRoutePath.Admissions, icon: ClipboardList },
   [SectionKey.Academics]: { path: SchoolRoutePath.Academics, icon: BookOpen },

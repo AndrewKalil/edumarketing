@@ -24,3 +24,23 @@
 .adornment {
   @apply flex shrink-0 items-center;
 }
+
+.hiddenOnPhone {
+  @media (max-width: 960px) {
+    @apply hidden;
+  }
+}
+
+// On phones a page with sections (Academics) turns its current label into the section menu button.
+.menuButton {
+  @apply hidden min-w-0 cursor-pointer items-center gap-1 rounded-full border-0 bg-transparent px-2 py-1;
+  @apply font-semibold text-[color:var(--color-ink)] hover:bg-[color:var(--color-tint-2)];
+
+  @media (max-width: 960px) {
+    @apply inline-flex;
+  }
+}
+
+.menuLabel {
+  @apply truncate text-sm;
+}

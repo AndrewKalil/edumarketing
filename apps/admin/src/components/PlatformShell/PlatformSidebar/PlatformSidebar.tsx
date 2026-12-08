@@ -10,7 +10,7 @@ import type { PlatformSidebarProps } from "./PlatformSidebar.types";
 
 export const PlatformSidebar = (props: PlatformSidebarProps) => {
   const { onNavigate } = props;
-  const { email, schoolsItem, onSignOutClickHandler } = usePlatformSidebar();
+  const { email, schoolsItem, isSchoolsActive, onSignOutClickHandler } = usePlatformSidebar();
 
   return (
     <div className={styles.content}>
@@ -21,7 +21,7 @@ export const PlatformSidebar = (props: PlatformSidebarProps) => {
         </div>
       </header>
       <nav aria-label={PLATFORM_SIDEBAR_COPY.navLabel} className={styles.nav}>
-        {schoolsItem ? <SidebarNavItem item={schoolsItem} onNavigate={onNavigate} /> : null}
+        {schoolsItem ? <SidebarNavItem item={schoolsItem} isActive={isSchoolsActive} onNavigate={onNavigate} /> : null}
       </nav>
       <footer className={styles.footer}>
         <Link to={AppRoute.Root} className={styles.link} onClick={onNavigate}>

@@ -24,7 +24,9 @@ export enum SchoolRoutePath {
   Lunch = "lunch",
   Documents = "documents",
   Uniforms = "uniforms",
+  // Old address of People; redirects to AcademicsPeople.
   People = "people",
+  AcademicsPeople = "academics/people",
   Athletics = "athletics",
   Admissions = "admissions",
   Academics = "academics",
@@ -41,3 +43,14 @@ export enum SchoolRoutePath {
 }
 
 export const SCHOOL_SLUG_PARAM = "schoolSlug";
+
+// The sections of Academics, nested under SchoolRoutePath.Academics.
+export enum AcademicsSection {
+  Divisions = "divisions",
+  Grades = "grades",
+  Courses = "courses",
+  People = "people",
+  SchoolDay = "school-day",
+}
+
+export const ACADEMICS_COURSE_PATH = "courses/:courseId";

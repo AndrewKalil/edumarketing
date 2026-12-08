@@ -3,7 +3,7 @@ import cn from "classnames";
 import { useNavigation } from "~hooks";
 
 import { NAVIGATION_ARIA_LABEL } from "./SidebarNav.constants";
-import { useActiveItemIntoView, useScrollShadows } from "./SidebarNav.hooks";
+import { useActiveItemIntoView, useActiveNavigationPath, useScrollShadows } from "./SidebarNav.hooks";
 import styles from "./SidebarNav.module.scss";
 import { SidebarNavItem } from "./SidebarNavItem";
 import type { SidebarNavProps } from "./SidebarNav.types";
@@ -13,6 +13,7 @@ export const SidebarNav = (props: SidebarNavProps) => {
   const { groups, isFlat, badges } = useNavigation();
   const { scrollRef, hasTopShadow, hasBottomShadow, onScrollHandler } = useScrollShadows();
   useActiveItemIntoView(scrollRef);
+  const activePath = useActiveNavigationPath(groups);
 
   return (
     <div
@@ -39,6 +40,7 @@ export const SidebarNav = (props: SidebarNavProps) => {
               <SidebarNavItem
                 key={item.path}
                 item={item}
+                isActive={item.path === activePath}
                 badge={badges[item.path]}
                 onNavigate={onNavigate}
               />

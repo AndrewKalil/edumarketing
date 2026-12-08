@@ -34,7 +34,7 @@ export const CHECKLIST_PATHS: Record<ChecklistKey, SchoolRoutePath> = {
   [ChecklistKey.SchoolDetails]: SchoolRoutePath.Settings,
   [ChecklistKey.Theme]: SchoolRoutePath.Settings,
   [ChecklistKey.TermDates]: SchoolRoutePath.TermDates,
-  [ChecklistKey.Staff]: SchoolRoutePath.People,
+  [ChecklistKey.Staff]: SchoolRoutePath.AcademicsPeople,
   [ChecklistKey.Lunch]: SchoolRoutePath.Lunch,
   [ChecklistKey.BookLists]: SchoolRoutePath.Documents,
   [ChecklistKey.Team]: SchoolRoutePath.Users,

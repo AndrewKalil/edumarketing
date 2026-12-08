@@ -62,7 +62,7 @@ export const NEEDS_ATTENTION_PATHS: Record<NeedsAttentionKey, SchoolRoutePath> =
   [NeedsAttentionKey.StaleDrafts]: SchoolRoutePath.Approvals,
   [NeedsAttentionKey.LunchNextWeek]: SchoolRoutePath.Lunch,
   [NeedsAttentionKey.IncompleteDocuments]: SchoolRoutePath.Documents,
-  [NeedsAttentionKey.StudentsConsent]: SchoolRoutePath.People,
+  [NeedsAttentionKey.StudentsConsent]: SchoolRoutePath.AcademicsPeople,
   [NeedsAttentionKey.UnreadMessages]: SchoolRoutePath.Messages,
   [NeedsAttentionKey.Storage]: SchoolRoutePath.Settings,
   [NeedsAttentionKey.YearRollover]: SchoolRoutePath.Settings,
