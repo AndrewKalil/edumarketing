@@ -189,6 +189,21 @@ select 'a0000000-0000-0000-0000-000000000030','10000000-0000-0000-0000-000000000
 from media m where m.path like '%hot-dog-2000.png' limit 1
 on conflict (id) do nothing;
 
+-- Home welcome (ticket 63): the one announcement shown as the welcome block after the student leadership strip.
+-- The photo is the principal's seeded portrait; without that image the post still seeds, just with no photo.
+insert into announcements (id, school_id, slug, title, subtitle, body_md, image_media_id, publish_at, expires_at, is_pinned, is_welcome)
+values ('a0000000-0000-0000-0000-000000000031','10000000-0000-0000-0000-000000000001','welcome-ms-kellie-brown',
+  'Welcome, Ms. Kellie Brown',
+  'Sunland welcomes Ms. Kellie Brown as our new principal for the 2026–27 school year.',
+  E'Ms. Brown brings vision, dedication and wide experience in education leadership, and a commitment to helping every student grow in spirit, mind and purpose.
+
+[A short welcome message from Ms. Brown to families, in her own words.]
+
+[Meet our leadership team](/about#leadership)',
+  (select m.id from media m where m.path like '%kellie-2000.jpg' limit 1),
+  '2026-12-01T09:00:00Z', '2027-12-01T09:00:00Z', false, true)
+on conflict (id) do nothing;
+
 -- Archived (9): archived_at set; varied dates
 insert into announcements (id, school_id, slug, title, body_md, publish_at, is_pinned, archived_at) values
   ('a0000000-0000-0000-0000-000000000017','10000000-0000-0000-0000-000000000001',
