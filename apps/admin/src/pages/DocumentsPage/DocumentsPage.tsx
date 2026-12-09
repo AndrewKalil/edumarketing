@@ -1,7 +1,6 @@
-import { Button, Empty, Spin, Tooltip } from "antd";
-import { Plus } from "lucide-react";
+import { Empty, Spin } from "antd";
 
-import { DocumentSetupDialog, DocumentUploadDialog, DocumentUploadPanel, ListPage, StorageMeter } from "~components";
+import { DocumentSetupDialog, DocumentUploadDialog, DocumentUploadPanel, ListPage, StorageMeter, AddButton } from "~components";
 import { useSetPageTitle } from "~hooks";
 import { DOCUMENT_TYPE_LABELS } from "~services";
 
@@ -10,7 +9,6 @@ import { DocumentsFilters } from "./DocumentsFilters";
 import { DOCUMENTS_PAGE_COPY } from "./DocumentsPage.constants";
 import { useDocumentsPage } from "./DocumentsPage.hooks";
 
-const ICON_SIZE = 15;
 
 // The school's PDF library: filters, a compact storage meter (school admins), then documents as cards grouped by type.
 // Upload and edit happen in modals opened from here; nothing navigates away.
@@ -59,14 +57,7 @@ export const DocumentsPage = () => {
       count={count}
       primaryAction={
         canUpload ? (
-          <Tooltip title={DOCUMENTS_PAGE_COPY.create} placement="bottomRight">
-            <Button
-              type="primary"
-              icon={<Plus size={ICON_SIZE} />}
-              onClick={onUploadOpenHandler}
-              aria-label={DOCUMENTS_PAGE_COPY.create}
-            />
-          </Tooltip>
+          <AddButton label={DOCUMENTS_PAGE_COPY.create} onClick={onUploadOpenHandler} />
         ) : null
       }
       filters={

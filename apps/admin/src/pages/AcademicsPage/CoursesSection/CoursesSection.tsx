@@ -1,15 +1,14 @@
 import { createElement, useCallback, useMemo } from "react";
-import { Button, Spin, Tag, Tooltip } from "antd";
-import { Plus } from "lucide-react";
+import { Spin, Tag } from "antd";
 
-import { BoardPage, SortableList, StickyBar } from "~components";
+import { BoardPage, SortableList, StickyBar, AddButton } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
 import { CategoryDialog } from "./CategoryDialog";
 import { CategoryGroup } from "./CategoryGroup";
 import { CourseFilters } from "./CourseFilters";
 import { CoursesEmptyState } from "./CoursesEmptyState";
-import { COURSE_ICON_SIZE, COURSES_COPY } from "./CoursesSection.constants";
+import { COURSES_COPY } from "./CoursesSection.constants";
 import { useCoursesSection } from "./CoursesSection.hooks";
 import type { CategoryEntry } from "./CoursesSection.types";
 
@@ -78,15 +77,7 @@ export const CoursesSection = () => {
   return (
     <BoardPage
       actions={
-        <Tooltip title={COURSES_COPY.addCategory}>
-          <Button
-            type="primary"
-            aria-label={COURSES_COPY.addCategory}
-            disabled={isReadOnly}
-            icon={<Plus size={COURSE_ICON_SIZE} aria-hidden="true" />}
-            onClick={onAddCategoryHandler}
-          />
-        </Tooltip>
+        <AddButton label={COURSES_COPY.addCategory} onClick={onAddCategoryHandler} isDisabled={isReadOnly} />
       }
     >
       <div className="flex min-w-0 flex-col gap-4">

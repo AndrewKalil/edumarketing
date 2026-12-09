@@ -1,13 +1,12 @@
 import { createElement, useMemo } from "react";
-import { Button, Spin, Tag, Tooltip } from "antd";
-import { Plus } from "lucide-react";
+import { Spin, Tag } from "antd";
 
-import { BoardPage } from "~components";
+import { BoardPage, AddButton } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
 import { GradeDialog } from "./GradeDialog";
 import { GradeGroup } from "./GradeGroup";
-import { GRADE_ICON_SIZE, GRADES_COPY } from "./GradesSection.constants";
+import { GRADES_COPY } from "./GradesSection.constants";
 import { useGradesSection } from "./GradesSection.hooks";
 
 // What the school offers, grouped by division. Everything autosaves into my draft.
@@ -38,15 +37,7 @@ export const GradesSection = () => {
   return (
     <BoardPage
       actions={
-        <Tooltip title={GRADES_COPY.addFirst}>
-          <Button
-            type="primary"
-            aria-label={GRADES_COPY.addFirst}
-            disabled={!canAdd}
-            icon={<Plus size={GRADE_ICON_SIZE} aria-hidden="true" />}
-            onClick={onAddFirstHandler}
-          />
-        </Tooltip>
+        <AddButton label={GRADES_COPY.addFirst} onClick={onAddFirstHandler} isDisabled={!canAdd} />
       }
     >
       <section className="flex min-w-0 flex-col gap-6 rounded-2xl bg-[color:var(--color-white)] p-4 md:p-5">

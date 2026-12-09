@@ -1,7 +1,6 @@
-import { Button, Empty, Segmented, Spin, Tooltip } from "antd";
-import { Plus } from "lucide-react";
+import { Empty, Segmented, Spin } from "antd";
 
-import { ListPage } from "~components";
+import { ListPage, AddButton } from "~components";
 import { useSetPageTitle } from "~hooks";
 
 import { AnnouncementRow } from "./AnnouncementRow";
@@ -11,7 +10,6 @@ import {
 } from "./AnnouncementsPage.constants";
 import { useAnnouncementsPage } from "./AnnouncementsPage.hooks";
 
-const ICON_SIZE = 15;
 
 // List of announcements: filters in the URL, newest first with pinned on top (design 08).
 export const AnnouncementsPage = () => {
@@ -26,14 +24,7 @@ export const AnnouncementsPage = () => {
       title={ANNOUNCEMENTS_PAGE_COPY.title}
       count={filteredEntries.length}
       primaryAction={
-        <Tooltip title={ANNOUNCEMENTS_PAGE_COPY.create} placement="bottomRight">
-          <Button
-            type="primary"
-            icon={<Plus size={ICON_SIZE} />}
-            onClick={onCreateHandler}
-            aria-label={ANNOUNCEMENTS_PAGE_COPY.create}
-          />
-        </Tooltip>
+        <AddButton label={ANNOUNCEMENTS_PAGE_COPY.create} onClick={onCreateHandler} />
       }
       filters={
         <Segmented

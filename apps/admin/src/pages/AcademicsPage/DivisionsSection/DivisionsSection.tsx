@@ -1,8 +1,8 @@
 import { createElement, useMemo } from "react";
-import { Button, Spin, Tag, Tooltip } from "antd";
+import { Button, Spin, Tag } from "antd";
 import { Plus } from "lucide-react";
 
-import { BoardPage } from "~components";
+import { BoardPage, AddButton } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
 import { DivisionChart } from "./DivisionChart";
@@ -42,15 +42,7 @@ export const DivisionsSection = () => {
   return (
     <BoardPage
       actions={
-        <Tooltip title={DIVISIONS_COPY.addTopLevel}>
-          <Button
-            type="primary"
-            aria-label={DIVISIONS_COPY.addTopLevel}
-            disabled={isReadOnly}
-            icon={<Plus size={DIVISION_ICON_SIZE} aria-hidden="true" />}
-            onClick={onAddTopLevelHandler}
-          />
-        </Tooltip>
+        <AddButton label={DIVISIONS_COPY.addTopLevel} onClick={onAddTopLevelHandler} isDisabled={isReadOnly} />
       }
     >
       <section className="flex flex-col gap-4 rounded-2xl bg-[color:var(--color-white)] p-5">

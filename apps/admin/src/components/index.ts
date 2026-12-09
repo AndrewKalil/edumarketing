@@ -39,3 +39,4 @@ export * from "./PlatformShell";
 export * from "./SheetGroup";
 export * from "./ListRowStatus";
 export * from "./StickyBar";
+export * from "./AddButton";

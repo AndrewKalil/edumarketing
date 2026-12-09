@@ -1,7 +1,6 @@
-import { Button, Empty, Result, Spin, Tooltip } from "antd";
-import { Plus } from "lucide-react";
+import { Empty, Result, Spin } from "antd";
 
-import { ListPage } from "~components";
+import { ListPage, AddButton } from "~components";
 import { useSetPageTitle } from "~hooks";
 
 import { useUsersPage } from "./hooks";
@@ -11,7 +10,6 @@ import { USERS_PAGE_COPY } from "./UsersPage.constants";
 import { getUserRowActions } from "./UsersPage.utils";
 import { UsersTable } from "./UsersTable";
 
-const ICON_SIZE = 15;
 
 // Who can do what. Invite, change role and sections, turn accounts off and on, resend invitations.
 // Users are not drafts: every change here applies immediately (it is security, not content).
@@ -47,14 +45,7 @@ export const UsersPage = () => {
     <ListPage
       count={users.length}
       primaryAction={
-        <Tooltip title={USERS_PAGE_COPY.invite} placement="bottomRight">
-          <Button
-            type="primary"
-            icon={<Plus size={ICON_SIZE} />}
-            onClick={onInviteOpenHandler}
-            aria-label={USERS_PAGE_COPY.invite}
-          />
-        </Tooltip>
+        <AddButton label={USERS_PAGE_COPY.invite} onClick={onInviteOpenHandler} />
       }
     >
       {isError && <Result status="error" title={USERS_PAGE_COPY.loadFailed} />}

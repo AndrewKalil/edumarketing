@@ -1,5 +1,7 @@
-import { Button, Select, Tooltip } from "antd";
-import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { Button, Select } from "antd";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+import { AddButton } from "~components";
 
 import {
   ALL_CATEGORIES,
@@ -49,14 +51,7 @@ export const CalendarTopBarActions = (props: CalendarTopBarActionsProps) => {
         className="max-md:!hidden"
         style={{ width: 100 }}
       />
-      <Tooltip title={EVENTS_PAGE_COPY.create} placement="bottomRight">
-        <Button
-          type="primary"
-          icon={<Plus size={ICON_SIZE} />}
-          onClick={onCreate}
-          aria-label={EVENTS_PAGE_COPY.create}
-        />
-      </Tooltip>
+      <AddButton label={EVENTS_PAGE_COPY.create} onClick={onCreate} />
     </div>
   );
 };

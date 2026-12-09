@@ -1,13 +1,11 @@
-import { Button, Empty, Result, Spin, Tooltip } from "antd";
-import { Plus } from "lucide-react";
+import { Empty, Result, Spin } from "antd";
 
-import { ListPage } from "~components";
+import { ListPage, AddButton } from "~components";
 
 import { SCHOOLS_PAGE_COPY } from "./SchoolsPage.constants";
 import { useSchoolsPage } from "./SchoolsPage.hooks";
 import { SchoolsTable } from "./SchoolsTable";
 
-const ICON_SIZE = 15;
 
 // Every school on the platform. Platform writes apply at once; they are not drafts.
 export const SchoolsPage = () => {
@@ -19,14 +17,7 @@ export const SchoolsPage = () => {
     <ListPage
       count={schools.length}
       primaryAction={
-        <Tooltip title={SCHOOLS_PAGE_COPY.create} placement="bottomRight">
-          <Button
-            type="primary"
-            icon={<Plus size={ICON_SIZE} />}
-            aria-label={SCHOOLS_PAGE_COPY.create}
-            onClick={onCreateHandler}
-          />
-        </Tooltip>
+        <AddButton label={SCHOOLS_PAGE_COPY.create} onClick={onCreateHandler} />
       }
     >
       {isError ? <Result status="error" title={SCHOOLS_PAGE_COPY.loadFailed} /> : null}
