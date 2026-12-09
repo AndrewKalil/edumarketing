@@ -181,6 +181,14 @@ insert into announcements (id, school_id, slug, title, body_md, publish_at, is_p
    '2026-10-05T08:00:00Z', false)
 on conflict (id) do nothing;
 
+-- Post kinds (ticket 55): a photo-only post (no title, no text) and a text-only post with no slug typed.
+-- The photo reuses a seeded lunch image; the row is skipped when that image is not in this database.
+insert into announcements (id, school_id, slug, title, body_md, image_media_id, publish_at, is_pinned)
+select 'a0000000-0000-0000-0000-000000000030','10000000-0000-0000-0000-000000000001','post-20261201',null,null,m.id,
+       '2026-12-01T09:00:00Z', false
+from media m where m.path like '%hot-dog-2000.png' limit 1
+on conflict (id) do nothing;
+
 -- Archived (9): archived_at set; varied dates
 insert into announcements (id, school_id, slug, title, body_md, publish_at, is_pinned, archived_at) values
   ('a0000000-0000-0000-0000-000000000017','10000000-0000-0000-0000-000000000001',

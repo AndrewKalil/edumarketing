@@ -1,6 +1,6 @@
 # Technical implementation
 
-Latest migration today is `20260101008900_effective_value_sees_created_rows.sql`. New files start at `...9000`. One concern per file. Never edit after merge.
+Built as three migrations (`9000` optional text, `9100` auto slug, `9200` alt guard). Latest before this ticket was `...8900`. One concern per file. Never edit after merge.
 
 ## `20260101009000_announcements_optional_text.sql`
 ```sql
@@ -17,16 +17,15 @@ alter table announcements add constraint announcements_has_content
 ```
 Check the real constraint names first (`\d announcements`); Postgres names unnamed column checks `<table>_<column>_check`.
 
-## `20260101009100_announcement_auto_slug.sql`
-`before insert` trigger `announcement_auto_slug` (own function `set_default_announcement_slug`): when `new.slug` is null or blank, set it to `slugified(title)` if a title exists, else `'post-' || to_char(new.publish_at at time zone 'UTC','YYYYMMDD') || '-' || left(new.id::text, 6)`. On collision within the school append `-2`, `-3`. Make `slug` accept null on insert by dropping `not null` only if the draft engine cannot send a value (verify `apply_change` first); otherwise keep `not null` since a before-insert trigger runs before the check.
-Reuse an existing slugify helper if one exists (`grep -rn slug backend/supabase/migrations`); do not add a second.
+## `20260101009100_announcement_auto_slug.sql` (as built)
+`before insert` trigger `announcement_auto_slug` (function `set_default_announcement_slug`): blank or null slug becomes the slugified title, else `post-YYYYMMDD` from `publish_at` (UTC); on collision within the school `-2`, `-3`. `slug` stays `not null`: the draft engine's `apply_change` inserts only the keys present and the before-insert trigger runs before the not-null check. The admin still sends its own slug today; this is the backstop and the path for photo-only posts.
+No slugify helper existed in SQL, so the function inlines `regexp_replace(lower(title), '[^a-z0-9]+', '-', 'g')`.
 
-## `20260101009200_public_api_announcement_posts.sql`
-`create or replace view public_api.announcements` with the same columns as `20260101005300_public_api_core.sql` (title and body_md now nullable), plus nothing else. Keep the filters (`archived_at is null`, `publish_at <= now()`, not expired). Also change the `image_alt` join so a photo-only post with an `alt_pending` image is hidden: add `and not (a.title is null and a.body_md is null and m.alt_pending)`.
-Order is the site's job (`is_pinned desc, publish_at desc`).
+## `20260101009200_announcement_alt_guard.sql` (as built)
+Deferred constraint trigger `announcements_alt_complete` (same pattern as `gallery_photos_alt_complete`): "Add a description to the photo before publishing" when a live, unarchived announcement has an `alt_pending` image.
 
-## Publish guard for photo-only posts
-A deferred constraint trigger `announcements_alt_complete` (same pattern as `gallery_photos_alt_complete`): raise "Add a description to the photo before publishing" when a live, unarchived announcement has an `alt_pending` image. Deferred so alt text set in the same publish counts.
+## `public_api.announcements`: no migration
+The view selects the columns directly, so `title` and `body_md` become nullable on their own. The alt guard already keeps an undescribed photo from going live, so the view needs no extra filter (the earlier plan to add one was dropped).
 
-## Seed
-`backend/supabase/seed.sql`: add one photo-only announcement (with a seed photo and alt text) and one text-only announcement so the feed shows all three post kinds. Text in `[square brackets]` stays a placeholder the school confirms.
+## Seed (`seed.dev.sql`)
+All existing seed posts are text-only. Added one photo-only post (`post-20261201`, no title or text) that reuses a seeded lunch image by path; it is skipped when that image is not in the database.
