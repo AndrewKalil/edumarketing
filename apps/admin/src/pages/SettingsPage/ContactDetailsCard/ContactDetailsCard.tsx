@@ -10,7 +10,7 @@ export const ContactDetailsCard = (props: ContactDetailsCardProps) => {
   const { phone, email, officeHours, address } = details;
 
   return (
-    <CardSection variant="sheet" title={CONTACT_DETAILS_CARD_COPY.title} description={CONTACT_DETAILS_CARD_COPY.description}>
+    <CardSection title={CONTACT_DETAILS_CARD_COPY.title} description={CONTACT_DETAILS_CARD_COPY.description}>
       <TextField
         label={CONTACT_DETAILS_CARD_COPY.phone}
         tableName={SCHOOL_PROFILES_TABLE}

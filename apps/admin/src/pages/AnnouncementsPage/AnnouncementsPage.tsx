@@ -21,7 +21,6 @@ export const AnnouncementsPage = () => {
 
   return (
     <ListPage
-      variant="sheet"
       title={ANNOUNCEMENTS_PAGE_COPY.title}
       count={filteredEntries.length}
       primaryAction={

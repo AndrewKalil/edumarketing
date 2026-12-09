@@ -10,7 +10,7 @@ export const BankDetailsCard = (props: BankDetailsCardProps) => {
   const { bankName, bankAccountNumber } = details;
 
   return (
-    <CardSection variant="sheet" title={BANK_DETAILS_CARD_COPY.title} description={BANK_DETAILS_CARD_COPY.description}>
+    <CardSection title={BANK_DETAILS_CARD_COPY.title} description={BANK_DETAILS_CARD_COPY.description}>
       <TextField
         label={BANK_DETAILS_CARD_COPY.bankName}
         tableName={SCHOOL_PROFILES_TABLE}

@@ -31,7 +31,7 @@ export const BrandColoursCard = (props: BrandColoursCardProps) => {
   } = useBrandColoursCard(props);
 
   return (
-    <CardSection variant="sheet" title={BRAND_COLOURS_CARD_COPY.title} description={BRAND_COLOURS_CARD_COPY.description}>
+    <CardSection title={BRAND_COLOURS_CARD_COPY.title} description={BRAND_COLOURS_CARD_COPY.description}>
       <div className="flex flex-wrap items-start gap-8">
         <div>
           <ColourField

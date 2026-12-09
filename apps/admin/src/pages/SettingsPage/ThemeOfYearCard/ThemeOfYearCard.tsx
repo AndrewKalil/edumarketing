@@ -9,7 +9,7 @@ export const ThemeOfYearCard = (props: ThemeOfYearCardProps) => {
   const { currentYear } = props;
 
   return (
-    <CardSection variant="sheet" title={THEME_OF_YEAR_CARD_COPY.title} description={THEME_OF_YEAR_CARD_COPY.description}>
+    <CardSection title={THEME_OF_YEAR_CARD_COPY.title} description={THEME_OF_YEAR_CARD_COPY.description}>
       {currentYear ? (
         <>
           <TextField

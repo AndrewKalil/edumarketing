@@ -43,7 +43,6 @@ export const UsersPage = () => {
 
   return (
     <ListPage
-      variant="sheet"
       count={users.length}
       primaryAction={
         <AddButton label={USERS_PAGE_COPY.invite} onClick={onInviteOpenHandler} />

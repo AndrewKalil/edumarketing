@@ -9,7 +9,7 @@ export const SchoolLogoCard = (props: SchoolLogoCardProps) => {
   const { schoolId, crestMediaId } = branding;
 
   return (
-    <CardSection variant="sheet" title={SCHOOL_LOGO_CARD_COPY.title} description={SCHOOL_LOGO_CARD_COPY.description}>
+    <CardSection title={SCHOOL_LOGO_CARD_COPY.title} description={SCHOOL_LOGO_CARD_COPY.description}>
       <ImageField
         label={SCHOOL_LOGO_CARD_COPY.label}
         tableName={SCHOOL_BRANDING_TABLE}
