@@ -11,7 +11,7 @@ Families see staff and student leaders on the website in a fixed order. Staff ne
 ## End state
 
 - Route `/people` (section `people`) shows the roster. Breadcrumb "People" is the only title; the leaf stays "People" (no edit page).
-- **Tabs** Staff (count) and Students (count) in the filter zone (scrolls with the list, not sticky: owner decision 2026-12-08), tab in the URL (`?tab=staff|students`, default staff). Counts exclude archived people.
+- **Tabs** Staff (count) and Students (count) in the filter zone, pinned under the top bar with `StickyBar` like the Courses filters (owner decision 2026-12-08); the "Drag to change" note sits below it, tab in the URL (`?tab=staff|students`, default staff). Counts exclude archived people.
 - **Students tab only:** school-year select (default the current year, `?year=<id>`) and a "Needs consent" chip (with count) that filters to students without recorded consent. Chip is a toggle (`?consent=missing`).
 - **Rows** (one flat sortable list per tab, the website order): drag grip, 4:5 photo thumbnail or an initials tile (same fallback as the public site), name (honorific + full name), the **website label** (exactly what visitors see, from `getPersonTitle`), division (staff only; students show their school year), status badge, issue chips, and an edit affordance. The whole row opens the modal; the grip, chips and archive icon do not.
 - **Issue chips** (warning style, sentence case): "No photo", "Hidden on website", "Needs consent" (students), "Also marked principal" (staff, second principal). Clicking a chip opens that person's modal focused on the matching field (`?edit=<id>&focus=photo|consent|visibility|role`).

@@ -1,7 +1,7 @@
 import { createElement, useMemo } from "react";
 import { Spin, Tag } from "antd";
 
-import { BoardPage } from "~components";
+import { BoardPage, StickyBar } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
 import { usePeoplePage } from "./hooks";
@@ -53,7 +53,11 @@ export const PeoplePage = () => {
   const titleBadge = useMemo(
     () =>
       needsConsentCount > 0
-        ? createElement(Tag, { color: "warning" }, PEOPLE_PAGE_COPY.needConsentBadge(needsConsentCount))
+        ? createElement(
+            Tag,
+            { color: "warning" },
+            PEOPLE_PAGE_COPY.needConsentBadge(needsConsentCount),
+          )
         : null,
     [needsConsentCount],
   );
@@ -63,38 +67,52 @@ export const PeoplePage = () => {
 
   return (
     <BoardPage
-      description={PEOPLE_PAGE_COPY.description}
       actions={
         isPastYear && !isStaffTab ? null : (
           <PeopleAddButton
-            label={isStaffTab ? PEOPLE_PAGE_COPY.addStaff : PEOPLE_PAGE_COPY.addStudent}
+            label={
+              isStaffTab
+                ? PEOPLE_PAGE_COPY.addStaff
+                : PEOPLE_PAGE_COPY.addStudent
+            }
             onClick={onAddPersonHandler}
           />
         )
       }
     >
       <div className="flex min-w-0 flex-col gap-5">
-        <PeopleFilters
-          tab={tab}
-          isStaffTab={isStaffTab}
-          staffCount={staffCount}
-          studentCount={studentCount}
-          yearId={yearId}
-          schoolYears={schoolYears}
-          needsConsentCount={needsConsentCount}
-          needsConsentOnly={needsConsentOnly}
-          divisionId={divisionId}
-          divisionOptions={divisionOptions}
-          onTabChange={onTabChangeHandler}
-          onYearChange={onYearChangeHandler}
-          onNeedsConsentChange={onNeedsConsentChangeHandler}
-          onDivisionChange={onDivisionChangeHandler}
-        />
+        <StickyBar>
+          <PeopleFilters
+            tab={tab}
+            isStaffTab={isStaffTab}
+            staffCount={staffCount}
+            studentCount={studentCount}
+            yearId={yearId}
+            schoolYears={schoolYears}
+            needsConsentCount={needsConsentCount}
+            needsConsentOnly={needsConsentOnly}
+            divisionId={divisionId}
+            divisionOptions={divisionOptions}
+            onTabChange={onTabChangeHandler}
+            onYearChange={onYearChangeHandler}
+            onNeedsConsentChange={onNeedsConsentChangeHandler}
+            onDivisionChange={onDivisionChangeHandler}
+          />
+        </StickyBar>
+        <p className="m-0 text-sm text-[color:var(--color-muted)]">
+          {PEOPLE_PAGE_COPY.description}
+        </p>
         {isPastYear && !isStaffTab && (
-          <p className="m-0 text-sm text-[color:var(--color-muted)]">{PEOPLE_PAGE_COPY.notShownOnWebsite}</p>
+          <p className="m-0 text-sm text-[color:var(--color-muted)]">
+            {PEOPLE_PAGE_COPY.notShownOnWebsite}
+          </p>
         )}
         {visibleEntries.length === 0 ? (
-          <PeopleEmptyState isStaffTab={isStaffTab} yearLabel={selectedYear?.label ?? ""} onAdd={onAddPersonHandler} />
+          <PeopleEmptyState
+            isStaffTab={isStaffTab}
+            yearLabel={selectedYear?.label ?? ""}
+            onAdd={onAddPersonHandler}
+          />
         ) : (
           <PeopleList
             entries={visibleEntries}
@@ -114,7 +132,9 @@ export const PeoplePage = () => {
         divisions={divisions}
         divisionOptions={divisionOptions}
         schoolYears={schoolYears}
-        isNewPerson={editEntry !== null && newPersonIds.has(editEntry.person.id)}
+        isNewPerson={
+          editEntry !== null && newPersonIds.has(editEntry.person.id)
+        }
         focus={focus}
         onClose={onClosePersonHandler}
         onArchive={onArchivePersonHandler}
