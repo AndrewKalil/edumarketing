@@ -7,7 +7,6 @@ export const DOCUMENT_SETUP_DIALOG_COPY = {
   back: "Back",
   next: "Next",
   done: "Done",
-  close: "Close",
   removeUpload: "Remove this upload",
   removeTitle: "Remove this upload?",
   removeContent: "The document is removed from your changes. The file keeps using storage until it is cleaned up.",

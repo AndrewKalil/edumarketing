@@ -1,5 +1,6 @@
 import { Button, Modal } from "antd";
 
+import { DIALOG_DONE_FOOTER_COPY } from "../DialogDoneFooter";
 import { DocumentActionButtons } from "./DocumentActionButtons";
 import { DOCUMENT_SETUP_DIALOG_COPY, DOCUMENT_SETUP_DIALOG_WIDTH } from "./DocumentSetupDialog.constants";
 import { useDocumentSetupDialog } from "./DocumentSetupDialog.hooks";
@@ -33,6 +34,11 @@ export const DocumentSetupDialog = (props: DocumentSetupDialogProps) => {
       onCancel={onCloseHandler}
       footer={
         <div className="flex flex-wrap items-center justify-between gap-2">
+          {!isSetup && (
+            <span className="w-full text-left text-sm text-[color:var(--color-muted)]">
+              {DIALOG_DONE_FOOTER_COPY.note}
+            </span>
+          )}
           {isSetup && (
             <Button type="text" danger onClick={onRemoveUploadHandler}>
               {DOCUMENT_SETUP_DIALOG_COPY.removeUpload}
@@ -48,7 +54,11 @@ export const DocumentSetupDialog = (props: DocumentSetupDialogProps) => {
                 {isLast ? DOCUMENT_SETUP_DIALOG_COPY.done : DOCUMENT_SETUP_DIALOG_COPY.next}
               </Button>
             )}
-            {!isSetup && <Button onClick={onCloseHandler}>{DOCUMENT_SETUP_DIALOG_COPY.close}</Button>}
+            {!isSetup && (
+              <Button type="primary" onClick={onCloseHandler}>
+                {DOCUMENT_SETUP_DIALOG_COPY.done}
+              </Button>
+            )}
           </div>
         </div>
       }
