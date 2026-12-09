@@ -12,3 +12,4 @@ export * from "./PhotoCaption";
 export * from "./Section";
 export * from "./SmartImage";
 export * from "./PageError";
+export * from "./PostCard";

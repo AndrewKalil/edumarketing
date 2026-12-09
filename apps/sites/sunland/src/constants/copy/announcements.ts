@@ -6,9 +6,13 @@ export const ANNOUNCEMENTS_COPY = {
   emptyText: "Check back soon.",
   emptyTextWithFacebook: "Check back soon, or follow us on Facebook.",
   facebook: "Facebook page",
-  previous: "Newer announcements",
-  next: "Older announcements",
-  pagination: "More announcements",
+  showOlder: "Show older announcements",
+  back: "All announcements",
+  untitledPrefix: "Announcement from",
+  copyLink: "Copy link",
+  share: "Share",
+  linkCopied: "Link copied",
+  feedLabel: "Announcements",
 };
 
 export const ANNOUNCEMENT_DETAIL_COPY = {

@@ -1,0 +1,15 @@
+.actions {
+  @apply flex items-center gap-2 border-0 border-t border-solid border-line px-3 py-1;
+}
+
+.button {
+  @apply inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[2px] border-0 bg-transparent px-3 text-sm font-semibold text-muted;
+
+  &:hover {
+    @apply bg-tint-hover text-primary;
+  }
+}
+
+.status {
+  @apply ml-auto pr-2 text-sm text-muted;
+}

@@ -1,5 +1,5 @@
 import type { Announcement } from "~services";
 
-export interface AnnouncementLinksProps {
+export interface PostCardMediaProps {
   announcement: Announcement;
 }
