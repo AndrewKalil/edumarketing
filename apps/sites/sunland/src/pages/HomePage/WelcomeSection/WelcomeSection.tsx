@@ -1,30 +1,24 @@
-import { getPersonDisplayName, getPersonTitle } from "@edumarketing/domain";
 import cn from "classnames";
-import { Link } from "react-router-dom";
 
-import { DEFAULT_PORTRAIT_POSITION, Photo, PhotoRatio, Section } from "~components";
-import { WELCOME_COPY } from "~constants/copy/home";
+import { DEFAULT_PORTRAIT_POSITION, Markdown, Photo, PhotoRatio, Section } from "~components";
 import { getImageSrcSet, getImageUrl } from "~services";
 import ui from "~styles/ui.module.scss";
 
 import styles from "./WelcomeSection.module.scss";
 import type { WelcomeSectionProps } from "./WelcomeSection.types";
 
+// The announcement staff marked as the home welcome: photo (its description is the caption), headline,
+// subtitle, then the text with any links it holds.
 export const WelcomeSection = (props: WelcomeSectionProps) => {
-  const { principal, band } = props;
-  const { imagePath, imageAlt, imagePosition } = principal;
-  const displayName = getPersonDisplayName(principal);
+  const { announcement, band } = props;
+  const { title, subtitle, bodyMd, imagePath, imageAlt, imagePosition } = announcement;
 
   return (
     <Section band={band} className={cn(imagePath && ui.split48)}>
       {imagePath && (
         <Photo
           alt={imageAlt ?? ""}
-          caption={
-            <>
-              <b>{displayName}</b>, {getPersonTitle(principal).toLowerCase()}
-            </>
-          }
+          caption={imageAlt || undefined}
           position={imagePosition ?? DEFAULT_PORTRAIT_POSITION}
           ratio={PhotoRatio.Portrait}
           sizes="(max-width: 960px) 100vw, 380px"
@@ -33,20 +27,9 @@ export const WelcomeSection = (props: WelcomeSectionProps) => {
         />
       )}
       <div className={cn(!imagePath && styles.measure)}>
-        <h2 className={ui.h2}>
-          {WELCOME_COPY.headingPrefix} {displayName}
-        </h2>
-        <p className={ui.lede}>{WELCOME_COPY.lede}</p>
-        <div className={styles.body}>
-          {WELCOME_COPY.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-        <p className={styles.link}>
-          <Link className={ui.more} to={WELCOME_COPY.link.to}>
-            {WELCOME_COPY.link.label}
-          </Link>
-        </p>
+        {title && <h2 className={ui.h2}>{title}</h2>}
+        {subtitle && <p className={ui.lede}>{subtitle}</p>}
+        {bodyMd && <Markdown className={styles.body} text={bodyMd} />}
       </div>
     </Section>
   );

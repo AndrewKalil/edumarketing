@@ -13,7 +13,7 @@ import { QuickLinks } from "./QuickLinks";
 import { WelcomeSection } from "./WelcomeSection";
 
 export const HomePage = () => {
-  const { heroAnnouncements, events, students, principal, mosaicPhotos, bands } = useHomePage();
+  const { heroAnnouncements, events, students, welcome, mosaicPhotos, bands } = useHomePage();
 
   return (
     <>
@@ -21,7 +21,7 @@ export const HomePage = () => {
       <QuickLinks />
       <IntroSection band={bands[HomeSectionId.Intro]} />
       {students.length > 0 && <LeadershipStrip band={bands[HomeSectionId.Leadership]} students={students} />}
-      {principal && <WelcomeSection band={bands[HomeSectionId.Welcome]} principal={principal} />}
+      {welcome && <WelcomeSection band={bands[HomeSectionId.Welcome]} announcement={welcome} />}
       {mosaicPhotos.length > 0 && <PhotoMosaic band={bands[HomeSectionId.Life]} photos={mosaicPhotos} />}
       <Section band={bands[HomeSectionId.Closing]} className={ui.grid2}>
         <AdmissionsTeaser />

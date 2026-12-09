@@ -4,8 +4,8 @@
 
 .body {
   @apply mt-5;
-}
 
-.link {
-  @apply mt-6;
+  a {
+    @apply font-semibold text-primary underline decoration-accent decoration-2 underline-offset-[5px];
+  }
 }

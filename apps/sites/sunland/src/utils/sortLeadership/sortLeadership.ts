@@ -1,4 +1,4 @@
-import { PersonCategory, PersonRole } from "@edumarketing/domain";
+import { PersonCategory } from "@edumarketing/domain";
 
 import type { Person } from "~services";
 
@@ -14,7 +14,3 @@ export const getStudentLeaders = (people: Person[]): Person[] =>
     .sort(byOrder)
     .slice(0, MAX_STUDENT_LEADERS);
 
-export const getPrincipal = (people: Person[]): Person | null =>
-  people
-    .filter((person) => person.category === PersonCategory.Staff && person.role === PersonRole.Principal)
-    .sort(byOrder)[0] ?? null;

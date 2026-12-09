@@ -22,18 +22,6 @@ export const LEADERSHIP_COPY = {
   intro: "Our head boy, head girl and deputies represent Sunland at school events and in the community.",
 };
 
-// Written about one person. The section only shows while that person is the principal in the admin.
-export const WELCOME_COPY = {
-  writtenFor: "Kellie Brown",
-  headingPrefix: "Welcome,",
-  lede: "Sunland welcomes Ms. Kellie Brown as our new principal for the 2026–27 school year.",
-  paragraphs: [
-    "Ms. Brown brings vision, dedication and wide experience in education leadership, and a commitment to helping every student grow in spirit, mind and purpose.",
-    "[A short welcome message from Ms. Brown to families, in her own words.]",
-  ],
-  link: { label: "Meet our leadership team", to: `${AppRoute.About}#leadership` },
-};
-
 export const MOSAIC_COPY = {
   heading: "Life at Sunland",
   link: { label: "View gallery", to: AppRoute.Gallery },

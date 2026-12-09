@@ -11,6 +11,6 @@ export interface HomeView {
   heroAnnouncements: Announcement[];
   events: SchoolEvent[];
   students: Person[];
-  principal: Person | null;
+  welcome: Announcement | null;
   mosaicPhotos: PublicGalleryPhoto[];
 }

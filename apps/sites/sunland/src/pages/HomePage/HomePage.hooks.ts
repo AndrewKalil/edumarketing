@@ -18,7 +18,7 @@ export const useHomePage = () => {
   const bands = alternateBackgrounds([
     { id: HomeSectionId.Intro, band: Band.White, isShown: true },
     { id: HomeSectionId.Leadership, band: Band.Tint, isShown: view.students.length > 0 },
-    { id: HomeSectionId.Welcome, band: Band.White, isShown: view.principal !== null },
+    { id: HomeSectionId.Welcome, band: Band.White, isShown: view.welcome !== null },
     { id: HomeSectionId.Life, band: Band.Grey, isShown: view.mosaicPhotos.length > 0 },
     { id: HomeSectionId.Closing, band: Band.White, isShown: true },
   ]);
