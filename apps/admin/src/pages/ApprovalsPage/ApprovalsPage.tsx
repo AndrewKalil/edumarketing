@@ -1,4 +1,6 @@
-import { Empty, Spin } from "antd";
+import { Empty } from "antd";
+
+import { PageLoader } from "~components";
 
 import { ApprovalListItem } from "./ApprovalListItem";
 import { APPROVALS_PAGE_COPY } from "./ApprovalsPage.constants";
@@ -9,7 +11,7 @@ import styles from "./ApprovalsPage.module.scss";
 export const ApprovalsPage = () => {
   const { drafts, isLoading } = useApprovalsPage();
 
-  if (isLoading) return <Spin aria-label={APPROVALS_PAGE_COPY.loading} />;
+  if (isLoading) return <PageLoader label={APPROVALS_PAGE_COPY.loading} />;
 
   return (
     <div className={styles.page}>

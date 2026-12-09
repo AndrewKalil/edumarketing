@@ -1,6 +1,6 @@
-import { Spin } from "antd";
 
-import { BoardPage } from "~components";
+
+import { BoardPage, PageLoader } from "~components";
 import { useSetPageTitle } from "~hooks";
 
 import { ACADEMICS_PAGE_COPY, TIMETABLE_COPY_TEXT } from "../AcademicsPage.constants";
@@ -12,7 +12,7 @@ export const SchoolDaySection = () => {
   useSetPageTitle(TIMETABLE_COPY_TEXT.title);
   const { isLoading, schedules, slots } = useSchoolDay();
 
-  if (isLoading) return <Spin aria-label={ACADEMICS_PAGE_COPY.loading} />;
+  if (isLoading) return <PageLoader label={ACADEMICS_PAGE_COPY.loading} />;
 
   return (
     <BoardPage>

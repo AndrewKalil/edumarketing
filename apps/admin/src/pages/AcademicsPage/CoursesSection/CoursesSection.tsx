@@ -1,7 +1,7 @@
 import { createElement, useCallback, useMemo } from "react";
-import { Spin, Tag } from "antd";
+import { Tag } from "antd";
 
-import { BoardPage, SortableList, StickyBar, AddButton } from "~components";
+import { BoardPage, SortableList, StickyBar, AddButton, PageLoader } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
 import { CategoryDialog } from "./CategoryDialog";
@@ -72,7 +72,7 @@ export const CoursesSection = () => {
     ],
   );
 
-  if (isLoading) return <Spin aria-label={COURSES_COPY.loading} />;
+  if (isLoading) return <PageLoader label={COURSES_COPY.loading} />;
 
   return (
     <BoardPage

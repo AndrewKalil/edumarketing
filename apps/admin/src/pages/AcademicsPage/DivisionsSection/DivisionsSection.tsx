@@ -1,8 +1,8 @@
 import { createElement, useMemo } from "react";
-import { Button, Spin, Tag } from "antd";
+import { Button, Tag } from "antd";
 import { Plus } from "lucide-react";
 
-import { BoardPage, AddButton } from "~components";
+import { BoardPage, AddButton, PageLoader } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
 import { DivisionChart } from "./DivisionChart";
@@ -37,7 +37,7 @@ export const DivisionsSection = () => {
   useSetTitleBadge(countBadge);
   const listItems = useMemo(() => flattenDivisionTree(tree, views), [tree, views]);
 
-  if (isLoading) return <Spin aria-label={DIVISIONS_COPY.loading} />;
+  if (isLoading) return <PageLoader label={DIVISIONS_COPY.loading} />;
 
   return (
     <BoardPage
@@ -76,11 +76,10 @@ export const DivisionsSection = () => {
       {!isReadOnly && (
         <Button
           type="primary"
-          shape="circle"
           size="large"
           aria-label={DIVISIONS_COPY.addTopLevel}
           icon={<Plus size={DIVISION_ICON_SIZE} aria-hidden="true" />}
-          className="!fixed bottom-6 right-6 z-20 shadow-md md:!hidden"
+          className="!fixed bottom-6 right-6 z-20 !rounded-2xl shadow-md md:!hidden"
           onClick={onAddTopLevelHandler}
         />
       )}

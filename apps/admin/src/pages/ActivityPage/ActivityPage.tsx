@@ -1,6 +1,6 @@
-import { Button, Empty, Result, Spin } from "antd";
+import { Button, Empty, Result } from "antd";
 
-import { ListPage } from "~components";
+import { ListPage, PageLoader } from "~components";
 import { useSetPageTitle } from "~hooks";
 
 import { ActivityFilters } from "./ActivityFilters";
@@ -28,7 +28,7 @@ export const ActivityPage = () => {
     clearFilters,
   } = useActivityPage();
 
-  if (isLoading) return <Spin aria-label={ACTIVITY_PAGE_COPY.loading} />;
+  if (isLoading) return <PageLoader label={ACTIVITY_PAGE_COPY.loading} />;
 
   return (
     <ListPage

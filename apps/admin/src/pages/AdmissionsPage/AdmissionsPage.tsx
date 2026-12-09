@@ -1,7 +1,6 @@
 import { createElement, useMemo } from "react";
-import { Spin } from "antd";
 
-import { BoardPage, RepeaterCard } from "~components";
+import { BoardPage, RepeaterCard, PageLoader } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 import {
   ADMISSION_DATES_TABLE,
@@ -57,7 +56,7 @@ export const AdmissionsPage = () => {
   );
   useSetTitleBadge(titleBadge);
 
-  if (isLoading) return <Spin aria-label={ADMISSIONS_PAGE_COPY.loading} />;
+  if (isLoading) return <PageLoader label={ADMISSIONS_PAGE_COPY.loading} />;
 
   return (
     <BoardPage description={ADMISSIONS_PAGE_COPY.description}>

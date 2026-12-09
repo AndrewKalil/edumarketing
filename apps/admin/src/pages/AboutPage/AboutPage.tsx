@@ -1,7 +1,7 @@
 import { createElement, useMemo } from "react";
-import { Spin, Tabs } from "antd";
+import { Tabs } from "antd";
 
-import { BoardPage, RepeaterCard } from "~components";
+import { BoardPage, RepeaterCard, PageLoader } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 import { ABOUT_REASONS_TABLE, HISTORY_ITEMS_TABLE, PRINCIPLES_TABLE } from "~services";
 
@@ -44,7 +44,7 @@ export const AboutPage = () => {
   );
   useSetTitleBadge(titleBadge);
 
-  if (isLoading) return <Spin aria-label={ABOUT_PAGE_COPY.loading} />;
+  if (isLoading) return <PageLoader label={ABOUT_PAGE_COPY.loading} />;
 
   return (
     <BoardPage description={ABOUT_PAGE_COPY.description}>

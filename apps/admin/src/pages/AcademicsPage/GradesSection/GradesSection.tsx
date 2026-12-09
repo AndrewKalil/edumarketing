@@ -1,7 +1,7 @@
 import { createElement, useMemo } from "react";
-import { Spin, Tag } from "antd";
+import { Tag } from "antd";
 
-import { BoardPage, AddButton } from "~components";
+import { BoardPage, AddButton, PageLoader } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
 import { GradeDialog } from "./GradeDialog";
@@ -32,7 +32,7 @@ export const GradesSection = () => {
   const countBadge = useMemo(() => createElement(Tag, null, grades.length), [grades.length]);
   useSetTitleBadge(countBadge);
 
-  if (isLoading) return <Spin aria-label={GRADES_COPY.loading} />;
+  if (isLoading) return <PageLoader label={GRADES_COPY.loading} />;
 
   return (
     <BoardPage

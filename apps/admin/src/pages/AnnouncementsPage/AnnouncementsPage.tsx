@@ -1,6 +1,6 @@
-import { Empty, Segmented, Spin } from "antd";
+import { Empty, Segmented } from "antd";
 
-import { ListPage, AddButton } from "~components";
+import { ListPage, AddButton, PageLoader } from "~components";
 import { useSetPageTitle } from "~hooks";
 
 import { AnnouncementRow } from "./AnnouncementRow";
@@ -17,7 +17,7 @@ export const AnnouncementsPage = () => {
   const { filter, filteredEntries, isLoading, timezone, now, onFilterChangeHandler, onCreateHandler } =
     useAnnouncementsPage();
 
-  if (isLoading) return <Spin aria-label={ANNOUNCEMENTS_PAGE_COPY.loading} />;
+  if (isLoading) return <PageLoader label={ANNOUNCEMENTS_PAGE_COPY.loading} />;
 
   return (
     <ListPage
