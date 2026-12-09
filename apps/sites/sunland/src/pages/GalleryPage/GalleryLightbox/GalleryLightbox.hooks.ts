@@ -8,15 +8,19 @@ export const useGalleryLightbox = (props: Pick<GalleryLightboxProps, "onClose" |
   const { onClose, onStep } = props;
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  // A modal <dialog> traps Tab, closes on Esc and puts focus back on the tile that opened it.
+  // The tile that had focus when the lightbox opened; focus goes back to it on close.
+  const triggerRef = useRef<Element | null>(typeof document === "undefined" ? null : document.activeElement);
+
+  // A modal <dialog> traps Tab and closes on Esc. It is removed from the page on close, so focus is put back by hand.
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return undefined;
+    const trigger = triggerRef.current;
     dialog.addEventListener("close", onClose);
     dialog.showModal();
     return () => {
       dialog.removeEventListener("close", onClose);
-      if (dialog.open) dialog.close();
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus();
     };
   }, [onClose]);
 
