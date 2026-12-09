@@ -18,6 +18,10 @@
   }
 }
 
+.subtitle {
+  @apply m-0 mb-2 text-lg text-ink-2;
+}
+
 .text {
   @apply text-base text-ink-2;
 }
