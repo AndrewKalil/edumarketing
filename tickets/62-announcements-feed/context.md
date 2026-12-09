@@ -35,7 +35,7 @@ backend 55 → domain 25 → admin 91 → admin 92 → site 26 → site 27.
 | 3 | partial | Post composer dialog with live preview (built; browser QA pending, local Supabase was not running) | `apps/admin/tickets/91-announcement-composer` |
 | 4 | partial | Admin announcements list as posts (built, lint and typecheck clean; browser QA pending) | `apps/admin/tickets/92-announcements-post-list` |
 | 5 | partial | Hero carousel, remove home section and notice strip (built; lint, typecheck, build clean; browser QA pending, Chrome extension not connected) | `apps/sites/sunland/tickets/26-hero-announcements` |
-| 6 | todo | Public feed page and post card | `apps/sites/sunland/tickets/27-announcements-feed` |
+| 6 | partial | Public feed page and post card (built; lint, typecheck, build clean; browser QA pending, Chrome extension not connected) | `apps/sites/sunland/tickets/27-announcements-feed` |
 
 ## References
 - `docs/schema.md` §2.6 (announcements), §2.11 (drafts)

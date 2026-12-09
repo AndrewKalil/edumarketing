@@ -1,0 +1,7 @@
+.column {
+  @apply mx-auto flex max-w-[680px] flex-col gap-4 narrow:-mx-[22px] narrow:max-w-none;
+}
+
+.back {
+  @apply self-start font-semibold text-primary;
+}
