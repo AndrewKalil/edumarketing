@@ -1,8 +1,7 @@
-import { resolveBrandTheme } from "@edumarketing/domain";
+import { resolveBrandTheme , slugify } from "@edumarketing/domain";
 import { ValidationError } from "yup";
 import type { ThemeResult } from "@edumarketing/domain";
 
-import { slugify } from "~utils";
 import type { CreateSchoolInput } from "~services";
 
 import {

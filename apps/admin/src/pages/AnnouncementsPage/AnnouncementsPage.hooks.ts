@@ -1,9 +1,9 @@
 import { useCallback, useMemo } from "react";
+import { slugify } from "@edumarketing/domain";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { useAnnouncementOverlay, useAutosaveRow } from "~hooks";
 import { ANNOUNCEMENTS_TABLE } from "~services";
-import { slugify } from "~utils";
 
 import {
   ANNOUNCEMENT_FILTER_PARAM,

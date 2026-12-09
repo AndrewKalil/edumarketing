@@ -1,11 +1,11 @@
 import { useCallback } from "react";
+import { getUniqueSlug } from "@edumarketing/domain";
 import { Modal } from "antd";
 import { useNavigate } from "react-router-dom";
 
 import { useAutosaveRow, usePermissions } from "~hooks";
 import { useDraftStatus } from "~providers";
 import { COURSE_GRADES_TABLE, COURSES_TABLE } from "~services";
-import { getUniqueSlug } from "~utils";
 
 import { COURSE_ACTIONS_COPY, COURSE_PAGE_COPY } from "../CourseEditPage.constants";
 import { getDuplicateChanges } from "../CourseEditPage.utils";

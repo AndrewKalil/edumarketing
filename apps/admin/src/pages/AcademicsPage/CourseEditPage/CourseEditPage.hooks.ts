@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from "react";
-import { ChangeOp } from "@edumarketing/domain";
+import { ChangeOp , getUniqueSlug } from "@edumarketing/domain";
 import { useParams } from "react-router-dom";
 
 import { AcademicsSection, SchoolRoutePath } from "~constants";
@@ -14,7 +14,6 @@ import {
 } from "~hooks";
 import { useDraftStatus } from "~providers";
 import { COURSES_TABLE, CourseField } from "~services";
-import { getUniqueSlug } from "~utils";
 
 import { getNextCourseSortOrder } from "./CourseEditPage.utils";
 import type { CategoryOption } from "./CourseEditPage.types";

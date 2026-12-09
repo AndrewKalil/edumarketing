@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
+import { getUniqueSlug } from "@edumarketing/domain";
 import { generatePath, useDebounce } from "@kalortech/shared-logic";
 import { useNavigate } from "react-router-dom";
 import type { ChangeEvent } from "react";
@@ -13,7 +14,6 @@ import {
   useIsReadOnly,
 } from "~hooks";
 import { COURSE_CATEGORIES_TABLE, COURSE_GRADES_TABLE, COURSES_TABLE, CourseCategoryField } from "~services";
-import { getUniqueSlug } from "~utils";
 
 import { CategoryDialogMode, COURSE_PAGE_LINK, COURSES_COPY, SEARCH_DEBOUNCE_MS } from "./CoursesSection.constants";
 import { getCategoryEntries, getNextSortOrder, isFilteringCourses } from "./CoursesSection.utils";

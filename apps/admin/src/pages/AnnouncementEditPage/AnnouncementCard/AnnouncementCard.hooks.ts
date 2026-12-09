@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useRef } from "react";
-import { ChangeOp } from "@edumarketing/domain";
+import { ChangeOp , slugify } from "@edumarketing/domain";
 
 import { useDraftStatus } from "~providers";
 import { ANNOUNCEMENTS_TABLE, AnnouncementField } from "~services";
-import { slugify } from "~utils";
 
 import { SLUG_COLLISION_SUFFIX, TEMP_SLUG_PATTERN } from "./AnnouncementCard.constants";
 import type { UseAnnouncementSlugOptions } from "./AnnouncementCard.types";
