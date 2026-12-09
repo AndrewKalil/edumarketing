@@ -36,3 +36,6 @@ export * from "./useSchoolLogoUrl";
 export * from "./useUnreadMessageCount";
 export * from "./useDivisions";
 export * from "./useGrades";
+export * from "./useCourseCategories";
+export * from "./useCourses";
+export * from "./useCourseGrades";

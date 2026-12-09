@@ -18,18 +18,13 @@ export const useOverlayTable = <TRow extends OverlayTableRow>(options: UseOverla
   });
   const overlayRows = useOverlayRows<TRow>({ liveRows, tableName, keyField: "id" });
 
-  const rows = useMemo(
-    () =>
-      overlayRows
-        .map((overlayRow) => normalize(overlayRow.row))
-        .filter((row) => row.archivedAt === null)
-        .sort(bySortOrder),
-    [overlayRows, normalize],
-  );
+  // Archived rows included, for checks that must see them too (a slug stays taken while archived).
+  const allRows = useMemo(() => overlayRows.map((overlayRow) => normalize(overlayRow.row)), [overlayRows, normalize]);
+  const rows = useMemo(() => allRows.filter((row) => row.archivedAt === null).sort(bySortOrder), [allRows]);
   const newRowIds = useMemo(
     () => new Set(overlayRows.filter((overlayRow) => overlayRow.isNew).map((overlayRow) => overlayRow.row.id)),
     [overlayRows],
   );
 
-  return { rows, newRowIds, isLoading };
+  return { rows, allRows, newRowIds, isLoading };
 };
