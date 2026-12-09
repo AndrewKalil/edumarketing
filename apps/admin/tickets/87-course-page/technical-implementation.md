@@ -46,3 +46,7 @@ CourseEditPage/
 
 ## Checks
 Typecheck, lint with zero warnings, check at 390px and 1280px.
+
+## Owner fix (2026-12-08)
+- The Academics section menu stays on the course page (Courses active); `isCoursePagePath` and the layout's full-width mode are removed.
+- The "Courses" back link sits in `~components/StickyBar`, so it stays under the top bar, level with the section menu, while the page scrolls.

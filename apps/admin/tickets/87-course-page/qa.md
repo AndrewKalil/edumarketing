@@ -17,3 +17,4 @@
 - [ ] At 390px the grade list becomes a chip row above the panel; nothing scrolls sideways.
 - [ ] Read-only users see every field disabled.
 - [x] Typecheck and lint pass with zero warnings.
+- [ ] The course page shows the Academics section menu with Courses active; the "Courses" back link stays in place under the top bar while the page scrolls.

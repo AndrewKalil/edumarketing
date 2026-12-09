@@ -2,7 +2,7 @@ import { createElement, useMemo } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { EditPage } from "~components";
+import { EditPage, StickyBar } from "~components";
 import { useSetPageTitle } from "~hooks";
 
 import { CourseActions } from "./CourseActions";
@@ -28,13 +28,15 @@ export const CourseEditPage = () => {
 
   return (
     <EditPage actions={actionsNode}>
-      <Link
+      <StickyBar>
+        <Link
         to={coursesPath}
         className="inline-flex w-fit items-center gap-1 text-sm text-[color:var(--color-muted)] hover:text-[color:var(--color-primary)]"
       >
         <ArrowLeft size={COURSE_PAGE_ICON_SIZE} aria-hidden="true" />
         {COURSE_PAGE_COPY.backToCourses}
-      </Link>
+        </Link>
+      </StickyBar>
       <CourseDetailsCard course={course} categoryOptions={categoryOptions} />
       <CourseGradesCard course={course} courseRows={courseRows} />
     </EditPage>

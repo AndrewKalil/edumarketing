@@ -1,6 +1,7 @@
 import type { JsonValue, TimetableSchedule, TimetableSlot } from "@edumarketing/domain";
 
-import { AcademicsSection, SchoolRoutePath } from "~constants";
+import { SchoolRoutePath } from "~constants";
+import type { AcademicsSection} from "~constants";
 
 import { PATH_SEPARATOR } from "./AcademicsPage.constants";
 import type {
@@ -60,15 +61,4 @@ export const getActiveSection = (pathname: string, items: AcademicsSectionItem[]
   const academicsIndex = segments.indexOf(SchoolRoutePath.Academics);
   const segment = academicsIndex === -1 ? undefined : segments[academicsIndex + 1];
   return items.find((item) => item.section === segment)?.section ?? null;
-};
-
-// One course's page: "courses" right after "academics", then the course id.
-export const isCoursePagePath = (pathname: string): boolean => {
-  const segments = pathname.split(PATH_SEPARATOR).filter((segment) => segment !== "");
-  const academicsIndex = segments.indexOf(SchoolRoutePath.Academics);
-  return (
-    academicsIndex !== -1 &&
-    segments[academicsIndex + 1] === AcademicsSection.Courses &&
-    segments[academicsIndex + 2] !== undefined
-  );
 };
