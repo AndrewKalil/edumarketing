@@ -10,8 +10,10 @@
   @apply min-w-0;
 }
 
+// Sticks exactly where it starts (top bar + the page's 2rem top padding, AppShell .content p-8), so it never moves
+// while the page scrolls. Below 960px the menu is hidden, so the smaller phone padding never applies here.
 .menu {
-  @apply sticky top-[calc(var(--topbar-height)+0.5rem)];
+  @apply sticky top-[calc(var(--topbar-height)+2rem)];
 
   @media (max-width: 960px) {
     @apply hidden;
