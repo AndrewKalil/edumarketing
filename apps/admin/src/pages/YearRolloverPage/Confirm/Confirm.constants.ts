@@ -7,5 +7,7 @@ export const CONFIRM_COPY = {
   students: (count: number): string => `${count} student leader(s) archived`,
   bookLists: (count: number): string => `${count} book list(s) archived`,
   terms: (count: number): string => `${count} term(s) copied with blank dates`,
+  gallery: (counts: { kept: number; evergreen: number; leftBehind: number }): string =>
+    `Gallery: ${counts.kept} kept, ${counts.evergreen} evergreen, ${counts.leftBehind} left behind`,
   theme: (text: string): string => `Theme: ${text}`,
 };

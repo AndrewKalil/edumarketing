@@ -7,13 +7,20 @@ import { message } from "antd";
 import { useCurrentSchool, useInvalidateDraftData, useSetPageTitle } from "~hooks";
 import { SCHOOL_YEARS_QUERY_KEYS, getSchoolYears, previewSchoolYearRollover, startSchoolYearToDraft } from "~services";
 
-import { ROLLOVER_FORM_SCHEMA, ROLLOVER_INITIAL_VALUES, YEAR_ROLLOVER_COPY } from "./YearRolloverPage.constants";
-import { RolloverStep } from "./YearRolloverPage.types";
-import { suggestSchoolYear, validateYearStep } from "./YearRolloverPage.utils";
-import type { RolloverFormValues } from "./YearRolloverPage.types";
+import { ROLLOVER_FORM_SCHEMA, ROLLOVER_INITIAL_VALUES, YEAR_ROLLOVER_COPY } from "../YearRolloverPage.constants";
+import { RolloverStep } from "../YearRolloverPage.types";
+import { suggestSchoolYear, validateYearStep } from "../YearRolloverPage.utils";
+import { useRolloverGallery } from "./useRolloverGallery";
+import type { RolloverFormValues } from "../YearRolloverPage.types";
 
 const ROLLOVER_PREVIEW_QUERY_KEY = "rolloverPreview";
-const LAST_STEP = RolloverStep.Confirm;
+const ROLLOVER_STEPS = [
+  RolloverStep.ChooseYear,
+  RolloverStep.Review,
+  RolloverStep.Gallery,
+  RolloverStep.Theme,
+  RolloverStep.Confirm,
+];
 
 // One form for the four steps. The preview counts come from the server, so what step 2 shows is what step 4 does.
 export const useYearRolloverPage = () => {
@@ -38,6 +45,15 @@ export const useYearRolloverPage = () => {
   const suggestion = useMemo(
     () => suggestSchoolYear({ currentYear, today: calendarDateToString(getSchoolToday(new Date(), timezone)) }),
     [currentYear, timezone],
+  );
+
+  const gallery = useRolloverGallery({ schoolId, currentYearId: currentYear?.id ?? null });
+  const { hasPhotos } = gallery;
+
+  // A school with no photos in the closing year skips the gallery step.
+  const visibleSteps = useMemo(
+    () => ROLLOVER_STEPS.filter((candidate) => candidate !== RolloverStep.Gallery || hasPhotos),
+    [hasPhotos],
   );
 
   const { mutateAsync: startAsync, isPending: isStarting } = useMutation({
@@ -74,8 +90,9 @@ export const useYearRolloverPage = () => {
       makeCurrent: values.makeCurrent,
       themeText: values.themeText,
       themeReference: values.themeReference,
+      gallery: gallery.option,
     }),
-    [values],
+    [values, gallery.option],
   );
 
   // Counts do not depend on the theme text, so typing a theme never refetches.
@@ -101,10 +118,13 @@ export const useYearRolloverPage = () => {
       // Lock the suggestion in, so later edits to the current year never shift it.
       void setValues(filledValues);
     }
-    setStep((current) => Math.min(current + 1, LAST_STEP));
-  }, [step, filledValues, existingLabels, setErrors, setValues]);
+    setStep((current) => visibleSteps[Math.min(visibleSteps.indexOf(current) + 1, visibleSteps.length - 1)]);
+  }, [step, filledValues, existingLabels, setErrors, setValues, visibleSteps]);
 
-  const onBackHandler = useCallback(() => setStep((current) => Math.max(current - 1, RolloverStep.ChooseYear)), []);
+  const onBackHandler = useCallback(
+    () => setStep((current) => visibleSteps[Math.max(visibleSteps.indexOf(current) - 1, 0)]),
+    [visibleSteps],
+  );
 
   const onConfirmHandler = useCallback(async () => {
     await startAsync({
@@ -120,6 +140,8 @@ export const useYearRolloverPage = () => {
     isLoading: isYearsLoading || schoolId === "",
     isDone,
     step,
+    visibleSteps,
+    gallery,
     values: filledValues,
     errors,
     currentYearLabel: currentYear?.label ?? null,

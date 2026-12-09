@@ -6,7 +6,6 @@ import type { RolloverFormValues } from "./YearRolloverPage.types";
 export const YEAR_ROLLOVER_COPY = {
   title: "Start a new school year",
   loading: "Loading school years",
-  steps: ["Choose the year", "Review what changes", "Theme of the year", "Confirm"],
   next: "Next",
   back: "Back",
   confirm: "Create draft",
@@ -19,9 +18,18 @@ export const YEAR_ROLLOVER_COPY = {
   endBeforeStart: "The last day must be after the first day.",
 };
 
+export const ROLLOVER_STEP_TITLES: Record<RolloverStep, string> = {
+  [RolloverStep.ChooseYear]: "Choose the year",
+  [RolloverStep.Review]: "Review what changes",
+  [RolloverStep.Gallery]: "Gallery photos",
+  [RolloverStep.Theme]: "Theme of the year",
+  [RolloverStep.Confirm]: "Confirm",
+};
+
 export const ROLLOVER_FIELD_ERRORS_BY_STEP: Record<RolloverStep, (keyof RolloverFormValues)[]> = {
   [RolloverStep.ChooseYear]: ["label", "startsOn", "endsOn"],
   [RolloverStep.Review]: [],
+  [RolloverStep.Gallery]: [],
   [RolloverStep.Theme]: [],
   [RolloverStep.Confirm]: [],
 };

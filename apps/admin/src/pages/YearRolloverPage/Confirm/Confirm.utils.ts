@@ -9,6 +9,13 @@ export const toConfirmLines = (props: ConfirmProps): string[] => {
   if (values.archiveStudents && preview) lines.push(CONFIRM_COPY.students(preview.students));
   if (values.archiveBookLists && preview) lines.push(CONFIRM_COPY.bookLists(preview.bookLists));
   if (values.copyTerms && preview) lines.push(CONFIRM_COPY.terms(preview.terms));
+  if (preview && preview.galleryKeep + preview.galleryEvergreen + preview.galleryLeftBehind > 0) {
+    lines.push(CONFIRM_COPY.gallery({
+      kept: preview.galleryKeep,
+      evergreen: preview.galleryEvergreen,
+      leftBehind: preview.galleryLeftBehind,
+    }));
+  }
   if (values.themeText.trim() !== "") lines.push(CONFIRM_COPY.theme(values.themeText.trim()));
   return lines;
 };

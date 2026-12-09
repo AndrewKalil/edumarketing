@@ -4,19 +4,22 @@ import { PageLoader } from "~components";
 
 import { ChooseYear } from "./ChooseYear";
 import { Confirm } from "./Confirm";
+import { GalleryStep } from "./GalleryStep";
+import { useYearRolloverPage } from "./hooks";
 import { ReviewChanges } from "./ReviewChanges";
 import { Success } from "./Success";
 import { ThemeOfYear } from "./ThemeOfYear";
-import { YEAR_ROLLOVER_COPY } from "./YearRolloverPage.constants";
-import { useYearRolloverPage } from "./YearRolloverPage.hooks";
+import { ROLLOVER_STEP_TITLES, YEAR_ROLLOVER_COPY } from "./YearRolloverPage.constants";
 import { RolloverStep } from "./YearRolloverPage.types";
 
-// Four steps that record the new school year into my draft. Nothing is live until it is published.
+// Four or five steps that record the new school year into my draft. Nothing is live until it is published.
 export const YearRolloverPage = () => {
   const {
     isLoading,
     isDone,
     step,
+    visibleSteps,
+    gallery,
     values,
     errors,
     currentYearLabel,
@@ -40,9 +43,9 @@ export const YearRolloverPage = () => {
   ) : (
     <div className="flex max-w-3xl flex-col gap-6">
       <Steps
-        current={step}
+        current={visibleSteps.indexOf(step)}
         size="small"
-        items={YEAR_ROLLOVER_COPY.steps.map((title) => ({ title }))}
+        items={visibleSteps.map((visibleStep) => ({ title: ROLLOVER_STEP_TITLES[visibleStep] }))}
       />
       {step === RolloverStep.ChooseYear ? (
         <ChooseYear
@@ -58,6 +61,15 @@ export const YearRolloverPage = () => {
           preview={preview}
           isLoading={isPreviewLoading}
           onChange={onChange}
+        />
+      ) : null}
+      {step === RolloverStep.Gallery ? (
+        <GalleryStep
+          photos={gallery.photos}
+          choices={gallery.choices}
+          currentYearLabel={currentYearLabel}
+          onChoiceChange={gallery.onChoiceChange}
+          onSetAll={gallery.onSetAll}
         />
       ) : null}
       {step === RolloverStep.Theme ? (
