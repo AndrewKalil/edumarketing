@@ -11,8 +11,9 @@ import type { PostCardProps } from "./PostCard.types";
 export const PostCard = (props: PostCardProps) => {
   const { entry, timezone, documentName } = props;
   const { announcement, status, hasPendingChanges, isNew } = entry;
-  const { title, bodyMd, imageMediaId, linkUrl, isPinned, publishAt } = announcement;
-  const { photo, isArchived, canDelete, onOpenHandler, onArchiveToggleHandler, onDeleteHandler } = usePostCard(props);
+  const { title, bodyMd, imageMediaId, linkUrl, isPinned, isWelcome, publishAt } = announcement;
+  const { photo, isArchived, canDelete, onOpenHandler, onArchiveToggleHandler, onWelcomeToggleHandler, onDeleteHandler } =
+    usePostCard(props);
   const kind = getAnnouncementPostKind({ title, bodyMd }, imageMediaId !== null);
   const isPhotoOnly = kind === AnnouncementPostKind.PhotoOnly;
   const isEmpty = title === "" && bodyMd === "" && imageMediaId === null;
@@ -30,6 +31,7 @@ export const PostCard = (props: PostCardProps) => {
         timezone={timezone}
         status={status}
         isPinned={isPinned}
+        isWelcome={isWelcome}
         isNew={isNew}
         hasPendingChanges={hasPendingChanges}
         needsPhotoDescription={photo?.needsDescription ?? false}
@@ -38,6 +40,7 @@ export const PostCard = (props: PostCardProps) => {
         canDelete={canDelete}
         onOpen={onOpenHandler}
         onArchiveToggle={onArchiveToggleHandler}
+        onWelcomeToggle={onWelcomeToggleHandler}
         onDelete={onDeleteHandler}
       />
       <div className="pointer-events-none flex flex-col gap-3">

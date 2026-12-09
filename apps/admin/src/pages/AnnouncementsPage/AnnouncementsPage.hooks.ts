@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 import { ANNOUNCEMENT_ID_PARAM, ANNOUNCEMENT_NEW_ID, SchoolRoutePath } from "~constants";
-import { useAnnouncementOverlay, useAutosaveRow, useCurrentSchool, useDocumentOverlay } from "~hooks";
+import { findWelcomeRef, useAnnouncementOverlay, useAutosaveRow, useCurrentSchool, useDocumentOverlay } from "~hooks";
 import { ANNOUNCEMENTS_TABLE } from "~services";
 
 import {
@@ -36,6 +36,7 @@ export const useAnnouncementsPage = () => {
     () => entries.filter((entry) => ANNOUNCEMENT_FILTER_STATUSES[AnnouncementFilter.All].includes(entry.status)).length,
     [entries],
   );
+  const currentWelcome = useMemo(() => findWelcomeRef(entries), [entries]);
   const documentNames = useMemo(
     () => new Map(documentEntries.map((entry) => [entry.document.id, entry.document.name])),
     [documentEntries],
@@ -89,6 +90,7 @@ export const useAnnouncementsPage = () => {
     filteredEntries,
     allCount,
     documentNames,
+    currentWelcome,
     isLoading,
     timezone,
     now,

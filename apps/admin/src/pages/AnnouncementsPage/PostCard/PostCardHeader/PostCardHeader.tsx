@@ -1,6 +1,6 @@
 import { formatShortDate } from "@edumarketing/domain";
 import { Button, Tag, Tooltip } from "antd";
-import { Archive, ArchiveRestore, Pencil, Trash2 } from "lucide-react";
+import { Archive, ArchiveRestore, House, Pencil, Trash2 } from "lucide-react";
 
 import { AnnouncementStatusBadge, ComposerAuthor, ListRowStatus, ListRowStatusKind } from "~components";
 import { AnnouncementDisplayStatus } from "~services";
@@ -18,6 +18,7 @@ export const PostCardHeader = (props: PostCardHeaderProps) => {
     timezone,
     status,
     isPinned,
+    isWelcome,
     isNew,
     hasPendingChanges,
     needsPhotoDescription,
@@ -26,6 +27,7 @@ export const PostCardHeader = (props: PostCardHeaderProps) => {
     canDelete,
     onOpen,
     onArchiveToggle,
+    onWelcomeToggle,
     onDelete,
   } = props;
   const archiveLabel = isArchived ? POST_CARD_COPY.restore : POST_CARD_COPY.archive;
@@ -37,6 +39,7 @@ export const PostCardHeader = (props: PostCardHeaderProps) => {
         <div className="flex flex-wrap items-center gap-1">
           <span className="text-[13px] text-[color:var(--color-muted)]">{formatShortDate(publishAt, timezone)}</span>
           {isPinned && <Tag className="!m-0">{POST_CARD_COPY.pinned}</Tag>}
+          {isWelcome && <Tag className="!m-0" color="green">{POST_CARD_COPY.homeWelcome}</Tag>}
           {status !== AnnouncementDisplayStatus.Draft && <AnnouncementStatusBadge status={status} />}
           {isNew && <Tag className="!m-0" color="blue">{POST_CARD_COPY.isNew}</Tag>}
           {hasPendingChanges && !isNew && <Tag className="!m-0" color="gold">{POST_CARD_COPY.changed}</Tag>}
@@ -52,6 +55,15 @@ export const PostCardHeader = (props: PostCardHeaderProps) => {
             aria-label={POST_CARD_COPY.editAnnouncement}
             icon={<Pencil size={POST_CARD_ICON_SIZE} aria-hidden="true" />}
             onClick={onOpen}
+          />
+        </Tooltip>
+        <Tooltip title={isWelcome ? POST_CARD_COPY.removeWelcome : POST_CARD_COPY.makeWelcome}>
+          <Button
+            type="text"
+            aria-pressed={isWelcome}
+            aria-label={isWelcome ? POST_CARD_COPY.removeWelcomeAnnouncement : POST_CARD_COPY.makeWelcomeAnnouncement}
+            icon={<House size={POST_CARD_ICON_SIZE} aria-hidden="true" />}
+            onClick={onWelcomeToggle}
           />
         </Tooltip>
         <Tooltip title={archiveLabel}>

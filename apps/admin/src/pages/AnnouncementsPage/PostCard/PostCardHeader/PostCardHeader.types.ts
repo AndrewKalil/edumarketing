@@ -5,6 +5,7 @@ export interface PostCardHeaderProps {
   timezone: string;
   status: AnnouncementDisplayStatus;
   isPinned: boolean;
+  isWelcome: boolean;
   isNew: boolean;
   hasPendingChanges: boolean;
   needsPhotoDescription: boolean;
@@ -14,5 +15,6 @@ export interface PostCardHeaderProps {
   canDelete: boolean;
   onOpen: () => void;
   onArchiveToggle: () => void;
+  onWelcomeToggle: () => void;
   onDelete: () => void;
 }

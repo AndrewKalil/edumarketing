@@ -22,6 +22,7 @@ export const AnnouncementsPage = () => {
     filteredEntries,
     allCount,
     documentNames,
+    currentWelcome,
     isLoading,
     timezone,
     composerId,
@@ -57,6 +58,7 @@ export const AnnouncementsPage = () => {
             key={entry.announcement.id}
             entry={entry}
             timezone={timezone}
+            currentWelcome={currentWelcome}
             documentName={documentNames.get(entry.announcement.documentId ?? "") ?? null}
             onOpen={onOpenHandler}
           />

@@ -2,7 +2,7 @@ import { useCallback, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Modal } from "antd";
 
-import { useAutosaveRow, usePermissions } from "~hooks";
+import { useAutosaveRow, usePermissions, useSetWelcome } from "~hooks";
 import { useOverlayRows } from "~providers";
 import { ANNOUNCEMENTS_TABLE, MEDIA_QUERY_KEYS, MEDIA_TABLE, getMediaById, getMediaPublicUrl } from "~services";
 import type { Media } from "~services";
@@ -12,10 +12,11 @@ import type { PostCardProps, PostPhoto } from "./PostCard.types";
 
 // The post's photo (live row plus my draft edits), and the card's open, archive and delete handlers.
 export const usePostCard = (options: PostCardProps) => {
-  const { entry, onOpen } = options;
+  const { entry, currentWelcome, onOpen } = options;
   const { announcement, isNew } = entry;
-  const { id, imageMediaId, archivedAt } = announcement;
+  const { id, imageMediaId, archivedAt, isWelcome } = announcement;
   const { archiveRow, restoreRow, deleteRow } = useAutosaveRow();
+  const { onSetWelcomeHandler } = useSetWelcome();
   const { can } = usePermissions();
   const target = useMemo(() => ({ tableName: ANNOUNCEMENTS_TABLE, rowId: id }), [id]);
 
@@ -53,6 +54,11 @@ export const usePostCard = (options: PostCardProps) => {
     else archiveRow(target);
   }, [isArchived, archiveRow, restoreRow, target]);
 
+  const onWelcomeToggleHandler = useCallback(
+    () => onSetWelcomeHandler({ announcementId: id, isWelcome: !isWelcome, current: currentWelcome }),
+    [onSetWelcomeHandler, id, isWelcome, currentWelcome],
+  );
+
   const onDeleteHandler = useCallback(() => {
     Modal.confirm({
       title: POST_CARD_COPY.confirmTitle,
@@ -64,5 +70,5 @@ export const usePostCard = (options: PostCardProps) => {
     });
   }, [deleteRow, target]);
 
-  return { photo, isArchived, canDelete, onOpenHandler, onArchiveToggleHandler, onDeleteHandler };
+  return { photo, isArchived, canDelete, onOpenHandler, onArchiveToggleHandler, onWelcomeToggleHandler, onDeleteHandler };
 };
