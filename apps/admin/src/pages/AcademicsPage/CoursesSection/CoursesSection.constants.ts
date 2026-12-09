@@ -23,7 +23,6 @@ export const COURSES_COPY = {
   title: "Courses",
   loading: "Loading courses",
   searchPlaceholder: "Search courses",
-  searchLabel: "Search courses",
   categoryChip: "Category",
   gradeChip: "Grade",
   allCategories: "All categories",

@@ -1,27 +1,19 @@
-import { Input } from "@kalortech/shared-components";
-import { Search } from "lucide-react";
+import { FilterChip, SearchBar } from "~components";
 
-import { FilterChip } from "~components";
-
-import { COURSE_ICON_SIZE, COURSES_COPY } from "../CoursesSection.constants";
+import { COURSES_COPY } from "../CoursesSection.constants";
 import type { CourseFiltersProps } from "./CourseFilters.types";
 
-// A search bar and the Category and Grade chips. The shared Input puts className on its wrapper, so only layout goes
-// there. They wrap on a phone, the search taking the full width.
+// A search bar and the Category and Grade chips. They wrap on a phone, the search taking the full width.
 export const CourseFilters = (props: CourseFiltersProps) => {
   const { search, categoryId, gradeId, categoryOptions, gradeOptions, onSearchChange, onCategoryChange, onGradeChange } =
     props;
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Input
-        name="courseSearch"
-        value={search}
-        allowClear
-        aria-label={COURSES_COPY.searchLabel}
-        placeholder={COURSES_COPY.searchPlaceholder}
-        prefix={<Search size={COURSE_ICON_SIZE} aria-hidden="true" />}
+      <SearchBar
         className="w-full sm:w-auto sm:min-w-64 sm:flex-1"
+        placeholder={COURSES_COPY.searchPlaceholder}
+        value={search}
         onChange={onSearchChange}
       />
       <FilterChip
