@@ -1,0 +1,25 @@
+# QA
+
+- [ ] Sidebar shows Gallery for an editor and for a school admin; a coach does not see it.
+- [ ] Dropping 10 photos at once uploads them (about 3 at a time) and shows 10 tiles tagged "Needs a description".
+- [ ] A 6 MB file and a PDF are rejected with a clear message; the other files still upload.
+- [ ] A storage-full error shows the storage message and keeps the already uploaded photos.
+- [ ] Opening a tile shows the dialog; typing alt text autosaves and removes the "Needs a description" tag.
+- [ ] Marking a photo decorative also removes the tag.
+- [ ] Category, year (including "Every year"), title, caption and taken-on date autosave on blur or pick.
+- [ ] New photos get the current year and the active category chip.
+- [ ] The star pins a photo and it appears in "Shown on home" at the end.
+- [ ] With 5 pinned, the star on other photos is disabled and the tooltip says why.
+- [ ] Dragging in "Shown on home" reorders and the order survives a reload.
+- [ ] Unpinning removes the photo from the strip without deleting it.
+- [ ] Category chips filter the grid; "All" clears the filter; the URL keeps `?category`.
+- [ ] The year filter shows Current year, Every year only and past years.
+- [ ] The categories dialog adds, renames, reorders and archives; an archived category's photos show as uncategorised.
+- [ ] Archiving a photo removes it from the grid; a pinned photo leaves the strip.
+- [ ] Review & publish lists gallery changes with thumbnails.
+- [ ] Publishing with a photo that still needs a description is blocked and names the photo.
+- [ ] After adding descriptions, publish succeeds and the photos are live.
+- [ ] With the lock held by someone else, the page is read-only (no dropzone, star, drag).
+- [ ] The empty state shows an upload prompt when the school has no photos.
+- [ ] At 390px there is no sideways page scroll; dialogs open as bottom sheets.
+- [x] `pnpm --filter admin typecheck` and `lint` pass with zero warnings; no hex literals.

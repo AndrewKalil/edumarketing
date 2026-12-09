@@ -44,6 +44,7 @@ const EventEditPage = lazy(() => import("~pages").then((module) => ({ default: m
 const TermsPage = lazy(() => import("~pages").then((module) => ({ default: module.TermsPage })));
 const LunchPage = lazy(() => import("~pages").then((module) => ({ default: module.LunchPage })));
 const UniformsPage = lazy(() => import("~pages").then((module) => ({ default: module.UniformsPage })));
+const GalleryPage = lazy(() => import("~pages").then((module) => ({ default: module.GalleryPage })));
 const AthleticsPage = lazy(() => import("~pages").then((module) => ({ default: module.AthleticsPage })));
 const AdmissionsPage = lazy(() => import("~pages").then((module) => ({ default: module.AdmissionsPage })));
 const AcademicsLayout = lazy(() => import("~pages").then((module) => ({ default: module.AcademicsLayout })));
@@ -200,6 +201,14 @@ export const AppRoutes = () => (
               element={
                 <RequireScreen section={SectionKey.Athletics}>
                   <AthleticsPage />
+                </RequireScreen>
+              }
+            />
+            <Route
+              path={SchoolRoutePath.Gallery}
+              element={
+                <RequireScreen section={SectionKey.Gallery}>
+                  <GalleryPage />
                 </RequireScreen>
               }
             />

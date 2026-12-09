@@ -33,3 +33,4 @@ export * from "./YearRolloverPage";
 export * from "./SchoolsPage";
 export * from "./CreateSchoolPage";
 export * from "./SchoolDetailPage";
+export * from "./GalleryPage";

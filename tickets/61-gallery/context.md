@@ -38,7 +38,7 @@ backend 54 → domain 24 → admin 89 → admin 90 → site 25.
 |---|---|---|---|
 | 1 | done | Gallery tables, alt-pending media, publish guard, public views, rollover option | `backend/tickets/54-gallery` |
 | 2 | done | Gallery section key, types, pin limit constant | `packages/domain/tickets/24-gallery` |
-| 3 | todo | Gallery admin page: bulk upload, categories, pins, photo dialog | `apps/admin/tickets/89-gallery-page` |
+| 3 | partial | Gallery admin page: bulk upload, categories, pins, photo dialog (page built; Review thumbnails + publish-blocked message and browser QA left) | `apps/admin/tickets/89-gallery-page` |
 | 4 | todo | Gallery step in the year rollover wizard | `apps/admin/tickets/90-rollover-gallery-step` |
 | 5 | todo | Home mosaic from data, View gallery link, public gallery page, seed | `apps/sites/sunland/tickets/25-gallery` |
 
