@@ -1,0 +1,36 @@
+.slide {
+  @apply absolute inset-0 z-[3] text-white opacity-0 transition-opacity duration-300 motion-reduce:transition-none;
+}
+
+.active {
+  @apply opacity-100;
+}
+
+.text {
+  @apply absolute left-0 right-0;
+
+  bottom: max(theme("spacing.20"), 12vh);
+
+  @screen narrow {
+    bottom: max(theme("spacing.8"), 10vh);
+  }
+}
+
+// Leaves room for the slide controls on small screens.
+.withControls .text {
+  @screen narrow {
+    bottom: max(theme("spacing.20"), 10vh);
+  }
+}
+
+.title {
+  @apply m-0 max-w-[12em] text-[60px] font-bold leading-[1.12] tracking-[-0.02em] text-white narrow:text-[36px];
+}
+
+.longTitle {
+  @apply narrow:text-[32px];
+}
+
+.subtitle {
+  @apply mb-0 mt-[18px] text-[19px] text-on-primary-soft;
+}

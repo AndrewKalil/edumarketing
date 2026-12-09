@@ -1,0 +1,86 @@
+.slide {
+  @apply absolute inset-0 z-[3] flex items-center pb-16 pt-6 text-white opacity-0 transition-opacity duration-300 motion-reduce:transition-none;
+
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-primary-deep-rgb) / 0.92) 30%,
+    rgb(var(--color-primary-deep-rgb) / 0.55) 100%
+  );
+
+  @screen narrow {
+    @apply items-start overflow-y-auto pt-5;
+
+    background: rgb(var(--color-primary-deep-rgb) / 0.88);
+  }
+}
+
+.active {
+  @apply opacity-100;
+}
+
+.inner {
+  @apply grid items-center gap-12 narrow:grid-cols-1 narrow:gap-4;
+}
+
+.textAndPhoto {
+  @apply grid-cols-[minmax(0,7fr)_minmax(0,5fr)];
+
+  .photo {
+    @apply narrow:order-first;
+  }
+}
+
+.textOnly {
+  @apply grid-cols-1 justify-items-center text-center;
+
+  .copy {
+    @apply items-center;
+  }
+}
+
+.photoOnly {
+  @apply grid-cols-1 justify-items-center gap-6 narrow:gap-4;
+}
+
+.copy {
+  @apply flex flex-col items-start gap-3;
+}
+
+.meta {
+  @apply flex flex-wrap items-center gap-3 text-sm text-on-primary-soft;
+}
+
+.chip {
+  @apply rounded-[2px] bg-accent px-2.5 py-1 text-xs font-semibold text-primary-deep;
+}
+
+.title {
+  @apply m-0 line-clamp-3 text-[44px] font-bold leading-[1.15] tracking-[-0.02em] text-white narrow:text-[28px];
+}
+
+.excerpt {
+  @apply m-0 line-clamp-2 max-w-[38em] text-lg leading-[1.55] text-on-primary-soft;
+}
+
+.button {
+  @apply mt-2 inline-flex min-h-[48px] items-center justify-center rounded-[2px] bg-accent px-6 text-base font-semibold text-primary-deep no-underline;
+
+  &:hover {
+    @apply bg-accent-light text-primary-deep;
+  }
+}
+
+.photo {
+  @apply w-full;
+}
+
+// A photo-only post fills the slide height without cropping past the hero.
+.photoOnly .photo {
+  @apply order-first;
+
+  max-width: min(100%, calc((100svh - var(--hero-offset, 160px) - 10rem) * 1.5));
+
+  @screen narrow {
+    max-width: 100%;
+  }
+}

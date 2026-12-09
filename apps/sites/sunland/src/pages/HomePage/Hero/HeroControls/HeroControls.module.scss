@@ -1,0 +1,30 @@
+.controls {
+  @apply absolute bottom-2 left-1/2 z-[4] flex -translate-x-1/2 items-center gap-1;
+}
+
+.arrow {
+  @apply inline-flex size-11 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-white;
+
+  &:hover {
+    background: color-mix(in srgb, currentcolor 15%, transparent);
+  }
+}
+
+// The dot is small; the button around it is the 44px target.
+.dotButton {
+  @apply inline-flex size-11 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-white;
+}
+
+.dot {
+  @apply size-2.5 rounded-full;
+
+  background: color-mix(in srgb, currentcolor 50%, transparent);
+}
+
+.dotButton:hover .dot {
+  background: color-mix(in srgb, currentcolor 80%, transparent);
+}
+
+.dotActive .dot {
+  @apply bg-accent;
+}
