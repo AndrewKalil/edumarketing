@@ -1,6 +1,7 @@
 import { AnnouncementPostKind, getAnnouncementPostKind, isAnnouncementPostValid } from "@edumarketing/domain";
 
 import { ComposerAuthor } from "../../ComposerAuthor";
+import { PostPreviewMarkdown } from "../PostPreviewMarkdown";
 import { PostPreviewPhoto } from "../PostPreviewPhoto";
 import { POST_PREVIEW_FEED_COPY } from "./PostPreviewFeed.constants";
 import type { PostPreviewFeedProps } from "./PostPreviewFeed.types";
@@ -8,7 +9,7 @@ import type { PostPreviewFeedProps } from "./PostPreviewFeed.types";
 // A feed card: author, then headline and text, then photo. A photo-only post is just the photo.
 export const PostPreviewFeed = (props: PostPreviewFeedProps) => {
   const { announcement } = props;
-  const { title, bodyMd, imageMediaId, linkUrl, documentId, isPinned } = announcement;
+  const { title, subtitle, bodyMd, imageMediaId, linkUrl, documentId, isPinned } = announcement;
   const hasImage = imageMediaId !== null;
   const fields = { title, bodyMd };
 
@@ -27,7 +28,8 @@ export const PostPreviewFeed = (props: PostPreviewFeedProps) => {
             {isPinned && <span className="text-xs text-[color:var(--color-muted)]">{POST_PREVIEW_FEED_COPY.pinned}</span>}
           </div>
           {title !== "" && <h4 className="m-0 text-lg font-semibold text-[color:var(--color-ink)]">{title}</h4>}
-          {bodyMd !== "" && <p className="m-0 whitespace-pre-wrap text-sm text-[color:var(--color-ink)]">{bodyMd}</p>}
+          {subtitle !== "" && <p className="m-0 text-base text-[color:var(--color-muted)]">{subtitle}</p>}
+          {bodyMd !== "" && <PostPreviewMarkdown text={bodyMd} />}
         </>
       )}
       {hasImage && <PostPreviewPhoto mediaId={imageMediaId} className="aspect-video rounded-lg" />}

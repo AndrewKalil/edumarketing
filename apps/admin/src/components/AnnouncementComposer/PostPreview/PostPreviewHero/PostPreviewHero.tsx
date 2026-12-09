@@ -1,6 +1,7 @@
 import { isAnnouncementPostValid } from "@edumarketing/domain";
 import cn from "classnames";
 
+import { PostPreviewMarkdown } from "../PostPreviewMarkdown";
 import { PostPreviewPhoto } from "../PostPreviewPhoto";
 import { POST_PREVIEW_HERO_COPY } from "./PostPreviewHero.constants";
 import type { PostPreviewHeroProps } from "./PostPreviewHero.types";
@@ -27,7 +28,7 @@ export const PostPreviewHero = (props: PostPreviewHeroProps) => {
       {hasImage && hasText && <div className="absolute inset-0 bg-black/40" />}
       <div className="relative flex flex-col items-start gap-3 p-5 text-white">
         {title !== "" && <h4 className="m-0 text-xl font-semibold">{title}</h4>}
-        {bodyMd !== "" && <p className="m-0 line-clamp-3 whitespace-pre-wrap text-sm">{bodyMd}</p>}
+        {bodyMd !== "" && <PostPreviewMarkdown text={bodyMd} className="line-clamp-3 !text-white [&_a]:!text-white" />}
         {hasText && (
           <span className="rounded-lg bg-[color:var(--color-accent)] px-4 py-2 text-sm font-semibold text-[color:var(--color-ink)]">
             {POST_PREVIEW_HERO_COPY.button}
