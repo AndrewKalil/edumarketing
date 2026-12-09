@@ -1,25 +1,51 @@
 import cn from "classnames";
 
 import { SmartImage } from "~components";
+import { HERO_COPY } from "~constants/copy/home";
 import { useSchool } from "~providers";
 import { getImageSrcSet, getImageUrl } from "~services";
-import ui from "~styles/ui.module.scss";
 
-import { DEFAULT_HERO_POSITION, LONG_TITLE_LENGTH } from "./Hero.constants";
-import { useHeroOffset } from "./Hero.hooks";
+import { DEFAULT_HERO_POSITION } from "./Hero.constants";
 import styles from "./Hero.module.scss";
-import { getHeroText } from "./Hero.utils";
+import { HeroAnnouncementSlide } from "./HeroAnnouncementSlide";
+import { HeroControls } from "./HeroControls";
 import { HeroCrest } from "./HeroCrest";
+import { HeroIntroSlide } from "./HeroIntroSlide";
+import { useHeroOffset, useHeroSlides } from "./hooks";
+import type { HeroProps } from "./Hero.types";
 
-// Brand colour, then the faded background photo, then the crest watermark, then the theme.
-export const Hero = () => {
-  const school = useSchool();
+// Brand colour, then the faded background photo, then the crest watermark, then the slides:
+// the hero first, then the newest announcements.
+export const Hero = (props: HeroProps) => {
+  const { announcements } = props;
+  const { heroImagePath, heroImageAlt, heroImagePosition } = useSchool();
   const heroRef = useHeroOffset();
-  const { heroImagePath, heroImageAlt, heroImagePosition } = school;
-  const { title, subtitle } = getHeroText(school);
+  const {
+    activeIndex,
+    slideCount,
+    isHydrated,
+    isManual,
+    onPreviousHandler,
+    onNextHandler,
+    onSelectHandler,
+    onPointerEnterHandler,
+    onPointerLeaveHandler,
+    onFocusHandler,
+    onBlurHandler,
+  } = useHeroSlides(announcements.length);
+  const hasSlides = announcements.length > 0;
 
   return (
-    <section className={styles.hero} ref={heroRef}>
+    <section
+      aria-label={hasSlides ? HERO_COPY.regionLabel : undefined}
+      aria-roledescription={hasSlides ? HERO_COPY.carouselRole : undefined}
+      className={cn(styles.hero, hasSlides && styles.withSlides)}
+      onBlur={onBlurHandler}
+      onFocus={onFocusHandler}
+      onPointerEnter={onPointerEnterHandler}
+      onPointerLeave={onPointerLeaveHandler}
+      ref={heroRef}
+    >
       {heroImagePath && (
         <div className={styles.photo}>
           <SmartImage
@@ -34,12 +60,32 @@ export const Hero = () => {
         </div>
       )}
       <HeroCrest />
-      <div className={styles.text}>
-        <div className={ui.wrap}>
-          <h1 className={cn(styles.title, title.length > LONG_TITLE_LENGTH && styles.longTitle)}>{title}</h1>
-          {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-        </div>
+      {/* Announcement slides are added after hydration so the built page holds only the hero slide. */}
+      <div aria-atomic="true" aria-live={isManual ? "polite" : "off"} className={styles.slides}>
+        <HeroIntroSlide
+          hasControls={hasSlides}
+          isActive={activeIndex === 0}
+          label={hasSlides ? `1 of ${slideCount}` : null}
+        />
+        {isHydrated &&
+          announcements.map((announcement, index) => (
+            <HeroAnnouncementSlide
+              announcement={announcement}
+              isActive={activeIndex === index + 1}
+              key={announcement.id}
+              label={`${index + 2} of ${slideCount}`}
+            />
+          ))}
       </div>
+      {hasSlides && (
+        <HeroControls
+          activeIndex={activeIndex}
+          onNext={onNextHandler}
+          onPrevious={onPreviousHandler}
+          onSelect={onSelectHandler}
+          slideCount={slideCount}
+        />
+      )}
     </section>
   );
 };

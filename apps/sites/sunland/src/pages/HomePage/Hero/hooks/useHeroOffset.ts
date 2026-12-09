@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-import { HERO_OFFSET_VAR } from "./Hero.constants";
+import { HERO_OFFSET_VAR } from "../Hero.constants";
 
 // Measures everything above the hero (top bar, masthead, notice strip) so its bottom lands on the fold.
 export const useHeroOffset = () => {

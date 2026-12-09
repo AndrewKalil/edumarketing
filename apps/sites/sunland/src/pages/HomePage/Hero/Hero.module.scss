@@ -21,24 +21,12 @@
   }
 }
 
-.text {
-  @apply absolute left-0 right-0 z-[3] text-white;
-
-  bottom: max(theme("spacing.14"), 12vh);
-
-  @screen narrow {
-    bottom: max(theme("spacing.8"), 10vh);
-  }
+// Slides stack over the photo and cross-fade.
+.slides {
+  @apply absolute inset-0 z-[3];
 }
 
-.title {
-  @apply m-0 max-w-[12em] text-[60px] font-bold leading-[1.12] tracking-[-0.02em] text-white narrow:text-[36px];
-}
-
-.longTitle {
-  @apply narrow:text-[32px];
-}
-
-.subtitle {
-  @apply mb-0 mt-[18px] text-[19px] text-on-primary-soft;
+// On a phone the announcement slide stacks a photo above its text, which needs more height.
+.withSlides {
+  @apply narrow:min-h-[560px];
 }

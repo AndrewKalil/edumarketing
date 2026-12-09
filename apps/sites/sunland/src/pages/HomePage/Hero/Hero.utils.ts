@@ -12,3 +12,7 @@ export const getHeroText = (school: School): HeroText => {
   const intro = schoolYearLabel ? `Our theme for the ${schoolYearLabel} school year` : "Our theme for the school year";
   return { title: themeText, subtitle: themeReference ? `${intro}, from ${themeReference}.` : `${intro}.` };
 };
+
+export const getNextIndex = (index: number, count: number): number => (index + 1) % count;
+
+export const getPreviousIndex = (index: number, count: number): number => (index - 1 + count) % count;
