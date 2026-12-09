@@ -1,0 +1,1 @@
+export const COMPOSER_AUTHOR_CREST_SIZE = 40;
