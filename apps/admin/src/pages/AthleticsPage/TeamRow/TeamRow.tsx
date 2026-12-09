@@ -16,7 +16,7 @@ export const TeamRow = (props: TeamRowProps) => {
     useTeamRow(props);
 
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-solid border-[color:var(--color-line)] bg-[color:var(--color-white)] px-3 py-2.5 transition-colors duration-100 hover:bg-[color:var(--color-tint-2)] motion-reduce:transition-none">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border-0 border-b border-solid border-[color:var(--color-row-line)] bg-[color:var(--color-white)] px-3 py-2.5 transition-colors duration-100 hover:bg-[color:var(--color-tint-2)] motion-reduce:transition-none">
       <button
         type="button"
         aria-label={ATHLETICS_PAGE_COPY.editLabel(displayName)}

@@ -10,7 +10,7 @@ export const UniformsStrip = (props: UniformsStripProps) => {
   const hasGuide = guideDocument !== null;
 
   return (
-    <section className="flex flex-wrap items-center gap-x-8 gap-y-2 rounded-lg border border-solid border-[color:var(--color-line)] bg-[color:var(--color-white)] px-4 py-3">
+    <section className="flex flex-wrap items-center gap-x-8 gap-y-2 rounded-[var(--radius-sheet)] bg-[color:var(--color-white)] px-4 py-3">
       <UniformsStripItem
         title={UNIFORMS_STRIP_COPY.guideTitle}
         status={guideDocument?.name ?? UNIFORMS_STRIP_COPY.guideNone}

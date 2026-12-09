@@ -18,7 +18,7 @@ export const UniformGroupCard = (props: UniformGroupCardProps) => {
   return (
     <article
       aria-label={title}
-      className="min-w-0 rounded-lg border border-solid border-[color:var(--color-line)] bg-[color:var(--color-white)]"
+      className="min-w-0 rounded-[var(--radius-sheet)] bg-[color:var(--color-white)]"
     >
       <UniformGroupHeader
         group={group}

@@ -62,7 +62,7 @@ export const ApplicationFormCard = () => {
               aria-hidden="true"
               className="shrink-0 text-[color:var(--color-primary)]"
             />
-            <div className="flex min-w-0 flex-1 flex-col">
+            <div className="flex min-w-[10rem] flex-1 flex-col">
               <span className="break-words font-semibold text-[color:var(--color-ink)]">
                 {form.document.name || APPLICATION_FORM_COPY.untitled}
               </span>
