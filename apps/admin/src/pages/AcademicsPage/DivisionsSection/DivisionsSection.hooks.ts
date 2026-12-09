@@ -1,35 +1,25 @@
 import { useCallback, useMemo, useState } from "react";
 import { ChangeOp, buildDivisionTree } from "@edumarketing/domain";
-import { useQuery } from "@tanstack/react-query";
 
-import { useAutosaveRow, useCurrentSchool, useDivisions, useGrades, useIsReadOnly } from "~hooks";
-import { useDraftStatus, useOverlayRows } from "~providers";
-import { DIVISIONS_TABLE, PEOPLE_QUERY_KEYS, PEOPLE_TABLE, getPeople, toSnakeCaseKeys } from "~services";
+import { useAutosaveRow, useDivisions, useGrades, useIsReadOnly } from "~hooks";
+import { useDraftStatus } from "~providers";
+import { DIVISIONS_TABLE, toSnakeCaseKeys } from "~services";
 
+import { useDivisionLeaders } from "../hooks";
 import { DIVISIONS_COPY, NO_VALUE } from "./DivisionsSection.constants";
-import { getDivisionViews, getInsertPlan, getInsertTopLevel, getLeaderCandidates } from "./DivisionsSection.utils";
+import { getDivisionViews, getInsertPlan, getInsertTopLevel } from "./DivisionsSection.utils";
 import type { DivisionInsertPosition } from "./DivisionsSection.constants";
-import type { DivisionPlan, LeaderSource } from "./DivisionsSection.types";
+import type { DivisionPlan } from "./DivisionsSection.types";
 
 // The leadership chart: live divisions plus my draft, the open dialog (its card stays highlighted), and every way to add one.
 export const useDivisionsSection = () => {
-  const { school } = useCurrentSchool();
-  const schoolId = school?.id ?? "";
   const isReadOnly = useIsReadOnly();
   const { enqueue } = useDraftStatus();
   const { archiveRow, deleteRow } = useAutosaveRow();
   const { divisions, divisionOptions, isLoading: isLoadingDivisions } = useDivisions();
   const { grades, isLoading: isLoadingGrades } = useGrades();
+  const { leaders, isLoading: isLoadingPeople } = useDivisionLeaders();
 
-  const { data: livePeople = [], isLoading: isLoadingPeople } = useQuery({
-    queryKey: PEOPLE_QUERY_KEYS.list(schoolId),
-    queryFn: () => getPeople(schoolId),
-    enabled: schoolId !== "",
-    refetchOnWindowFocus: false,
-  });
-  const overlayPeople = useOverlayRows<LeaderSource>({ liveRows: livePeople, tableName: PEOPLE_TABLE, keyField: "id" });
-
-  const leaders = useMemo(() => getLeaderCandidates(overlayPeople.map((overlayRow) => overlayRow.row)), [overlayPeople]);
   const leaderOptions = useMemo(
     () => [
       { value: NO_VALUE, label: DIVISIONS_COPY.noLeader },
