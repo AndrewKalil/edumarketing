@@ -1,13 +1,19 @@
 # Technical implementation
 
 ## Route
-Registered in 83 as `courses/:courseId` under the Academics layout. The page hides the section menu (full width) so the two-column grades area has room: `AcademicsLayout` reads a `hideMenu` flag from the matched route handle.
+Registered in 83 as `courses/:courseId` under the Academics layout (the 83 placeholder element is replaced by `CourseEditPage`). The page hides the section menu (full width) so the two-column grades area has room. The app uses `<Routes>`, not a data router, so there are no route handles: `AcademicsLayout` checks the path with `isCoursePagePath(pathname)` (in `AcademicsPage.utils.ts`: the segment after `academics` is `courses` and another segment follows). On the course page the phone title menu is not registered either.
 
-## Service additions (`apps/admin/src/services/courses/`)
-- `getCourse(courseId)`: course + `course_grades` rows + linked document names (draft-merged).
-- `addCourseGrade`, `removeCourseGrade` (child create/delete through drafts), `updateCourseGradeField(id, field, value)` for `book_list` and `curriculum_document_id`.
-- `copyCourseMaterials({ fromId, toIds })`: one batch of field updates.
-- `duplicateCourse(courseId)`: creates the course (new slug from `slugify("<name> copy")`, `show_on_site = false`) and its `course_grades` rows in one batch.
+## Breadcrumb
+The top-bar breadcrumb has two levels (menu section / page title), so it reads "Academics / <course name>". The page starts with a small "Courses" back link to `../courses`.
+
+## Data and writes (no new service functions)
+Services are read-only; every write goes through the draft hooks, like 85 and 86.
+- Read: `useCourses` (course, `takenSlugs`, `newRowIds`), `useCourseGrades`, `useGrades`, `useDivisions`, `useCourseCategories`.
+- Add `CourseField` (`services/courses/courses.constants.ts`) and `CourseGradeField` (`services/courseGrades/courseGrades.constants.ts`) enums of snake_case columns.
+- Tick / untick: `useAutosaveRow().createRow` / `deleteRow` on `course_grades` (a child table: editors may delete).
+- Copy to other grades: `useAutosaveList().commitAll` with `book_list` and `curriculum_document_id` for each ticked grade (one batch).
+- Duplicate: one `enqueue({ changes, isBatch: true })` with a Create for the course (`slug` from `getUniqueSlug("<name> copy", takenSlugs)`, `show_on_site = false`, last in its category) and a Create per `course_grades` row.
+- Slug: while the course was never published (`publishedAt === null`), a rename records `slug = getUniqueSlug(name, takenSlugs without its own slug)` (same effect pattern as the announcement slug).
 
 ## Page: `apps/admin/src/pages/AcademicsPage/CourseEditPage/`
 ```
@@ -23,11 +29,12 @@ CourseEditPage/
     GradeList/                  # left list with MaterialsIcons (from 86); chip row under md
     GradeMaterialsPanel/        # title, copy button, book list, curriculum
     CopyMaterialsDialog/        # checkbox list of other taught grades
-    CurriculumField/            # linked document row or "Link a document" + DocumentPicker
+    CurriculumField/            # the shared DocumentPicker bound to course_grades.curriculum_document_id, plus help text
   index.ts
 ```
 - Sheets use `SheetList`'s container style from 85 (white, `rounded-2xl`, 24px padding) rather than `CardSection`, matching the rest of Academics.
-- Top-bar actions: `Tooltip` + `Button type="text"` with lucide `Copy`, `Archive`, `Trash2`, per the edit-page rule in `CLAUDE.md`.
+- Top-bar actions: `Tooltip` + `Button type="text"` with lucide `Copy`, `Archive`, `Trash2`, per the edit-page rule in `CLAUDE.md`. Delete follows the Events rule: shown to school admins only (`can.deleteContent()`), enabled only for a course made in this draft (deleted with its draft grade rows); a live course is archived instead (disabled tooltip "Delete (archive it first)"). Archived courses are not opened here (not-found state).
+- Curriculum: `DocumentPicker` is an inline select with "Upload new" and "Remove", not a dialog. It lists every document type; a document uploaded from here gets type `other`.
 - Book list: shared-components `Input.TextArea` equivalent (check the package), autosaved on blur with `useAutosaveField` against the selected `course_grades` row. Switching grade flushes the pending save first.
 - Grade panel background `var(--color-tint-2)`, `rounded-2xl`.
 - Grade chips: 32px `rounded-lg`; selected tint background with `Check` icon; keyboard toggles with Space.
