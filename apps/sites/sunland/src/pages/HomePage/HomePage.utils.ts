@@ -1,4 +1,4 @@
-import { isAnnouncementVisible, isEventPast, pickMosaicPhotos } from "@edumarketing/domain";
+import { getHeroAnnouncements, isEventPast, pickMosaicPhotos } from "@edumarketing/domain";
 import type { EventContext } from "@edumarketing/domain";
 
 import { WELCOME_COPY } from "~constants/copy/home";
@@ -20,11 +20,9 @@ export const getHomeData = async (): Promise<HomeData> => {
 
 // Time-based states are worked out again here: built pages can be hours old.
 export const getHomeView = (data: HomeData | undefined, context: EventContext): HomeView => {
-  const announcements = (data?.announcements ?? []).filter((item) => isAnnouncementVisible(item, context));
   const principal = getPrincipal(data?.people ?? []);
   return {
-    announcements,
-    pinned: announcements.find((item) => item.isPinned) ?? null,
+    heroAnnouncements: getHeroAnnouncements(data?.announcements ?? [], context),
     events: (data?.events ?? []).filter((event) => !isEventPast(event, context)),
     mosaicPhotos: pickMosaicPhotos(data?.photos ?? []),
     students: getStudentLeaders(data?.people ?? []),

@@ -6,6 +6,5 @@ export enum HomeSectionId {
   Leadership = "leadership",
   Welcome = "welcome",
   Life = "life",
-  Announcements = "announcements",
   Closing = "closing",
 }

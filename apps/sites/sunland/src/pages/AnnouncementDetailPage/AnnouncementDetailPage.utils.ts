@@ -15,4 +15,4 @@ export const getAnnouncementState = (input: AnnouncementStateInput, context: Vis
 };
 
 export const getAnnouncementTitle = (data: unknown): string | undefined =>
-  (data as { data: Announcement | null } | null | undefined)?.data?.title;
+  (data as { data: Announcement | null } | null | undefined)?.data?.title ?? undefined;

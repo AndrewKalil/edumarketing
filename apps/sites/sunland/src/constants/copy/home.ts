@@ -40,14 +40,18 @@ export const MOSAIC_COPY = {
   imageSizes: "(max-width: 768px) 100vw, 50vw",
 };
 
-export const ANNOUNCEMENTS_COPY = {
-  heading: "Announcements",
-  link: { label: "All announcements", to: AppRoute.Announcements },
-  previous: "Previous announcement",
-  next: "Next announcement",
+export const HERO_COPY = {
+  regionLabel: "Welcome and latest announcements",
+  slideRole: "slide",
+  carouselRole: "carousel",
+  pinned: "Pinned",
+  announcement: "Announcement",
+  button: "See it in announcements",
+  previous: "Previous slide",
+  next: "Next slide",
+  controlsLabel: "Choose a slide",
+  introDot: "Welcome",
 };
-
-export const NOTICE_COPY = { link: "Read more" };
 
 export const COMING_UP_COPY = {
   heading: "Coming up",

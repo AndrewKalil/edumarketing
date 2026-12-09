@@ -20,7 +20,7 @@ export const AnnouncementArticle = (props: AnnouncementArticleProps) => {
       <PageHead
         lede={formatLongDateWithYear(publishAt, timezone)}
         parents={[{ label: ANNOUNCEMENTS_COPY.title, to: AppRoute.Announcements }]}
-        title={title}
+        title={title ?? ANNOUNCEMENTS_COPY.title}
       />
       {imagePath && (
         <div className={ui.wrap}>
@@ -36,7 +36,7 @@ export const AnnouncementArticle = (props: AnnouncementArticleProps) => {
       )}
       <Section className={styles.body} isAfterHead={!imagePath}>
         <div className={ui.measure}>
-          <Markdown text={bodyMd} />
+          <Markdown text={bodyMd ?? ""} />
           <AnnouncementLinks announcement={announcement} />
         </div>
       </Section>

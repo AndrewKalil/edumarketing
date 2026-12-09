@@ -3,8 +3,8 @@ import type { ImageFields } from "~types";
 export interface Announcement extends ImageFields {
   id: string;
   slug: string;
-  title: string;
-  bodyMd: string;
+  title: string | null;
+  bodyMd: string | null;
   publishAt: string;
   expiresAt: string | null;
   isPinned: boolean;

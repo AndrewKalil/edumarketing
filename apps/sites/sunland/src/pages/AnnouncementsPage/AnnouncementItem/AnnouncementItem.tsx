@@ -24,7 +24,7 @@ export const AnnouncementItem = (props: AnnouncementItemProps) => {
         <h2 className={styles.title}>
           <Link to={generatePath(AppRoute.AnnouncementDetail, { slug })}>{title}</Link>
         </h2>
-        <p className={styles.excerpt}>{getPlainTextExcerpt(bodyMd)}</p>
+        <p className={styles.excerpt}>{getPlainTextExcerpt(bodyMd ?? "")}</p>
       </div>
       {imagePath && (
         <div className={styles.thumbnail}>

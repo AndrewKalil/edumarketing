@@ -9,6 +9,6 @@
 - [ ] Dots and arrows change the slide; the current dot is announced.
 - [ ] With reduced motion on, nothing autoplays.
 - [ ] With no live announcements: no dots, arrows or movement.
-- [ ] The home page has no announcements section and no notice strip above the hero.
-- [ ] The pre-rendered HTML has only the hero slide.
+- [x] The home page has no announcements section and no notice strip above the hero.
+- [x] The pre-rendered HTML has only the hero slide.
 - [ ] 390px: no sideways scroll, text readable over the photo, buttons reachable.

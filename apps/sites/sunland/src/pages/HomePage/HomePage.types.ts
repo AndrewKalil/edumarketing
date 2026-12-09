@@ -8,8 +8,7 @@ export interface HomeData {
 }
 
 export interface HomeView {
-  announcements: Announcement[];
-  pinned: Announcement | null;
+  heroAnnouncements: Announcement[];
   events: SchoolEvent[];
   students: Person[];
   principal: Person | null;
