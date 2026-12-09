@@ -13,4 +13,4 @@
 - [ ] Archive removes the grade from the list and, after publish, from the website.
 - [ ] The title badge counts grades; the top-bar plus adds a grade.
 - [ ] At 390px rows fit without sideways scroll.
-- [ ] Typecheck and lint pass with zero warnings.
+- [x] Typecheck and lint pass with zero warnings.
