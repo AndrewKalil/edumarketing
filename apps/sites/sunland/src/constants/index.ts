@@ -1,3 +1,4 @@
+export * from "./academics";
 export * from "./env";
 export * from "./navigation";
 export * from "./navigation.types";

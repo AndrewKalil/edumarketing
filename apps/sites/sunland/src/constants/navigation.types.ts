@@ -11,3 +11,9 @@ export interface NavGroup {
   paths: string[];
   links: NavLinkItem[];
 }
+
+export interface NavigationGroupsParams {
+  athleticsLabel: string;
+  // One link per top-level division, to its section on the Academics page.
+  divisionLinks: NavLinkItem[];
+}

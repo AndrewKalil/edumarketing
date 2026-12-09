@@ -1,8 +1,12 @@
+import { AcademicsSectionId } from "./academics";
 import { AppRoute } from "./routes";
-import type { NavGroup, NavLinkItem } from "./navigation.types";
+import type { NavGroup, NavLinkItem, NavigationGroupsParams } from "./navigation.types";
 
-// This site's menu (design spec 3.2 to 3.4). The athletics group is named after the school's own brand.
-export const getNavigationGroups = (athleticsLabel: string): NavGroup[] => [
+// This site's menu (design spec 3.2 to 3.4). The athletics group is named after the school's own brand;
+// the academics links start with the school's divisions.
+export const getNavigationGroups = (params: NavigationGroupsParams): NavGroup[] => {
+  const { athleticsLabel, divisionLinks } = params;
+  return [
   {
     id: "about",
     label: "About us",
@@ -21,10 +25,9 @@ export const getNavigationGroups = (athleticsLabel: string): NavGroup[] => [
     to: AppRoute.Academics,
     paths: [AppRoute.Academics],
     links: [
-      { label: "Elementary school", to: `${AppRoute.Academics}#elementary` },
-      { label: "High school", to: `${AppRoute.Academics}#high` },
-      { label: "Courses", to: `${AppRoute.Academics}#courses` },
-      { label: "The school day", to: `${AppRoute.Academics}#day` },
+      ...divisionLinks,
+      { label: "Courses", to: `${AppRoute.Academics}#${AcademicsSectionId.Courses}` },
+      { label: "The school day", to: `${AppRoute.Academics}#${AcademicsSectionId.Day}` },
     ],
   },
   {
@@ -64,6 +67,7 @@ export const getNavigationGroups = (athleticsLabel: string): NavGroup[] => [
     ],
   },
 ];
+};
 
 export const CONTACT_LINK: NavLinkItem = { label: "Contact", to: AppRoute.Contact };
 export const ADMISSIONS_LINK: NavLinkItem = { label: "Admissions", to: AppRoute.Admissions };

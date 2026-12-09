@@ -8,3 +8,4 @@ export * from "./getRouteTitle";
 export * from "./sortByGrade";
 export * from "./sortLeadership";
 export * from "./splitIntoColumns";
+export * from "./topDivisions";

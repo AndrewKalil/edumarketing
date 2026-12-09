@@ -1,10 +1,19 @@
 import { useMemo } from "react";
 
-import { ATHLETICS_FALLBACK_LABEL, getNavigationGroups } from "~constants";
+import { ATHLETICS_FALLBACK_LABEL, AppRoute, getNavigationGroups } from "~constants";
 import { useSchool } from "~providers";
+import { getDivisionAnchors, getTopDivisions } from "~utils";
 import type { NavGroup } from "~constants";
 
 export const useNavigationGroups = (): NavGroup[] => {
-  const { athleticsName } = useSchool();
-  return useMemo(() => getNavigationGroups(athleticsName ?? ATHLETICS_FALLBACK_LABEL), [athleticsName]);
+  const { athleticsName, divisions } = useSchool();
+  return useMemo(() => {
+    const topDivisions = getTopDivisions(divisions);
+    const anchors = getDivisionAnchors(topDivisions);
+    const divisionLinks = topDivisions.map(({ division }) => ({
+      label: division.name,
+      to: `${AppRoute.Academics}#${anchors[division.id]}`,
+    }));
+    return getNavigationGroups({ athleticsLabel: athleticsName ?? ATHLETICS_FALLBACK_LABEL, divisionLinks });
+  }, [athleticsName, divisions]);
 };
