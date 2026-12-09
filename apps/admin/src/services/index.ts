@@ -19,6 +19,8 @@ export * from "./admissions";
 export * from "./academics";
 export * from "./divisions";
 export * from "./grades";
+export * from "./courseCategories";
+export * from "./courses";
 export * from "./courseGrades";
 export * from "./about";
 export * from "./schoolProfile";

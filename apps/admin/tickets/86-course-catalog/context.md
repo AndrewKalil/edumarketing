@@ -18,7 +18,7 @@ Staff need one place to see every course, grouped by category, check which ones 
 - Drag reorders courses within a category and categories among themselves (category drag handle in the group header).
 
 ## Builds on
-- `apps/admin/tickets/83-academics-sections`, `apps/admin/tickets/85-grades` (shared `SheetList`, `ListRowStatus`)
+- `apps/admin/tickets/83-academics-sections`, `apps/admin/tickets/85-grades` (shared `SheetGroup`, `ListRowStatus`, `services/courseGrades`)
 - `apps/admin/src/utils/slugify.ts`, `components/SortableList`, `useAutosaveList`
 - `backend/tickets/52-academics-structure`, `packages/domain/tickets/23-academics-structure`
 
