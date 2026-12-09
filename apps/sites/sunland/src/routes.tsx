@@ -12,11 +12,13 @@ import {
   AthleticsPage,
   CalendarPage,
   ContactPage,
+  CoursePage,
   HomePage,
   NotFoundPage,
   ResourcesPage,
   getAnnouncementTitle,
   getAthleticsTitle,
+  getCourseTitle,
   loadAboutPage,
   loadAcademicsPage,
   loadAdmissionsPage,
@@ -24,10 +26,11 @@ import {
   loadAnnouncementsPage,
   loadAthleticsPage,
   loadCalendarPage,
+  loadCourseDetail,
   loadHomePage,
   loadResourcesPage,
 } from "~pages";
-import { getAnnouncements, getSchool } from "~services";
+import { getAnnouncements, getCourses, getSchool } from "~services";
 import { createPageLoader } from "~utils";
 
 import { App } from "./App";
@@ -46,6 +49,12 @@ export const routes: RouteObject[] = [
           { index: true, element: <HomePage />, loader: loadHomePage },
           { path: AppRoute.About, element: <AboutPage />, loader: loadAboutPage, handle: { title: "About us" } },
           { path: AppRoute.Academics, element: <AcademicsPage />, loader: loadAcademicsPage, handle: { title: "Academics" } },
+          {
+            path: AppRoute.CourseDetail,
+            element: <CoursePage />,
+            loader: loadCourseDetail,
+            handle: { title: "Academics", getTitle: getCourseTitle },
+          },
           { path: AppRoute.Admissions, element: <AdmissionsPage />, loader: loadAdmissionsPage, handle: { title: "Admissions" } },
           {
             path: AppRoute.Athletics,
@@ -94,6 +103,11 @@ const FIXED_PATHS: string[] = [
 
 // Every page that is written to disk at build time. Announcements published later open in the browser.
 export const getPrerenderPaths = async (): Promise<string[]> => {
-  const announcements = await getAnnouncements();
-  return [...FIXED_PATHS, NOT_FOUND_PRERENDER_PATH, ...announcements.map(({ slug }) => generatePath(AppRoute.AnnouncementDetail, { slug }))];
+  const [announcements, courses] = await Promise.all([getAnnouncements(), getCourses()]);
+  return [
+    ...FIXED_PATHS,
+    NOT_FOUND_PRERENDER_PATH,
+    ...announcements.map(({ slug }) => generatePath(AppRoute.AnnouncementDetail, { slug })),
+    ...courses.map(({ slug }) => generatePath(AppRoute.CourseDetail, { slug })),
+  ];
 };

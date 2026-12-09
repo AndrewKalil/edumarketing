@@ -1,0 +1,23 @@
+.tabs {
+  @apply mb-6 flex flex-wrap gap-x-6 border-0 border-b border-solid border-line;
+}
+
+.tab {
+  @apply -mb-px cursor-pointer border-0 border-b-[3px] border-solid border-transparent bg-transparent px-0 pb-3 pt-2 text-base text-ink-2;
+
+  &:hover {
+    @apply text-primary;
+  }
+}
+
+.selected {
+  @apply border-accent font-bold text-primary;
+}
+
+.panel {
+  @apply max-w-[40em];
+}
+
+.curriculum {
+  @apply mb-5 mt-0;
+}
