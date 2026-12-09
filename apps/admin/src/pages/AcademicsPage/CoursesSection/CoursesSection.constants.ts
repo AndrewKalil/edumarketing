@@ -6,8 +6,6 @@ export const COURSE_ICON_SIZE = 16;
 export const SEARCH_DEBOUNCE_MS = 250;
 // From the Courses section to one course's page (ticket 87).
 export const COURSE_PAGE_LINK = `../${ACADEMICS_COURSE_PATH}`;
-// The menu key of a filter chip's "All ..." choice.
-export const FILTER_ALL_KEY = "all";
 
 // How many of a course's grades have something set.
 export enum MaterialsCoverage {

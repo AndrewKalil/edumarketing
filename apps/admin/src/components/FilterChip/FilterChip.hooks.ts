@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from "react";
 import type { MenuProps } from "antd";
 
-import { FILTER_ALL_KEY } from "../../CoursesSection.constants";
+import { FILTER_CHIP_ALL_KEY } from "./FilterChip.constants";
 import type { FilterChipProps, FilterMenuClickHandler } from "./FilterChip.types";
 
 export const useFilterChip = (props: FilterChipProps) => {
@@ -9,14 +9,14 @@ export const useFilterChip = (props: FilterChipProps) => {
 
   const items = useMemo<MenuProps["items"]>(
     () => [
-      { key: FILTER_ALL_KEY, label: allLabel },
+      { key: FILTER_CHIP_ALL_KEY, label: allLabel },
       ...options.map((option) => ({ key: option.value, label: option.label })),
     ],
     [allLabel, options],
   );
 
   const onMenuClickHandler = useCallback<FilterMenuClickHandler>(
-    (info) => onChange(info.key === FILTER_ALL_KEY ? null : info.key),
+    (info) => onChange(info.key === FILTER_CHIP_ALL_KEY ? null : info.key),
     [onChange],
   );
 
@@ -24,7 +24,7 @@ export const useFilterChip = (props: FilterChipProps) => {
 
   return {
     items,
-    selectedKeys: [selected?.value ?? FILTER_ALL_KEY],
+    selectedKeys: [selected?.value ?? FILTER_CHIP_ALL_KEY],
     chipLabel: selected?.label ?? label,
     isSelected: selected !== null,
     onMenuClickHandler,

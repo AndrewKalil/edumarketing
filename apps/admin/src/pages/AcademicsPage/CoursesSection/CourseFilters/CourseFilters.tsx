@@ -1,8 +1,9 @@
 import { Input } from "@kalortech/shared-components";
 import { Search } from "lucide-react";
 
+import { FilterChip } from "~components";
+
 import { COURSE_ICON_SIZE, COURSES_COPY } from "../CoursesSection.constants";
-import { FilterChip } from "./FilterChip";
 import type { CourseFiltersProps } from "./CourseFilters.types";
 
 // A search bar and the Category and Grade chips. The shared Input puts className on its wrapper, so only layout goes

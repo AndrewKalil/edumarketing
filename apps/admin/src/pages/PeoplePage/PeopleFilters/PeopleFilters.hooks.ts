@@ -29,11 +29,6 @@ export const usePeopleFilters = (props: PeopleFiltersProps) => {
     [schoolYears],
   );
 
-  const divisionFilterOptions = useMemo(
-    () => [{ value: "", label: PEOPLE_PAGE_COPY.allDivisions }, ...divisionOptions],
-    [divisionOptions],
-  );
-
   const onTabChangeHandler = useCallback(
     (value: string | number) => onTabChange(value === PeopleTab.Students ? PeopleTab.Students : PeopleTab.Staff),
     [onTabChange],
@@ -43,7 +38,7 @@ export const usePeopleFilters = (props: PeopleFiltersProps) => {
     [onYearChange],
   );
   const onDivisionChangeHandler = useCallback(
-    (event: { target: { value: string } }) => onDivisionChange(event.target.value),
+    (value: string | null) => onDivisionChange(value ?? ""),
     [onDivisionChange],
   );
   const onToggleConsentHandler = useCallback(
@@ -54,7 +49,6 @@ export const usePeopleFilters = (props: PeopleFiltersProps) => {
   return {
     tabOptions,
     yearOptions,
-    divisionFilterOptions,
     hasDivisions: divisionOptions.length > 0,
     onTabChangeHandler,
     onYearChangeHandler,

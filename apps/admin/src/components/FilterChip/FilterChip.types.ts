@@ -1,13 +1,17 @@
 import type { MenuProps } from "antd";
 
-import type { FilterOption } from "../../CoursesSection.types";
+export interface FilterChipOption {
+  value: string;
+  label: string;
+}
 
 export interface FilterChipProps {
   // What the chip filters, shown while nothing is chosen, e.g. "Category".
   label: string;
   // The menu choice that clears the filter, e.g. "All categories".
   allLabel: string;
-  options: FilterOption[];
+  options: FilterChipOption[];
+  // null while nothing is chosen.
   value: string | null;
   onChange: (value: string | null) => void;
 }

@@ -1,13 +1,13 @@
 import type { ChangeEvent } from "react";
 
-import type { FilterOption } from "../CoursesSection.types";
+import type { FilterChipOption } from "~components";
 
 export interface CourseFiltersProps {
   search: string;
   categoryId: string | null;
   gradeId: string | null;
-  categoryOptions: FilterOption[];
-  gradeOptions: FilterOption[];
+  categoryOptions: FilterChipOption[];
+  gradeOptions: FilterChipOption[];
   onSearchChange: (event: ChangeEvent<HTMLInputElement>) => void;
   onCategoryChange: (categoryId: string | null) => void;
   onGradeChange: (gradeId: string | null) => void;

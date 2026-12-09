@@ -14,10 +14,11 @@ import {
   useIsReadOnly,
 } from "~hooks";
 import { COURSE_CATEGORIES_TABLE, COURSE_GRADES_TABLE, COURSES_TABLE, CourseCategoryField } from "~services";
+import type { FilterChipOption } from "~components";
 
 import { CategoryDialogMode, COURSE_PAGE_LINK, COURSES_COPY, SEARCH_DEBOUNCE_MS } from "./CoursesSection.constants";
 import { getCategoryEntries, getNextSortOrder, isFilteringCourses } from "./CoursesSection.utils";
-import type { CategoryDialogState, CategoryEntry, CourseEntry, FilterOption } from "./CoursesSection.types";
+import type { CategoryDialogState, CategoryEntry, CourseEntry } from "./CoursesSection.types";
 
 // Courses grouped by category (live plus my draft), the filters, the category dialog, and every way to add, move or
 // remove a course or a category.
@@ -42,11 +43,11 @@ export const useCoursesSection = () => {
     () => getCategoryEntries({ categories, courses, courseGrades, grades, filters }),
     [categories, courses, courseGrades, grades, filters],
   );
-  const categoryOptions = useMemo<FilterOption[]>(
+  const categoryOptions = useMemo<FilterChipOption[]>(
     () => categories.map((category) => ({ value: category.id, label: category.name })),
     [categories],
   );
-  const gradeOptions = useMemo<FilterOption[]>(
+  const gradeOptions = useMemo<FilterChipOption[]>(
     () => grades.map((grade) => ({ value: grade.id, label: grade.title })),
     [grades],
   );

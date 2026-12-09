@@ -2,7 +2,7 @@ import { Button, Dropdown } from "antd";
 import cn from "classnames";
 import { Check, ChevronDown } from "lucide-react";
 
-import { COURSE_ICON_SIZE } from "../../CoursesSection.constants";
+import { FILTER_CHIP_ICON_SIZE } from "./FilterChip.constants";
 import { useFilterChip } from "./FilterChip.hooks";
 import type { FilterChipProps } from "./FilterChip.types";
 
@@ -20,10 +20,10 @@ export const FilterChip = (props: FilterChipProps) => {
           isSelected &&
             "!border-[color:var(--color-tint-1)] !bg-[color:var(--color-tint-1)] !text-[color:var(--color-primary)]",
         )}
-        icon={isSelected ? <Check size={COURSE_ICON_SIZE} aria-hidden="true" /> : undefined}
+        icon={isSelected ? <Check size={FILTER_CHIP_ICON_SIZE} aria-hidden="true" /> : undefined}
       >
         <span className="max-w-40 truncate">{chipLabel}</span>
-        <ChevronDown size={COURSE_ICON_SIZE} aria-hidden="true" />
+        <ChevronDown size={FILTER_CHIP_ICON_SIZE} aria-hidden="true" />
       </Button>
     </Dropdown>
   );

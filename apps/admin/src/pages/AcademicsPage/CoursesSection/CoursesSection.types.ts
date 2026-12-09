@@ -59,11 +59,6 @@ export interface CategoryDialogState {
   name: string;
 }
 
-export interface FilterOption {
-  value: string;
-  label: string;
-}
-
 export interface SortOrderSource {
   sortOrder: number;
 }

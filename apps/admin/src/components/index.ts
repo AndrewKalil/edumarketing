@@ -41,3 +41,4 @@ export * from "./ListRowStatus";
 export * from "./StickyBar";
 export * from "./AddButton";
 export * from "./PageLoader";
+export * from "./FilterChip";
