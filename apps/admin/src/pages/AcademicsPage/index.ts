@@ -1,6 +1,6 @@
 export * from "./AcademicsIndexRedirect";
 export * from "./AcademicsLayout";
-export * from "./AcademicsPlaceholderSection";
+export * from "./CourseEditPage";
 export * from "./CoursesSection";
 export * from "./DivisionsSection";
 export * from "./GradesSection";

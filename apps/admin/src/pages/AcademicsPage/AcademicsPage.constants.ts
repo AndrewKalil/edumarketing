@@ -12,7 +12,6 @@ export const ACADEMICS_PAGE_COPY = {
   title: "Academics",
   loading: "Loading academics",
   menuLabel: "Academics sections",
-  placeholder: "This section is built in a later ticket.",
 };
 
 export const ACADEMICS_MENU_ICON_SIZE = 18;
