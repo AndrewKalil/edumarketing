@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors } from "@dnd-kit/core";
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import cn from "classnames";
 import type { DragEndEvent } from "@dnd-kit/core";
 
 import { SortableItem } from "./SortableItem";
@@ -8,7 +9,18 @@ import type { SortableListItem, SortableListProps } from "./SortableList.types";
 
 // A vertical list that reorders by dragging a row's handle or with the keyboard (focus the handle, Space, arrows, Space).
 export const SortableList = <TItem extends SortableListItem>(props: SortableListProps<TItem>) => {
-  const { items, renderItem, getHandleLabel, onReorder, isDisabled = false, variant = "bordered", handleClassName, onDragStart, onDragStop } = props;
+  const {
+    items,
+    renderItem,
+    getHandleLabel,
+    onReorder,
+    isDisabled = false,
+    variant = "bordered",
+    handleClassName,
+    itemClassName,
+    onDragStart,
+    onDragStop,
+  } = props;
   const sensors = useSensors(useSensor(PointerSensor), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }));
 
   const onDragEndHandler = useCallback(
@@ -26,7 +38,7 @@ export const SortableList = <TItem extends SortableListItem>(props: SortableList
   return (
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={onDragStart} onDragEnd={onDragEndHandler} onDragCancel={onDragStop}>
       <SortableContext items={items.map((item) => item.id)} strategy={verticalListSortingStrategy}>
-        <div className="flex flex-col gap-2">
+        <div className={cn("flex flex-col", variant !== "row" && "gap-2")}>
           {items.map((item) => (
             <SortableItem
               key={item.id}
@@ -35,6 +47,7 @@ export const SortableList = <TItem extends SortableListItem>(props: SortableList
               isDisabled={isDisabled}
               variant={variant}
               handleClassName={handleClassName}
+              className={itemClassName}
             >
               {renderItem(item)}
             </SortableItem>
