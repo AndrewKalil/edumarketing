@@ -78,13 +78,6 @@ export const useCoursesSection = () => {
     setDialog({ mode: CategoryDialogMode.New, categoryId: null, name: "" });
   }, []);
 
-  // The top-bar plus adds to the first category; with none yet, the category comes first.
-  const firstCategoryId = categories[0]?.id ?? null;
-  const onAddFromTopBarHandler = useCallback(() => {
-    if (firstCategoryId === null) onAddCategoryHandler();
-    else onAddCourseHandler(firstCategoryId);
-  }, [firstCategoryId, onAddCategoryHandler, onAddCourseHandler]);
-
   const onOpenCourseHandler = useCallback(
     (courseId: string) => navigate(generatePath(COURSE_PAGE_LINK, { courseId })),
     [navigate],
@@ -193,7 +186,6 @@ export const useCoursesSection = () => {
     onSearchChangeHandler,
     onAddCourseHandler,
     onAddCategoryHandler,
-    onAddFromTopBarHandler,
     onOpenCourseHandler,
     onArchiveCourseHandler,
     onReorderCoursesHandler,

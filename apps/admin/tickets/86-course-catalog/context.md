@@ -12,9 +12,9 @@ Staff need one place to see every course, grouped by category, check which ones 
   - One white rounded sheet with a group per category: name, course count, rename icon button, "Add course" text button.
   - Rows (60px): course name, grade range ("Grades 7 to 12"), a book icon and a document icon that turn green when **every** grade has books / a curriculum (tooltips: "Books for all grades", "Books for 4 of 6 grades", "No books yet"; the same for curriculum). Amber "Needs a description" when empty; "Hidden" when not on the website. Drag handle and Archive on hover.
   - An empty category: "No courses yet. Empty categories stay off the website."
-  - A dashed "Add category" button at the end of the sheet. A category can be renamed inline (dialog with one field) and archived when empty.
+  - No "Add category" button in the sheet (owner decision 2026-12-08): categories are added from the top-bar plus; each category has its own "Add course". A category can be renamed inline (dialog with one field) and archived when empty.
 - Clicking a course opens its page (`/academics/courses/:courseId`, ticket 87). "Add course" creates the course in the draft (name "New course", unique slug) and opens its page.
-- Title badge counts courses; the top-bar plus adds a course to the first category (creating "General" is **not** done: with no category the plus opens "Add category" first).
+- Title badge counts courses; the top-bar plus is "Add category" and opens the category dialog. With no categories the sheet shows an empty state: "No categories yet", a hint that courses sit in categories, and an "Add category" button.
 - Drag reorders courses within a category and categories among themselves (category drag handle in the group header).
 
 ## Builds on

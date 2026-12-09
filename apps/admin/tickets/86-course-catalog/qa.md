@@ -1,6 +1,7 @@
 # QA
 
-- [ ] With no categories, Courses shows only "Add category"; the top-bar plus opens the category dialog.
+- [ ] With no categories, Courses shows the "No categories yet" empty state with an "Add category" button; it and the top-bar plus both open the category dialog.
+- [ ] With categories, the sheet has no "Add category" button; the top-bar plus (tooltip "Add category") opens the category dialog.
 - [ ] "Add category" creates a category; it appears as an empty group with the empty message.
 - [ ] Rename changes the category name; Archive is offered only for an empty category.
 - [ ] "Add course" creates "New course" in that category and opens its page.

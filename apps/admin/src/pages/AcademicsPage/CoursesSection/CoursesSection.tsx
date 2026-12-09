@@ -8,6 +8,7 @@ import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 import { CategoryDialog } from "./CategoryDialog";
 import { CategoryGroup } from "./CategoryGroup";
 import { CourseFilters } from "./CourseFilters";
+import { CoursesEmptyState } from "./CoursesEmptyState";
 import { COURSE_ICON_SIZE, COURSES_COPY } from "./CoursesSection.constants";
 import { useCoursesSection } from "./CoursesSection.hooks";
 import type { CategoryEntry } from "./CoursesSection.types";
@@ -33,7 +34,6 @@ export const CoursesSection = () => {
     onSearchChangeHandler,
     onAddCourseHandler,
     onAddCategoryHandler,
-    onAddFromTopBarHandler,
     onOpenCourseHandler,
     onArchiveCourseHandler,
     onReorderCoursesHandler,
@@ -78,13 +78,13 @@ export const CoursesSection = () => {
   return (
     <BoardPage
       actions={
-        <Tooltip title={COURSES_COPY.addCourse}>
+        <Tooltip title={COURSES_COPY.addCategory}>
           <Button
             type="primary"
-            aria-label={COURSES_COPY.addCourse}
+            aria-label={COURSES_COPY.addCategory}
             disabled={isReadOnly}
             icon={<Plus size={COURSE_ICON_SIZE} aria-hidden="true" />}
-            onClick={onAddFromTopBarHandler}
+            onClick={onAddCategoryHandler}
           />
         </Tooltip>
       }
@@ -105,7 +105,9 @@ export const CoursesSection = () => {
           </StickyBar>
         )}
         <section className="flex min-w-0 flex-col gap-4 rounded-2xl bg-[color:var(--color-white)] p-4 md:p-5">
-          {isFiltering && categoryEntries.length === 0 ? (
+          {!hasCategories ? (
+            <CoursesEmptyState isReadOnly={isReadOnly} onAddCategory={onAddCategoryHandler} />
+          ) : isFiltering && categoryEntries.length === 0 ? (
             <p className="m-0 py-6 text-center text-sm text-[color:var(--color-muted)]">{COURSES_COPY.noMatches}</p>
           ) : (
             <SortableList<CategoryEntry>
@@ -117,17 +119,6 @@ export const CoursesSection = () => {
               renderItem={renderCategoryHandler}
               onReorder={onReorderCategoriesHandler}
             />
-          )}
-          {!isReadOnly && (
-            <Button
-              type="dashed"
-              block
-              icon={<Plus size={COURSE_ICON_SIZE} aria-hidden="true" />}
-              className="!h-11 !rounded-xl"
-              onClick={onAddCategoryHandler}
-            >
-              {COURSES_COPY.addCategory}
-            </Button>
           )}
         </section>
       </div>

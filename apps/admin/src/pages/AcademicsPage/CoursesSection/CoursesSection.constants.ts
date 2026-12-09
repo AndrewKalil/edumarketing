@@ -33,6 +33,8 @@ export const COURSES_COPY = {
   addCourse: "Add course",
   addCourseTo: (categoryName: string) => `Add course to ${categoryName}`,
   addCategory: "Add category",
+  noCategoriesTitle: "No categories yet",
+  noCategoriesHint: "Courses sit in categories, like Sciences or Languages. Add a category, then add its courses.",
   renameCategory: "Rename category",
   renameCategoryNamed: (name: string) => `Rename ${name}`,
   archive: "Archive",

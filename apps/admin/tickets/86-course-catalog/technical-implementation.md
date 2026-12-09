@@ -18,8 +18,9 @@ Writes never go through a service: they go into the draft with `useAutosaveRow` 
 ## Components: `apps/admin/src/pages/AcademicsPage/CoursesSection/`
 ```
 CoursesSection/
-  CoursesSection.tsx           # filters + sheet + "Add category"
-  CoursesSection.hooks.ts      # data, filters state (search, categoryId, gradeId), handlers, badge, plus
+  CoursesSection.tsx           # filters + sheet, or CoursesEmptyState with no categories
+  CoursesEmptyState/           # "No categories yet" + hint + "Add category" button
+  CoursesSection.hooks.ts      # data, filters state (search, categoryId, gradeId), handlers, badge; the top-bar plus opens the category dialog
   CoursesSection.utils.ts      # filterCourses, groupByCategory, materials summary (pure)
   CoursesSection.types.ts
   CoursesSection.constants.ts  # copy, MaterialsCoverage enum (All, Some, None)
