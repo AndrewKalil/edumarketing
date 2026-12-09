@@ -5,7 +5,8 @@ import { COURSE_ICON_SIZE, COURSES_COPY } from "../CoursesSection.constants";
 import { FilterChip } from "./FilterChip";
 import type { CourseFiltersProps } from "./CourseFilters.types";
 
-// A rounded search bar and the Category and Grade chips. They wrap on a phone, the search taking the full width.
+// A search bar and the Category and Grade chips. The shared Input puts className on its wrapper, so only layout goes
+// there. They wrap on a phone, the search taking the full width.
 export const CourseFilters = (props: CourseFiltersProps) => {
   const { search, categoryId, gradeId, categoryOptions, gradeOptions, onSearchChange, onCategoryChange, onGradeChange } =
     props;
@@ -19,7 +20,7 @@ export const CourseFilters = (props: CourseFiltersProps) => {
         aria-label={COURSES_COPY.searchLabel}
         placeholder={COURSES_COPY.searchPlaceholder}
         prefix={<Search size={COURSE_ICON_SIZE} aria-hidden="true" />}
-        className="!h-11 w-full !rounded-full !border-transparent !bg-[color:var(--color-tint-1)] sm:w-auto sm:min-w-64 sm:flex-1"
+        className="w-full sm:w-auto sm:min-w-64 sm:flex-1"
         onChange={onSearchChange}
       />
       <FilterChip

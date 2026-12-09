@@ -1,0 +1,10 @@
+// The first thing on a page that must stay in view: it sticks right under the top bar. It reaches up over the page's
+// top padding (AppShell .content: p-8, p-4 below 960px) so content scrolling under it never shows above it, and its
+// text sits where it started, level with the Academics section menu.
+.bar {
+  @apply sticky top-[var(--topbar-height)] z-10 -mt-8 bg-[color:var(--color-tint-2)] pb-3 pt-8;
+
+  @media (max-width: 960px) {
+    @apply -mt-4 pt-4;
+  }
+}

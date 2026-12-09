@@ -45,3 +45,7 @@ CoursesSection/
 
 ## Checks
 Typecheck, lint with zero warnings, 390px check: filters wrap, search full width.
+
+## Owner fix (2026-12-08)
+- The search bar is a plain `Input`: the shared `Input` puts `className` on its wrapper, so the tint/rounded classes drew a green pill behind the real input. Only layout classes go on it now.
+- The filter row sits in `~components/StickyBar`: sticky under the top bar (`top: var(--topbar-height)`, tint-2 background, pulled up over the page's top padding) so it stays in view while the course list scrolls.

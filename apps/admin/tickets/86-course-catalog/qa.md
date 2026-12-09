@@ -14,3 +14,4 @@
 - [ ] The title badge counts courses.
 - [ ] At 390px filters wrap and nothing scrolls sideways.
 - [x] Typecheck and lint pass with zero warnings.
+- [ ] The search bar has no coloured band under it, and the search and filter chips stay under the top bar while the list scrolls.

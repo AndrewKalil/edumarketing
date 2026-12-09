@@ -2,7 +2,7 @@ import { createElement, useCallback, useMemo } from "react";
 import { Button, Spin, Tag, Tooltip } from "antd";
 import { Plus } from "lucide-react";
 
-import { BoardPage, SortableList } from "~components";
+import { BoardPage, SortableList, StickyBar } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
 import { CategoryDialog } from "./CategoryDialog";
@@ -91,7 +91,8 @@ export const CoursesSection = () => {
     >
       <div className="flex min-w-0 flex-col gap-4">
         {hasCategories && (
-          <CourseFilters
+          <StickyBar>
+            <CourseFilters
             search={search}
             categoryId={categoryId}
             gradeId={gradeId}
@@ -100,7 +101,8 @@ export const CoursesSection = () => {
             onSearchChange={onSearchChangeHandler}
             onCategoryChange={onCategoryFilterChangeHandler}
             onGradeChange={onGradeFilterChangeHandler}
-          />
+            />
+          </StickyBar>
         )}
         <section className="flex min-w-0 flex-col gap-4 rounded-2xl bg-[color:var(--color-white)] p-4 md:p-5">
           {isFiltering && categoryEntries.length === 0 ? (
