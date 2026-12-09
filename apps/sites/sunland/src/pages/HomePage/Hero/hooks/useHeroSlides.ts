@@ -33,7 +33,10 @@ export const useHeroSlides = (announcementCount: number) => {
   );
   const onPointerEnterHandler = useCallback(() => setIsHovered(true), []);
   const onPointerLeaveHandler = useCallback(() => setIsHovered(false), []);
-  const onFocusHandler = useCallback(() => setIsFocused(true), []);
+  // Only keyboard focus pauses: a mouse click on a dot must not freeze autoplay.
+  const onFocusHandler = useCallback((event: FocusEvent<HTMLElement>) => {
+    setIsFocused(event.target.matches(":focus-visible"));
+  }, []);
   const onBlurHandler = useCallback((event: FocusEvent<HTMLElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget)) setIsFocused(false);
   }, []);
