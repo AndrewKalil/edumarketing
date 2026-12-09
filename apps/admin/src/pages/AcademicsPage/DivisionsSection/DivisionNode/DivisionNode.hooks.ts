@@ -5,10 +5,10 @@ import { DIVISION_ADD_BUTTONS } from "../DivisionsSection.constants";
 import type { DivisionNodeProps } from "./DivisionNode.types";
 
 export const useDivisionNode = (props: DivisionNodeProps) => {
-  const { view, onSelect, onInsert } = props;
+  const { view, onEdit, onInsert } = props;
   const divisionId = view.division.id;
 
-  const onSelectHandler = useCallback(() => onSelect(divisionId), [onSelect, divisionId]);
+  const onEditHandler = useCallback(() => onEdit(divisionId), [onEdit, divisionId]);
 
   // Each plus button names its position in data-position.
   const onAddClickHandler = useCallback(
@@ -19,5 +19,5 @@ export const useDivisionNode = (props: DivisionNodeProps) => {
     [onInsert, divisionId],
   );
 
-  return { onSelectHandler, onAddClickHandler };
+  return { onEditHandler, onAddClickHandler };
 };

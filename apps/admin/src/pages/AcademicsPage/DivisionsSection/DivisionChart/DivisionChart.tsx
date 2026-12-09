@@ -6,7 +6,7 @@ import type { DivisionChartProps } from "./DivisionChart.types";
 
 // The division tree as a pyramid: each level a row of cards, children drawn under their parent.
 export const DivisionChart = (props: DivisionChartProps) => {
-  const { nodes, views, selectedId, isReadOnly, isRoot, onSelect, onInsert } = props;
+  const { nodes, views, selectedId, isReadOnly, isRoot, onEdit, onInsert } = props;
   const branches = nodes.flatMap((node) => {
     const view = views.get(node.division.id);
     return view ? [{ node, view }] : [];
@@ -20,7 +20,7 @@ export const DivisionChart = (props: DivisionChartProps) => {
               view={view}
               isSelected={selectedId === node.division.id}
               isReadOnly={isReadOnly}
-              onSelect={onSelect}
+              onEdit={onEdit}
               onInsert={onInsert}
             />
             {node.children.length > 0 && (
@@ -29,7 +29,7 @@ export const DivisionChart = (props: DivisionChartProps) => {
                 views={views}
                 selectedId={selectedId}
                 isReadOnly={isReadOnly}
-                onSelect={onSelect}
+                onEdit={onEdit}
                 onInsert={onInsert}
               />
             )}

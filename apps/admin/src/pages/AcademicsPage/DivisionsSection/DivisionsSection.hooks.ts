@@ -11,7 +11,7 @@ import { getDivisionViews, getInsertPlan, getInsertTopLevel, getLeaderCandidates
 import type { DivisionInsertPosition } from "./DivisionsSection.constants";
 import type { DivisionPlan, LeaderSource } from "./DivisionsSection.types";
 
-// The leadership chart: live divisions plus my draft, the selected card, the open dialog, and every way to add one.
+// The leadership chart: live divisions plus my draft, the open dialog (its card stays highlighted), and every way to add one.
 export const useDivisionsSection = () => {
   const { school } = useCurrentSchool();
   const schoolId = school?.id ?? "";
@@ -40,7 +40,6 @@ export const useDivisionsSection = () => {
   const tree = useMemo(() => buildDivisionTree(divisions), [divisions]);
   const views = useMemo(() => getDivisionViews({ divisions, grades, leaders }), [divisions, grades, leaders]);
 
-  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [editId, setEditId] = useState<string | null>(null);
   const editView = editId === null ? null : (views.get(editId) ?? null);
 
@@ -60,7 +59,6 @@ export const useDivisionsSection = () => {
           })),
         ],
       });
-      setSelectedId(create.id);
       setEditId(create.id);
     },
     [enqueue],
@@ -80,22 +78,7 @@ export const useDivisionsSection = () => {
     applyPlan(getInsertTopLevel({ divisions, newId: crypto.randomUUID() }));
   }, [divisions, isReadOnly, applyPlan]);
 
-  // The first click selects a card; a click on the selected card opens it.
-  const onSelectHandler = useCallback(
-    (divisionId: string) => {
-      if (selectedId === divisionId) {
-        setEditId(divisionId);
-        return;
-      }
-      setSelectedId(divisionId);
-    },
-    [selectedId],
-  );
-
-  const onEditHandler = useCallback((divisionId: string) => {
-    setSelectedId(divisionId);
-    setEditId(divisionId);
-  }, []);
+  const onEditHandler = useCallback((divisionId: string) => setEditId(divisionId), []);
 
   const onCloseDialogHandler = useCallback(() => setEditId(null), []);
 
@@ -103,7 +86,6 @@ export const useDivisionsSection = () => {
     (divisionId: string) => {
       archiveRow({ tableName: DIVISIONS_TABLE, rowId: divisionId });
       setEditId(null);
-      setSelectedId(null);
     },
     [archiveRow],
   );
@@ -112,7 +94,6 @@ export const useDivisionsSection = () => {
     (divisionId: string) => {
       deleteRow({ tableName: DIVISIONS_TABLE, rowId: divisionId });
       setEditId(null);
-      setSelectedId(null);
     },
     [deleteRow],
   );
@@ -125,11 +106,10 @@ export const useDivisionsSection = () => {
     leaderOptions,
     tree,
     views,
-    selectedId,
+    selectedId: editId,
     editView,
     onInsertHandler,
     onAddTopLevelHandler,
-    onSelectHandler,
     onEditHandler,
     onCloseDialogHandler,
     onArchiveHandler,

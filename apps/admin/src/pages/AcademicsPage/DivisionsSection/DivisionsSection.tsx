@@ -27,7 +27,6 @@ export const DivisionsSection = () => {
     editView,
     onInsertHandler,
     onAddTopLevelHandler,
-    onSelectHandler,
     onEditHandler,
     onCloseDialogHandler,
     onArchiveHandler,
@@ -73,7 +72,7 @@ export const DivisionsSection = () => {
                 selectedId={selectedId}
                 isReadOnly={isReadOnly}
                 isRoot
-                onSelect={onSelectHandler}
+                onEdit={onEditHandler}
                 onInsert={onInsertHandler}
               />
             </div>

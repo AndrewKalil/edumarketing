@@ -35,9 +35,10 @@ DivisionsSection/
   index.ts
 ```
 - Chart: `buildDivisionTree` from domain; render nested `<ul>/<li>` with connector lines in `DivisionChart.module.scss` (`@apply` with tokens; 1.5px `var(--color-line)` lines, 10px corner radius). Scrolls horizontally inside its own box if wider than the sheet.
-- Node card: 176px, `rounded-xl`, 1px `var(--color-line)`, white; selected: 2px `var(--color-primary)` border and `var(--color-tint-2)` fill. Avatar 48px round: leader photo, else initials on `var(--color-tint-1)`, else dashed empty circle.
+- Node card: 176 × 192px, every line `truncate`, `rounded-xl`, 1px `var(--color-line)`, white; selected: 2px `var(--color-primary)` border and `var(--color-tint-2)` fill. Avatar 48px round: leader photo, else initials on `var(--color-tint-1)`, else dashed empty circle.
 - Add buttons: 28px round, white with a light elevation shadow token if one exists (else `shadow-sm`), lucide `Plus`; the "under" one is filled primary. Each has an `aria-label` naming the action and division ("Add a division under High school") and a Tooltip.
-- Keyboard: nodes are buttons; arrow keys are not required. Enter/Space selects, Enter on a selected node opens the dialog.
+- Add buttons are hidden (`invisible opacity-0`) until the node is hovered or has focus within; always shown under `(hover: none)`.
+- Keyboard: nodes are buttons; arrow keys are not required. Click, Enter or Space opens the dialog.
 - "Led by" collapse: when `leaderPersonId` equals the parent's, show "Led by <name>" and the grade range (`getGradeRangeLabel` over grades in it and its descendants) instead of the avatar block.
 - Dialog: two columns (`minmax(0,1fr) 248px`), stacks under `md`. Fields via `FormControlLabel` + shared-components inputs, autosave with `useAutosaveField`. "Sits under" options exclude `getDivisionDescendantIds(target)`. Photo override via `ImageField`; when empty, the preview uses the leader's photo and says so.
 - Archive and Delete: enabled only when the division has no active subdivisions and no active grades (`canRemove`); disabled buttons sit in a `<span>` so the tooltip shows. Delete asks to confirm. Hiding a division (Show on website off) hides its whole subtree on the website; say so in the switch's help text: "Its subdivisions and grades are hidden too."

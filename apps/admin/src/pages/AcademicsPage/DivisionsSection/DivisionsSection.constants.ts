@@ -32,7 +32,7 @@ export const DIVISIONS_COPY = {
   loading: "Loading divisions",
   sheetTitle: "Leadership chart",
   sheetDescription: "How the school is led. The About page lists it in this order.",
-  hint: "Select a division to edit it. The plus buttons add a division above, beside or under it.",
+  hint: "Click a division to edit it. Hover over it to add a division above, beside or under it.",
   needsLeader: "Needs a leader",
   newDivision: "New division",
   ledBy: (name: string) => `Led by ${name}`,

@@ -8,32 +8,32 @@ import { useDivisionNode } from "./DivisionNode.hooks";
 import styles from "./DivisionNode.module.scss";
 import type { DivisionNodeProps } from "./DivisionNode.types";
 
-// One card of the chart. Selected, it shows a plus on each side to add a division above, beside or under it.
+// One card of the chart; a click opens it. On hover or keyboard focus a plus shows on each side to add a division
+// above, beside or under it. Every card is the same size; long text ends in an ellipsis.
 export const DivisionNode = (props: DivisionNodeProps) => {
   const { view, isSelected, isReadOnly } = props;
   const { division, leader, photoMediaId, isLedByParentLeader, gradeRangeLabel } = view;
-  const { onSelectHandler, onAddClickHandler } = useDivisionNode(props);
+  const { onEditHandler, onAddClickHandler } = useDivisionNode(props);
 
   return (
     <div className={styles.node}>
       <button
         type="button"
-        aria-pressed={isSelected}
         className={cn(styles.card, isSelected && styles.selected)}
-        onClick={onSelectHandler}
+        onClick={onEditHandler}
       >
         {!isLedByParentLeader && <DivisionAvatar name={leader?.name ?? null} imageMediaId={photoMediaId} size={DivisionAvatarSize.Card} />}
-        <span className="text-sm font-semibold text-[color:var(--color-ink)]">{division.name}</span>
+        <span className={cn(styles.line, "text-sm font-semibold text-[color:var(--color-ink)]")}>{division.name}</span>
         {isLedByParentLeader && leader ? (
-          <span className="flex flex-col text-xs text-[color:var(--color-muted)]">
-            <span>{DIVISIONS_COPY.ledBy(leader.name)}</span>
-            {gradeRangeLabel && <span>{gradeRangeLabel}</span>}
+          <span className="flex w-full flex-col text-xs text-[color:var(--color-muted)]">
+            <span className={styles.line}>{DIVISIONS_COPY.ledBy(leader.name)}</span>
+            {gradeRangeLabel && <span className={styles.line}>{gradeRangeLabel}</span>}
           </span>
         ) : (
-          <span className="flex flex-col text-xs">
-            {division.leaderTitle && <span className="text-[color:var(--color-muted)]">{division.leaderTitle}</span>}
+          <span className="flex w-full flex-col text-xs">
+            {division.leaderTitle && <span className={cn(styles.line, "text-[color:var(--color-muted)]")}>{division.leaderTitle}</span>}
             {leader ? (
-              <span className="text-[color:var(--color-ink)]">{leader.name}</span>
+              <span className={cn(styles.line, "text-[color:var(--color-ink)]")}>{leader.name}</span>
             ) : (
               <span className="font-medium text-[color:var(--color-warning)]">{DIVISIONS_COPY.needsLeader}</span>
             )}
@@ -46,8 +46,7 @@ export const DivisionNode = (props: DivisionNodeProps) => {
           </span>
         )}
       </button>
-      {isSelected &&
-        !isReadOnly &&
+      {!isReadOnly &&
         DIVISION_ADD_BUTTONS.map((button) => (
           <Tooltip key={button.position} title={button.label(division.name)}>
             <button

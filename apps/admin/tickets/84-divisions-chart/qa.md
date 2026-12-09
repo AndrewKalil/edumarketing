@@ -4,7 +4,8 @@
 - [ ] Each card shows the leader's photo (or initials), division name, leader title and name.
 - [ ] A division with no leader shows an empty circle and "Needs a leader".
 - [ ] A subdivision led by its parent's leader shows "Led by <name>" and its grade range.
-- [ ] Selecting a card highlights it and shows four plus buttons, each with a tooltip.
+- [ ] Hovering a card (or tabbing into it) shows four plus buttons, each with a tooltip; clicking a card opens its dialog and highlights it.
+- [ ] All cards are the same size; a long name, title or leader name ends in an ellipsis.
 - [ ] "Add above" creates a new division between the selected one and its parent; the chart redraws with the new level.
 - [ ] "Add beside" on the left and right inserts a sibling before and after.
 - [ ] "Add under" creates a subdivision at the end of its children.
