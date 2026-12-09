@@ -3,6 +3,9 @@ import { ANNOUNCEMENT_DEFAULT_EXPIRY_DAYS, AnnouncementStatus } from "@edumarket
 import { AnnouncementDisplayStatus } from "~services";
 import type { Announcement } from "~services";
 
+import type { WelcomeAnnouncementRef } from "../useSetWelcome";
+import type { AnnouncementEntry } from "./useAnnouncementOverlay.types";
+
 const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
 
 export const getDefaultExpiry = (publishAt: string): string =>
@@ -17,10 +20,12 @@ export const normalizeAnnouncement = (row: Partial<Announcement> & Pick<Announce
     schoolId: row.schoolId ?? "",
     slug: row.slug ?? "",
     title: row.title ?? "",
+    subtitle: row.subtitle ?? "",
     bodyMd: row.bodyMd ?? "",
     publishAt,
     expiresAt: row.expiresAt ?? getDefaultExpiry(publishAt),
     isPinned: row.isPinned ?? false,
+    isWelcome: row.isWelcome ?? false,
     imageMediaId: row.imageMediaId ?? null,
     linkUrl: row.linkUrl ?? null,
     documentId: row.documentId ?? null,
@@ -62,4 +67,10 @@ export const followDefaultExpiry = (options: { announcement: Announcement; live:
   const isPublishMoved = announcement.publishAt !== live.publishAt;
   if (!wasDefaulted || !isExpiryUntouched || !isPublishMoved) return announcement;
   return { ...announcement, expiresAt: getDefaultExpiry(announcement.publishAt) };
+};
+
+// The live-or-draft announcement that is the home welcome now (archived ones do not count).
+export const findWelcomeRef = (entries: AnnouncementEntry[]): WelcomeAnnouncementRef | null => {
+  const entry = entries.find((candidate) => candidate.announcement.isWelcome && candidate.announcement.archivedAt === null);
+  return entry === undefined ? null : { id: entry.announcement.id, title: entry.announcement.title };
 };

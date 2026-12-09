@@ -44,6 +44,7 @@ export const CONSTRAINT_MESSAGES: Record<string, string> = {
   announcements_slug_check: "The address can only use lowercase letters, numbers and hyphens.",
   announcements_title_check: "Add a title.",
   announcements_body_md_check: "Add the announcement text.",
+  announcements_subtitle_not_blank: "Add a subtitle or leave it empty.",
   ends_after_start: "The end must be after the start.",
   term_dates: "A term needs both dates, and the end can't be before the start.",
   terms_year_name: "This school year already has a term with that name.",

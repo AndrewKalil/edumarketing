@@ -12,6 +12,7 @@ export * from "./useSubmittedDrafts";
 export * from "./useApprovalDrafts";
 export * from "./useAutosaveField";
 export * from "./useAutosaveList";
+export * from "./useSetWelcome";
 export * from "./useAutosaveRow";
 export * from "./useDraftActions";
 export * from "./useInvalidateDraftData";

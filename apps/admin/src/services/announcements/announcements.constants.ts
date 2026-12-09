@@ -8,10 +8,12 @@ export const ANNOUNCEMENTS_QUERY_KEYS = {
 export enum AnnouncementField {
   Title = "title",
   Slug = "slug",
+  Subtitle = "subtitle",
   BodyMd = "body_md",
   PublishAt = "publish_at",
   ExpiresAt = "expires_at",
   IsPinned = "is_pinned",
+  IsWelcome = "is_welcome",
   ImageMediaId = "image_media_id",
   LinkUrl = "link_url",
   DocumentId = "document_id",
