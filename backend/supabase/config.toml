@@ -84,6 +84,7 @@ sql_paths = [
   "../seed-assets/about/about.sql",
   "../seed-assets/school/contact.sql",
   "../seed-assets/school/crest.sql",
+  "../seed-assets/gallery/gallery.sql",
 ]
 
 [db.network_restrictions]

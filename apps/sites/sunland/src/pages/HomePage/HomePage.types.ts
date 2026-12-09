@@ -1,9 +1,10 @@
-import type { Announcement, Person, SchoolEvent } from "~services";
+import type { Announcement, Person, PublicGalleryPhoto, SchoolEvent } from "~services";
 
 export interface HomeData {
   announcements: Announcement[];
   events: SchoolEvent[];
   people: Person[];
+  photos: PublicGalleryPhoto[];
 }
 
 export interface HomeView {
@@ -12,4 +13,5 @@ export interface HomeView {
   events: SchoolEvent[];
   students: Person[];
   principal: Person | null;
+  mosaicPhotos: PublicGalleryPhoto[];
 }

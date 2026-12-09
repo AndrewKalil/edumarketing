@@ -1,16 +1,28 @@
-// Twelve columns: 7 and 5 on the first row, three of 4 on the second.
+// Twelve columns. The tiles of each layout (see PhotoMosaic.constants.ts) pick how many columns they span.
 .mosaic {
   @apply mt-9 grid grid-cols-12 gap-5 narrow:grid-cols-1;
 }
 
-.item {
+.span4 {
   @apply col-span-4 narrow:col-auto;
+}
 
-  &:nth-child(1) {
-    @apply col-span-7 narrow:col-auto;
-  }
+.span5 {
+  @apply col-span-5 narrow:col-auto;
+}
 
-  &:nth-child(2) {
-    @apply col-span-5 narrow:col-auto;
-  }
+.span6 {
+  @apply col-span-6 narrow:col-auto;
+}
+
+.span7 {
+  @apply col-span-7 narrow:col-auto;
+}
+
+.span12 {
+  @apply col-span-12 narrow:col-auto;
+}
+
+.footer {
+  @apply mt-9;
 }

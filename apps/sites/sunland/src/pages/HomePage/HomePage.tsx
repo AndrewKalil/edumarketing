@@ -15,7 +15,7 @@ import { QuickLinks } from "./QuickLinks";
 import { WelcomeSection } from "./WelcomeSection";
 
 export const HomePage = () => {
-  const { announcements, pinned, events, students, principal, bands } = useHomePage();
+  const { announcements, pinned, events, students, principal, mosaicPhotos, bands } = useHomePage();
 
   return (
     <>
@@ -25,7 +25,7 @@ export const HomePage = () => {
       <IntroSection band={bands[HomeSectionId.Intro]} />
       {students.length > 0 && <LeadershipStrip band={bands[HomeSectionId.Leadership]} students={students} />}
       {principal && <WelcomeSection band={bands[HomeSectionId.Welcome]} principal={principal} />}
-      <PhotoMosaic band={bands[HomeSectionId.Life]} />
+      {mosaicPhotos.length > 0 && <PhotoMosaic band={bands[HomeSectionId.Life]} photos={mosaicPhotos} />}
       {announcements.length > 0 && (
         <AnnouncementsCarousel announcements={announcements} band={bands[HomeSectionId.Announcements]} />
       )}
