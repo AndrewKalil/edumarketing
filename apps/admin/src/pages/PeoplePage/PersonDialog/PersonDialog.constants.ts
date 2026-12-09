@@ -3,7 +3,6 @@ export const PERSON_DIALOG_MAX_WIDTH = "min(860px, calc(100vw - 16px))";
 export const PERSON_DIALOG_ICON_SIZE = 16;
 
 export const PERSON_DIALOG_COPY = {
-  done: "Done",
   detailsTitle: "Details",
   studentDetailsTitle: "Student leader",
   honorificLabel: "Honorific",

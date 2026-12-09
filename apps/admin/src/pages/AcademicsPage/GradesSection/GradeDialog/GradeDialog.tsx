@@ -1,6 +1,6 @@
-import { Button, Modal } from "antd";
+import { Modal } from "antd";
 
-import { SwitchField, TextAreaField, TextField } from "~components";
+import { DialogDoneFooter, SwitchField, TextAreaField, TextField } from "~components";
 import { GRADES_TABLE, GradeField } from "~services";
 
 import { GRADE_DIALOG_COPY, GRADE_DIALOG_MAX_WIDTH } from "../GradesSection.constants";
@@ -26,11 +26,7 @@ export const GradeDialog = (props: GradeDialogProps) => {
         )
       }
       onCancel={onClose}
-      footer={
-        <Button type="primary" onClick={onClose}>
-          {GRADE_DIALOG_COPY.done}
-        </Button>
-      }
+      footer={<DialogDoneFooter onDone={onClose} />}
     >
       {entry && (
         <div key={entry.id} className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_248px]">

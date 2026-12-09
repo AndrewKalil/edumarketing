@@ -66,5 +66,4 @@ export const UNIFORM_OPTION_DIALOG_COPY = {
   captionPlaceholder: "For example Girls, daily wear",
   imageLabel: "Photo",
   descriptionHint: "Describe the photo for people who cannot see it.",
-  done: "Done",
 };

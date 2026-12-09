@@ -4,7 +4,6 @@ export const TEAM_DIALOG_MAX_WIDTH = "min(860px, calc(100vw - 16px))";
 export const TEAM_DIALOG_ICON_SIZE = 16;
 
 export const TEAM_DIALOG_COPY = {
-  done: "Done",
   teamTitle: "Team",
   nameLabel: "Name",
   namePlaceholder: "Basketball",

@@ -15,3 +15,4 @@ export const ADMIN_CONTROL_HEIGHT_SMALL = 32;
 export const ADMIN_RADIUS = 8;
 export const ADMIN_RADIUS_SHEET = 16;
 export const ADMIN_RADIUS_DIALOG = 24;
+export const ADMIN_DIALOG_TITLE_SIZE = 22;

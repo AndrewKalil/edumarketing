@@ -3,6 +3,7 @@ export * from "./CardSection";
 export * from "./AuthCard";
 export * from "./AwaitingApprovalBanner";
 export * from "./ConflictBanner";
+export * from "./DialogDoneFooter";
 export * from "./DiscardDraftModal";
 export * from "./NoteModal";
 export * from "./SendBackModal";

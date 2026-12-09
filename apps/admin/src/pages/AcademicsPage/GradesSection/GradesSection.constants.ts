@@ -25,7 +25,6 @@ export const GRADES_COPY = {
 };
 
 export const GRADE_DIALOG_COPY = {
-  done: "Done",
   titleLabel: "Title",
   divisionLabel: "Division",
   descriptionLabel: "Description",

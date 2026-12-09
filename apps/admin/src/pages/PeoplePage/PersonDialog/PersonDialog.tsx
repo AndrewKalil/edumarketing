@@ -1,8 +1,10 @@
-import { Button, Modal } from "antd";
+import { Modal } from "antd";
+
+import { DialogDoneFooter } from "~components";
 
 import { isStudent } from "../PeoplePage.utils";
 import { ConsentCard } from "./ConsentCard";
-import { PERSON_DIALOG_COPY, PERSON_DIALOG_MAX_WIDTH } from "./PersonDialog.constants";
+import { PERSON_DIALOG_MAX_WIDTH } from "./PersonDialog.constants";
 import { usePersonDialog } from "./PersonDialog.hooks";
 import { PersonDialogHeader } from "./PersonDialogHeader";
 import { PersonLeadsNote } from "./PersonLeadsNote";
@@ -36,11 +38,7 @@ export const PersonDialog = (props: PersonDialogProps) => {
       }
       afterOpenChange={onAfterOpenChangeHandler}
       onCancel={onClose}
-      footer={
-        <Button type="primary" onClick={onClose}>
-          {PERSON_DIALOG_COPY.done}
-        </Button>
-      }
+      footer={<DialogDoneFooter onDone={onClose} />}
     >
       {entry && (
         <div key={personId} className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_16rem]">

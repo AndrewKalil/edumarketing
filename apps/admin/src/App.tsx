@@ -8,6 +8,7 @@ import {
   ADMIN_CONTROL_HEIGHT_SMALL,
   ADMIN_FONT_FAMILY,
   ADMIN_RADIUS,
+  ADMIN_DIALOG_TITLE_SIZE,
   ADMIN_RADIUS_DIALOG,
   ADMIN_RADIUS_SHEET,
   PLATFORM_ANTD_TOKENS,
@@ -30,7 +31,7 @@ const THEME = {
       borderRadiusSM: ADMIN_RADIUS,
       borderRadiusLG: ADMIN_RADIUS,
     },
-    Modal: { borderRadiusLG: ADMIN_RADIUS_DIALOG },
+    Modal: { borderRadiusLG: ADMIN_RADIUS_DIALOG, titleFontSize: ADMIN_DIALOG_TITLE_SIZE },
   },
 };
 

@@ -1,6 +1,6 @@
-import { Button, Modal } from "antd";
+import { Modal } from "antd";
 
-import { SwitchField, TextAreaField, TextField } from "~components";
+import { DialogDoneFooter, SwitchField, TextAreaField, TextField } from "~components";
 import { DIVISIONS_TABLE, DivisionField } from "~services";
 
 import { DIVISION_DIALOG_COPY, DIVISION_DIALOG_MAX_WIDTH } from "../DivisionsSection.constants";
@@ -28,11 +28,7 @@ export const DivisionDialog = (props: DivisionDialogProps) => {
         )
       }
       onCancel={onClose}
-      footer={
-        <Button type="primary" onClick={onClose}>
-          {DIVISION_DIALOG_COPY.done}
-        </Button>
-      }
+      footer={<DialogDoneFooter onDone={onClose} />}
     >
       {view && (
         <div key={view.division.id} className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_248px]">

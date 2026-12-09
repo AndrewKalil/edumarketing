@@ -62,7 +62,6 @@ export const DIVISION_MENU_POSITIONS: Partial<Record<DivisionMenuAction, Divisio
 };
 
 export const DIVISION_DIALOG_COPY = {
-  done: "Done",
   nameLabel: "Division name",
   parentLabel: "Sits under",
   parentNone: "Nothing (top of the chart)",

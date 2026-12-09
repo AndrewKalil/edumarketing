@@ -1,6 +1,6 @@
-import { Button, Modal } from "antd";
+import { Modal } from "antd";
 
-import { ImageAspectRatio, ImageField, ImageInputVariant, TextField } from "~components";
+import { DialogDoneFooter, ImageAspectRatio, ImageField, ImageInputVariant, TextField } from "~components";
 import { UNIFORM_OPTIONS_TABLE, UniformOptionField } from "~services";
 
 import { UNIFORM_OPTION_DIALOG_COPY } from "../UniformsPage.constants";
@@ -17,11 +17,7 @@ export const UniformOptionDialog = (props: UniformOptionDialogProps) => {
       title={UNIFORM_OPTION_DIALOG_COPY.title}
       destroyOnHidden
       onCancel={onClose}
-      footer={
-        <Button type="primary" onClick={onClose}>
-          {UNIFORM_OPTION_DIALOG_COPY.done}
-        </Button>
-      }
+      footer={<DialogDoneFooter onDone={onClose} />}
     >
       {option !== null && (
         <div className="flex flex-col gap-5">

@@ -1,6 +1,8 @@
-import { Button, Modal } from "antd";
+import { Modal } from "antd";
 
-import { TEAM_DIALOG_COPY, TEAM_DIALOG_MAX_WIDTH } from "./TeamDialog.constants";
+import { DialogDoneFooter } from "~components";
+
+import { TEAM_DIALOG_MAX_WIDTH } from "./TeamDialog.constants";
 import { useTeamDialog } from "./TeamDialog.hooks";
 import { TeamDialogHeader } from "./TeamDialogHeader";
 import { TeamFields } from "./TeamFields";
@@ -31,11 +33,7 @@ export const TeamDialog = (props: TeamDialogProps) => {
       }
       afterOpenChange={onAfterOpenChangeHandler}
       onCancel={onClose}
-      footer={
-        <Button type="primary" onClick={onClose}>
-          {TEAM_DIALOG_COPY.done}
-        </Button>
-      }
+      footer={<DialogDoneFooter onDone={onClose} />}
     >
       {entry && (
         <div key={teamId} className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_16rem]">
