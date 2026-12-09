@@ -31,7 +31,7 @@ backend 55 → domain 25 → admin 91 → admin 92 → site 26 → site 27.
 | # | Status | Ticket | Folder |
 |---|---|---|---|
 | 1 | in progress | Optional title/body, content check, auto slug, public view | `backend/tickets/55-announcement-posts` |
-| 2 | todo | Post validity rule, hero limit constant, post display helpers | `packages/domain/tickets/25-announcement-posts` |
+| 2 | done | Post validity rule, hero limit constant, post display helpers | `packages/domain/tickets/25-announcement-posts` |
 | 3 | todo | Post composer dialog with live preview | `apps/admin/tickets/91-announcement-composer` |
 | 4 | todo | Admin announcements list as posts | `apps/admin/tickets/92-announcements-post-list` |
 | 5 | todo | Hero carousel, remove home section and notice strip | `apps/sites/sunland/tickets/26-hero-announcements` |
