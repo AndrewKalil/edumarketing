@@ -1,0 +1,15 @@
+.list {
+  @apply m-0 border-0 border-t border-solid border-primary;
+}
+
+.item {
+  @apply grid grid-cols-[160px_minmax(0,1fr)] gap-6 border-0 border-b border-solid border-line py-[18px] narrow:grid-cols-1 narrow:gap-1;
+
+  dt {
+    @apply font-semibold text-ink;
+  }
+
+  dd {
+    @apply m-0 text-ink-2;
+  }
+}
