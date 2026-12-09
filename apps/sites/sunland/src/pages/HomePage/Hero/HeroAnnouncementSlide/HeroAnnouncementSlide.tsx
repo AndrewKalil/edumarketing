@@ -31,14 +31,16 @@ export const HeroAnnouncementSlide = (props: HeroAnnouncementSlideProps) => {
     >
       {imagePath && (
         <div className={cn(styles.photo, isPhotoOnly && styles.photoOnly)}>
-          <SmartImage
-            alt={imageAlt ?? ""}
-            key={imagePath}
-            position={imagePosition}
-            sizes="100vw"
-            src={getImageUrl(imagePath)}
-            srcSet={getImageSrcSet(imagePath)}
-          />
+          <div className={styles.frame}>
+            <SmartImage
+              alt={imageAlt ?? ""}
+              key={imagePath}
+              position={imagePosition}
+              sizes="100vw"
+              src={getImageUrl(imagePath)}
+              srcSet={getImageSrcSet(imagePath)}
+            />
+          </div>
         </div>
       )}
       <div className={cn(ui.wrap, styles.inner, kind === AnnouncementPostKind.TextOnly && styles.centered)}>
