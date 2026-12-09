@@ -2,6 +2,22 @@
   @apply mb-12 mt-0 max-w-[36em] text-[21px] leading-[1.6] text-ink-2 narrow:text-[19px];
 }
 
-.staff {
-  @apply grid grid-cols-3 gap-x-8 gap-y-10 narrow:grid-cols-1;
+.row {
+  @apply grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-12 narrow:grid-cols-1 narrow:gap-5;
+}
+
+.division {
+  @apply min-w-0;
+}
+
+.subdivision {
+  @apply border-0 border-l-[3px] border-solid border-accent pl-5;
+}
+
+.name {
+  @apply m-0 text-xl font-semibold leading-[1.3] text-primary;
+}
+
+.also {
+  @apply mb-0 mt-1 text-[15px] text-muted;
 }

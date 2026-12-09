@@ -1,4 +1,4 @@
-import { getPersonDisplayName, getPersonTitle } from "@edumarketing/domain";
+import { getPersonDisplayName } from "@edumarketing/domain";
 
 import { DEFAULT_PORTRAIT_POSITION, Photo, PhotoRatio } from "~components";
 import { getImageSrcSet, getImageUrl } from "~services";
@@ -10,7 +10,7 @@ import type { StaffCardProps } from "./StaffCard.types";
 // A square portrait beside the name and role.
 export const StaffCard = (props: StaffCardProps) => {
   const { person } = props;
-  const { imagePath, imageAlt, imagePosition, fullName } = person;
+  const { imagePath, imageAlt, imagePosition, fullName, title } = person;
 
   return (
     <Photo
@@ -18,7 +18,7 @@ export const StaffCard = (props: StaffCardProps) => {
       caption={
         <>
           <b className={styles.name}>{getPersonDisplayName(person)}</b>
-          <span className={styles.role}>{getPersonTitle(person)}</span>
+          {title && <span className={styles.role}>{title}</span>}
         </>
       }
       className={styles.card}

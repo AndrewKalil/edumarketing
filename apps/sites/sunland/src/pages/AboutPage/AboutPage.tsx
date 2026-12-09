@@ -10,7 +10,7 @@ import { ReasonsSection } from "./ReasonsSection";
 import { ThemeQuote } from "./ThemeQuote";
 
 export const AboutPage = () => {
-  const { reasons, staff, history, principles } = useAboutPage();
+  const { reasons, leadership, history, principles } = useAboutPage();
 
   return (
     <>
@@ -25,7 +25,7 @@ export const AboutPage = () => {
         />
       </div>
       <ReasonsSection reasons={reasons} />
-      <LeadershipSection staff={staff} />
+      <LeadershipSection rows={leadership} />
       <HistorySection items={history} />
       <PrinciplesSection principles={principles} />
     </>

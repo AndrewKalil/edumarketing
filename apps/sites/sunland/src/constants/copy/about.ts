@@ -22,6 +22,8 @@ export const LEADERSHIP_COPY = {
   heading: "Leadership",
   lede: "The people responsible for each part of the school",
   ledeYear: "in",
+  withPrefix: "With",
+  and: "and",
   emptyTitle: "Our leadership team",
   emptyText: "Staff details will be listed here soon.",
 };

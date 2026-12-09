@@ -1,15 +1,17 @@
-import type { AboutText, HistoryItem, Person } from "~services";
+import type { AboutText, HistoryItem, PublicDivision } from "~services";
+
+import type { LeadershipRow } from "./LeadershipSection";
 
 export interface AboutData {
   reasons: AboutText[];
-  people: Person[];
+  divisions: PublicDivision[];
   history: HistoryItem[];
   principles: AboutText[];
 }
 
 export interface AboutView {
   reasons: AboutText[];
-  staff: Person[];
+  leadership: LeadershipRow[];
   history: HistoryItem[];
   principles: AboutText[];
 }
