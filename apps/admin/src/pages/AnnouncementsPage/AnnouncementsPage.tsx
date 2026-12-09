@@ -1,6 +1,6 @@
 import { Empty, Segmented } from "antd";
 
-import { ListPage, AddButton, PageLoader } from "~components";
+import { AddButton, AnnouncementComposer, ListPage, PageLoader } from "~components";
 import { useSetPageTitle } from "~hooks";
 
 import { AnnouncementRow } from "./AnnouncementRow";
@@ -14,8 +14,17 @@ import { useAnnouncementsPage } from "./AnnouncementsPage.hooks";
 // List of announcements: filters in the URL, newest first with pinned on top (design 08).
 export const AnnouncementsPage = () => {
   useSetPageTitle(ANNOUNCEMENTS_PAGE_COPY.title);
-  const { filter, filteredEntries, isLoading, timezone, now, onFilterChangeHandler, onCreateHandler } =
-    useAnnouncementsPage();
+  const {
+    filter,
+    filteredEntries,
+    isLoading,
+    timezone,
+    now,
+    composerId,
+    onFilterChangeHandler,
+    onCreateHandler,
+    onComposerCloseHandler,
+  } = useAnnouncementsPage();
 
   if (isLoading) return <PageLoader label={ANNOUNCEMENTS_PAGE_COPY.loading} />;
 
@@ -54,6 +63,7 @@ export const AnnouncementsPage = () => {
           </tbody>
         </table>
       )}
+      <AnnouncementComposer announcementId={composerId} onClose={onComposerCloseHandler} />
     </ListPage>
   );
 };

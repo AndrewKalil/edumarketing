@@ -6,10 +6,15 @@ components/AnnouncementComposer/
   AnnouncementComposer.tsx          # Modal, two columns
   AnnouncementComposer.hooks.ts     # open/close, create-on-open, discard-if-empty
   AnnouncementComposer.types.ts
-  ComposerFields/                   # author row, headline, text, schedule fields
-  ComposerPhoto/                    # dropzone, photo, alt text
+  ComposerAuthor/                   # school crest + name from data (also used by the feed preview)
+  ComposerFields/                   # author row, headline, text
+  ComposerPhoto/                    # ImageField: dropzone, photo, alt text
   ComposerAddBar/                   # photo, link, document, pin icon buttons (Tooltip each)
-  PostPreview/                      # feed card + hero slide, toggle
+  ComposerExtras/                   # link field and AttachmentPicker, shown once opened or set
+  ComposerSchedule/                 # Publish, Hide after, pin warning
+  ComposerActions/                  # archive/restore, duplicate, delete icon buttons in the footer (was topbar)
+  AttachmentPicker/                 # moved from pages/AnnouncementEditPage
+  PostPreview/                      # toggle + PostPreviewFeed, PostPreviewHero, PostPreviewPhoto
   index.ts
 ```
 - Preview is **presentational and shared in look only**: it mirrors the site's `PostCard` markup in admin tokens. Do not import site code.
@@ -20,7 +25,9 @@ components/AnnouncementComposer/
 - Dates: Publish defaults to now; Hide after defaults to publish + `ANNOUNCEMENT_DEFAULT_EXPIRY_DAYS` (already in domain).
 
 ## Routes
-- `/announcements/new` and `/announcements/:id` both render the list page with the dialog open. Delete `AnnouncementEditPage` once nothing imports it.
+- One nested route: `announcements` renders the list page, child `:announcementId` renders nothing and the page reads the param. `/announcements/new` creates the row and replaces itself with `/announcements/<id>`. `?filter=` is kept when opening and closing.
+- `AnnouncementEditPage` and its `ShareCard` are deleted (the site link needs no admin card).
+- The draft row is created with only `publishAt`; title, body and slug stay unset (backend 55 fills the slug).
 
 ## Commands
 `npx eslint --fix <each new file>`, `pnpm --filter admin typecheck`.

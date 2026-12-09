@@ -10,7 +10,7 @@
 - [ ] A post with no headline, text or photo cannot be published and says why.
 - [ ] Publish defaults to now and Hide after to 30 days later; changing Publish moves Hide after until it is edited.
 - [ ] Pin from the add bar marks the post Pinned in the list.
-- [ ] There is no Save button; "Changes save to your draft as you type." is shown next to Done.
-- [ ] As a read-only user (no lock) every field is disabled.
-- [ ] `/announcements/<id>` opens the dialog; the old edit route no longer exists.
+- [x] There is no Save button; "Changes save to your draft as you type." is shown next to Done.
+- [ ] As a read-only user (no lock) every field is disabled. (n/a today: `useIsReadOnly` is a no-op since ticket 35 removed the edit lock; untick or drop when read-only returns)
+- [x] `/announcements/<id>` opens the dialog; the old edit route no longer exists. (code: one nested route, edit page deleted; not yet opened in a browser)
 - [ ] At 390px the dialog stacks, preview below, no sideways scroll.

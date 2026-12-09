@@ -3,7 +3,13 @@ import { Capability, SectionKey } from "@edumarketing/domain";
 import { Spin } from "antd";
 import { Route, Routes } from "react-router-dom";
 
-import { ACADEMICS_COURSE_PATH, AcademicsSection, AppRoute, SchoolRoutePath } from "~constants";
+import {
+  ACADEMICS_COURSE_PATH,
+  ANNOUNCEMENT_ID_ROUTE_PARAM_PATH,
+  AcademicsSection,
+  AppRoute,
+  SchoolRoutePath,
+} from "~constants";
 
 import { PlatformRoute } from "../PlatformRoute";
 import { PublicOnlyRoute } from "../PublicOnlyRoute";
@@ -35,9 +41,6 @@ const ReviewPage = lazy(() =>
 );
 const AnnouncementsPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.AnnouncementsPage })),
-);
-const AnnouncementEditPage = lazy(() =>
-  import("~pages").then((module) => ({ default: module.AnnouncementEditPage })),
 );
 const EventsPage = lazy(() => import("~pages").then((module) => ({ default: module.EventsPage })));
 const EventEditPage = lazy(() => import("~pages").then((module) => ({ default: module.EventEditPage })));
@@ -138,15 +141,10 @@ export const AppRoutes = () => (
                   <AnnouncementsPage />
                 </RequireScreen>
               }
-            />
-            <Route
-              path={SchoolRoutePath.AnnouncementDetail}
-              element={
-                <RequireScreen section={SectionKey.Announcements}>
-                  <AnnouncementEditPage />
-                </RequireScreen>
-              }
-            />
+            >
+              {/* The post composer opens over the list; the page reads :announcementId. */}
+              <Route path={ANNOUNCEMENT_ID_ROUTE_PARAM_PATH} element={null} />
+            </Route>
             <Route
               path={SchoolRoutePath.Events}
               element={

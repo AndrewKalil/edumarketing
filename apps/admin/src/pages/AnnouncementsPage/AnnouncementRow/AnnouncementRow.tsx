@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { formatRelative, formatShortDate } from "@edumarketing/domain";
 import { Tag } from "antd";
 import { ChevronRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { AnnouncementStatusBadge } from "~components";
 
@@ -17,8 +17,9 @@ export const AnnouncementRow = (props: AnnouncementRowProps) => {
   const { announcement, status, hasPendingChanges } = entry;
   const { id, title, isPinned, publishAt, expiresAt, updatedAt } = announcement;
   const navigate = useNavigate();
+  const { search } = useLocation();
 
-  const onRowClickHandler = useCallback(() => navigate(id), [navigate, id]);
+  const onRowClickHandler = useCallback(() => navigate({ pathname: id, search }), [navigate, id, search]);
 
   return (
     <tr onClick={onRowClickHandler}>

@@ -17,7 +17,6 @@ export enum AppRoute {
 export enum SchoolRoutePath {
   Dashboard = "dashboard",
   Announcements = "announcements",
-  AnnouncementDetail = "announcements/:announcementId",
   Events = "events",
   EventDetail = "events/:eventId",
   TermDates = "term-dates",
@@ -55,3 +54,8 @@ export enum AcademicsSection {
 }
 
 export const ACADEMICS_COURSE_PATH = "courses/:courseId";
+
+// The post composer opens over the announcements list: announcements/:announcementId (or "new").
+export const ANNOUNCEMENT_ID_PARAM = "announcementId";
+export const ANNOUNCEMENT_ID_ROUTE_PARAM_PATH = `:${ANNOUNCEMENT_ID_PARAM}`;
+export const ANNOUNCEMENT_NEW_ID = "new";
