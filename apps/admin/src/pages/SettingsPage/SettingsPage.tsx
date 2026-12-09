@@ -1,6 +1,6 @@
-import { Spin } from "antd";
 
-import { SettingsPage as SettingsLayout } from "~components";
+
+import { SettingsPage as SettingsLayout, PageLoader } from "~components";
 import { useSchoolDetails, useSetPageTitle } from "~hooks";
 
 import { BankDetailsCard } from "./BankDetailsCard";
@@ -18,7 +18,7 @@ export const SettingsPage = () => {
   const { isBrandingLoading, branding } = useBrandColourSettings();
   const { details } = useSchoolDetails();
 
-  if (isLoading || isBrandingLoading) return <Spin aria-label={SETTINGS_PAGE_COPY.loading} />;
+  if (isLoading || isBrandingLoading) return <PageLoader label={SETTINGS_PAGE_COPY.loading} />;
 
   return (
     <SettingsLayout description={SETTINGS_PAGE_COPY.description}>

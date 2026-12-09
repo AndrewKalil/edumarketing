@@ -1,7 +1,6 @@
 import { DocumentType } from "@edumarketing/domain";
-import { Spin } from "antd";
 
-import { BoardPage, DocumentSetupDialog, DocumentUploadDialog } from "~components";
+import { BoardPage, DocumentSetupDialog, DocumentUploadDialog, PageLoader } from "~components";
 
 import { LunchBoard } from "./LunchBoard";
 import { LunchEmptyWeek } from "./LunchEmptyWeek";
@@ -59,7 +58,7 @@ export const LunchPage = () => {
     onCopyNextWeekHandler,
   } = useLunchPage();
 
-  if (isLoading) return <Spin aria-label={LUNCH_PAGE_COPY.loading} />;
+  if (isLoading) return <PageLoader label={LUNCH_PAGE_COPY.loading} />;
 
   return (
     <BoardPage actions={topBarActions}>

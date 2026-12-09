@@ -1,7 +1,7 @@
 import { createElement, useMemo } from "react";
-import { Spin, Tag } from "antd";
+import { Tag } from "antd";
 
-import { BoardPage, StickyBar, AddButton } from "~components";
+import { BoardPage, StickyBar, AddButton, PageLoader } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
 import { usePeoplePage } from "./hooks";
@@ -62,7 +62,7 @@ export const PeoplePage = () => {
   );
   useSetTitleBadge(titleBadge);
 
-  if (isLoading) return <Spin aria-label={PEOPLE_PAGE_COPY.loading} />;
+  if (isLoading) return <PageLoader label={PEOPLE_PAGE_COPY.loading} />;
 
   return (
     <BoardPage

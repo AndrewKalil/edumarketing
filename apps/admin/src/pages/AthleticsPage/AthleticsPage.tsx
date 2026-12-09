@@ -1,7 +1,7 @@
 import { createElement, useMemo } from "react";
-import { Spin, Tag } from "antd";
+import { Tag } from "antd";
 
-import { BoardPage, AddButton } from "~components";
+import { BoardPage, AddButton, PageLoader } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
 import { ATHLETICS_PAGE_COPY } from "./AthleticsPage.constants";
@@ -41,7 +41,7 @@ export const AthleticsPage = () => {
   );
   useSetTitleBadge(titleBadge);
 
-  if (isLoading) return <Spin aria-label={ATHLETICS_PAGE_COPY.loading} />;
+  if (isLoading) return <PageLoader label={ATHLETICS_PAGE_COPY.loading} />;
 
   return (
     <BoardPage

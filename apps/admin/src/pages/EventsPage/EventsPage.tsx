@@ -1,6 +1,6 @@
 import { createElement, useMemo } from "react";
-import { Spin } from "antd";
 
+import { PageLoader } from "~components";
 import { useSetPageTitle, useSetTopBarActions } from "~hooks";
 
 import { CalendarMobileToolbar } from "./CalendarMobileToolbar";
@@ -69,7 +69,7 @@ export const EventsPage = () => {
 
   useSetTopBarActions(topBarActions);
 
-  if (isLoading) return <Spin aria-label={EVENTS_PAGE_COPY.loading} />;
+  if (isLoading) return <PageLoader label={EVENTS_PAGE_COPY.loading} />;
 
   return (
     <>

@@ -1,6 +1,6 @@
-import { Empty, Result, Spin } from "antd";
+import { Empty, Result } from "antd";
 
-import { ListPage, AddButton } from "~components";
+import { ListPage, AddButton, PageLoader } from "~components";
 import { useSetPageTitle } from "~hooks";
 
 import { useUsersPage } from "./hooks";
@@ -35,7 +35,7 @@ export const UsersPage = () => {
   } = useUsersPage();
   const { inviteAsync, updateAccess, turnOff, turnOn, isBusy } = mutations;
 
-  if (isLoading) return <Spin aria-label={USERS_PAGE_COPY.loading} />;
+  if (isLoading) return <PageLoader label={USERS_PAGE_COPY.loading} />;
 
   const selectedActions = selectedUser
     ? getUserRowActions({ user: selectedUser, currentUserId, activeAdminCount })

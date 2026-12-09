@@ -1,6 +1,6 @@
-import { Empty, Spin } from "antd";
+import { Empty } from "antd";
 
-import { DocumentSetupDialog, DocumentUploadDialog, DocumentUploadPanel, ListPage, StorageMeter, AddButton } from "~components";
+import { DocumentSetupDialog, DocumentUploadDialog, DocumentUploadPanel, ListPage, StorageMeter, AddButton, PageLoader } from "~components";
 import { useSetPageTitle } from "~hooks";
 import { DOCUMENT_TYPE_LABELS } from "~services";
 
@@ -49,7 +49,7 @@ export const DocumentsPage = () => {
     onOpenDocumentHandler,
   } = useDocumentsPage();
 
-  if (isLoading) return <Spin aria-label={DOCUMENTS_PAGE_COPY.loading} />;
+  if (isLoading) return <PageLoader label={DOCUMENTS_PAGE_COPY.loading} />;
 
   return (
     <ListPage

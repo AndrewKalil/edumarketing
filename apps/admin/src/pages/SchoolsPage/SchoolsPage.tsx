@@ -1,6 +1,6 @@
-import { Empty, Result, Spin } from "antd";
+import { Empty, Result } from "antd";
 
-import { ListPage, AddButton } from "~components";
+import { ListPage, AddButton, PageLoader } from "~components";
 
 import { SCHOOLS_PAGE_COPY } from "./SchoolsPage.constants";
 import { useSchoolsPage } from "./SchoolsPage.hooks";
@@ -11,7 +11,7 @@ import { SchoolsTable } from "./SchoolsTable";
 export const SchoolsPage = () => {
   const { schools, isLoading, isError, onCreateHandler } = useSchoolsPage();
 
-  if (isLoading) return <Spin aria-label={SCHOOLS_PAGE_COPY.loading} />;
+  if (isLoading) return <PageLoader label={SCHOOLS_PAGE_COPY.loading} />;
 
   return (
     <ListPage

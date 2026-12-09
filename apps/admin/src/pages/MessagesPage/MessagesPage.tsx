@@ -1,6 +1,6 @@
-import { Empty, Result, Spin } from "antd";
+import { Empty, Result } from "antd";
 
-import { ListPage } from "~components";
+import { ListPage, PageLoader } from "~components";
 import { useSetPageTitle } from "~hooks";
 import { MessageFilter } from "~services";
 
@@ -28,7 +28,7 @@ export const MessagesPage = () => {
   } = useMessagesPage();
   const { markHandled, markUnhandled, isBusy } = mutations;
 
-  if (isLoading) return <Spin aria-label={MESSAGES_PAGE_COPY.loading} />;
+  if (isLoading) return <PageLoader label={MESSAGES_PAGE_COPY.loading} />;
 
   return (
     <ListPage count={messages.length} filters={<MessagesFilters value={filter} onChange={setFilter} />}>

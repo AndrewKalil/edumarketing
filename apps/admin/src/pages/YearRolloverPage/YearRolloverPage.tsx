@@ -1,4 +1,6 @@
-import { Button, Spin, Steps } from "antd";
+import { Button, Steps } from "antd";
+
+import { PageLoader } from "~components";
 
 import { ChooseYear } from "./ChooseYear";
 import { Confirm } from "./Confirm";
@@ -27,7 +29,7 @@ export const YearRolloverPage = () => {
     onConfirmHandler,
   } = useYearRolloverPage();
 
-  if (isLoading) return <Spin aria-label={YEAR_ROLLOVER_COPY.loading} />;
+  if (isLoading) return <PageLoader label={YEAR_ROLLOVER_COPY.loading} />;
 
   const { label, startsOn, endsOn } = values;
   const { archiveStudents, archiveBookLists, copyTerms, makeCurrent, themeText, themeReference } = values;
