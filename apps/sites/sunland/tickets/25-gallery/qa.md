@@ -17,4 +17,4 @@
 - [x] `/gallery` has no sideways scroll at 390px; grid is two columns on phones.
 - [x] No hex literals, no school-specific strings outside `src/constants/copy/`.
 - [x] `pnpm --filter sunland typecheck`, `lint` and `build` pass with zero warnings.
-- [ ] The five seeded photos and their existing captions show on Home after the seed runs; `MOSAIC_COPY` holds no photo items.
+- [x] The five seeded photos and their existing captions show on Home after the seed runs; `MOSAIC_COPY` holds no photo items.
