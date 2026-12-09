@@ -244,10 +244,12 @@ erDiagram
     uuid id PK "★"
     text slug UK "unique per school"
     text title
+    text subtitle "optional larger line under the title"
     text body_md
     timestamptz publish_at
     timestamptz expires_at "optional; empty → publish_at + 30 days on save"
-    bool is_pinned
+    bool is_pinned "first in hero and feed; several allowed"
+    bool is_welcome "home welcome block; at most one live per school"
     uuid image_media_id FK
     uuid document_id FK
     text link_url

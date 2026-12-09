@@ -87,14 +87,14 @@ isOneToOne: false
                   ]
                 },"announcements": {
                   Row: {
-                    "archived_at": string | null,"body_md": string | null,"created_at": string,"created_by": string | null,"document_id": string | null,"expires_at": string | null,"id": string,"image_media_id": string | null,"is_pinned": boolean,"link_url": string | null,"publish_at": string,"published_at": string | null,"school_id": string,"slug": string,"sort_order": number,"title": string | null,"updated_at": string,"updated_by": string | null
+                    "archived_at": string | null,"body_md": string | null,"created_at": string,"created_by": string | null,"document_id": string | null,"expires_at": string | null,"id": string,"image_media_id": string | null,"is_pinned": boolean,"is_welcome": boolean,"link_url": string | null,"publish_at": string,"published_at": string | null,"school_id": string,"slug": string,"sort_order": number,"subtitle": string | null,"title": string | null,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"body_md"?: string | null,"created_at"?: string,"created_by"?: string | null,"document_id"?: string | null,"expires_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_pinned"?: boolean,"link_url"?: string | null,"publish_at"?: string,"published_at"?: string | null,"school_id": string,"slug": string,"sort_order"?: number,"title"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                    "archived_at"?: string | null,"body_md"?: string | null,"created_at"?: string,"created_by"?: string | null,"document_id"?: string | null,"expires_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_pinned"?: boolean,"is_welcome"?: boolean,"link_url"?: string | null,"publish_at"?: string,"published_at"?: string | null,"school_id": string,"slug": string,"sort_order"?: number,"subtitle"?: string | null,"title"?: string | null,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "archived_at"?: string | null,"body_md"?: string | null,"created_at"?: string,"created_by"?: string | null,"document_id"?: string | null,"expires_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_pinned"?: boolean,"link_url"?: string | null,"publish_at"?: string,"published_at"?: string | null,"school_id"?: string,"slug"?: string,"sort_order"?: number,"title"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                    "archived_at"?: string | null,"body_md"?: string | null,"created_at"?: string,"created_by"?: string | null,"document_id"?: string | null,"expires_at"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_pinned"?: boolean,"is_welcome"?: boolean,"link_url"?: string | null,"publish_at"?: string,"published_at"?: string | null,"school_id"?: string,"slug"?: string,"sort_order"?: number,"subtitle"?: string | null,"title"?: string | null,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -1702,7 +1702,7 @@ isOneToOne: false
                   ]
                 },"announcements": {
                   Row: {
-                    "attachment_name": string | null,"attachment_path": string | null,"attachment_size_bytes": number | null,"body_md": string | null,"expires_at": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"is_pinned": boolean,"link_url": string | null,"publish_at": string,"school_id": string,"school_slug": string,"slug": string,"title": string | null
+                    "attachment_name": string | null,"attachment_path": string | null,"attachment_size_bytes": number | null,"body_md": string | null,"expires_at": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"is_pinned": boolean,"is_welcome": boolean,"link_url": string | null,"publish_at": string,"school_id": string,"school_slug": string,"slug": string,"subtitle": string | null,"title": string | null
                   }
                   ComputedFields: never
                   Relationships: [
