@@ -31,3 +31,8 @@ export interface UseImageUploadResult {
   onRetryHandler: () => void;
   onCancelHandler: () => void;
 }
+
+export interface UploadResizedImageOptions {
+  schoolId: string;
+  file: File;
+}

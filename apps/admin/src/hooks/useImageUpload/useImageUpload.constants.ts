@@ -20,3 +20,4 @@ export const SMALL_PHOTO_WIDTH = 800;
 export const WEBP_MIME_TYPE = "image/webp";
 export const FULL_VARIANT_SUFFIX = "-2000";
 export const MEDIUM_VARIANT_WIDTH = 1200;
+export const IMAGE_MAX_BYTES = 5 * 1024 * 1024;

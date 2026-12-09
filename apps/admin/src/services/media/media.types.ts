@@ -13,6 +13,8 @@ export interface Media {
   altText: string | null;
   isDecorative: boolean;
   focalPoint: string | null;
+  // Bulk uploads (gallery) may have no description yet; publishing is blocked until one is set.
+  altPending: boolean;
 }
 
 export interface MediaInsert {
@@ -25,6 +27,8 @@ export interface MediaInsert {
   height?: number | null;
   altText?: string | null;
   isDecorative?: boolean;
+  // True when alt text may be empty (bulk upload); the gallery refuses to publish such a photo.
+  altPending?: boolean;
 }
 
 export interface UploadMediaFileOptions {

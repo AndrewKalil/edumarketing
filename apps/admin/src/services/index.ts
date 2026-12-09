@@ -30,3 +30,4 @@ export * from "./messages";
 export * from "./profile";
 export * from "./rollover";
 export * from "./platform";
+export * from "./gallery";

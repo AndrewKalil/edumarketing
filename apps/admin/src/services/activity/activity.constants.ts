@@ -31,4 +31,6 @@ export const ACTIVITY_TITLE_COLUMNS = {
   principles: "title",
   payment_methods: "title",
   school_years: "label",
+  gallery_photos: "title",
+  gallery_categories: "name",
 } as const;
