@@ -1,10 +1,9 @@
 import { createElement, useMemo } from "react";
 import { Spin, Tag } from "antd";
 
-import { BoardPage } from "~components";
+import { BoardPage, AddButton } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
-import { AthleticsAddButton } from "./AthleticsAddButton";
 import { ATHLETICS_PAGE_COPY } from "./AthleticsPage.constants";
 import { HonoursCard } from "./HonoursCard";
 import { useAthleticsPage } from "./hooks";
@@ -47,7 +46,7 @@ export const AthleticsPage = () => {
   return (
     <BoardPage
       description={ATHLETICS_PAGE_COPY.description}
-      actions={<AthleticsAddButton label={ATHLETICS_PAGE_COPY.addTeam} onClick={onAddTeamHandler} />}
+      actions={<AddButton label={ATHLETICS_PAGE_COPY.addTeam} onClick={onAddTeamHandler} />}
     >
       <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <TeamsCard

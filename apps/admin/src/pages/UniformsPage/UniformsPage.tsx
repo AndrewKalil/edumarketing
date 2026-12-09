@@ -1,13 +1,12 @@
 import { createElement, useMemo } from "react";
 import { Spin, Tag } from "antd";
 
-import { BoardPage } from "~components";
+import { BoardPage, AddButton } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
 import { useUniformsPage } from "./hooks";
 import { UniformGroupList } from "./UniformGroupList";
 import { UniformOptionDialog } from "./UniformOptionDialog";
-import { UniformsAddGroupButton } from "./UniformsAddGroupButton";
 import { UniformsEmptyState } from "./UniformsEmptyState";
 import { UNIFORMS_PAGE_COPY } from "./UniformsPage.constants";
 import { UniformsStrip } from "./UniformsStrip";
@@ -49,7 +48,7 @@ export const UniformsPage = () => {
   return (
     <BoardPage
       description={UNIFORMS_PAGE_COPY.description}
-      actions={<UniformsAddGroupButton onClick={onAddGroupHandler} />}
+      actions={<AddButton label={UNIFORMS_PAGE_COPY.addGroup} onClick={onAddGroupHandler} />}
     >
       <div className="flex min-w-0 flex-col gap-5">
         <UniformsStrip guideDocument={guideDocument} />

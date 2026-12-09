@@ -1,11 +1,10 @@
 import { createElement, useMemo } from "react";
 import { Spin, Tag } from "antd";
 
-import { BoardPage, StickyBar } from "~components";
+import { BoardPage, StickyBar, AddButton } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
 import { usePeoplePage } from "./hooks";
-import { PeopleAddButton } from "./PeopleAddButton";
 import { PeopleEmptyState } from "./PeopleEmptyState";
 import { PeopleFilters } from "./PeopleFilters";
 import { PeopleList } from "./PeopleList";
@@ -69,7 +68,7 @@ export const PeoplePage = () => {
     <BoardPage
       actions={
         isPastYear && !isStaffTab ? null : (
-          <PeopleAddButton
+          <AddButton
             label={
               isStaffTab
                 ? PEOPLE_PAGE_COPY.addStaff
