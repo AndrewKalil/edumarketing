@@ -1,10 +1,19 @@
-// The plus buttons show while the card is hovered or anything in it has keyboard focus. On a touch screen (no hover)
-// they are always shown.
+// The plus buttons show on one card at a time: the hovered one, or the one with keyboard focus. Focus put back on a
+// card after its dialog closes is not keyboard focus, so it does not count. While the pointer is over the chart only
+// the hovered card shows them. On a touch screen (no hover) they are always shown.
 .node {
   @apply relative;
 
   &:hover .add,
-  &:focus-within .add {
+  &:has(:focus-visible) .add {
+    @apply visible opacity-100;
+  }
+}
+
+:global(ul):hover .node:not(:hover) .add {
+  @apply invisible opacity-0;
+
+  @media (hover: none) {
     @apply visible opacity-100;
   }
 }
