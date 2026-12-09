@@ -1,3 +1,11 @@
+.column {
+  @apply mx-auto flex max-w-[680px] flex-col gap-5 narrow:-mx-[22px] narrow:max-w-none narrow:gap-3;
+}
+
 .list {
-  @apply m-0 list-none border-0 border-t border-solid border-primary p-0;
+  @apply m-0 flex list-none flex-col gap-5 p-0 narrow:gap-3;
+}
+
+.more {
+  @apply self-center;
 }

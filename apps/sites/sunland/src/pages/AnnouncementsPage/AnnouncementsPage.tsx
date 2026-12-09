@@ -1,16 +1,15 @@
-import { EmptyNote, PageHead, Section } from "~components";
+import { EmptyNote, PageHead, PostCard, Section } from "~components";
 import { ANNOUNCEMENTS_COPY } from "~constants/copy/announcements";
 import { useSchool } from "~providers";
 import ui from "~styles/ui.module.scss";
+import { Band } from "~utils";
 
-import { AnnouncementItem } from "./AnnouncementItem";
 import { useAnnouncementsPage } from "./AnnouncementsPage.hooks";
 import styles from "./AnnouncementsPage.module.scss";
-import { Pagination } from "./Pagination";
 
 export const AnnouncementsPage = () => {
   const { name, facebookUrl } = useSchool();
-  const { items, page, pageCount } = useAnnouncementsPage();
+  const { items, hasMore, sentinelRef, onShowMoreHandler } = useAnnouncementsPage();
 
   return (
     <>
@@ -19,15 +18,24 @@ export const AnnouncementsPage = () => {
         lede={`${ANNOUNCEMENTS_COPY.ledePrefix} ${name}.`}
         title={ANNOUNCEMENTS_COPY.title}
       />
-      <Section isAfterHead>
+      <Section band={Band.Grey} isAfterHead>
         {items.length > 0 ? (
-          <div className={ui.measure}>
-            <ul className={styles.list}>
+          <div className={styles.column}>
+            <ul aria-label={ANNOUNCEMENTS_COPY.feedLabel} className={styles.list}>
               {items.map((announcement) => (
-                <AnnouncementItem announcement={announcement} key={announcement.id} />
+                <li key={announcement.id}>
+                  <PostCard announcement={announcement} />
+                </li>
               ))}
             </ul>
-            {pageCount > 1 && <Pagination page={page} pageCount={pageCount} />}
+            {hasMore && (
+              <>
+                <div aria-hidden="true" ref={sentinelRef} />
+                <button className={`${ui.button} ${ui.buttonLine} ${styles.more}`} onClick={onShowMoreHandler} type="button">
+                  {ANNOUNCEMENTS_COPY.showOlder}
+                </button>
+              </>
+            )}
           </div>
         ) : (
           <EmptyNote
