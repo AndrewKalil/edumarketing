@@ -9,10 +9,9 @@ export const PLATFORM_THEME_TOKENS = deriveTheme({ primary: PLATFORM_PRIMARY_NEU
 
 export const PLATFORM_ANTD_TOKENS = toAntdTheme(PLATFORM_THEME_TOKENS).token;
 
-// Shape of the cleaner admin look (ticket 88): 40px controls with 8px corners, 16px sheets, round buttons, 24px dialogs.
+// Shape of the cleaner admin look (ticket 88): 40px controls with 8px corners, 16px sheets, 8px buttons, 24px dialogs.
 export const ADMIN_CONTROL_HEIGHT = 40;
 export const ADMIN_CONTROL_HEIGHT_SMALL = 32;
 export const ADMIN_RADIUS = 8;
 export const ADMIN_RADIUS_SHEET = 16;
 export const ADMIN_RADIUS_DIALOG = 24;
-export const ADMIN_RADIUS_PILL = 999;

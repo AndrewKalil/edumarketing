@@ -1,7 +1,7 @@
 # QA
 
-- [ ] Buttons across the admin are fully rounded; inputs and selects are 40px with 8px corners.
-- [ ] The top bar has the page's background, chevron breadcrumbs, a rounded count badge, the cloud "Saved to your draft" status and a round plus button.
+- [ ] Buttons across the admin have 8px corners, never pills or circles; inputs and selects are 40px with 8px corners.
+- [ ] The top bar has the page's background, chevron breadcrumbs, a rounded count badge, the cloud "Saved to your draft" status and an 8px-corner plus button.
 - [ ] List pages show one white rounded sheet with thin row lines; no bordered cards inside it.
 - [ ] Row drag and archive tools appear on hover and on keyboard focus, and are reachable with Tab.
 - [ ] Rows in their normal state carry no tag; only exceptions show ("Needs a photo", "Hidden").

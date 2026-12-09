@@ -20,7 +20,7 @@ export const GradeMaterialsPanel = (props: GradeMaterialsPanelProps) => {
         {canCopy && (
           <Button
             type="text"
-            shape="round"
+            
             icon={<Copy size={COURSE_PAGE_ICON_SIZE} aria-hidden="true" />}
             className="!text-[color:var(--color-primary)]"
             onClick={onCopy}

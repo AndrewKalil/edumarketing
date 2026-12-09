@@ -12,7 +12,6 @@ export const AddButton = (props: AddButtonProps) => {
     <Tooltip title={label} placement="bottomRight">
       <Button
         type="primary"
-        shape="circle"
         aria-label={label}
         disabled={isDisabled}
         icon={<Plus size={ADD_BUTTON_ICON_SIZE} aria-hidden="true" />}

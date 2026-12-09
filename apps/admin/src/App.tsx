@@ -9,7 +9,6 @@ import {
   ADMIN_FONT_FAMILY,
   ADMIN_RADIUS,
   ADMIN_RADIUS_DIALOG,
-  ADMIN_RADIUS_PILL,
   ADMIN_RADIUS_SHEET,
   PLATFORM_ANTD_TOKENS,
 } from "~constants";
@@ -27,9 +26,9 @@ const THEME = {
   },
   components: {
     Button: {
-      borderRadius: ADMIN_RADIUS_PILL,
-      borderRadiusSM: ADMIN_RADIUS_PILL,
-      borderRadiusLG: ADMIN_RADIUS_PILL,
+      borderRadius: ADMIN_RADIUS,
+      borderRadiusSM: ADMIN_RADIUS,
+      borderRadiusLG: ADMIN_RADIUS,
     },
     Modal: { borderRadiusLG: ADMIN_RADIUS_DIALOG },
   },

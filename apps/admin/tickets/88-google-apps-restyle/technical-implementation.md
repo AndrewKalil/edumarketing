@@ -3,11 +3,11 @@
 Work in small commits by layer: tokens → shell → shared components → pages. No hex in components; new values become tokens.
 
 ## 1. Tokens
-- Find `PLATFORM_ANTD_TOKENS` (imported in `apps/admin/src/App.tsx`) and set: `borderRadius: 8`, `borderRadiusLG: 16`, `controlHeight: 40`, `controlHeightSM: 32`. Add `components` overrides in `THEME`: `Button: { borderRadius: 999, borderRadiusSM: 999, borderRadiusLG: 999 }`, `Modal: { borderRadiusLG: 24 }`, `Segmented`/`Tag` left as is.
+- Find `PLATFORM_ANTD_TOKENS` (imported in `apps/admin/src/App.tsx`) and set: `borderRadius: 8`, `borderRadiusLG: 16`, `controlHeight: 40`, `controlHeightSM: 32`. Add `components` overrides in `THEME`: `Button: { borderRadius: 8, borderRadiusSM: 8, borderRadiusLG: 8 }`, `Modal: { borderRadiusLG: 24 }`, `Segmented`/`Tag` left as is.
 - `theme-defaults.scss`: add `--radius-sheet: 1rem`, `--radius-dialog: 1.5rem`, `--color-row-line` (a lighter line than `--color-line`, derived the same way), `--color-row-hover`, `--elevation-1` and `--elevation-2` (the two floating shadows). Values derive from existing tokens, not new brand colours.
 
 ## 2. Shell
-- `AppShell/TopBar`: background `var(--color-tint-2)` (page background), no bottom border, breadcrumb separators as lucide `ChevronRight`, leaf 18px/500, parent crumbs 18px muted. Count badge: `rounded-full`, tint background, primary text, 12px/600. `SaveStatus`: lucide `CloudCheck` (or `Cloud` + `Check`). Plus button: 40px circle with `--elevation-1`.
+- `AppShell/TopBar`: background `var(--color-tint-2)` (page background), no bottom border, breadcrumb separators as lucide `ChevronRight`, leaf 18px/500, parent crumbs 18px muted. Count badge: `rounded-full`, tint background, primary text, 12px/600. `SaveStatus`: lucide `CloudCheck` (or `Cloud` + `Check`). Plus button: 40px square with 8px corners with `--elevation-1`.
 - `--topbar-height` unchanged (4rem).
 
 ## 3. Shared components
@@ -15,7 +15,7 @@ Work in small commits by layer: tokens → shell → shared components → pages
 - `CardSection`: add `variant="sheet"` (no border, `--radius-sheet`, 16px/600 heading without bottom border). Keep the old variant until every page has moved, then make sheet the default and delete the old one.
 - `SortableList` rows: thin `--color-row-line` separators instead of bordered cards; `ListRowStatus` for exceptions; hover tools pattern (`opacity-0`, visible on `:hover`/`:focus-within`).
 - `admin-table` in `globals.scss`: header text 13px/600 muted, 1px row lines in `--color-row-line`, row hover `--color-row-hover`; table sits on a sheet.
-- Dialogs (`PersonDialog`, `DocumentSetupDialog`, `DocumentUploadDialog`, `NoteModal`, `SubmitModal`, `SendBackModal`, lunch drawer): 22px/500 title, 40px round header icon buttons, right preview column on `var(--color-tint-2)` with `--radius-sheet`, footer note + Done.
+- Dialogs (`PersonDialog`, `DocumentSetupDialog`, `DocumentUploadDialog`, `NoteModal`, `SubmitModal`, `SendBackModal`, lunch drawer): 22px/500 title, 40px 8px-corner header icon buttons, right preview column on `var(--color-tint-2)` with `--radius-sheet`, footer note + Done.
 - Filters: a `FilterChip` component (Dropdown trigger, 32px `rounded-lg`, outlined; selected tinted with `Check`) and a `SearchBar` (44px `rounded-full`, filled). Replace Selects used as filters on People, Documents, Events, Announcements.
 - Mobile: floating add button (56px, 16px corners, `--elevation-2`) replaces the top-bar plus below `md`.
 

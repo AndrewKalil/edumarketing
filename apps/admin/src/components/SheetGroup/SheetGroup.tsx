@@ -20,7 +20,7 @@ export const SheetGroup = (props: SheetGroupProps) => {
         {actionLabel && (
           <Button
             type="text"
-            shape="round"
+            
             aria-label={actionAriaLabel}
             disabled={isActionDisabled}
             icon={<Plus size={SHEET_GROUP_ICON_SIZE} aria-hidden="true" />}

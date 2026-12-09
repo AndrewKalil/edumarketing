@@ -90,8 +90,8 @@ Nav active state: white text + `var(--color-accent)` (gold) left-border indicato
 The admin follows a quieter, Google-apps-like language, still in the school's brand. Shape tokens live in `App.tsx` (`THEME`) and `theme-defaults.scss`; never hardcode radii or shadows.
 - **Surfaces:** a page's lists sit on one white sheet (`--radius-sheet`, 16px, no border) on the tinted page background. No boxes inside boxes.
 - **Rows:** thin `--color-row-line` separators, `--color-row-hover` tint, row tools (drag, archive) visible on hover and focus. Normal state carries no tag; only exceptions ("Needs a photo", "Hidden") show.
-- **Controls:** buttons fully rounded; inputs and selects 40px with 8px corners; filters as chips; search as a rounded filled bar.
-- **Top bar:** page background (no white strip, no border), chevron breadcrumb, rounded count badge, cloud "Saved to your draft", round primary plus button.
+- **Controls:** buttons with 8px corners (never pill or circle); inputs and selects 40px with 8px corners; filters as chips; search as a rounded filled bar.
+- **Top bar:** page background (no white strip, no border), chevron breadcrumb, rounded count badge, cloud "Saved to your draft", square-rounded primary plus button (8px, not a circle).
 - **Dialogs:** `--radius-dialog` (24px), 22px title, footer "Changes save to your draft as you type." next to Done.
 - **Shadows** only on floating things (dialogs, popovers, floating add buttons, bottom sheets): `--elevation-1`, `--elevation-2`.
 - Pages not yet moved to the sheet look still use `CardSection` headers and `admin-table`; ticket 88 tracks the migration.

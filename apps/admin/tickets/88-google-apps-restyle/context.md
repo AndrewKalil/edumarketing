@@ -10,8 +10,8 @@ The owner wants the admin to feel cleaner, closer to Google's apps. Tickets 83 t
 The same visual language on every admin page, keeping the school's brand (dark sidebar, green and gold, Open Sans):
 - **Surfaces:** a page's lists sit on one white sheet with 16px corners and no border, on the tinted page background. No boxes inside boxes.
 - **Lists:** rows separated by a thin line, light hover tint, row tools (drag, archive) shown on hover and focus. The normal state is not tagged; only exceptions ("Needs a photo", "Hidden") show.
-- **Controls:** buttons fully rounded; inputs and selects 40px with 8px corners; filters as chips; search as a rounded filled bar.
-- **Top bar:** same background as the page (no white strip), breadcrumb with chevrons, count as a small rounded badge, "Saved to your draft" with a cloud icon, round primary plus button.
+- **Controls:** buttons with 8px corners (never pill or circle); inputs and selects 40px with 8px corners; filters as chips; search as a rounded filled bar.
+- **Top bar:** same background as the page (no white strip), breadcrumb with chevrons, count as a small rounded badge, "Saved to your draft" with a cloud icon, square-rounded primary plus button (8px, not a circle).
 - **Dialogs:** 24px corners, 22px title, two-column with a grey preview panel, footer "Changes save to your draft as you type." next to Done.
 - **Shadows** only on floating things (dialogs, popovers, floating add buttons, bottom sheets).
 - Sidebar unchanged (dark, gold indicator), per `CLAUDE.md`.
