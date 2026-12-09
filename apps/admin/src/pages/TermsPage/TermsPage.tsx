@@ -59,7 +59,7 @@ export const TermsPage = () => {
         />
       )}
       {terms.length > 0 && (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 rounded-[var(--radius-sheet)] bg-[color:var(--color-white)] px-6 py-2">
           <TermsList
             terms={terms}
             overlapNames={overlapNames}

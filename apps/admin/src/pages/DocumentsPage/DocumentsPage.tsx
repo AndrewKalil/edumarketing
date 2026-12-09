@@ -53,6 +53,7 @@ export const DocumentsPage = () => {
 
   return (
     <ListPage
+      variant="bare"
       title={DOCUMENTS_PAGE_COPY.title}
       count={count}
       primaryAction={

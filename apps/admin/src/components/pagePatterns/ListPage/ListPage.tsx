@@ -12,7 +12,7 @@ import type { ListPageProps } from "./ListPage.types";
 // count wires a numeric badge next to the breadcrumb leaf via useSetTitleBadge.
 // Filters and table headers stick below the topbar while scrolling.
 export const ListPage = (props: ListPageProps) => {
-  const { primaryAction, filters, pagination, children, count, variant = "plain" } = props;
+  const { primaryAction, filters, pagination, children, count, variant = "sheet" } = props;
   const isSheet = variant === "sheet";
   const { rootRef, filtersRef } = useStickyOffset();
 

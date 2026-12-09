@@ -23,6 +23,8 @@ export const TermsList = (props: TermsListProps) => {
   return (
     <SortableList<Term>
       items={terms}
+      variant="row"
+      itemClassName="border-b border-[color:var(--color-row-line)] py-4 last:border-b-0"
       isDisabled={isReadOnly}
       onReorder={onReorder}
       renderItem={renderItemHandler}
