@@ -1,4 +1,4 @@
-export const ANNOUNCEMENT_ACTIONS_COPY = {
+export const COMPOSER_ACTIONS_COPY = {
   archive: "Archive",
   restore: "Restore",
   duplicate: "Duplicate",

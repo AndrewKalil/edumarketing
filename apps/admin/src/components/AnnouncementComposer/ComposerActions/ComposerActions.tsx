@@ -1,26 +1,26 @@
 import { Button, Tooltip } from "antd";
 import { Archive, ArchiveRestore, Copy, Trash2 } from "lucide-react";
 
-import { ANNOUNCEMENT_ACTIONS_COPY } from "./AnnouncementActions.constants";
-import { useAnnouncementActions } from "./AnnouncementActions.hooks";
-import type { AnnouncementActionsProps } from "./AnnouncementActions.types";
+import { COMPOSER_ACTIONS_COPY } from "./ComposerActions.constants";
+import { useComposerActions } from "./ComposerActions.hooks";
+import type { ComposerActionsProps } from "./ComposerActions.types";
 
 const ICON_SIZE = 15;
 
-export const AnnouncementActions = (props: AnnouncementActionsProps) => {
+export const ComposerActions = (props: ComposerActionsProps) => {
   const { isArchived, canDelete, isDeletable, onArchiveToggleHandler, onDuplicateHandler, onDeleteHandler } =
-    useAnnouncementActions(props);
+    useComposerActions(props);
 
   return (
     <div className="flex items-center gap-1">
-      <Tooltip title={isArchived ? ANNOUNCEMENT_ACTIONS_COPY.restore : ANNOUNCEMENT_ACTIONS_COPY.archive} placement="bottomRight">
+      <Tooltip title={isArchived ? COMPOSER_ACTIONS_COPY.restore : COMPOSER_ACTIONS_COPY.archive} placement="bottomRight">
         <Button
           type="text"
           icon={isArchived ? <ArchiveRestore size={ICON_SIZE} /> : <Archive size={ICON_SIZE} />}
           onClick={onArchiveToggleHandler}
         />
       </Tooltip>
-      <Tooltip title={ANNOUNCEMENT_ACTIONS_COPY.duplicate} placement="bottomRight">
+      <Tooltip title={COMPOSER_ACTIONS_COPY.duplicate} placement="bottomRight">
         <Button
           type="text"
           icon={<Copy size={ICON_SIZE} />}
@@ -29,7 +29,7 @@ export const AnnouncementActions = (props: AnnouncementActionsProps) => {
       </Tooltip>
       {canDelete && (
         <Tooltip
-          title={isDeletable ? ANNOUNCEMENT_ACTIONS_COPY.delete : ANNOUNCEMENT_ACTIONS_COPY.deleteDisabled}
+          title={isDeletable ? COMPOSER_ACTIONS_COPY.delete : COMPOSER_ACTIONS_COPY.deleteDisabled}
           placement="bottomRight"
         >
           <span>
