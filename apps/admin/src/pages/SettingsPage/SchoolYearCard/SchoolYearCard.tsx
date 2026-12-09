@@ -17,6 +17,7 @@ export const SchoolYearCard = (props: SchoolYearCardProps) => {
 
   return (
     <CardSection
+      variant="sheet"
       title={SCHOOL_YEAR_CARD_COPY.title}
       description={SCHOOL_YEAR_CARD_COPY.startNewYearHint}
       action={
