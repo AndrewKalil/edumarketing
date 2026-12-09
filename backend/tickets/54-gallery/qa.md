@@ -8,7 +8,7 @@
 - [x] A photo whose media is `alt_pending` cannot be published; the message names the missing description.
 - [x] After alt text is set in the same draft, the same photo publishes and `alt_pending` is false.
 - [x] Pinning a 6th photo in one school fails at publish; pinning 5 works; another school is unaffected.
-- [ ] `gallery_home_pin_limit()` returns the same number as `GALLERY_HOME_PIN_LIMIT` in `packages/domain`.
+- [x] `gallery_home_pin_limit()` returns the same number as `GALLERY_HOME_PIN_LIMIT` in `packages/domain`.
 - [x] A photo with `image_media_id` from another school is rejected.
 - [x] `public_api.gallery_photos` omits: unpublished, archived, alt-pending, and past-year photos. It includes evergreen and current-year photos.
 - [x] A decorative photo shows an empty `image_alt` in the view.

@@ -10,6 +10,7 @@ export enum SectionKey {
   Admissions = "admissions",
   Academics = "academics",
   About = "about",
+  Gallery = "gallery",
   Pages = "pages",
 }
 
