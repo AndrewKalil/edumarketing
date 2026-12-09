@@ -1,45 +1,61 @@
 .slide {
-  @apply absolute inset-0 z-[3] flex items-center pb-16 pt-6 text-white opacity-0 transition-opacity duration-300 motion-reduce:transition-none;
-
-  background: linear-gradient(
-    90deg,
-    rgb(var(--color-primary-deep-rgb) / 0.92) 30%,
-    rgb(var(--color-primary-deep-rgb) / 0.55) 100%
-  );
-
-  @screen narrow {
-    @apply items-start overflow-y-auto pt-5;
-
-    background: rgb(var(--color-primary-deep-rgb) / 0.88);
-  }
+  @apply absolute inset-0 z-[3] flex pb-16 text-white opacity-0 transition-opacity duration-300 motion-reduce:transition-none;
 }
 
 .active {
   @apply opacity-100;
 }
 
-.inner {
-  @apply grid items-center gap-12 narrow:grid-cols-1 narrow:gap-4;
+// No photo: the hero's faded background shows through a shade, like the first slide.
+.plain {
+  @apply items-center;
+
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-primary-deep-rgb) / 0.92) 30%,
+    rgb(var(--color-primary-deep-rgb) / 0.55) 100%
+  );
 }
 
-.textAndPhoto {
-  @apply grid-cols-[minmax(0,7fr)_minmax(0,5fr)];
+// A photo replaces the background; the text sits at the bottom over a shade.
+.withPhoto {
+  @apply items-end bg-primary-deep;
+}
 
-  .photo {
-    @apply narrow:order-first;
+.photo {
+  @apply absolute inset-0;
+
+  &::after {
+    @apply absolute inset-0;
+
+    content: "";
+    background: linear-gradient(
+      180deg,
+      rgb(var(--color-primary-deep-rgb) / 0.15) 0%,
+      rgb(var(--color-primary-deep-rgb) / 0.88) 100%
+    );
   }
 }
 
-.textOnly {
-  @apply grid-cols-1 justify-items-center text-center;
+// A photo-only post is kept clear, with only a light shade for the button.
+.photoOnly::after {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--color-primary-deep-rgb) / 0) 60%,
+    rgb(var(--color-primary-deep-rgb) / 0.6) 100%
+  );
+}
+
+.inner {
+  @apply relative;
+}
+
+.centered {
+  @apply text-center;
 
   .copy {
     @apply items-center;
   }
-}
-
-.photoOnly {
-  @apply grid-cols-1 justify-items-center gap-6 narrow:gap-4;
 }
 
 .copy {
@@ -55,11 +71,11 @@
 }
 
 .title {
-  @apply m-0 line-clamp-3 text-[44px] font-bold leading-[1.15] tracking-[-0.02em] text-white narrow:text-[28px];
+  @apply m-0 line-clamp-3 max-w-[22em] text-[44px] font-bold leading-[1.15] tracking-[-0.02em] text-white narrow:text-[28px];
 }
 
 .excerpt {
-  @apply m-0 line-clamp-2 max-w-[38em] text-lg leading-[1.55] text-on-primary-soft;
+  @apply m-0 line-clamp-2 max-w-[38em] text-lg leading-[1.55] text-white narrow:text-base;
 }
 
 .button {
@@ -67,20 +83,5 @@
 
   &:hover {
     @apply bg-accent-light text-primary-deep;
-  }
-}
-
-.photo {
-  @apply w-full;
-}
-
-// A photo-only post fills the slide height without cropping past the hero.
-.photoOnly .photo {
-  @apply order-first;
-
-  max-width: min(100%, calc((100svh - var(--hero-offset, 160px) - 10rem) * 1.5));
-
-  @screen narrow {
-    max-width: 100%;
   }
 }

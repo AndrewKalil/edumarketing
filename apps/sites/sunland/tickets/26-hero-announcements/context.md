@@ -9,7 +9,7 @@ Announcements should be the first thing visitors see, not a section at the botto
 ## End state
 - The home hero opens exactly as today (brand colour, faded photo, crest, title, subtitle).
 - After 3 seconds it advances through up to 6 announcements (`getHeroAnnouncements`, domain 25), then loops back to the hero.
-- Announcement slide: gold label chip ("Pinned" or "Announcement"), date, headline, two-line excerpt, gold button **See it in announcements** to `/announcements`, and the post photo as a framed card when it has one. Text-only slides centre the text on the faded hero photo. A photo-only post shows the photo large with no text, plus the button.
+- Announcement slide: gold label chip ("Pinned" or "Announcement"), date, headline, two-line excerpt, gold button **See it in announcements** to `/announcements`, and the post photo as the slide background when it has one (text sits at the bottom over a shade). Without a photo the slide uses the hero background, text centred. A photo-only post shows only the photo and the button.
 - Controls: dots (hero + one per post) and previous/next buttons, 44px targets. Pauses on keyboard focus and while the tab is hidden (not on hover). `prefers-reduced-motion`: no autoplay.
 - Pre-rendered HTML contains only the hero slide and the controls; autoplay starts after hydration, so the first paint is identical to today.
 - With no live announcements: no controls, no motion.
