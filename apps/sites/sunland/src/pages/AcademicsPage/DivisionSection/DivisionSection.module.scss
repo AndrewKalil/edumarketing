@@ -1,7 +1,15 @@
-.groups {
+.columns {
   @apply mt-6;
 }
 
-.group {
-  @apply grid grid-cols-[200px_minmax(0,1fr)] gap-6 narrow:grid-cols-1 narrow:gap-1;
+.split {
+  @apply grid grid-cols-2 gap-12 narrow:grid-cols-1 narrow:gap-9;
+}
+
+.columnName {
+  @apply mb-1 mt-0 text-xl font-semibold text-primary;
+}
+
+.leader {
+  @apply mb-3 mt-0;
 }

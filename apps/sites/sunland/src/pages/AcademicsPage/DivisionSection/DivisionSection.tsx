@@ -3,16 +3,18 @@ import cn from "classnames";
 import { Photo, PhotoRatio, Section } from "~components";
 import ui from "~styles/ui.module.scss";
 
+import { GradeList } from "../GradeList";
 import styles from "./DivisionSection.module.scss";
 import type { DivisionSectionProps } from "./DivisionSection.types";
 
-// One half of the school. Without a photo the text takes the full width at a readable measure.
+// One top-level division. Subdivisions sit side by side; without a photo the text keeps a readable measure.
 export const DivisionSection = (props: DivisionSectionProps) => {
-  const { id, band, division, photo, isAfterHead } = props;
-  const { heading, subline, body, groups } = division;
+  const { section, photo, isAfterHead } = props;
+  const { anchor, band, division, subline, columns } = section;
+  const isSplit = columns.length > 1;
 
   return (
-    <Section band={band} className={cn(photo && ui.split57)} id={id} isAfterHead={isAfterHead}>
+    <Section band={band} className={cn(photo && ui.split57)} id={anchor} isAfterHead={isAfterHead}>
       {photo && (
         <Photo
           alt={photo.alt}
@@ -23,18 +25,19 @@ export const DivisionSection = (props: DivisionSectionProps) => {
           src={photo.src}
         />
       )}
-      <div className={cn(!photo && ui.measure)}>
-        <h2 className={ui.h2}>{heading}</h2>
-        <p className={ui.muted}>{subline}</p>
-        <p>{body}</p>
-        <ul className={cn(ui.rows, styles.groups)}>
-          {groups.map((group) => (
-            <li className={styles.group} key={group.label}>
-              <b>{group.label}</b>
-              {group.lead && <span>{group.lead}</span>}
-            </li>
+      <div className={cn(!photo && !isSplit && ui.measure)}>
+        <h2 className={ui.h2}>{division.name}</h2>
+        {subline && <p className={ui.muted}>{subline}</p>}
+        {division.description && <p className={cn(!photo && isSplit && ui.measure)}>{division.description}</p>}
+        <div className={cn(styles.columns, isSplit && styles.split)}>
+          {columns.map((column) => (
+            <div key={column.id}>
+              {column.name && <h3 className={styles.columnName}>{column.name}</h3>}
+              {column.leaderLine && <p className={cn(ui.muted, styles.leader)}>{column.leaderLine}</p>}
+              <GradeList grades={column.grades} />
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </Section>
   );

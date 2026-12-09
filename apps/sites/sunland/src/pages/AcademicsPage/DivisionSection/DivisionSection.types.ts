@@ -1,6 +1,4 @@
-import type { Band } from "~utils";
-
-import type { Division } from "../AcademicsPage.types";
+import type { AcademicsSection } from "../AcademicsPage.types";
 
 export interface DivisionPhoto {
   src: string;
@@ -10,9 +8,7 @@ export interface DivisionPhoto {
 }
 
 export interface DivisionSectionProps {
-  id: string;
-  division: Division;
-  band?: Band;
+  section: AcademicsSection;
   photo?: DivisionPhoto;
   isAfterHead?: boolean;
 }
