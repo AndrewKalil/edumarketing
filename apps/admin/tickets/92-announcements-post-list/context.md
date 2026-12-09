@@ -20,3 +20,8 @@ The admin list should look like the thing it publishes, so staff see photos and 
 ## References
 - Canvas board "4 · Admin: announcements as posts"
 - `apps/admin/src/pages/AnnouncementsPage/`, `apps/admin/src/components/AnnouncementStatusBadge/`
+
+## Built differently from the plan
+- An **Archived** chip was added after Expired: without it an archived post could not be reached to Restore it.
+- The photo shortcut in the prompt bar opens the same composer as the bar (no photo-first flow yet).
+- The crest was split out of `ComposerAuthor` into `ComposerAuthorCrest` so the prompt bar and cards share it.

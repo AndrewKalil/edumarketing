@@ -1,69 +1,68 @@
-import { Empty, Segmented } from "antd";
+import { createElement, useMemo } from "react";
 
-import { AddButton, AnnouncementComposer, ListPage, PageLoader } from "~components";
-import { useSetPageTitle } from "~hooks";
+import { AddButton, AnnouncementComposer, PageLoader } from "~components";
+import { useSetPageTitle, useSetTitleBadge, useSetTopBarActions } from "~hooks";
 
-import { AnnouncementRow } from "./AnnouncementRow";
 import {
   ANNOUNCEMENT_FILTER_OPTIONS,
   ANNOUNCEMENTS_PAGE_COPY,
+  COUNT_BADGE_CLASS,
+  POST_COLUMN_CLASS,
 } from "./AnnouncementsPage.constants";
 import { useAnnouncementsPage } from "./AnnouncementsPage.hooks";
+import { PostCard } from "./PostCard";
+import { PostFilters } from "./PostFilters";
+import { PostPrompt } from "./PostPrompt";
 
-
-// List of announcements: filters in the URL, newest first with pinned on top (design 08).
+// Announcements as posts, the way families see them: a prompt bar, filter chips, then one centred column of cards.
 export const AnnouncementsPage = () => {
   useSetPageTitle(ANNOUNCEMENTS_PAGE_COPY.title);
   const {
     filter,
     filteredEntries,
+    allCount,
+    documentNames,
     isLoading,
     timezone,
-    now,
     composerId,
     onFilterChangeHandler,
     onCreateHandler,
+    onOpenHandler,
     onComposerCloseHandler,
   } = useAnnouncementsPage();
+
+  // createElement (not JSX) so the count badge can be built in a memo; the count is a primitive dependency.
+  const countBadge = useMemo(() => createElement("span", { className: COUNT_BADGE_CLASS }, allCount), [allCount]);
+  const primaryAction = useMemo(
+    () => createElement(AddButton, { label: ANNOUNCEMENTS_PAGE_COPY.create, onClick: onCreateHandler }),
+    [onCreateHandler],
+  );
+  useSetTitleBadge(countBadge);
+  useSetTopBarActions(primaryAction);
 
   if (isLoading) return <PageLoader label={ANNOUNCEMENTS_PAGE_COPY.loading} />;
 
   return (
-    <ListPage
-      title={ANNOUNCEMENTS_PAGE_COPY.title}
-      count={filteredEntries.length}
-      primaryAction={
-        <AddButton label={ANNOUNCEMENTS_PAGE_COPY.create} onClick={onCreateHandler} />
-      }
-      filters={
-        <Segmented
-          aria-label="Filter announcements"
-          options={ANNOUNCEMENT_FILTER_OPTIONS}
-          value={filter}
-          onChange={onFilterChangeHandler}
-        />
-      }
-    >
-      {filteredEntries.length === 0 && <Empty description={ANNOUNCEMENTS_PAGE_COPY.emptyByFilter[filter]} />}
-      {filteredEntries.length > 0 && (
-        <table className="admin-table admin-table--clickable">
-          <thead>
-            <tr>
-              <th scope="col">{ANNOUNCEMENTS_PAGE_COPY.columns.title}</th>
-              <th scope="col">{ANNOUNCEMENTS_PAGE_COPY.columns.status}</th>
-              <th scope="col">{ANNOUNCEMENTS_PAGE_COPY.columns.visible}</th>
-              <th scope="col">{ANNOUNCEMENTS_PAGE_COPY.columns.updated}</th>
-              <th scope="col" aria-label="Open" />
-            </tr>
-          </thead>
-          <tbody>
-            {filteredEntries.map((entry) => (
-              <AnnouncementRow key={entry.announcement.id} entry={entry} timezone={timezone} now={now} />
-            ))}
-          </tbody>
-        </table>
-      )}
+    <div className="rounded-[var(--radius-sheet)] bg-[color:var(--color-white)] px-4 py-6 md:px-6">
+      <div className={POST_COLUMN_CLASS}>
+        <PostPrompt onOpen={onCreateHandler} />
+        <PostFilters options={ANNOUNCEMENT_FILTER_OPTIONS} value={filter} onChange={onFilterChangeHandler} />
+        {filteredEntries.length === 0 && (
+          <p className="m-0 py-8 text-center text-sm text-[color:var(--color-muted)]">
+            {ANNOUNCEMENTS_PAGE_COPY.emptyByFilter[filter]}
+          </p>
+        )}
+        {filteredEntries.map((entry) => (
+          <PostCard
+            key={entry.announcement.id}
+            entry={entry}
+            timezone={timezone}
+            documentName={documentNames.get(entry.announcement.documentId ?? "") ?? null}
+            onOpen={onOpenHandler}
+          />
+        ))}
+      </div>
       <AnnouncementComposer announcementId={composerId} onClose={onComposerCloseHandler} />
-    </ListPage>
+    </div>
   );
 };

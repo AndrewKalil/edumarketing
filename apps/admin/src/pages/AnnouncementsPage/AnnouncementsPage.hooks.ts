@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 import { ANNOUNCEMENT_ID_PARAM, ANNOUNCEMENT_NEW_ID, SchoolRoutePath } from "~constants";
-import { useAnnouncementOverlay, useAutosaveRow, useCurrentSchool } from "~hooks";
+import { useAnnouncementOverlay, useAutosaveRow, useCurrentSchool, useDocumentOverlay } from "~hooks";
 import { ANNOUNCEMENTS_TABLE } from "~services";
 
 import {
@@ -17,6 +17,7 @@ const parseFilter = (value: string | null): AnnouncementFilter =>
 
 export const useAnnouncementsPage = () => {
   const { entries, isLoading, timezone, now } = useAnnouncementOverlay();
+  const { entries: documentEntries } = useDocumentOverlay();
   const { createRow } = useAutosaveRow();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -31,12 +32,20 @@ export const useAnnouncementsPage = () => {
     () => entries.filter((entry) => ANNOUNCEMENT_FILTER_STATUSES[filter].includes(entry.status)),
     [entries, filter],
   );
+  const allCount = useMemo(
+    () => entries.filter((entry) => ANNOUNCEMENT_FILTER_STATUSES[AnnouncementFilter.All].includes(entry.status)).length,
+    [entries],
+  );
+  const documentNames = useMemo(
+    () => new Map(documentEntries.map((entry) => [entry.document.id, entry.document.name])),
+    [documentEntries],
+  );
 
   const onFilterChangeHandler = useCallback(
-    (value: string | number) =>
+    (value: AnnouncementFilter) =>
       setSearchParams((prev) => {
         const next = new URLSearchParams(prev);
-        next.set(ANNOUNCEMENT_FILTER_PARAM, String(value));
+        next.set(ANNOUNCEMENT_FILTER_PARAM, value);
         return next;
       }),
     [setSearchParams],
@@ -51,6 +60,11 @@ export const useAnnouncementsPage = () => {
     });
     navigate({ pathname: `${getSchoolPath(SchoolRoutePath.Announcements)}/${rowId}`, search }, { replace: routeId !== null });
   }, [createRow, navigate, getSchoolPath, search, routeId]);
+
+  const onOpenHandler = useCallback(
+    (id: string) => navigate({ pathname: `${getSchoolPath(SchoolRoutePath.Announcements)}/${id}`, search }),
+    [navigate, getSchoolPath, search],
+  );
 
   // The address /announcements/new makes the row, then swaps itself for the row's own address.
   useEffect(() => {
@@ -73,12 +87,15 @@ export const useAnnouncementsPage = () => {
   return {
     filter,
     filteredEntries,
+    allCount,
+    documentNames,
     isLoading,
     timezone,
     now,
     composerId,
     onFilterChangeHandler,
     onCreateHandler,
+    onOpenHandler,
     onComposerCloseHandler,
   };
 };
