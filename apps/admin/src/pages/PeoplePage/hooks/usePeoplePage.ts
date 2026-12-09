@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { PersonCategory, PersonDivision, PersonGender, PersonRole, getDivisionDescendantIds } from "@edumarketing/domain";
+import { PersonCategory, PersonGender, PersonRole, getDivisionDescendantIds } from "@edumarketing/domain";
 import { useQuery } from "@tanstack/react-query";
 
 import { useAutosaveList, useAutosaveRow, useCurrentSchool, useDivisions } from "~hooks";
@@ -119,7 +119,7 @@ export const usePeoplePage = () => {
         gender: PersonGender.Unspecified,
         showOnSite: true,
         sortOrder: activePeople.length,
-        ...(isStaffTab ? { division: PersonDivision.WholeSchool } : { schoolYearId: yearId }),
+        ...(isStaffTab ? {} : { schoolYearId: yearId }),
         // Adding while filtered to a division puts the person in it.
         ...(divisionId ? { divisionId } : {}),
       },

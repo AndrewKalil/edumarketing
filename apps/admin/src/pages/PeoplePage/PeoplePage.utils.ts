@@ -1,4 +1,4 @@
-import { PersonCategory, PersonDivision, PersonGender, PersonRole, getDuplicatePrincipal } from "@edumarketing/domain";
+import { PersonCategory, PersonGender, PersonRole, getDuplicatePrincipal } from "@edumarketing/domain";
 
 import type { Division, Person } from "~services";
 
@@ -27,7 +27,6 @@ export const normalizePerson = (row: NormalizePersonInput): Person => ({
   displayTitle: row.displayTitle ?? null,
   honorific: row.honorific ?? null,
   fullName: row.fullName ?? "",
-  division: row.division ?? PersonDivision.WholeSchool,
   divisionId: row.divisionId ?? null,
   gender: row.gender ?? PersonGender.Unspecified,
   imageMediaId: row.imageMediaId ?? null,

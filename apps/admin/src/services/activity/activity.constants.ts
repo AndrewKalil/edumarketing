@@ -26,8 +26,6 @@ export const ACTIVITY_TITLE_COLUMNS = {
   admission_steps: "title",
   admission_dates: "label",
   required_documents: "label",
-  course_levels: "heading",
-  course_subjects: "name",
   timetable_schedules: "heading",
   about_reasons: "title",
   principles: "title",

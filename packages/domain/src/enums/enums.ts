@@ -103,9 +103,3 @@ export enum PersonGender {
   Male = "male",
   Unspecified = "unspecified",
 }
-
-export enum PersonDivision {
-  HighSchool = "high_school",
-  LowerSchool = "lower_school",
-  WholeSchool = "whole_school",
-}

@@ -6,7 +6,6 @@ import type {
   LunchItemKind,
   MemberRole,
   PersonCategory,
-  PersonDivision,
   PersonGender,
   PersonRole,
   SectionKey,
@@ -26,7 +25,6 @@ export interface EnumParityCheck {
   personCategory: AssertEqual<`${PersonCategory}`, DatabaseEnums["person_category"]>;
   personRole: AssertEqual<`${PersonRole}`, DatabaseEnums["person_role"]>;
   personGender: AssertEqual<`${PersonGender}`, DatabaseEnums["person_gender"]>;
-  personDivision: AssertEqual<`${PersonDivision}`, DatabaseEnums["person_division"]>;
 }
 
 export const ENUM_PARITY: EnumParityCheck = {
@@ -38,5 +36,4 @@ export const ENUM_PARITY: EnumParityCheck = {
   personCategory: true,
   personRole: true,
   personGender: true,
-  personDivision: true,
 };

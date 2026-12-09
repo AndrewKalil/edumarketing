@@ -1,4 +1,4 @@
-import { PersonDivision, PersonGender, PersonRole } from "../enums";
+import { PersonGender, PersonRole } from "../enums";
 import type { TitleSet } from "./people.types";
 
 // Role x gender wording. A Record, so adding a role is a compile error until its row exists.
@@ -37,12 +37,6 @@ export const STUDENT_ROLES: readonly PersonRole[] = [
   PersonRole.DeputyHeadPrefect,
   PersonRole.Prefect,
 ];
-
-export const PERSON_DIVISION_LABELS: Record<PersonDivision, string> = {
-  [PersonDivision.WholeSchool]: "Whole school",
-  [PersonDivision.HighSchool]: "High school",
-  [PersonDivision.LowerSchool]: "Elementary",
-};
 
 export const PERSON_GENDER_LABELS: Record<PersonGender, string> = {
   [PersonGender.Female]: "Female",

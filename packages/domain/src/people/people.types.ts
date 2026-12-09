@@ -1,4 +1,4 @@
-import type { PersonCategory, PersonDivision, PersonGender, PersonRole } from "../enums";
+import type { PersonCategory, PersonGender, PersonRole } from "../enums";
 
 export interface TitleSet {
   female: string;
@@ -30,8 +30,4 @@ export interface PersonPrincipalSource extends PersonNameSource {
   role: PersonRole;
   sortOrder: number;
   archivedAt: string | null;
-}
-
-export interface PersonDivisionSource {
-  division: PersonDivision | null;
 }
