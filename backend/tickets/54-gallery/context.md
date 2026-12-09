@@ -25,3 +25,6 @@ There is no place to store gallery photos or categories, and `media` requires al
 
 ## References
 - `docs/schema.md` §2.5, §2.11
+
+## Follow-up fix
+`20260101008900_effective_value_sees_created_rows.sql`: `effective_value` ignored a row created in the same draft, so setting one of its fields to null was dropped as a no-op (a bulk-uploaded photo could not go back to "Every year" or "No category"). Found while testing admin 89.
