@@ -17,6 +17,10 @@
   z-index: 2;
 }
 
+.list-page--sheet .admin-table thead th {
+  background: var(--color-white);
+}
+
 .admin-table {
   width: 100%;
   border-collapse: collapse;

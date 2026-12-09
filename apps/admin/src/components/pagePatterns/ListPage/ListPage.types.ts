@@ -7,6 +7,8 @@ export interface ListPageProps {
   primaryAction?: ReactNode;
   filters?: ReactNode;
   pagination?: ReactNode;
+  // "sheet": the list sits on one white rounded sheet. "plain" is the older look until every page has moved.
+  variant?: "plain" | "sheet";
   // The list or table.
   children: ReactNode;
 }
