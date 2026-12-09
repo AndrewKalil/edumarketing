@@ -13,4 +13,4 @@
 - [ ] Two courses named the same get different slugs.
 - [ ] The title badge counts courses.
 - [ ] At 390px filters wrap and nothing scrolls sideways.
-- [ ] Typecheck and lint pass with zero warnings.
+- [x] Typecheck and lint pass with zero warnings.
