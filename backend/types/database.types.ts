@@ -163,38 +163,6 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"course_cells": {
-                  Row: {
-                    "id": string,"level_id": string,"school_id": string,"subject_id": string,"text": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "id"?: string,"level_id": string,"school_id": string,"subject_id": string,"text"?: string
-                  }
-                  Update: {
-                    "id"?: string,"level_id"?: string,"school_id"?: string,"subject_id"?: string,"text"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "course_cells_level_id_fkey"
-      columns: ["level_id"]
-isOneToOne: false
-      referencedRelation: "course_levels"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "course_cells_school_id_fkey"
-      columns: ["school_id"]
-isOneToOne: false
-      referencedRelation: "schools"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "course_cells_subject_id_fkey"
-      columns: ["subject_id"]
-isOneToOne: false
-      referencedRelation: "course_subjects"
-      referencedColumns: ["id"]
-    }
-                  ]
                 },"course_grades": {
                   Row: {
                     "book_list": string | null,"course_id": string,"curriculum_document_id": string | null,"grade_id": string,"id": string,"school_id": string
@@ -227,46 +195,6 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "course_grades_school_id_fkey"
-      columns: ["school_id"]
-isOneToOne: false
-      referencedRelation: "schools"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"course_levels": {
-                  Row: {
-                    "archived_at": string | null,"created_at": string,"created_by": string | null,"heading": string,"id": string,"published_at": string | null,"school_id": string,"sort_order": number,"updated_at": string,"updated_by": string | null
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"heading": string,"id"?: string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
-                  }
-                  Update: {
-                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"heading"?: string,"id"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "course_levels_school_id_fkey"
-      columns: ["school_id"]
-isOneToOne: false
-      referencedRelation: "schools"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"course_subjects": {
-                  Row: {
-                    "archived_at": string | null,"created_at": string,"created_by": string | null,"id": string,"name": string,"published_at": string | null,"school_id": string,"sort_order": number,"updated_at": string,"updated_by": string | null
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"name": string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
-                  }
-                  Update: {
-                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"name"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "course_subjects_school_id_fkey"
       columns: ["school_id"]
 isOneToOne: false
       referencedRelation: "schools"
@@ -855,14 +783,14 @@ isOneToOne: false
                   ]
                 },"people": {
                   Row: {
-                    "archived_at": string | null,"category": Database["public"]['Enums']["person_category"],"consent_note": string | null,"consent_recorded_at": string | null,"consent_recorded_by": string | null,"created_at": string,"created_by": string | null,"display_title": string | null,"division": Database["public"]['Enums']["person_division"] | null,"division_id": string | null,"full_name": string,"gender": Database["public"]['Enums']["person_gender"],"honorific": string | null,"id": string,"image_media_id": string | null,"published_at": string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_year_id": string | null,"show_on_site": boolean,"sort_order": number,"updated_at": string,"updated_by": string | null
+                    "archived_at": string | null,"category": Database["public"]['Enums']["person_category"],"consent_note": string | null,"consent_recorded_at": string | null,"consent_recorded_by": string | null,"created_at": string,"created_by": string | null,"display_title": string | null,"division_id": string | null,"full_name": string,"gender": Database["public"]['Enums']["person_gender"],"honorific": string | null,"id": string,"image_media_id": string | null,"published_at": string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_year_id": string | null,"show_on_site": boolean,"sort_order": number,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"category": Database["public"]['Enums']["person_category"],"consent_note"?: string | null,"consent_recorded_at"?: string | null,"consent_recorded_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"display_title"?: string | null,"division"?: Database["public"]['Enums']["person_division"] | null,"division_id"?: string | null,"full_name": string,"gender"?: Database["public"]['Enums']["person_gender"],"honorific"?: string | null,"id"?: string,"image_media_id"?: string | null,"published_at"?: string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_year_id"?: string | null,"show_on_site"?: boolean,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                    "archived_at"?: string | null,"category": Database["public"]['Enums']["person_category"],"consent_note"?: string | null,"consent_recorded_at"?: string | null,"consent_recorded_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"display_title"?: string | null,"division_id"?: string | null,"full_name": string,"gender"?: Database["public"]['Enums']["person_gender"],"honorific"?: string | null,"id"?: string,"image_media_id"?: string | null,"published_at"?: string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_year_id"?: string | null,"show_on_site"?: boolean,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "archived_at"?: string | null,"category"?: Database["public"]['Enums']["person_category"],"consent_note"?: string | null,"consent_recorded_at"?: string | null,"consent_recorded_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"display_title"?: string | null,"division"?: Database["public"]['Enums']["person_division"] | null,"division_id"?: string | null,"full_name"?: string,"gender"?: Database["public"]['Enums']["person_gender"],"honorific"?: string | null,"id"?: string,"image_media_id"?: string | null,"published_at"?: string | null,"role"?: Database["public"]['Enums']["person_role"],"school_id"?: string,"school_year_id"?: string | null,"show_on_site"?: boolean,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                    "archived_at"?: string | null,"category"?: Database["public"]['Enums']["person_category"],"consent_note"?: string | null,"consent_recorded_at"?: string | null,"consent_recorded_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"display_title"?: string | null,"division_id"?: string | null,"full_name"?: string,"gender"?: Database["public"]['Enums']["person_gender"],"honorific"?: string | null,"id"?: string,"image_media_id"?: string | null,"published_at"?: string | null,"role"?: Database["public"]['Enums']["person_role"],"school_id"?: string,"school_year_id"?: string | null,"show_on_site"?: boolean,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -1650,7 +1578,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "activity_action": "create"|"update"|"publish"|"unpublish"|"archive"|"delete","change_op": "create"|"update"|"archive"|"restore"|"delete","change_state": "pending"|"published"|"undone"|"conflicted"|"dropped","document_type": "book_list"|"uniform_guide"|"application_form"|"medical_form"|"permission_form"|"athletics_form"|"lunch_menu"|"calendar"|"handbook"|"announcement_attachment"|"other","draft_status": "open"|"submitted"|"published"|"conflicted"|"discarded","event_category": "school"|"athletics"|"chapel"|"holiday"|"exam"|"other","lunch_item_kind": "main"|"side"|"drink"|"dessert"|"snack","media_bucket": "images"|"documents","member_role": "school_admin"|"editor"|"section_editor","page_key": "home"|"about"|"academics"|"admissions"|"athletics"|"calendar"|"resources"|"contact","permission_kind": "section"|"admin"|"any_editor","person_category": "staff"|"student","person_division": "high_school"|"lower_school"|"whole_school","person_gender": "female"|"male"|"unspecified","person_role": "principal"|"vice_principal"|"senior_master"|"lead_teacher"|"teacher"|"coach"|"office"|"other"|"head_prefect"|"deputy_head_prefect"|"prefect","school_plan": "tier1"|"tier2","school_user_status": "active"|"invited"|"invite_expired"|"turned_off","section_key": "announcements"|"events"|"terms"|"lunch"|"documents"|"people"|"athletics"|"uniforms"|"admissions"|"academics"|"about"|"pages"
+            "activity_action": "create"|"update"|"publish"|"unpublish"|"archive"|"delete","change_op": "create"|"update"|"archive"|"restore"|"delete","change_state": "pending"|"published"|"undone"|"conflicted"|"dropped","document_type": "book_list"|"uniform_guide"|"application_form"|"medical_form"|"permission_form"|"athletics_form"|"lunch_menu"|"calendar"|"handbook"|"announcement_attachment"|"other","draft_status": "open"|"submitted"|"published"|"conflicted"|"discarded","event_category": "school"|"athletics"|"chapel"|"holiday"|"exam"|"other","lunch_item_kind": "main"|"side"|"drink"|"dessert"|"snack","media_bucket": "images"|"documents","member_role": "school_admin"|"editor"|"section_editor","page_key": "home"|"about"|"academics"|"admissions"|"athletics"|"calendar"|"resources"|"contact","permission_kind": "section"|"admin"|"any_editor","person_category": "staff"|"student","person_gender": "female"|"male"|"unspecified","person_role": "principal"|"vice_principal"|"senior_master"|"lead_teacher"|"teacher"|"coach"|"office"|"other"|"head_prefect"|"deputy_head_prefect"|"prefect","school_plan": "tier1"|"tier2","school_user_status": "active"|"invited"|"invite_expired"|"turned_off","section_key": "announcements"|"events"|"terms"|"lunch"|"documents"|"people"|"athletics"|"uniforms"|"admissions"|"academics"|"about"|"pages"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1730,32 +1658,6 @@ isOneToOne: false
       referencedColumns: ["school_id"]
     }
                   ]
-                },"course_cells": {
-                  Row: {
-                    "id": string,"level_id": string,"school_id": string,"school_slug": string,"subject_id": string,"text": string
-                  }
-                  ComputedFields: never
-                  Relationships: [
-                    {
-      foreignKeyName: "course_cells_level_id_fkey"
-      columns: ["level_id"]
-isOneToOne: false
-      referencedRelation: "course_levels"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "course_cells_school_id_fkey"
-      columns: ["school_id"]
-isOneToOne: false
-      referencedRelation: "schools"
-      referencedColumns: ["school_id"]
-    },{
-      foreignKeyName: "course_cells_subject_id_fkey"
-      columns: ["subject_id"]
-isOneToOne: false
-      referencedRelation: "course_subjects"
-      referencedColumns: ["id"]
-    }
-                  ]
                 },"course_grades": {
                   Row: {
                     "book_list": string | null,"course_id": string,"curriculum_mime_type": string | null,"curriculum_name": string | null,"curriculum_path": string | null,"grade_id": string,"id": string,"school_id": string,"school_slug": string
@@ -1776,34 +1678,6 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "course_grades_school_id_fkey"
-      columns: ["school_id"]
-isOneToOne: false
-      referencedRelation: "schools"
-      referencedColumns: ["school_id"]
-    }
-                  ]
-                },"course_levels": {
-                  Row: {
-                    "heading": string,"id": string,"school_id": string,"school_slug": string,"sort_order": number
-                  }
-                  ComputedFields: never
-                  Relationships: [
-                    {
-      foreignKeyName: "course_levels_school_id_fkey"
-      columns: ["school_id"]
-isOneToOne: false
-      referencedRelation: "schools"
-      referencedColumns: ["school_id"]
-    }
-                  ]
-                },"course_subjects": {
-                  Row: {
-                    "id": string,"name": string,"school_id": string,"school_slug": string,"sort_order": number
-                  }
-                  ComputedFields: never
-                  Relationships: [
-                    {
-      foreignKeyName: "course_subjects_school_id_fkey"
       columns: ["school_id"]
 isOneToOne: false
       referencedRelation: "schools"
@@ -1956,7 +1830,7 @@ isOneToOne: false
                   ]
                 },"people": {
                   Row: {
-                    "category": Database["public"]['Enums']["person_category"],"display_title": string | null,"division": Database["public"]['Enums']["person_division"] | null,"division_id": string | null,"division_name": string | null,"full_name": string,"gender": Database["public"]['Enums']["person_gender"],"honorific": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_slug": string,"school_year_label": string | null,"sort_order": number
+                    "category": Database["public"]['Enums']["person_category"],"display_title": string | null,"division_id": string | null,"division_name": string | null,"full_name": string,"gender": Database["public"]['Enums']["person_gender"],"honorific": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"role": Database["public"]['Enums']["person_role"],"school_id": string,"school_slug": string,"school_year_label": string | null,"sort_order": number
                   }
                   ComputedFields: never
                   Relationships: [
@@ -2264,7 +2138,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "activity_action": ["create", "update", "publish", "unpublish", "archive", "delete"],"change_op": ["create", "update", "archive", "restore", "delete"],"change_state": ["pending", "published", "undone", "conflicted", "dropped"],"document_type": ["book_list", "uniform_guide", "application_form", "medical_form", "permission_form", "athletics_form", "lunch_menu", "calendar", "handbook", "announcement_attachment", "other"],"draft_status": ["open", "submitted", "published", "conflicted", "discarded"],"event_category": ["school", "athletics", "chapel", "holiday", "exam", "other"],"lunch_item_kind": ["main", "side", "drink", "dessert", "snack"],"media_bucket": ["images", "documents"],"member_role": ["school_admin", "editor", "section_editor"],"page_key": ["home", "about", "academics", "admissions", "athletics", "calendar", "resources", "contact"],"permission_kind": ["section", "admin", "any_editor"],"person_category": ["staff", "student"],"person_division": ["high_school", "lower_school", "whole_school"],"person_gender": ["female", "male", "unspecified"],"person_role": ["principal", "vice_principal", "senior_master", "lead_teacher", "teacher", "coach", "office", "other", "head_prefect", "deputy_head_prefect", "prefect"],"school_plan": ["tier1", "tier2"],"school_user_status": ["active", "invited", "invite_expired", "turned_off"],"section_key": ["announcements", "events", "terms", "lunch", "documents", "people", "athletics", "uniforms", "admissions", "academics", "about", "pages"]
+            "activity_action": ["create", "update", "publish", "unpublish", "archive", "delete"],"change_op": ["create", "update", "archive", "restore", "delete"],"change_state": ["pending", "published", "undone", "conflicted", "dropped"],"document_type": ["book_list", "uniform_guide", "application_form", "medical_form", "permission_form", "athletics_form", "lunch_menu", "calendar", "handbook", "announcement_attachment", "other"],"draft_status": ["open", "submitted", "published", "conflicted", "discarded"],"event_category": ["school", "athletics", "chapel", "holiday", "exam", "other"],"lunch_item_kind": ["main", "side", "drink", "dessert", "snack"],"media_bucket": ["images", "documents"],"member_role": ["school_admin", "editor", "section_editor"],"page_key": ["home", "about", "academics", "admissions", "athletics", "calendar", "resources", "contact"],"permission_kind": ["section", "admin", "any_editor"],"person_category": ["staff", "student"],"person_gender": ["female", "male", "unspecified"],"person_role": ["principal", "vice_principal", "senior_master", "lead_teacher", "teacher", "coach", "office", "other", "head_prefect", "deputy_head_prefect", "prefect"],"school_plan": ["tier1", "tier2"],"school_user_status": ["active", "invited", "invite_expired", "turned_off"],"section_key": ["announcements", "events", "terms", "lunch", "documents", "people", "athletics", "uniforms", "admissions", "academics", "about", "pages"]
           }
         },"public_api": {
           Enums: {

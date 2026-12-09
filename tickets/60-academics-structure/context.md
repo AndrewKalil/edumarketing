@@ -44,7 +44,7 @@ In: the children below. Out: timetable changes (School day only moves to its own
 | Status | Ticket | Folder |
 |---|---|---|
 | done | Divisions, grades, courses tables, people.division_id, public views | `backend/tickets/52-academics-structure` |
-| todo | Retire the course grid and the person_division enum | `backend/tickets/53-retire-course-grid` |
+| partial | Retire the course grid and the person_division enum. Both migrations applied locally (guards checked with a rolled-back pending change), types regenerated, domain/admin/site code and seeds cleaned, lint and typecheck clean, site pre-render checked. Ticket fixed first (People page, activity title map, seeds, narrower people guard, history deleted). 2 QA items need a browser on the running admin, left unticked | `backend/tickets/53-retire-course-grid` |
 | done | Shared types, labels and helpers | `packages/domain/tickets/23-academics-structure` |
 | partial | Academics sections, section menu, School day and People tabs. Built; lint, typecheck and `vite build` clean. 13 QA items need a browser on the running admin (not connected this session), left unticked | `apps/admin/tickets/83-academics-sections` |
 | partial | Divisions chart and division dialog. Built (chart, phone list, dialog, read-only grades service + `useGrades`, `SelectField` `normalize`); lint, typecheck and `vite build` clean. 20 QA items need a browser on the running admin, left unticked | `apps/admin/tickets/84-divisions-chart` |

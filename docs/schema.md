@@ -21,7 +21,7 @@ flowchart TB
   S --> ATH[Athletics<br/>teams · honours]
   S --> UNI[Uniforms<br/>groups → options]
   S --> ADM[Admissions<br/>steps · dates · fees · required docs]
-  S --> ACA[Academics<br/>course grid · timetable]
+  S --> ACA[Academics<br/>divisions · grades · courses · timetable]
   S --> ABT[About<br/>reasons · history · principles]
   S --> OPS[Ops<br/>messages · activity log]
   MED -. images & files used by .-> CAL & ANN & DOC & LUN & PPL & ATH & UNI
@@ -328,7 +328,6 @@ erDiagram
     text display_title "manual override"
     text honorific "Mrs."
     text full_name
-    person_division division "retired in backend 53"
     uuid division_id FK "divisions row"
     uuid image_media_id FK
     uuid school_year_id FK "required for students"
@@ -358,8 +357,6 @@ erDiagram
 erDiagram
   uniform_groups ||--o{ uniform_options : shows
   media |o--o{ uniform_options : image
-  course_levels ||--o{ course_cells : column
-  course_subjects ||--o{ course_cells : row
 
   uniform_groups { uuid id PK "★"
     text label "Pre-K to Grade 3"
@@ -385,13 +382,6 @@ erDiagram
   payment_methods { uuid id PK "★"
     text title
     text details }
-  course_levels { uuid id PK "★"
-    text heading "Grades 7 to 9 (BJC)" }
-  course_subjects { uuid id PK "★"
-    text name "Science" }
-  course_cells { uuid subject_id PK,FK
-    uuid level_id PK,FK
-    text text "Biology, chemistry, physics" }
   timetable_slots { uuid id PK "★"
     text time_text "8:00 am"
     text activity }
@@ -451,7 +441,7 @@ erDiagram
     uuid curriculum_document_id FK }
 ```
 
-All five tables are drafts in the `academics` section; `course_grades` is a child table (no own activity entry, no archive). `people.division_id` replaces the `person_division` enum (backfilled into "Whole school" → "High school" / "Elementary"; the enum column stays until backend 53).
+All five tables are drafts in the `academics` section; `course_grades` is a child table (no own activity entry, no archive). `people.division_id` replaced the old fixed division enum (backfilled into "Whole school" → "High school" / "Elementary"; the enum and the course grid were dropped in backend 53).
 
 Rules the database enforces (checked at commit, so one publish may re-shape the tree):
 - A division's parent, leader, grades and photo belong to the same school; so do a course's category, a course grade's course, grade and curriculum document, and a person's division.
@@ -716,7 +706,7 @@ sequenceDiagram
 | No invite tracking | `invitations` | "Invite expired / Resend" UI |
 | `display_name` on membership | `profiles` (one per user) | A user's name doesn't change per school |
 | `primary_domain` + `school_domains` | `school_domains.is_primary` only | No duplicate source of truth |
-| `course_columns` + `course_rows.cells text[]` | `course_levels` × `course_subjects` → `course_cells` | Cells can't fall out of step with columns |
+| `course_columns` + `course_rows.cells text[]` | `divisions` → `grades`, `courses` → `course_grades` | Books and curriculum per course and grade |
 | `page_content` (generic page text) | Dropped: fixed copy lives in each school's own website | Schools differ too much for one editor |
 | `consent_recorded boolean` | `consent_recorded_at` + `consent_recorded_by` | Who and when, for safeguarding |
 | `form_submissions` | `messages` with `read_at` | Dashboard "unread messages" |
