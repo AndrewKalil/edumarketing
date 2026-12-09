@@ -9,13 +9,15 @@ export const PeopleList = (props: PeopleListProps) => {
   const { items, renderItemHandler, getHandleLabelHandler, onReorderHandler } = usePeopleList(props);
 
   return (
-    <SortableList<PersonListItem>
-      items={items}
-      variant="plain"
-      isDisabled={isReorderDisabled}
-      renderItem={renderItemHandler}
-      getHandleLabel={getHandleLabelHandler}
-      onReorder={onReorderHandler}
-    />
+    <div className="rounded-[var(--radius-sheet)] bg-[color:var(--color-white)] px-6 py-2">
+      <SortableList<PersonListItem>
+        items={items}
+        variant="plain"
+        isDisabled={isReorderDisabled}
+        renderItem={renderItemHandler}
+        getHandleLabel={getHandleLabelHandler}
+        onReorder={onReorderHandler}
+      />
+    </div>
   );
 };

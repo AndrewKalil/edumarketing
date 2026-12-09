@@ -17,7 +17,7 @@ export const ReloginModal = () => {
       title="Your session ended. Sign in to continue."
       footer={null}
       closable={false}
-      maskClosable={false}
+      mask={{ closable: false }}
       keyboard={false}
       destroyOnHidden
     >

@@ -21,9 +21,9 @@ export const ConsentCard = (props: ConsentCardProps) => {
   return (
     <div
       id={getPersonInputId(person.id, PersonFocusField.Consent)}
-      className={cn("rounded-[var(--radius-sheet)]", isMissing && "ring-1 ring-[color:var(--color-warning-border)]")}
+      className={cn("rounded-[var(--radius-sheet)]", isMissing && "px-3 ring-1 ring-[color:var(--color-warning-border)]")}
     >
-      <CardSection title={CONSENT_CARD_COPY.title}>
+      <CardSection isFlush title={CONSENT_CARD_COPY.title}>
         <Checkbox checked={isRecorded} onChange={onToggleHandler}>
           <span className="font-semibold">{CONSENT_CARD_COPY.checkboxLabel}</span>
         </Checkbox>

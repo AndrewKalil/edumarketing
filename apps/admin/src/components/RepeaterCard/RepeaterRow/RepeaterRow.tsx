@@ -20,7 +20,7 @@ export const RepeaterRow = <TRow extends RepeaterRowBase>(props: RepeaterRowProp
   const { menuItems, onMenuClickHandler } = useRepeaterRow(props);
 
   return (
-    <div className="flex items-start gap-3 rounded-lg border border-solid border-[color:var(--color-line)] bg-[color:var(--color-white)] px-3 pb-4 pt-2.5 transition-colors duration-100 hover:bg-[color:var(--color-tint-2)] motion-reduce:transition-none">
+    <div className="flex items-start gap-3 rounded-lg border-0 border-b border-solid border-[color:var(--color-row-line)] bg-[color:var(--color-white)] px-3 pb-4 pt-2.5 transition-colors duration-100 hover:bg-[color:var(--color-tint-2)] motion-reduce:transition-none">
       {isNumbered && (
         <span
           aria-hidden="true"

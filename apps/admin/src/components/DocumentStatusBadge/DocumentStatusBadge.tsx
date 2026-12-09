@@ -7,6 +7,6 @@ export const DocumentStatusBadge = (props: DocumentStatusBadgeProps) => {
   const { status } = props;
   const { label, color } = DOCUMENT_STATUS_BADGES[status];
 
-  if (color === null) return <span className="text-sm text-[color:var(--color-muted)]">{label}</span>;
+  if (color === null) return null;
   return <Tag color={color}>{label}</Tag>;
 };

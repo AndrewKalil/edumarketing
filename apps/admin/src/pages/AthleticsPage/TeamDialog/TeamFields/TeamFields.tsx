@@ -12,7 +12,7 @@ export const TeamFields = (props: TeamFieldsProps) => {
   const { team, coaches } = props;
 
   return (
-    <CardSection title={TEAM_DIALOG_COPY.teamTitle}>
+    <CardSection isFlush title={TEAM_DIALOG_COPY.teamTitle}>
       <div id={getTeamFocusId(team.id, TeamFocusField.Name)}>
         <TextField
           label={TEAM_DIALOG_COPY.nameLabel}

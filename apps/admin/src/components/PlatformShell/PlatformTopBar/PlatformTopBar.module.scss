@@ -1,7 +1,7 @@
 .bar {
-  @apply sticky top-0 z-20 flex items-center gap-3 border-b border-solid px-8;
+  @apply sticky top-0 z-20 flex items-center gap-3 px-8;
   height: var(--topbar-height);
-  @apply border-[color:var(--color-line)] bg-[color:var(--color-white)];
+  @apply bg-[color:var(--color-tint-2)];
 
   @media (max-width: 960px) {
     @apply h-14 px-3;
@@ -17,7 +17,7 @@
 }
 
 .title {
-  @apply min-w-0 truncate text-sm font-semibold text-[color:var(--color-ink)];
+  @apply min-w-0 truncate text-lg font-medium text-[color:var(--color-ink)];
 }
 
 .adornment {

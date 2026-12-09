@@ -14,7 +14,7 @@ export const StaffFields = (props: StaffFieldsProps) => {
   const { honorificOptions, roleOptions, genderOptions, principalWarning } = useStaffFields(props);
 
   return (
-    <CardSection title={PERSON_DIALOG_COPY.detailsTitle}>
+    <CardSection isFlush title={PERSON_DIALOG_COPY.detailsTitle}>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-[8rem_minmax(0,1fr)]">
         <SelectField<string>
           label={PERSON_DIALOG_COPY.honorificLabel}

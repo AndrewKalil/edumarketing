@@ -28,7 +28,7 @@ export const SortableItem = (props: SortableItemProps) => {
         "flex",
         variant === "row" ? "items-center" : "items-start",
         variant === "bordered" ? "gap-3 rounded-md border border-gray-200 bg-white px-3 py-3" : "gap-1",
-        isPlain && "group",
+        isPlain && "group relative",
         className,
       )}
     >
@@ -42,7 +42,7 @@ export const SortableItem = (props: SortableItemProps) => {
           className={cn(
             "shrink-0 cursor-grab touch-none",
             isPlain &&
-              "opacity-0 focus-visible:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100",
+              "opacity-0 focus-visible:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 md:absolute md:-left-6 md:top-0",
             handleClassName,
           )}
           {...attributes}

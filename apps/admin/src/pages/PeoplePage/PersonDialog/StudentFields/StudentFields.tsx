@@ -13,7 +13,7 @@ export const StudentFields = (props: StudentFieldsProps) => {
   const { roleOptions, genderOptions, yearOptions } = useStudentFields(props);
 
   return (
-    <CardSection title={PERSON_DIALOG_COPY.studentDetailsTitle}>
+    <CardSection isFlush title={PERSON_DIALOG_COPY.studentDetailsTitle}>
       <div id={getPersonInputId(person.id, PersonFocusField.Name)}>
         <TextField
           label={PERSON_DIALOG_COPY.nameLabel}

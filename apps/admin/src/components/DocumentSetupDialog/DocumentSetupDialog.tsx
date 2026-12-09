@@ -64,7 +64,7 @@ export const DocumentSetupDialog = (props: DocumentSetupDialogProps) => {
       }
     >
       {entry !== null && (
-        <div className="flex flex-col gap-5">
+        <div className="mt-4 flex flex-col gap-5">
           {isSetup && <p className="m-0 text-sm text-[color:var(--color-muted)]">{stepLabel}</p>}
           <DocumentSetupForm
             key={entry.document.id}
