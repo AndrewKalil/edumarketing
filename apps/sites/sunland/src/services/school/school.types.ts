@@ -34,6 +34,15 @@ export interface School {
   heroImagePath: string | null;
   heroImageAlt: string | null;
   heroImagePosition: string | null;
+  // Visible divisions, for the Academics menu.
+  divisions: SchoolDivision[];
+}
+
+export interface SchoolDivision {
+  id: string;
+  parentId: string | null;
+  name: string;
+  sortOrder: number;
 }
 
 // The row as the database returns it. The theme maps are keyed by CSS variable names.
