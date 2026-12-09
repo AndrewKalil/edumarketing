@@ -1,21 +1,39 @@
-import { PersonDivision, buildCourseGrid } from "@edumarketing/domain";
+import { getDivisionDescendantIds, getGradeRangeLabel, getPersonDisplayName } from "@edumarketing/domain";
+import type { DivisionNode } from "@edumarketing/domain";
 
-import { ELEMENTARY_COPY, HIGH_COPY } from "~constants/copy/academics";
-import { getCourseCells, getCourseLevels, getCourseSubjects, getPeople, getSchedules, getSlots } from "~services";
+import { DIVISION_COPY } from "~constants/copy/academics";
+import {
+  getCourseCategories,
+  getCourseGrades,
+  getCourses,
+  getDivisions,
+  getGrades,
+  getSchedules,
+  getSlots,
+} from "~services";
+import { Band, getDivisionAnchors, getTopDivisions, getVisibleGrades } from "~utils";
+import type { PublicDivision, PublicGrade } from "~services";
 
-import { getDivision } from "./AcademicsPage.division.utils";
-import type { AcademicsData, AcademicsView, DayTimetable } from "./AcademicsPage.types";
+import type {
+  AcademicsData,
+  AcademicsSection,
+  AcademicsView,
+  DayTimetable,
+  GradeColumn,
+  SectionSourceParams,
+} from "./AcademicsPage.types";
 
 export const getAcademicsPageData = async (): Promise<AcademicsData> => {
-  const [people, levels, subjects, cells, schedules, slots] = await Promise.all([
-    getPeople(),
-    getCourseLevels(),
-    getCourseSubjects(),
-    getCourseCells(),
+  const [divisions, grades, categories, courses, courseGrades, schedules, slots] = await Promise.all([
+    getDivisions(),
+    getGrades(),
+    getCourseCategories(),
+    getCourses(),
+    getCourseGrades(),
     getSchedules(),
     getSlots(),
   ]);
-  return { people, levels, subjects, cells, schedules, slots };
+  return { divisions, grades, categories, courses, courseGrades, schedules, slots };
 };
 
 const bySortOrder = (first: { sortOrder: number }, second: { sortOrder: number }): number =>
@@ -31,16 +49,69 @@ const getTimetables = (data: AcademicsData | undefined): DayTimetable[] =>
     }))
     .filter((timetable) => timetable.slots.length > 0);
 
+// "Led by Senior master Mrs. A. Name.", or null when the division has no visible leader.
+const getLeaderLine = (division: PublicDivision): string | null => {
+  if (!division.leaderFullName) return null;
+  const name = getPersonDisplayName({ honorific: division.leaderHonorific, fullName: division.leaderFullName });
+  return DIVISION_COPY.ledBy([division.leaderTitle?.trim(), name].filter(Boolean).join(" "));
+};
+
+const getSubtreeGrades = (params: SectionSourceParams, divisionId: string): PublicGrade[] => {
+  const ids = getDivisionDescendantIds(params.divisions, divisionId);
+  return params.grades.filter((grade) => ids.has(grade.divisionId));
+};
+
+// A division with subdivisions shows them side by side; its own grades, if any, come first.
+const getColumns = (params: SectionSourceParams, node: DivisionNode<PublicDivision>): GradeColumn[] => {
+  const { division, children } = node;
+  if (children.length === 0) {
+    return [{ id: division.id, name: null, leaderLine: null, grades: getSubtreeGrades(params, division.id) }];
+  }
+  const ownGrades = params.grades.filter((grade) => grade.divisionId === division.id);
+  const ownColumn: GradeColumn[] =
+    ownGrades.length > 0 ? [{ id: division.id, name: null, leaderLine: null, grades: ownGrades }] : [];
+  return [
+    ...ownColumn,
+    ...children.map((child) => ({
+      id: child.division.id,
+      name: child.division.name,
+      leaderLine: getLeaderLine(child.division),
+      grades: getSubtreeGrades(params, child.division.id),
+    })),
+  ];
+};
+
+// Division sections alternate white and tint, starting white under the page head.
+const getBand = (index: number): Band => (index % 2 === 0 ? Band.White : Band.Tint);
+
+const getSections = (params: SectionSourceParams): AcademicsSection[] => {
+  const topDivisions = getTopDivisions(params.divisions);
+  const anchors = getDivisionAnchors(topDivisions);
+  return topDivisions.map((node, index) => {
+    const range = getGradeRangeLabel(getSubtreeGrades(params, node.division.id), params.grades);
+    return {
+      anchor: anchors[node.division.id],
+      division: node.division,
+      subline: [range && `${range}.`, getLeaderLine(node.division)].filter(Boolean).join(" "),
+      columns: getColumns(params, node),
+      band: getBand(index),
+    };
+  });
+};
+
 export const getAcademicsView = (data: AcademicsData | undefined): AcademicsView => {
-  const people = data?.people ?? [];
+  const divisions = data?.divisions ?? [];
+  const grades = getVisibleGrades({ divisions, grades: data?.grades ?? [] });
+  const sections = getSections({ divisions, grades });
   return {
-    elementary: getDivision({ copy: ELEMENTARY_COPY, division: PersonDivision.LowerSchool, people }),
-    high: getDivision({ copy: HIGH_COPY, division: PersonDivision.HighSchool, people }),
-    grid: buildCourseGrid({
-      levels: data?.levels ?? [],
-      subjects: data?.subjects ?? [],
-      cells: data?.cells ?? [],
-    }),
+    sections,
+    catalog: {
+      grades,
+      categories: [...(data?.categories ?? [])].sort(bySortOrder),
+      courses: [...(data?.courses ?? [])].sort(bySortOrder),
+      courseGrades: data?.courseGrades ?? [],
+    },
+    coursesBand: getBand(sections.length),
     timetables: getTimetables(data),
   };
 };

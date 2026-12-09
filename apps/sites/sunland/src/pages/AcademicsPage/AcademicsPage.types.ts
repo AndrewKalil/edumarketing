@@ -1,64 +1,77 @@
-import type { CourseGrid, PersonDivision, PersonRole } from "@edumarketing/domain";
+import type { To } from "react-router-dom";
 
 import type {
-  Person,
-  PublicCourseCell,
-  PublicCourseLevel,
-  PublicCourseSubject,
+  PublicCourse,
+  PublicCourseCategory,
+  PublicCourseGrade,
+  PublicDivision,
+  PublicGrade,
   PublicSchedule,
   PublicSlot,
 } from "~services";
+import type { Band } from "~utils";
 
 export interface AcademicsData {
-  people: Person[];
-  levels: PublicCourseLevel[];
-  subjects: PublicCourseSubject[];
-  cells: PublicCourseCell[];
+  divisions: PublicDivision[];
+  grades: PublicGrade[];
+  categories: PublicCourseCategory[];
+  courses: PublicCourse[];
+  courseGrades: PublicCourseGrade[];
   schedules: PublicSchedule[];
   slots: PublicSlot[];
 }
 
-export interface DivisionGroup {
-  label: string;
-  // "Lead teacher: Mrs. A. Name", or null when nobody holds it.
-  lead: string | null;
+// The grades of one division, or the top division's own grades (no name then).
+export interface GradeColumn {
+  id: string;
+  name: string | null;
+  leaderLine: string | null;
+  grades: PublicGrade[];
 }
 
-export interface Division {
-  heading: string;
+export interface AcademicsSection {
+  // The section's id on the page, made from the division name.
+  anchor: string;
+  division: PublicDivision;
+  // "Grades 7 to 12. Led by Senior master Mr. A. Name."
   subline: string;
-  body: string;
-  groups: DivisionGroup[];
+  columns: GradeColumn[];
+  band: Band;
 }
 
-export interface DivisionCopy {
-  heading: string;
-  range: string;
-  body: string;
-  groups: string[];
+// Everything the course filters and list read. Grades are in school order.
+export interface CourseCatalog {
+  grades: PublicGrade[];
+  categories: PublicCourseCategory[];
+  courses: PublicCourse[];
+  courseGrades: PublicCourseGrade[];
 }
-
-export type PublicCourseGrid = CourseGrid<PublicCourseLevel, PublicCourseSubject>;
 
 export interface DayTimetable extends PublicSchedule {
   slots: PublicSlot[];
 }
 
 export interface AcademicsView {
-  elementary: Division;
-  high: Division;
-  grid: PublicCourseGrid;
+  sections: AcademicsSection[];
+  catalog: CourseCatalog;
+  coursesBand: Band;
   timetables: DayTimetable[];
 }
 
-export interface DivisionParams {
-  copy: DivisionCopy;
-  division: PersonDivision;
-  people: Person[];
+export interface SectionSourceParams {
+  divisions: PublicDivision[];
+  grades: PublicGrade[];
 }
 
-export interface StaffParams {
-  people: Person[];
-  division: PersonDivision;
-  role: PersonRole;
+export interface CourseRowData {
+  course: PublicCourse;
+  // "Grades 7 to 12"; empty when the course is not taught in any visible grade.
+  rangeLabel: string;
+  to: To;
 }
+
+export interface CourseGroup {
+  category: PublicCourseCategory;
+  rows: CourseRowData[];
+}
+

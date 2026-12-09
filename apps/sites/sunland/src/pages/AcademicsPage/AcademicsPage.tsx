@@ -1,22 +1,26 @@
 import { PageHead } from "~components";
-import { ACADEMICS_COPY, ELEMENTARY_PHOTO } from "~constants/copy/academics";
-import { Band } from "~utils";
+import { ACADEMICS_COPY, ACADEMICS_PHOTO } from "~constants/copy/academics";
 
-import { AcademicsSectionId } from "./AcademicsPage.constants";
 import { useAcademicsPage } from "./AcademicsPage.hooks";
 import { CoursesSection } from "./CoursesSection";
 import { DivisionSection } from "./DivisionSection";
 import { SchoolDaySection } from "./SchoolDaySection";
 
 export const AcademicsPage = () => {
-  const { elementary, high, grid, timetables } = useAcademicsPage();
+  const { sections, catalog, coursesBand, timetables } = useAcademicsPage();
 
   return (
     <>
       <PageHead current={ACADEMICS_COPY.title} lede={ACADEMICS_COPY.lede} title={ACADEMICS_COPY.title} />
-      <DivisionSection isAfterHead division={elementary} id={AcademicsSectionId.Elementary} photo={ELEMENTARY_PHOTO} />
-      <DivisionSection band={Band.Tint} division={high} id={AcademicsSectionId.High} />
-      <CoursesSection grid={grid} />
+      {sections.map((section, index) => (
+        <DivisionSection
+          isAfterHead={index === 0}
+          key={section.division.id}
+          photo={index === 0 ? ACADEMICS_PHOTO : undefined}
+          section={section}
+        />
+      ))}
+      <CoursesSection band={coursesBand} catalog={catalog} />
       <SchoolDaySection timetables={timetables} />
     </>
   );

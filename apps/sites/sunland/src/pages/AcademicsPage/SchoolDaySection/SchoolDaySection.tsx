@@ -1,9 +1,9 @@
 import { EmptyNote, Section } from "~components";
+import { AcademicsSectionId } from "~constants";
 import { SCHOOL_DAY_COPY } from "~constants/copy/academics";
 import ui from "~styles/ui.module.scss";
 import { Band } from "~utils";
 
-import { AcademicsSectionId } from "../AcademicsPage.constants";
 import { Timetable } from "../Timetable";
 import styles from "./SchoolDaySection.module.scss";
 import type { SchoolDaySectionProps } from "./SchoolDaySection.types";
