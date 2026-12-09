@@ -31,7 +31,7 @@ export const MessagesPage = () => {
   if (isLoading) return <PageLoader label={MESSAGES_PAGE_COPY.loading} />;
 
   return (
-    <ListPage count={messages.length} filters={<MessagesFilters value={filter} onChange={setFilter} />}>
+    <ListPage variant="sheet" count={messages.length} filters={<MessagesFilters value={filter} onChange={setFilter} />}>
       {isError && <Result status="error" title={MESSAGES_PAGE_COPY.loadFailed} />}
       {messages.length > 0 && (
         <MessagesTable messages={messages} now={new Date()} timezone={timezone} onSelect={openMessage} />

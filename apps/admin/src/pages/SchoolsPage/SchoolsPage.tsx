@@ -15,6 +15,7 @@ export const SchoolsPage = () => {
 
   return (
     <ListPage
+      variant="sheet"
       count={schools.length}
       primaryAction={
         <AddButton label={SCHOOLS_PAGE_COPY.create} onClick={onCreateHandler} />
