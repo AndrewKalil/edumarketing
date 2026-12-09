@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { Button, Spin } from "antd";
 
-import { BulkUploadStatus, GALLERY_UPLOAD_COPY } from "../GalleryPage.constants";
+import { BulkUploadFailure, BulkUploadStatus, GALLERY_UPLOAD_COPY } from "../GalleryPage.constants";
 import { BulkUploadRetryButton } from "./BulkUploadRetryButton";
 import type { BulkUploadProgressProps } from "./BulkUploadProgress.types";
 
@@ -34,7 +34,9 @@ export const BulkUploadProgress = (props: BulkUploadProgressProps) => {
                 <span role="alert" className="text-[color:var(--color-danger)]">
                   {GALLERY_UPLOAD_COPY.failure[item.failure]}
                 </span>
-                <BulkUploadRetryButton itemId={item.id} onRetry={onRetry} />
+                {item.failure === BulkUploadFailure.UploadFailed && (
+                  <BulkUploadRetryButton itemId={item.id} onRetry={onRetry} />
+                )}
               </>
             ) : (
               <span className="flex items-center gap-2 text-[color:var(--color-muted)]">

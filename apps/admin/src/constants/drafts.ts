@@ -16,6 +16,8 @@ export const CHANGE_TABLE_LABELS: Record<string, string> = {
   lunch_items: "Lunch item",
   people: "Person",
   payment_methods: "Payment method",
+  gallery_photos: "Gallery photo",
+  gallery_categories: "Gallery category",
 };
 
 export const DEFAULT_TABLE_LABEL = "Item";

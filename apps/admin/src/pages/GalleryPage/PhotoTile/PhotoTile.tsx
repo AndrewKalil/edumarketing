@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import { GALLERY_HOME_PIN_LIMIT } from "@edumarketing/domain";
 import { Button, Tag, Tooltip } from "antd";
+import cn from "classnames";
 import { Archive, Star } from "lucide-react";
 
 import { GALLERY_ICON_SIZE, GALLERY_PAGE_COPY } from "../GalleryPage.constants";
@@ -35,11 +36,16 @@ export const PhotoTile = (props: PhotoTileProps) => {
         )}
       </button>
       {entry.needsDescription && (
-        <Tag color="warning" className="!absolute !bottom-2 !left-2 !m-0">
+        <Tag color="warning" variant="solid" className="!absolute !bottom-2 !left-2 !m-0">
           {GALLERY_PAGE_COPY.needsDescription}
         </Tag>
       )}
-      <div className="absolute right-2 top-2 flex gap-1 opacity-100 transition-opacity duration-100 md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100">
+      <div
+        className={cn(
+          "absolute right-2 top-2 flex gap-1 transition-opacity duration-100",
+          !entry.isPinned && "md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100",
+        )}
+      >
         <Tooltip title={isStarDisabled ? GALLERY_PAGE_COPY.pinLimit(GALLERY_HOME_PIN_LIMIT) : entry.isPinned ? GALLERY_PAGE_COPY.unpin : GALLERY_PAGE_COPY.pin}>
           <span>
             <Button
