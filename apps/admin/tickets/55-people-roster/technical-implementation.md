@@ -19,12 +19,12 @@ Follow `hooks/useLunchOverlay` and `UniformsPage/hooks/useUniformsPage.ts`: live
 
 | File | Content |
 |---|---|
-| `PeoplePage.tsx` | Composes `ListPage`-style sticky zone + `PeopleList`; calls `useSetPageTitle("People")`, `useSetTitleBadge`; renders `PersonDialog` (ticket 56) |
+| `PeoplePage.tsx` | Composes the filter zone (not sticky) + `PeopleList`; calls `useSetPageTitle("People")`, `useSetTitleBadge`; renders `PersonDialog` (ticket 56) |
 | `PeoplePage.hooks.ts` or `hooks/` | `usePeoplePage`: reads URL params (`tab`, `year`, `consent`, `edit`, `focus`), derives `visiblePeople`, counts, issues, handlers `onTabChangeHandler`, `onYearChangeHandler`, `onToggleConsentFilterHandler`, `onAddPersonHandler`, `onReorderHandler`, `onToggleArchiveHandler`, `onOpenPersonHandler(id, focus?)`. More than one hook, so use a `hooks/` folder |
 | `PeoplePage.constants.ts` | Copy object (`title`, `staffTab`, `studentsTab`, `addStaff = "Add staff member"`, `addStudent = "Add student leader"`, `needsConsent`, `noPhoto`, `hiddenOnSite`, `alsoPrincipal`, `notShownOnWebsite`, empty-state copy, `needConsentBadge(n)`), URL param names, `PeopleTab` enum |
 | `PeoplePage.types.ts` | `PersonIssue`, `PersonIssueKind` enum, `PersonFocusField` enum |
 | `PeoplePage.utils.ts` | `getPersonIssues(person, people)`, `filterPeople(people, { tab, yearId, needsConsentOnly })`, `getInitials(name)` |
-| `PeopleFilters/` | Tabs (antd `Segmented`, matching Events), year `Select`, consent chip. Sticky wrapper uses the existing `useStickyOffset` pattern if `ListPage` is reused; otherwise copy its sticky div exactly (`top: var(--topbar-height)`, `z-index: 10`, `bg: var(--color-tint-2)`) |
+| `PeopleFilters/` | Tabs (antd `Segmented`, matching Events), year `Select`, consent chip. No sticky wrapper: the filters scroll away with the list (owner decision 2026-12-08) |
 | `PeopleList/` | `SortableList` (variant `plain`), `getHandleLabel = "Reorder {name}"`, `isDisabled` when read-only, previous year, or consent filter on |
 | `PersonRow/` | One row (flat card, 1px `--color-line` border, white, hover tint, no shadow). Sub-parts as sibling folders: `PersonAvatar/` (photo or initials tile), `PersonIssueChips/`, `PersonStatusBadge/` (reuse the status badge component pattern from `AnnouncementStatusBadge`; add `PersonStatusBadge` under `components/` only if it will be reused by Athletics, otherwise keep local) |
 | `PeopleEmptyState/` | Empty copy per tab |

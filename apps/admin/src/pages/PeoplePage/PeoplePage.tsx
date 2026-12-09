@@ -74,24 +74,22 @@ export const PeoplePage = () => {
       }
     >
       <div className="flex min-w-0 flex-col gap-5">
-        <div className="sticky top-[var(--topbar-height)] z-10 bg-[color:var(--color-tint-2)] pb-1">
-          <PeopleFilters
-            tab={tab}
-            isStaffTab={isStaffTab}
-            staffCount={staffCount}
-            studentCount={studentCount}
-            yearId={yearId}
-            schoolYears={schoolYears}
-            needsConsentCount={needsConsentCount}
-            needsConsentOnly={needsConsentOnly}
-            divisionId={divisionId}
-            divisionOptions={divisionOptions}
-            onTabChange={onTabChangeHandler}
-            onYearChange={onYearChangeHandler}
-            onNeedsConsentChange={onNeedsConsentChangeHandler}
-            onDivisionChange={onDivisionChangeHandler}
-          />
-        </div>
+        <PeopleFilters
+          tab={tab}
+          isStaffTab={isStaffTab}
+          staffCount={staffCount}
+          studentCount={studentCount}
+          yearId={yearId}
+          schoolYears={schoolYears}
+          needsConsentCount={needsConsentCount}
+          needsConsentOnly={needsConsentOnly}
+          divisionId={divisionId}
+          divisionOptions={divisionOptions}
+          onTabChange={onTabChangeHandler}
+          onYearChange={onYearChangeHandler}
+          onNeedsConsentChange={onNeedsConsentChangeHandler}
+          onDivisionChange={onDivisionChangeHandler}
+        />
         {isPastYear && !isStaffTab && (
           <p className="m-0 text-sm text-[color:var(--color-muted)]">{PEOPLE_PAGE_COPY.notShownOnWebsite}</p>
         )}
