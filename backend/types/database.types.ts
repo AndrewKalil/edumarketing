@@ -493,6 +493,70 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"gallery_categories": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"id": string,"name": string,"published_at": string | null,"school_id": string,"sort_order": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"name": string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"name"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "gallery_categories_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"gallery_photos": {
+                  Row: {
+                    "archived_at": string | null,"caption": string | null,"category_id": string | null,"created_at": string,"created_by": string | null,"home_sort_order": number | null,"id": string,"image_media_id": string,"published_at": string | null,"school_id": string,"school_year_id": string | null,"sort_order": number,"taken_on": string | null,"title": string | null,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"caption"?: string | null,"category_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"home_sort_order"?: number | null,"id"?: string,"image_media_id": string,"published_at"?: string | null,"school_id": string,"school_year_id"?: string | null,"sort_order"?: number,"taken_on"?: string | null,"title"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"caption"?: string | null,"category_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"home_sort_order"?: number | null,"id"?: string,"image_media_id"?: string,"published_at"?: string | null,"school_id"?: string,"school_year_id"?: string | null,"sort_order"?: number,"taken_on"?: string | null,"title"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "gallery_photos_category_id_fkey"
+      columns: ["category_id"]
+isOneToOne: false
+      referencedRelation: "gallery_categories"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "gallery_photos_image_media_id_fkey"
+      columns: ["image_media_id"]
+isOneToOne: false
+      referencedRelation: "media"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "gallery_photos_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "gallery_photos_school_year_id_fkey"
+      columns: ["school_year_id"]
+isOneToOne: false
+      referencedRelation: "current_school_year"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "gallery_photos_school_year_id_fkey"
+      columns: ["school_year_id"]
+isOneToOne: false
+      referencedRelation: "school_years"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"grades": {
                   Row: {
                     "archived_at": string | null,"created_at": string,"created_by": string | null,"description": string | null,"division_id": string,"id": string,"image_media_id": string | null,"published_at": string | null,"school_id": string,"show_on_site": boolean,"sort_order": number,"title": string,"updated_at": string,"updated_by": string | null
@@ -677,14 +741,14 @@ isOneToOne: false
                   ]
                 },"media": {
                   Row: {
-                    "alt_text": string | null,"bucket": Database["public"]['Enums']["media_bucket"],"created_at": string,"focal_point": string | null,"height": number | null,"id": string,"is_decorative": boolean,"mime_type": string,"path": string,"school_id": string,"size_bytes": number,"updated_at": string,"uploaded_by": string,"width": number | null
+                    "alt_pending": boolean,"alt_text": string | null,"bucket": Database["public"]['Enums']["media_bucket"],"created_at": string,"focal_point": string | null,"height": number | null,"id": string,"is_decorative": boolean,"mime_type": string,"path": string,"school_id": string,"size_bytes": number,"updated_at": string,"uploaded_by": string,"width": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "alt_text"?: string | null,"bucket": Database["public"]['Enums']["media_bucket"],"created_at"?: string,"focal_point"?: string | null,"height"?: number | null,"id"?: string,"is_decorative"?: boolean,"mime_type": string,"path": string,"school_id": string,"size_bytes": number,"updated_at"?: string,"uploaded_by"?: string,"width"?: number | null
+                    "alt_pending"?: boolean,"alt_text"?: string | null,"bucket": Database["public"]['Enums']["media_bucket"],"created_at"?: string,"focal_point"?: string | null,"height"?: number | null,"id"?: string,"is_decorative"?: boolean,"mime_type": string,"path": string,"school_id": string,"size_bytes": number,"updated_at"?: string,"uploaded_by"?: string,"width"?: number | null
                   }
                   Update: {
-                    "alt_text"?: string | null,"bucket"?: Database["public"]['Enums']["media_bucket"],"created_at"?: string,"focal_point"?: string | null,"height"?: number | null,"id"?: string,"is_decorative"?: boolean,"mime_type"?: string,"path"?: string,"school_id"?: string,"size_bytes"?: number,"updated_at"?: string,"uploaded_by"?: string,"width"?: number | null
+                    "alt_pending"?: boolean,"alt_text"?: string | null,"bucket"?: Database["public"]['Enums']["media_bucket"],"created_at"?: string,"focal_point"?: string | null,"height"?: number | null,"id"?: string,"is_decorative"?: boolean,"mime_type"?: string,"path"?: string,"school_id"?: string,"size_bytes"?: number,"updated_at"?: string,"uploaded_by"?: string,"width"?: number | null
                   }
                   Relationships: [
                     {
@@ -1375,6 +1439,9 @@ isOneToOne: false
 "fold_updates_into_create":
 { Args: { "p_create": Omit<Database["public"]['Tables']["draft_changes"]['Row'], Database["public"]['Tables']["draft_changes"]['ComputedFields']>,"p_selected": (string)[] }; Returns: Json
                            },
+"gallery_home_pin_limit":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "get_lock_status":
 { Args: { "p_school": string }; Returns: Json
                            },
@@ -1515,6 +1582,9 @@ isOneToOne: false
 "restore_to_change":
 { Args: { "p_change": string }; Returns: (string)[]
                            },
+"rollover_gallery_ids":
+{ Args: { "p_list": string,"p_options": Json,"p_school": string }; Returns: (string)[]
+                           },
 "rollover_option":
 { Args: { "p_key": string,"p_options": Json }; Returns: boolean
                            },
@@ -1578,7 +1648,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "activity_action": "create"|"update"|"publish"|"unpublish"|"archive"|"delete","change_op": "create"|"update"|"archive"|"restore"|"delete","change_state": "pending"|"published"|"undone"|"conflicted"|"dropped","document_type": "book_list"|"uniform_guide"|"application_form"|"medical_form"|"permission_form"|"athletics_form"|"lunch_menu"|"calendar"|"handbook"|"announcement_attachment"|"other","draft_status": "open"|"submitted"|"published"|"conflicted"|"discarded","event_category": "school"|"athletics"|"chapel"|"holiday"|"exam"|"other","lunch_item_kind": "main"|"side"|"drink"|"dessert"|"snack","media_bucket": "images"|"documents","member_role": "school_admin"|"editor"|"section_editor","page_key": "home"|"about"|"academics"|"admissions"|"athletics"|"calendar"|"resources"|"contact","permission_kind": "section"|"admin"|"any_editor","person_category": "staff"|"student","person_gender": "female"|"male"|"unspecified","person_role": "principal"|"vice_principal"|"senior_master"|"lead_teacher"|"teacher"|"coach"|"office"|"other"|"head_prefect"|"deputy_head_prefect"|"prefect","school_plan": "tier1"|"tier2","school_user_status": "active"|"invited"|"invite_expired"|"turned_off","section_key": "announcements"|"events"|"terms"|"lunch"|"documents"|"people"|"athletics"|"uniforms"|"admissions"|"academics"|"about"|"pages"
+            "activity_action": "create"|"update"|"publish"|"unpublish"|"archive"|"delete","change_op": "create"|"update"|"archive"|"restore"|"delete","change_state": "pending"|"published"|"undone"|"conflicted"|"dropped","document_type": "book_list"|"uniform_guide"|"application_form"|"medical_form"|"permission_form"|"athletics_form"|"lunch_menu"|"calendar"|"handbook"|"announcement_attachment"|"other","draft_status": "open"|"submitted"|"published"|"conflicted"|"discarded","event_category": "school"|"athletics"|"chapel"|"holiday"|"exam"|"other","lunch_item_kind": "main"|"side"|"drink"|"dessert"|"snack","media_bucket": "images"|"documents","member_role": "school_admin"|"editor"|"section_editor","page_key": "home"|"about"|"academics"|"admissions"|"athletics"|"calendar"|"resources"|"contact","permission_kind": "section"|"admin"|"any_editor","person_category": "staff"|"student","person_gender": "female"|"male"|"unspecified","person_role": "principal"|"vice_principal"|"senior_master"|"lead_teacher"|"teacher"|"coach"|"office"|"other"|"head_prefect"|"deputy_head_prefect"|"prefect","school_plan": "tier1"|"tier2","school_user_status": "active"|"invited"|"invite_expired"|"turned_off","section_key": "announcements"|"events"|"terms"|"lunch"|"documents"|"people"|"athletics"|"uniforms"|"admissions"|"academics"|"about"|"pages"|"gallery"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1760,6 +1830,40 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "fees_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"gallery_categories": {
+                  Row: {
+                    "id": string,"name": string,"school_id": string,"school_slug": string,"sort_order": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "gallery_categories_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"gallery_photos": {
+                  Row: {
+                    "caption": string | null,"category_id": string | null,"height": number | null,"home_sort_order": number | null,"id": string,"image_alt": string | null,"image_path": string,"image_position": string | null,"is_pinned": boolean | null,"school_id": string,"school_slug": string,"school_year_id": string | null,"sort_order": number,"taken_on": string | null,"title": string | null,"width": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "gallery_photos_category_id_fkey"
+      columns: ["category_id"]
+isOneToOne: false
+      referencedRelation: "gallery_categories"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "gallery_photos_school_id_fkey"
       columns: ["school_id"]
 isOneToOne: false
       referencedRelation: "schools"
@@ -2138,7 +2242,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "activity_action": ["create", "update", "publish", "unpublish", "archive", "delete"],"change_op": ["create", "update", "archive", "restore", "delete"],"change_state": ["pending", "published", "undone", "conflicted", "dropped"],"document_type": ["book_list", "uniform_guide", "application_form", "medical_form", "permission_form", "athletics_form", "lunch_menu", "calendar", "handbook", "announcement_attachment", "other"],"draft_status": ["open", "submitted", "published", "conflicted", "discarded"],"event_category": ["school", "athletics", "chapel", "holiday", "exam", "other"],"lunch_item_kind": ["main", "side", "drink", "dessert", "snack"],"media_bucket": ["images", "documents"],"member_role": ["school_admin", "editor", "section_editor"],"page_key": ["home", "about", "academics", "admissions", "athletics", "calendar", "resources", "contact"],"permission_kind": ["section", "admin", "any_editor"],"person_category": ["staff", "student"],"person_gender": ["female", "male", "unspecified"],"person_role": ["principal", "vice_principal", "senior_master", "lead_teacher", "teacher", "coach", "office", "other", "head_prefect", "deputy_head_prefect", "prefect"],"school_plan": ["tier1", "tier2"],"school_user_status": ["active", "invited", "invite_expired", "turned_off"],"section_key": ["announcements", "events", "terms", "lunch", "documents", "people", "athletics", "uniforms", "admissions", "academics", "about", "pages"]
+            "activity_action": ["create", "update", "publish", "unpublish", "archive", "delete"],"change_op": ["create", "update", "archive", "restore", "delete"],"change_state": ["pending", "published", "undone", "conflicted", "dropped"],"document_type": ["book_list", "uniform_guide", "application_form", "medical_form", "permission_form", "athletics_form", "lunch_menu", "calendar", "handbook", "announcement_attachment", "other"],"draft_status": ["open", "submitted", "published", "conflicted", "discarded"],"event_category": ["school", "athletics", "chapel", "holiday", "exam", "other"],"lunch_item_kind": ["main", "side", "drink", "dessert", "snack"],"media_bucket": ["images", "documents"],"member_role": ["school_admin", "editor", "section_editor"],"page_key": ["home", "about", "academics", "admissions", "athletics", "calendar", "resources", "contact"],"permission_kind": ["section", "admin", "any_editor"],"person_category": ["staff", "student"],"person_gender": ["female", "male", "unspecified"],"person_role": ["principal", "vice_principal", "senior_master", "lead_teacher", "teacher", "coach", "office", "other", "head_prefect", "deputy_head_prefect", "prefect"],"school_plan": ["tier1", "tier2"],"school_user_status": ["active", "invited", "invite_expired", "turned_off"],"section_key": ["announcements", "events", "terms", "lunch", "documents", "people", "athletics", "uniforms", "admissions", "academics", "about", "pages", "gallery"]
           }
         },"public_api": {
           Enums: {
