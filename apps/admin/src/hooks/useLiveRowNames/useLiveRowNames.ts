@@ -14,6 +14,9 @@ import {
   PAYMENT_METHODS_TABLE,
   PEOPLE_QUERY_KEYS,
   PEOPLE_TABLE,
+  GALLERY_QUERY_KEYS,
+  GALLERY_TABLE,
+  getGalleryPhotos,
   TEAMS_QUERY_KEYS,
   TEAMS_TABLE,
   TERMS_QUERY_KEYS,
@@ -76,6 +79,12 @@ export const useLiveRowNames = (): Record<string, string> => {
     enabled: isEnabled,
     refetchOnWindowFocus: false,
   });
+  const { data: galleryPhotos = [] } = useQuery({
+    queryKey: GALLERY_QUERY_KEYS.photos(schoolId),
+    queryFn: () => getGalleryPhotos(schoolId),
+    enabled: isEnabled,
+    refetchOnWindowFocus: false,
+  });
   const { data: honours = [] } = useQuery({
     queryKey: HONOURS_QUERY_KEYS.list(schoolId),
     queryFn: () => getHonours(schoolId),
@@ -109,6 +118,9 @@ export const useLiveRowNames = (): Record<string, string> => {
     teams.forEach((team) => {
       names[`${TEAMS_TABLE}:${team.id}`] = team.name;
     });
+    galleryPhotos.forEach((photo) => {
+      if (photo.title) names[`${GALLERY_TABLE}:${photo.id}`] = photo.title;
+    });
     honours.forEach((honour) => {
       names[`${HONOURS_TABLE}:${honour.id}`] = honour.title;
     });
@@ -116,5 +128,5 @@ export const useLiveRowNames = (): Record<string, string> => {
       names[`${PAYMENT_METHODS_TABLE}:${method.id}`] = method.title;
     });
     return names;
-  }, [announcements, documents, events, terms, people, teams, honours, paymentMethods]);
+  }, [announcements, documents, events, terms, people, teams, honours, galleryPhotos, paymentMethods]);
 };
