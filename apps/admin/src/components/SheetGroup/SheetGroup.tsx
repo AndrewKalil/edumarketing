@@ -4,9 +4,10 @@ import { Plus } from "lucide-react";
 import { SHEET_GROUP_ICON_SIZE } from "./SheetGroup.constants";
 import type { SheetGroupProps } from "./SheetGroup.types";
 
-// One group inside a white sheet: a quiet header (title, subtitle, a text button on the right) and its rows below.
+// One group inside a white sheet: a quiet header (title, subtitle, icon tools and a text button on the right) and its
+// rows below.
 export const SheetGroup = (props: SheetGroupProps) => {
-  const { title, subtitle, actionLabel, actionAriaLabel, isActionDisabled = false, onAction, children } = props;
+  const { title, subtitle, tools, actionLabel, actionAriaLabel, isActionDisabled = false, onAction, children } = props;
 
   return (
     <section className="flex flex-col gap-2">
@@ -15,6 +16,7 @@ export const SheetGroup = (props: SheetGroupProps) => {
           <h3 className="m-0 truncate text-base font-semibold text-[color:var(--color-ink)]">{title}</h3>
           {subtitle && <span className="truncate text-[13px] text-[color:var(--color-muted)]">{subtitle}</span>}
         </div>
+        {tools}
         {actionLabel && (
           <Button
             type="text"

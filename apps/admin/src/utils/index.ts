@@ -18,3 +18,4 @@ export * from "./checkUploadAllowed";
 export * from "./theme";
 export * from "./brandColourChanges";
 export * from "./isNavigationPathActive";
+export * from "./getUniqueSlug";

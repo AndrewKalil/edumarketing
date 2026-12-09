@@ -1,19 +1,15 @@
 import { useCallback, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 
-import { useAutosaveList, useAutosaveRow, useCurrentSchool, useDivisions, useGrades, useIsReadOnly } from "~hooks";
-import { useOverlayRows } from "~providers";
-import { COURSE_GRADES_QUERY_KEYS, COURSE_GRADES_TABLE, GRADES_TABLE, getCourseGrades } from "~services";
+import { useAutosaveList, useAutosaveRow, useCourseGrades, useDivisions, useGrades, useIsReadOnly } from "~hooks";
+import { GRADES_TABLE } from "~services";
 
 import { useDivisionLeaders } from "../hooks";
 import { GRADES_COPY } from "./GradesSection.constants";
 import { getCourseCounts, getGradeGroups, getNextGradeSortOrder } from "./GradesSection.utils";
-import type { CourseGradeSource, GradeEntry } from "./GradesSection.types";
+import type { GradeEntry } from "./GradesSection.types";
 
 // Grades grouped by division (live plus my draft), the open dialog, and every way to add, move or remove one.
 export const useGradesSection = () => {
-  const { school } = useCurrentSchool();
-  const schoolId = school?.id ?? "";
   const isReadOnly = useIsReadOnly();
   const { createRow, archiveRow, deleteRow } = useAutosaveRow();
   const { reorder } = useAutosaveList();
@@ -21,21 +17,8 @@ export const useGradesSection = () => {
   const { grades, newRowIds, isLoading: isLoadingGrades } = useGrades();
   const { leaders, isLoading: isLoadingLeaders } = useDivisionLeaders();
 
-  const { data: liveCourseGrades = [], isLoading: isLoadingCourseGrades } = useQuery({
-    queryKey: COURSE_GRADES_QUERY_KEYS.list(schoolId),
-    queryFn: () => getCourseGrades(schoolId),
-    enabled: schoolId !== "",
-    refetchOnWindowFocus: false,
-  });
-  const overlayCourseGrades = useOverlayRows<CourseGradeSource>({
-    liveRows: liveCourseGrades,
-    tableName: COURSE_GRADES_TABLE,
-    keyField: "id",
-  });
-  const courseCounts = useMemo(
-    () => getCourseCounts(overlayCourseGrades.map((overlayRow) => overlayRow.row)),
-    [overlayCourseGrades],
-  );
+  const { courseGrades, isLoading: isLoadingCourseGrades } = useCourseGrades();
+  const courseCounts = useMemo(() => getCourseCounts(courseGrades), [courseGrades]);
 
   const groups = useMemo(
     () => getGradeGroups({ divisions, grades, courseCounts, leaders }),

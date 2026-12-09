@@ -25,6 +25,9 @@
   --color-warning-bg: #fff7e6;
   --color-warning-border: #ffa940;
 
+  // Success status (not brand): something complete, such as books set for every grade of a course.
+  --color-success: #389e0d;
+
   // Sidebar — derived from the school's brand. When deriveTheme writes per-school tokens to :root,
   // the sidebar color updates automatically. White overlays work on any dark brand background.
   --color-sidebar-bg: var(--color-primary-deep);

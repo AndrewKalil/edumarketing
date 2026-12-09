@@ -2,18 +2,18 @@ import { buildDivisionTree } from "@edumarketing/domain";
 import type { Division, DivisionNode } from "@edumarketing/domain";
 
 import { ListRowStatusKind } from "~components";
-import type { Grade } from "~services";
+import type { CourseGrade, Grade } from "~services";
 
 import { DESCRIPTION_LINE_BREAK } from "./GradesSection.constants";
-import type { CourseGradeSource, GetGradeGroupsParams, GradeGroupView } from "./GradesSection.types";
+import type { GetGradeGroupsParams, GradeGroupView } from "./GradesSection.types";
 
 const walkTree = (nodes: DivisionNode<Division>[]): Division[] =>
   nodes.flatMap((node) => [node.division, ...walkTree(node.children)]);
 
 // How many courses are taught in each grade.
-export const getCourseCounts = (rows: CourseGradeSource[]): Map<string, number> =>
+export const getCourseCounts = (rows: CourseGrade[]): Map<string, number> =>
   rows.reduce((counts, row) => {
-    if (row.gradeId) counts.set(row.gradeId, (counts.get(row.gradeId) ?? 0) + 1);
+    if (row.gradeId !== "") counts.set(row.gradeId, (counts.get(row.gradeId) ?? 0) + 1);
     return counts;
   }, new Map<string, number>());
 
