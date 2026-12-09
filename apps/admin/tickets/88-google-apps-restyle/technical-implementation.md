@@ -27,3 +27,7 @@ Move each page to the sheet look, one commit per area: Dashboard, Announcements,
 
 ## Checks
 Typecheck and lint with zero warnings after each commit; click through every page at 1280px and 390px.
+
+## Progress
+- Done: tokens, top bar, `AddButton`, `PageLoader`, 8px buttons, `CardSection` `variant="sheet"`, `admin-table` row lines/hover on `--color-row-line` / `--color-row-hover`.
+- Left: `SortableList` rows + hover tools, `FilterChip` / `SearchBar`, dialogs, mobile floating add button, moving each page to `variant="sheet"` (section 4), then make sheet the default and delete the old variant.
