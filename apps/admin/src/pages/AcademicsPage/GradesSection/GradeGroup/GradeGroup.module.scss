@@ -1,0 +1,26 @@
+// Rows touch, with a line between them. The drag handle and Archive show on the hovered row or the one holding
+// keyboard focus; on a touch screen (no hover) they are always shown.
+.item {
+  @apply min-h-[64px] border-0 border-t border-solid border-[color:var(--color-line)] px-1 transition-colors duration-100 motion-reduce:transition-none;
+
+  &:first-child {
+    @apply border-t-0;
+  }
+
+  &:hover {
+    @apply bg-[color:var(--color-tint-2)];
+  }
+
+  &:hover .tool,
+  &:focus-within .tool {
+    @apply opacity-100;
+  }
+}
+
+.tool {
+  @apply self-center opacity-0;
+
+  @media (hover: none) {
+    @apply opacity-100;
+  }
+}
