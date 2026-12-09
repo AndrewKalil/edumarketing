@@ -5,6 +5,8 @@ export const COMPOSER_ADD_BAR_COPY = {
   document: "Document",
   pin: "Pin to the top",
   unpin: "Unpin",
+  welcome: "Show as the welcome message on the home page",
+  removeWelcome: "Remove from the home welcome",
 };
 
 export const COMPOSER_ADD_BAR_ICON_SIZE = 18;

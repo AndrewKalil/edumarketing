@@ -19,6 +19,7 @@ export const AnnouncementComposer = (props: AnnouncementComposerProps) => {
     entry,
     isLoading,
     hasOtherLivePinned,
+    currentWelcome,
     isLinkOpen,
     isDocumentOpen,
     onCloseHandler,
@@ -51,6 +52,7 @@ export const AnnouncementComposer = (props: AnnouncementComposerProps) => {
               announcement={entry.announcement}
               isLinkOpen={isLinkOpen}
               isDocumentOpen={isDocumentOpen}
+              currentWelcome={currentWelcome}
               onToggleLink={onToggleLinkHandler}
               onToggleDocument={onToggleDocumentHandler}
             />

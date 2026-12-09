@@ -12,7 +12,7 @@ import type { ComposerActionsProps } from "./ComposerActions.types";
 // Archive and restore are for anyone who can edit; delete only for school admins, and only on archived or draft-made rows.
 export const useComposerActions = (options: ComposerActionsProps) => {
   const { announcement, isNew } = options;
-  const { id, title, slug, bodyMd, linkUrl, imageMediaId, documentId, archivedAt } = announcement;
+  const { id, title, subtitle, slug, bodyMd, linkUrl, imageMediaId, documentId, archivedAt } = announcement;
   const { archiveRow, restoreRow, deleteRow, createRow } = useAutosaveRow();
   const { can } = usePermissions();
   const { getSchoolPath } = useCurrentSchool();
@@ -37,6 +37,7 @@ export const useComposerActions = (options: ComposerActionsProps) => {
       initialValues: {
         title: title === "" ? null : `${title} ${COMPOSER_ACTIONS_COPY.copySuffix}`,
         slug: slug === "" ? null : `${slug}-copy-${suffix}`,
+        subtitle: subtitle === "" ? null : subtitle,
         bodyMd: bodyMd === "" ? null : bodyMd,
         publishAt: new Date().toISOString(),
         isPinned: false,
@@ -46,7 +47,7 @@ export const useComposerActions = (options: ComposerActionsProps) => {
       },
     });
     navigate({ pathname: `${listPath}/${copyId}`, search });
-  }, [createRow, navigate, listPath, search, title, slug, bodyMd, linkUrl, imageMediaId, documentId]);
+  }, [createRow, navigate, listPath, search, title, subtitle, slug, bodyMd, linkUrl, imageMediaId, documentId]);
 
   const onDeleteHandler = useCallback(() => {
     Modal.confirm({

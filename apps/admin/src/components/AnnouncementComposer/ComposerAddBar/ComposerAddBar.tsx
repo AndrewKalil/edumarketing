@@ -1,5 +1,5 @@
 import { Button, Tooltip } from "antd";
-import { FileText, Image, Link, Pin } from "lucide-react";
+import { FileText, House, Image, Link, Pin } from "lucide-react";
 
 import {
   COMPOSER_ADD_BAR_BUTTON_SIZE,
@@ -9,12 +9,15 @@ import {
 import { useComposerAddBar } from "./ComposerAddBar.hooks";
 import type { ComposerAddBarProps } from "./ComposerAddBar.types";
 
-// Quick adders: photo, link, document and pin, each an icon button with a tooltip.
+// Quick adders: photo, link, document, pin and home welcome, each an icon button with a tooltip.
 export const ComposerAddBar = (props: ComposerAddBarProps) => {
-  const { announcement, isLinkOpen, isDocumentOpen, onToggleLink, onToggleDocument } = props;
-  const { isPinned, onPinHandler, onPhotoHandler } = useComposerAddBar({
+  const { announcement, isLinkOpen, isDocumentOpen, currentWelcome, onToggleLink, onToggleDocument } = props;
+  const { isWelcome } = announcement;
+  const { isPinned, onPinHandler, onWelcomeHandler, onPhotoHandler } = useComposerAddBar({
     announcementId: announcement.id,
     isPinned: announcement.isPinned,
+    isWelcome,
+    currentWelcome,
   });
   const buttonStyle = { width: COMPOSER_ADD_BAR_BUTTON_SIZE, height: COMPOSER_ADD_BAR_BUTTON_SIZE };
 
@@ -59,6 +62,16 @@ export const ComposerAddBar = (props: ComposerAddBarProps) => {
             aria-pressed={isPinned}
             icon={<Pin size={COMPOSER_ADD_BAR_ICON_SIZE} />}
             onClick={onPinHandler}
+          />
+        </Tooltip>
+        <Tooltip title={isWelcome ? COMPOSER_ADD_BAR_COPY.removeWelcome : COMPOSER_ADD_BAR_COPY.welcome}>
+          <Button
+            type={isWelcome ? "default" : "text"}
+            style={buttonStyle}
+            aria-label={isWelcome ? COMPOSER_ADD_BAR_COPY.removeWelcome : COMPOSER_ADD_BAR_COPY.welcome}
+            aria-pressed={isWelcome}
+            icon={<House size={COMPOSER_ADD_BAR_ICON_SIZE} />}
+            onClick={onWelcomeHandler}
           />
         </Tooltip>
       </div>

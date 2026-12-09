@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { isAnnouncementPostValid } from "@edumarketing/domain";
 
-import { useAnnouncementOverlay, useAutosaveRow } from "~hooks";
+import { findWelcomeRef, useAnnouncementOverlay, useAutosaveRow } from "~hooks";
 import { ANNOUNCEMENTS_TABLE } from "~services";
 
 import type { AnnouncementComposerProps } from "./AnnouncementComposer.types";
@@ -23,6 +23,8 @@ export const useAnnouncementComposer = (options: AnnouncementComposerProps) => {
     [entries, announcementId],
   );
 
+  const currentWelcome = useMemo(() => findWelcomeRef(entries), [entries]);
+
   const onCloseHandler = useCallback(() => {
     if (entry !== null && entry.isNew) {
       const { title, bodyMd, imageMediaId } = entry.announcement;
@@ -42,6 +44,7 @@ export const useAnnouncementComposer = (options: AnnouncementComposerProps) => {
     entry,
     isLoading,
     hasOtherLivePinned,
+    currentWelcome,
     isLinkOpen: isLinkOpen || (entry?.announcement.linkUrl ?? null) !== null,
     isDocumentOpen: isDocumentOpen || (entry?.announcement.documentId ?? null) !== null,
     onCloseHandler,
