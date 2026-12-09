@@ -11,5 +11,5 @@
 - [ ] The sidebar looks exactly as before.
 - [ ] Changing the school's brand colours in Settings recolours the new look too (no fixed colours).
 - [ ] Every page works at 390px with no sideways scroll; the floating add button replaces the top-bar plus there.
-- [ ] `CLAUDE.md`'s admin visual standards describe the new look.
-- [ ] Typecheck and lint pass with zero warnings.
+- [x] `CLAUDE.md`'s admin visual standards describe the new look.
+- [x] Typecheck and lint pass with zero warnings.

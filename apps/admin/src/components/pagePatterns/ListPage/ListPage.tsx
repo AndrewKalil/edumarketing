@@ -1,8 +1,8 @@
 import { createElement, useMemo } from "react";
-import { Tag } from "antd";
 
 import { useSetTitleBadge, useSetTopBarActions } from "~hooks";
 
+import { COUNT_BADGE_CLASS } from "./ListPage.constants";
 import { useStickyOffset } from "./ListPage.hooks";
 import type { ListPageProps } from "./ListPage.types";
 
@@ -16,7 +16,7 @@ export const ListPage = (props: ListPageProps) => {
 
   // createElement (not JSX) so kalortech/no-jsx-outside-return does not flag it in the callback.
   // count is a primitive dep — same value = same element reference = no PageTitleContext loop.
-  const countBadge = useMemo(() => (count != null ? createElement(Tag, null, count) : null), [count]);
+  const countBadge = useMemo(() => (count != null ? createElement("span", { className: COUNT_BADGE_CLASS }, count) : null), [count]);
   useSetTitleBadge(countBadge);
   useSetTopBarActions(primaryAction ?? null);
 

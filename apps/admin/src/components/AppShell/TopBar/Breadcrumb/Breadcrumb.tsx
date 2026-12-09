@@ -1,8 +1,8 @@
 import cn from "classnames";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { BREADCRUMB_ARIA_LABEL, BREADCRUMB_MENU_ICON_SIZE } from "./Breadcrumb.constants";
+import { BREADCRUMB_ARIA_LABEL, BREADCRUMB_MENU_ICON_SIZE, BREADCRUMB_SEPARATOR_ICON_SIZE } from "./Breadcrumb.constants";
 import { useBreadcrumb } from "./Breadcrumb.hooks";
 import styles from "./Breadcrumb.module.scss";
 
@@ -16,9 +16,7 @@ export const Breadcrumb = () => {
           <Link to={sectionPath} className={styles.parent}>
             {sectionLabel}
           </Link>
-          <span className={styles.separator} aria-hidden>
-            /
-          </span>
+          <ChevronRight size={BREADCRUMB_SEPARATOR_ICON_SIZE} className={styles.separator} aria-hidden />
         </>
       ) : null}
       <b className={cn(styles.current, titleMenuHandler && styles.hiddenOnPhone)}>{currentLabel}</b>

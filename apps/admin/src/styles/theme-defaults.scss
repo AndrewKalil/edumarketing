@@ -20,6 +20,14 @@
   --color-white: #ffffff;
   --color-danger: #ff4d4f;
 
+  // Cleaner look (ticket 88): sheets, dialogs, lighter row lines and the two floating shadows.
+  --radius-sheet: 1rem;
+  --radius-dialog: 1.5rem;
+  --color-row-line: color-mix(in srgb, var(--color-line) 55%, var(--color-white));
+  --color-row-hover: color-mix(in srgb, var(--color-tint-2) 60%, var(--color-white));
+  --elevation-1: 0 1px 3px rgba(var(--color-primary-deep-rgb) / 0.18), 0 1px 2px rgba(var(--color-primary-deep-rgb) / 0.12);
+  --elevation-2: 0 4px 12px rgba(var(--color-primary-deep-rgb) / 0.2), 0 2px 4px rgba(var(--color-primary-deep-rgb) / 0.12);
+
   // Warning status (not brand): attention banners such as "next week's menu isn't ready".
   --color-warning: #d46b08;
   --color-warning-bg: #fff7e6;

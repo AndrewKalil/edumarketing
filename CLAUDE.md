@@ -86,23 +86,24 @@ The sidebar background is `var(--color-sidebar-bg)`, which is derived from `var(
 
 Nav active state: white text + `var(--color-accent)` (gold) left-border indicator. Never reintroduce `--color-primary` text or `--color-tint-1` backgrounds in sidebar components.
 
-### Data tables
-Every `<table>` in the admin must have the `admin-table` CSS class (defined in `apps/admin/src/styles/globals.scss`). This provides:
-- Header row: `font-weight: 600`, `color: --color-muted`, 2px bottom border
-- Data rows: 1px bottom border, hover background tint, vertical padding
-- Animated hover transition (respects `prefers-reduced-motion`)
+### Cleaner look (ticket `apps/admin/tickets/88-google-apps-restyle`)
+The admin follows a quieter, Google-apps-like language, still in the school's brand. Shape tokens live in `App.tsx` (`THEME`) and `theme-defaults.scss`; never hardcode radii or shadows.
+- **Surfaces:** a page's lists sit on one white sheet (`--radius-sheet`, 16px, no border) on the tinted page background. No boxes inside boxes.
+- **Rows:** thin `--color-row-line` separators, `--color-row-hover` tint, row tools (drag, archive) visible on hover and focus. Normal state carries no tag; only exceptions ("Needs a photo", "Hidden") show.
+- **Controls:** buttons fully rounded; inputs and selects 40px with 8px corners; filters as chips; search as a rounded filled bar.
+- **Top bar:** page background (no white strip, no border), chevron breadcrumb, rounded count badge, cloud "Saved to your draft", round primary plus button.
+- **Dialogs:** `--radius-dialog` (24px), 22px title, footer "Changes save to your draft as you type." next to Done.
+- **Shadows** only on floating things (dialogs, popovers, floating add buttons, bottom sheets): `--elevation-1`, `--elevation-2`.
+- Pages not yet moved to the sheet look still use `CardSection` headers and `admin-table`; ticket 88 tracks the migration.
 
-Never render a bare unstyled `<table>` — always add `className="admin-table"`.
+### Data tables
+Real tables keep the `admin-table` class (defined in `apps/admin/src/styles/globals.scss`): header row `font-weight: 600`, `--color-muted`; data rows with a bottom line and hover tint. Never render a bare unstyled `<table>`.
 
 ### Page headers
-`PageHeader` has a bottom border (`border-b border-[color:var(--color-line)] pb-5`) that visually separates the title / actions area from the page content. All page patterns (`ListPage`, `EditPage`, `BoardPage`, `SettingsPage`) use `PageHeader` — do not bypass it.
-
-Page title: `text-2xl font-semibold text-[color:var(--color-ink)]`.
+`PageHeader` has a bottom border (`border-b border-[color:var(--color-line)] pb-5`) that separates the title / actions area from the content. All page patterns use `PageHeader`; do not bypass it. Page title: `text-2xl font-semibold text-[color:var(--color-ink)]`.
 
 ### Cards
-`DashboardCard` uses `p-5`, `gap-4`, and a card title style of `text-sm font-semibold text-[color:var(--color-primary)]` with a bottom border separating title from content.
-
-**Edit-page cards use `CardSection` (`~components/CardSection`), not antd `<Card title>`.** `CardSection` renders a quiet header row (`text-sm font-semibold text-[color:var(--color-primary)]`, bottom border) and a padded body. Field spacing inside `CardSection` uses `gap-5`.
+`DashboardCard` uses `p-5`, `gap-4`, and a card title style of `text-sm font-semibold text-[color:var(--color-primary)]`. Edit-page cards use `CardSection` (`~components/CardSection`), not antd `<Card title>`; field spacing inside uses `gap-5`.
 
 ### Field layout
 Input fields in edit pages stack the label **above** the input (label-on-top). Use `FormControlLabel` from `@kalortech/shared-components` as the wrapper. This is the standard for all inputs across the app.

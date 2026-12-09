@@ -1,5 +1,5 @@
 .crumbs {
-  @apply flex min-w-0 items-center gap-2 text-sm text-[color:var(--color-muted)];
+  @apply flex min-w-0 items-center gap-1 text-lg text-[color:var(--color-muted)];
 }
 
 .parent {
@@ -12,13 +12,15 @@
 }
 
 .separator {
+  @apply shrink-0;
+
   @media (max-width: 960px) {
     @apply hidden;
   }
 }
 
 .current {
-  @apply truncate font-semibold text-[color:var(--color-ink)];
+  @apply truncate font-medium text-[color:var(--color-ink)];
 }
 
 .adornment {
