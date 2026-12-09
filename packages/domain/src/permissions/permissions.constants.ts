@@ -23,7 +23,6 @@ export const NAVIGATION_GROUP_LABELS: Record<NavigationGroup, string> = {
 export const NAVIGATION_ITEMS: NavigationItem[] = [
   { key: NavigationScreen.Dashboard, label: "Dashboard", group: NavigationGroup.Overview },
   { key: SectionKey.Events, label: "Events", group: NavigationGroup.News },
-  { key: SectionKey.Gallery, label: "Gallery", group: NavigationGroup.News },
   { key: SectionKey.Terms, label: "Term dates", group: NavigationGroup.News },
   { key: SectionKey.Lunch, label: "Lunch menus", group: NavigationGroup.Families },
   { key: SectionKey.Documents, label: "Documents", group: NavigationGroup.Families },
@@ -33,6 +32,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
   { key: SectionKey.Admissions, label: "Admissions", group: NavigationGroup.School },
   { key: SectionKey.Academics, label: "Academics", group: NavigationGroup.School },
   { key: SectionKey.About, label: "About", group: NavigationGroup.School },
+  { key: SectionKey.Gallery, label: "Gallery", group: NavigationGroup.School },
   { key: NavigationScreen.Messages, label: "Messages", group: NavigationGroup.Manage },
   { key: NavigationScreen.Users, label: "Users", group: NavigationGroup.Manage },
   { key: NavigationScreen.Settings, label: "Settings", group: NavigationGroup.Manage },

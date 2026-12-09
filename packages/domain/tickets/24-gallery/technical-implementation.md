@@ -23,4 +23,4 @@ Adding `SectionKey.Gallery` broke admin typecheck, so these minimal entries land
 - `apps/admin/src/constants/routes.ts`: `SchoolRoutePath.Gallery = "gallery"`.
 - `apps/admin/src/constants/navigation.ts`: `NAVIGATION_ITEM_META` Gallery entry (lucide `Images`).
 - `apps/admin/src/services/memberships/memberships.constants.ts`: `SECTION_LABELS.gallery`.
-- Gallery sits in the News group, after Events.
+- Gallery sits in the School group, after About (moved from News by owner request, 2026-12-09).
