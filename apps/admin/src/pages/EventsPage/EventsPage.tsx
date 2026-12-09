@@ -7,7 +7,7 @@ import { CalendarMobileToolbar } from "./CalendarMobileToolbar";
 import { CalendarTopBarActions } from "./CalendarTopBarActions";
 import { CalendarView } from "./CalendarView";
 import { EventQuickAdd } from "./EventQuickAdd";
-import { ALL_CATEGORIES, EVENTS_PAGE_COPY } from "./EventsPage.constants";
+import { EVENTS_PAGE_COPY } from "./EventsPage.constants";
 import { useEventsPage } from "./EventsPage.hooks";
 import { YearView } from "./YearView";
 
@@ -46,7 +46,7 @@ export const EventsPage = () => {
       createElement(CalendarTopBarActions, {
         calendarView,
         currentLabel,
-        categoryFilter: categoryFilter ?? ALL_CATEGORIES,
+        categoryFilter,
         onPrev: onPrevHandler,
         onNext: onNextHandler,
         onToday: onTodayHandler,
@@ -76,7 +76,7 @@ export const EventsPage = () => {
       <CalendarMobileToolbar
         calendarView={calendarView}
         currentLabel={currentLabel}
-        categoryFilter={categoryFilter ?? ALL_CATEGORIES}
+        categoryFilter={categoryFilter}
         onViewSelect={onViewChangeHandler}
         onCategorySelect={onCategorySelectHandler}
       />

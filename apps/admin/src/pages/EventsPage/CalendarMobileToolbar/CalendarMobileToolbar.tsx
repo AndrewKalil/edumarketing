@@ -1,6 +1,8 @@
 import { Select } from "antd";
 
-import { CALENDAR_VIEW_OPTIONS, EVENT_CATEGORY_OPTIONS } from "../EventsPage.constants";
+import { FilterChip } from "~components";
+
+import { CALENDAR_VIEW_OPTIONS, EVENT_CATEGORY_OPTIONS, EVENTS_PAGE_COPY } from "../EventsPage.constants";
 import type { CalendarViewType } from "../CalendarView";
 import type { CalendarMobileToolbarProps } from "./CalendarMobileToolbar.types";
 
@@ -12,12 +14,12 @@ export const CalendarMobileToolbar = (props: CalendarMobileToolbarProps) => {
   return (
     <div className="mb-3 flex flex-wrap items-center gap-2 md:hidden">
       <span className="mr-auto text-sm font-semibold text-[color:var(--color-ink)]">{currentLabel}</span>
-      <Select
-        value={categoryFilter}
+      <FilterChip
+        label={EVENTS_PAGE_COPY.categoryFilterLabel}
+        allLabel={EVENTS_PAGE_COPY.allCategories}
         options={EVENT_CATEGORY_OPTIONS}
+        value={categoryFilter}
         onChange={onCategorySelect}
-        size="small"
-        className="min-w-32"
       />
       <Select<CalendarViewType>
         value={calendarView}

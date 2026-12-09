@@ -6,7 +6,6 @@ import type { CalendarViewType } from "./CalendarView";
 export const EVENT_CATEGORY_PARAM = "category";
 export const EVENT_VIEW_PARAM = "view";
 
-export const ALL_CATEGORIES = "all";
 export const DEFAULT_CALENDAR_VIEW: CalendarViewType = "month";
 
 export const CALENDAR_VIEW_OPTIONS: { value: CalendarViewType; label: string }[] = [
@@ -19,10 +18,10 @@ export const CALENDAR_VIEW_OPTIONS: { value: CalendarViewType; label: string }[]
 
 export const RBC_VIEWS: View[] = ["month", "week", "day", "agenda"];
 
-export const EVENT_CATEGORY_OPTIONS = [
-  { value: ALL_CATEGORIES, label: "All categories" },
-  ...Object.entries(EVENT_CATEGORY_LABELS).map(([value, label]) => ({ value, label })),
-];
+export const EVENT_CATEGORY_OPTIONS = Object.entries(EVENT_CATEGORY_LABELS).map(([value, label]) => ({
+  value,
+  label,
+}));
 
 export const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 
@@ -31,4 +30,5 @@ export const EVENTS_PAGE_COPY = {
   create: "Add an event",
   loading: "Loading events",
   categoryFilterLabel: "Category",
+  allCategories: "All categories",
 };

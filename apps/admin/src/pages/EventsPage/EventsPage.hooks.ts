@@ -8,7 +8,6 @@ import { EVENTS_TABLE } from "~services";
 import type { EventEntry } from "~hooks";
 
 import {
-  ALL_CATEGORIES,
   DEFAULT_CALENDAR_VIEW,
   EVENT_CATEGORY_PARAM,
   MILLISECONDS_PER_HOUR,
@@ -93,9 +92,9 @@ export const useEventsPage = () => {
   }, []);
 
   const onCategorySelectHandler = useCallback(
-    (value: string) => {
+    (value: string | null) => {
       const next = new URLSearchParams(searchParams);
-      if (value === ALL_CATEGORIES) next.delete(EVENT_CATEGORY_PARAM);
+      if (value === null) next.delete(EVENT_CATEGORY_PARAM);
       else next.set(EVENT_CATEGORY_PARAM, value);
       setSearchParams(next);
     },
