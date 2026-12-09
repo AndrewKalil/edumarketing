@@ -34,11 +34,16 @@ export const formatUnselectWarning = (count: number): string =>
 export const formatUndoBlocked = (count: number): string =>
   `${count} later ${count === 1 ? "change depends" : "changes depend"} on this. Undo them first, or restore to an earlier point.`;
 
-// Names up to three photos; the rest are counted.
-export const formatGalleryBlockedReason = (photoNames: string[]): string => {
-  const shown = photoNames.slice(0, GALLERY_BLOCKED_NAMES_SHOWN).join(", ");
-  const extra = photoNames.length - GALLERY_BLOCKED_NAMES_SHOWN;
-  return `Add a description to ${shown}${extra > 0 ? ` and ${extra} more` : ""} before publishing.`;
+// Names up to three titled photos; photos without a title are counted ("2 untitled photos").
+export const formatGalleryBlockedReason = (photoTitles: string[]): string => {
+  const titled = photoTitles.filter((title) => title !== "");
+  const untitledCount = photoTitles.length - titled.length;
+  const shown = titled.slice(0, GALLERY_BLOCKED_NAMES_SHOWN);
+  const rest = titled.length - shown.length;
+  const parts = [...shown];
+  if (rest > 0) parts.push(pluralize(rest, "more photo"));
+  if (untitledCount > 0) parts.push(pluralize(untitledCount, "untitled photo"));
+  return `Add a description to ${parts.join(", ")} before publishing.`;
 };
 
 export const formatPublishLabel = (count: number): string => `Publish ${formatChangeCount(count)}`;
