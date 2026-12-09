@@ -1,0 +1,31 @@
+.groups {
+  @apply flex flex-col gap-10;
+}
+
+.category {
+  @apply m-0 border-0 border-t-2 border-solid border-primary pt-3 text-xl font-semibold text-primary;
+}
+
+.rows {
+  @apply m-0 list-none p-0;
+
+  > li {
+    @apply border-0 border-b border-solid border-line;
+  }
+}
+
+.row {
+  @apply grid grid-cols-[minmax(0,1fr)_auto_auto] items-baseline gap-6 py-4 text-ink no-underline narrow:grid-cols-[minmax(0,1fr)_auto] narrow:gap-x-4 narrow:gap-y-1;
+
+  &:hover .name {
+    @apply text-primary;
+  }
+}
+
+.name {
+  @apply font-semibold;
+}
+
+.range {
+  @apply text-muted narrow:col-start-1 narrow:row-start-2;
+}

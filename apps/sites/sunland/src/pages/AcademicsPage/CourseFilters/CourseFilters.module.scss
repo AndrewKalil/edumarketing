@@ -1,0 +1,39 @@
+.filters {
+  @apply mt-6 flex flex-col gap-7 narrow:gap-4;
+}
+
+.field {
+  @apply flex flex-col gap-2;
+}
+
+.label {
+  @apply m-0 text-sm font-semibold text-ink;
+}
+
+.select {
+  @apply h-12 w-full rounded-[2px] border border-solid border-line bg-white px-3 text-base text-ink;
+}
+
+.phoneOnly {
+  @apply hidden narrow:flex;
+}
+
+.wideOnly {
+  @apply flex flex-col gap-2 narrow:hidden;
+}
+
+.subjects {
+  @apply m-0 list-none p-0;
+}
+
+.subject {
+  @apply w-full cursor-pointer border-0 border-l-[3px] border-solid border-transparent bg-transparent py-2 pl-3 pr-0 text-left text-base text-ink-2;
+
+  &:hover {
+    @apply text-primary;
+  }
+}
+
+.active {
+  @apply border-accent font-bold text-primary;
+}
