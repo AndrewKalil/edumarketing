@@ -1,10 +1,16 @@
 import { createElement, useCallback, useMemo, useState } from "react";
 
-import { isDetailChange, useDetailUsage, useLiveRowNames, useSetPageTitle, useSetTopBarActions } from "~hooks";
+import {
+  isDetailChange,
+  useDetailUsage,
+  useGalleryPhotosNeedingDescription,
+  useLiveRowNames, useSetPageTitle,
+  useSetTopBarActions,
+} from "~hooks";
 import { SaveStatusState, useDraftStatus } from "~providers";
 
 import { REVIEW_COPY } from "../ReviewPage.constants";
-import { formatPublishLabel, formatUndoAllTitle, getSubmitBlockedReason } from "../ReviewPage.utils";
+import { formatGalleryBlockedReason, formatPublishLabel, formatUndoAllTitle, getSubmitBlockedReason } from "../ReviewPage.utils";
 import { ReviewTopBarActions } from "../ReviewTopBarActions";
 import { useReviewActions } from "./useReviewActions";
 import { useReviewDraft } from "./useReviewDraft";
@@ -24,6 +30,7 @@ export const useReviewPage = () => {
   const [isUndoneShown, setIsUndoneShown] = useState(false);
 
   const rowNames = useLiveRowNames();
+  const photosNeedingDescription = useGalleryPhotosNeedingDescription();
   const changesDetails = pendingChanges.some(isDetailChange);
   const detailUsage = useDetailUsage(pendingChanges, changesDetails);
   const selection = useReviewSelection({ pendingChanges });
@@ -44,8 +51,9 @@ export const useReviewPage = () => {
     if (isQueueBusy) return REVIEW_COPY.waitingForSave;
     // Admins publish the selection; everyone else submits the whole draft.
     if (!canPublish) return getSubmitBlockedReason(draftStatus);
-    return selectedIds.length === 0 ? REVIEW_COPY.selectAtLeastOne : null;
-  }, [isQueueBusy, canPublish, draftStatus, selectedIds.length]);
+    if (selectedIds.length === 0) return REVIEW_COPY.selectAtLeastOne;
+    return photosNeedingDescription.length > 0 ? formatGalleryBlockedReason(photosNeedingDescription) : null;
+  }, [isQueueBusy, canPublish, draftStatus, selectedIds.length, photosNeedingDescription]);
   const lifecycle = useReviewLifecycle({ review, isReviewer });
 
   const publishLabel = formatPublishLabel(selectedIds.length);

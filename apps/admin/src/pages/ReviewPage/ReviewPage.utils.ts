@@ -4,7 +4,7 @@ import type { ChangeGroup, DraftChange } from "@edumarketing/domain";
 import { getChangeRowLabel } from "~utils";
 
 import { getFieldLabel } from "./ChangeRow/ChangeRow.utils";
-import { REVIEW_COPY } from "./ReviewPage.constants";
+import { GALLERY_BLOCKED_NAMES_SHOWN, REVIEW_COPY } from "./ReviewPage.constants";
 import { ReviewStatusKind } from "./ReviewPage.types";
 import type {
   FormatPublishedMessageOptions,
@@ -33,6 +33,13 @@ export const formatUnselectWarning = (count: number): string =>
 
 export const formatUndoBlocked = (count: number): string =>
   `${count} later ${count === 1 ? "change depends" : "changes depend"} on this. Undo them first, or restore to an earlier point.`;
+
+// Names up to three photos; the rest are counted.
+export const formatGalleryBlockedReason = (photoNames: string[]): string => {
+  const shown = photoNames.slice(0, GALLERY_BLOCKED_NAMES_SHOWN).join(", ");
+  const extra = photoNames.length - GALLERY_BLOCKED_NAMES_SHOWN;
+  return `Add a description to ${shown}${extra > 0 ? ` and ${extra} more` : ""} before publishing.`;
+};
 
 export const formatPublishLabel = (count: number): string => `Publish ${formatChangeCount(count)}`;
 

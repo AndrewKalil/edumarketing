@@ -27,6 +27,8 @@ export const REVIEW_COPY = {
   publishFailed: "Couldn't publish.",
 } as const;
 
+export const GALLERY_BLOCKED_NAMES_SHOWN = 3;
+
 export const REVIEW_ROW_ID_PREFIX = "change-";
 
 // What the screen shows instead of the list.

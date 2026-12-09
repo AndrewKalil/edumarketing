@@ -17,7 +17,7 @@
 - [x] The categories dialog adds, renames, reorders and archives; an archived category's photos show as uncategorised.
 - [x] Archiving a photo removes it from the grid; a pinned photo leaves the strip.
 - [x] Review & publish lists gallery changes with thumbnails.
-- [ ] Publishing with a photo that still needs a description is blocked and names the photo.
+- [ ] Publishing with a photo that still needs a description is blocked and names the photo. (Built in `useReviewPage` via `useGalleryPhotosNeedingDescription`; not browser-tested.)
 - [x] After adding descriptions, publish succeeds and the photos are live.
 - [ ] With the lock held by someone else, the page is read-only (no dropzone, star, drag).
 - [ ] The empty state shows an upload prompt when the school has no photos.
