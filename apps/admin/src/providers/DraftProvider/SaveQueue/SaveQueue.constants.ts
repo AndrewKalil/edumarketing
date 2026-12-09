@@ -13,8 +13,9 @@ export enum FailureKind {
   Other = "other",
 }
 
-// Postgres cast failures: invalid text representation, bad datetime, numeric out of range, datetime overflow.
-export const INVALID_VALUE_CODES = ["22P02", "22007", "22003", "22008"];
+// Postgres refusals that retrying cannot fix: invalid text representation, bad datetime, numeric out of
+// range, datetime overflow, and invalid parameter value (record_change refuses a delete of a live row).
+export const INVALID_VALUE_CODES = ["22P02", "22007", "22003", "22008", "22023"];
 
 export const REPLAY_DISCARDED_NOTICE =
   "Some offline edits were skipped because the draft changed in the meantime.";

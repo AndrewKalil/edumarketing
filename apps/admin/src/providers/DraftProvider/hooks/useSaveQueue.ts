@@ -29,6 +29,8 @@ export const useSaveQueue = (schoolId: string | null, userId: string | null): Sa
         void queryClient.invalidateQueries({ queryKey: MEMBERSHIPS_QUERY_KEYS.all });
         void message.error(DRAFT_COPY.accessLost);
       }
+      // A refused edit is dropped so the edits behind it still save; say so instead of failing silently.
+      if (reason === RejectionReason.Invalid) void message.warning(DRAFT_COPY.editSkipped);
     };
 
     return new SaveQueue({
