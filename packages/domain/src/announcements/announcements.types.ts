@@ -11,4 +11,11 @@ export interface AnnouncementPostFields {
   bodyMd?: string | null;
 }
 
-export interface HeroAnnouncementFields extends AnnouncementVisibilityFields, AnnouncementSortFields {}
+export interface WelcomeAnnouncementFields extends AnnouncementVisibilityFields {
+  isWelcome: boolean;
+}
+
+export interface HeroAnnouncementFields
+  extends AnnouncementVisibilityFields,
+    AnnouncementSortFields,
+    WelcomeAnnouncementFields {}
