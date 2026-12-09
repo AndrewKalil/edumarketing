@@ -1,0 +1,7 @@
+// Below md the plus floats at the bottom right as a 56px, 16px-corner button.
+.button {
+  @media (max-width: 767px) {
+    @apply fixed bottom-5 right-5 z-30 h-14 w-14 rounded-2xl;
+    box-shadow: var(--elevation-2);
+  }
+}
