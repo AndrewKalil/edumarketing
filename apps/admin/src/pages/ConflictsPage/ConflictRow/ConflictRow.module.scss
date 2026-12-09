@@ -1,5 +1,5 @@
 .row {
-  @apply flex flex-col gap-3 border-0 border-b border-solid border-[color:var(--color-line)] px-4 py-4 last:border-b-0;
+  @apply flex flex-col gap-3 border-0 border-b border-solid border-[color:var(--color-row-line)] px-4 py-4 last:border-b-0;
 }
 
 .heading {

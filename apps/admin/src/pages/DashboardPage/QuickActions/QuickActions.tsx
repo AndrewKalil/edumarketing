@@ -22,7 +22,7 @@ export const QuickActions = (props: SectionsProps) => {
           <li key={link.key}>
             <Link
               to={getSchoolPath(link.path)}
-              className="inline-flex items-center gap-2 rounded-md border border-[color:var(--color-line)] px-3 py-2 text-sm font-medium text-[color:var(--color-ink)] no-underline hover:bg-[color:var(--color-tint-hover)]"
+              className="inline-flex items-center gap-2 rounded-lg border border-[color:var(--color-line)] px-3 py-2 text-sm font-medium text-[color:var(--color-ink)] no-underline hover:bg-[color:var(--color-tint-hover)]"
             >
               <link.icon size={NAVIGATION_ICON_SIZE} strokeWidth={NAVIGATION_ICON_STROKE_WIDTH} aria-hidden />
               {link.label}

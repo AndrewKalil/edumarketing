@@ -18,7 +18,7 @@ export const SectionTiles = (props: SectionsProps) => {
         <Link
           key={link.key}
           to={getSchoolPath(link.path)}
-          className="flex min-h-24 items-center gap-3 rounded-lg border border-[color:var(--color-line)] bg-[color:var(--color-white)] p-4 text-lg font-semibold text-[color:var(--color-ink)] no-underline hover:bg-[color:var(--color-tint-hover)]"
+          className="flex min-h-24 items-center gap-3 rounded-[var(--radius-sheet)] bg-[color:var(--color-white)] p-4 text-lg font-semibold text-[color:var(--color-ink)] no-underline hover:bg-[color:var(--color-tint-hover)]"
         >
           <link.icon size={SECTION_TILE_ICON_SIZE} strokeWidth={NAVIGATION_ICON_STROKE_WIDTH} aria-hidden />
           <span>{link.label}</span>

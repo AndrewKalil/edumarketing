@@ -16,6 +16,8 @@ export const SortableItem = (props: SortableItemProps) => {
     id,
     disabled: isDisabled,
   });
+  // Plain rows bring their own card: the handle shows on hover, on keyboard focus, and always on touch screens.
+  const isPlain = variant === "plain";
   const style: CSSProperties = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.6 : 1 };
 
   return (
@@ -26,6 +28,7 @@ export const SortableItem = (props: SortableItemProps) => {
         "flex",
         variant === "row" ? "items-center" : "items-start",
         variant === "bordered" ? "gap-3 rounded-md border border-gray-200 bg-white px-3 py-3" : "gap-1",
+        isPlain && "group",
         className,
       )}
     >
@@ -36,7 +39,12 @@ export const SortableItem = (props: SortableItemProps) => {
           size="small"
           aria-label={handleLabel}
           icon={<GripVertical size={SORTABLE_HANDLE_ICON_SIZE} aria-hidden="true" />}
-          className={cn("shrink-0 cursor-grab touch-none", handleClassName)}
+          className={cn(
+            "shrink-0 cursor-grab touch-none",
+            isPlain &&
+              "opacity-0 focus-visible:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100",
+            handleClassName,
+          )}
           {...attributes}
           {...listeners}
         />

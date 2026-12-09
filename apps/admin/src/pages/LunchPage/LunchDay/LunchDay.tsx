@@ -21,8 +21,8 @@ export const LunchDay = (props: LunchDayProps) => {
   return (
     <section
       className={cn(
-        "flex min-w-0 flex-col gap-3 rounded-lg border border-solid bg-[color:var(--color-white)] p-3",
-        isToday ? "border-[color:var(--color-primary)]" : "border-[color:var(--color-line)]",
+        "flex min-w-0 flex-col gap-3 rounded-[var(--radius-sheet)] border border-solid bg-[color:var(--color-white)] p-3",
+        isToday ? "border-[color:var(--color-primary)]" : "border-transparent",
       )}
     >
       <header className="flex h-8 items-center justify-between gap-2">

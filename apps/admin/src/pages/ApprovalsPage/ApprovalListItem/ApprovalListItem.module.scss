@@ -1,5 +1,5 @@
 .row {
-  @apply flex items-center justify-between gap-4 border-0 border-b border-solid border-[color:var(--color-line)] px-4 py-3 last:border-b-0;
+  @apply flex items-center justify-between gap-4 border-0 border-b border-solid border-[color:var(--color-row-line)] px-4 py-3 last:border-b-0;
 }
 
 .details {

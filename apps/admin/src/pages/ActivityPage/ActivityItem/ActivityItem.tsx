@@ -10,7 +10,7 @@ export const ActivityItem = (props: ActivityItemProps) => {
   const { entry, actorNames, titles, now, timezone } = props;
 
   return (
-    <li className="flex items-start justify-between gap-3 border-b border-[color:var(--color-line)] py-3 last:border-0">
+    <li className="flex items-start justify-between gap-3 border-b border-[color:var(--color-row-line)] py-3 last:border-0">
       <span className="text-sm text-[color:var(--color-ink)]">
         {buildActivitySentence({ entry, actorNames, titles, sectionLabels: SECTION_LABELS })}
       </span>
