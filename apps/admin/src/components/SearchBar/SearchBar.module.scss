@@ -1,0 +1,6 @@
+// The shared Input puts className on its wrapper, so the pill shape targets the input box inside it.
+.root {
+  :global(.ant-input-affix-wrapper) {
+    @apply h-11 rounded-full px-4;
+  }
+}

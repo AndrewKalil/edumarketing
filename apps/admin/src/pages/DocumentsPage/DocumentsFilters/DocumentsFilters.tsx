@@ -1,14 +1,11 @@
-import { Input } from "@kalortech/shared-components";
-import { Search } from "lucide-react";
+import { SearchBar } from "~components";
 
 import { DOCUMENTS_PAGE_COPY } from "../DocumentsPage.constants";
 import { DocumentsFilterFields } from "./DocumentsFilterFields";
 import { useDocumentsFilters } from "./DocumentsFilters.hooks";
 import type { DocumentsFiltersProps } from "./DocumentsFilters.types";
 
-const ICON_SIZE = 15;
-
-// Search on its own line, then the other filters: four across on desktop, two by two on tablet, stacked on a phone.
+// Search on its own line, then the filter chips and sort.
 export const DocumentsFilters = (props: DocumentsFiltersProps) => {
   const { search, typeFilter, yearFilter, sort, showArchived, schoolYears, onTypeChange, onYearChange, onSortChange, onShowArchivedChange } =
     props;
@@ -16,11 +13,9 @@ export const DocumentsFilters = (props: DocumentsFiltersProps) => {
 
   return (
     <div className="flex w-full flex-col gap-2">
-      <Input
+      <SearchBar
         className="w-full"
-        aria-label={DOCUMENTS_PAGE_COPY.searchPlaceholder}
         placeholder={DOCUMENTS_PAGE_COPY.searchPlaceholder}
-        prefix={<Search size={ICON_SIZE} aria-hidden="true" />}
         value={search}
         onChange={onSearchChangeHandler}
       />

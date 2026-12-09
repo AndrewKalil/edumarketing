@@ -42,3 +42,4 @@ export * from "./StickyBar";
 export * from "./AddButton";
 export * from "./PageLoader";
 export * from "./FilterChip";
+export * from "./SearchBar";
