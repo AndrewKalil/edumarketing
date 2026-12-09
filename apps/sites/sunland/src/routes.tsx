@@ -13,6 +13,7 @@ import {
   CalendarPage,
   ContactPage,
   CoursePage,
+  GalleryPage,
   HomePage,
   NotFoundPage,
   ResourcesPage,
@@ -27,6 +28,7 @@ import {
   loadAthleticsPage,
   loadCalendarPage,
   loadCourseDetail,
+  loadGalleryPage,
   loadHomePage,
   loadResourcesPage,
 } from "~pages";
@@ -63,6 +65,7 @@ export const routes: RouteObject[] = [
             handle: { title: "Athletics", getTitle: getAthleticsTitle },
           },
           { path: AppRoute.Calendar, element: <CalendarPage />, loader: loadCalendarPage, handle: { title: "Calendar" } },
+          { path: AppRoute.Gallery, element: <GalleryPage />, loader: loadGalleryPage, handle: { title: "Gallery" } },
           {
             path: AppRoute.Resources,
             element: <ResourcesPage />,
@@ -96,6 +99,7 @@ const FIXED_PATHS: string[] = [
   AppRoute.Admissions,
   AppRoute.Athletics,
   AppRoute.Calendar,
+  AppRoute.Gallery,
   AppRoute.Resources,
   AppRoute.Announcements,
   AppRoute.Contact,

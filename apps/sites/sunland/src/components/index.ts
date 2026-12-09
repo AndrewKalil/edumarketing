@@ -8,6 +8,7 @@ export * from "./PageHead";
 export * from "./PageLayout";
 export * from "./PersonPortrait";
 export * from "./Photo";
+export * from "./PhotoCaption";
 export * from "./Section";
 export * from "./SmartImage";
 export * from "./PageError";

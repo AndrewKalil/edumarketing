@@ -36,43 +36,8 @@ export const WELCOME_COPY = {
 
 export const MOSAIC_COPY = {
   heading: "Life at Sunland",
-  items: [
-    {
-      src: "/images/home/track.jpg",
-      alt: "The Sunland track and field team on the field at night, with Bahamian flags",
-      title: "Track and field.",
-      caption: "The Stingers team at a night meet.",
-      position: null,
-    },
-    {
-      src: "/images/home/science.jpg",
-      alt: "A teacher helping students with a science experiment in class",
-      title: "In class.",
-      caption: "A hands-on science lesson.",
-      position: "center 40%",
-    },
-    {
-      src: "/images/home/volleyball.jpg",
-      alt: "Girls volleyball team holding a trophy and medals",
-      title: "Stinger Nation.",
-      caption: "Girls volleyball with their trophy.",
-      position: null,
-    },
-    {
-      src: "/images/home/beach.jpg",
-      alt: "Students and staff after a beach clean-up",
-      title: "Service.",
-      caption: "A beach clean-up.",
-      position: null,
-    },
-    {
-      src: "/images/home/playground.jpg",
-      alt: "Two students sharing lunch outdoors",
-      title: "Lunchtime",
-      caption: "on the school grounds.",
-      position: null,
-    },
-  ],
+  link: { label: "View gallery", to: AppRoute.Gallery },
+  imageSizes: "(max-width: 768px) 100vw, 50vw",
 };
 
 export const ANNOUNCEMENTS_COPY = {

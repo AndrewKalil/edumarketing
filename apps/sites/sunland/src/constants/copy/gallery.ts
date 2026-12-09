@@ -1,0 +1,16 @@
+export const GALLERY_COPY = {
+  title: "Gallery",
+  lede: "Moments from school life.",
+  filtersLabel: "Filter photos by category",
+  all: "All",
+  emptyTitle: "No photos yet",
+  emptyText: "Check back soon.",
+  emptyFilterTitle: "No photos in this category",
+  emptyFilterText: "Choose another category to see more.",
+  openPhoto: "View larger photo",
+  dialogLabel: "Photo viewer",
+  close: "Close",
+  previous: "Previous photo",
+  next: "Next photo",
+  position: { separator: "of" },
+};
