@@ -39,7 +39,7 @@ backend 54 → domain 24 → admin 89 → admin 90 → site 25.
 | 1 | done | Gallery tables, alt-pending media, publish guard, public views, rollover option | `backend/tickets/54-gallery` |
 | 2 | done | Gallery section key, types, pin limit constant | `packages/domain/tickets/24-gallery` |
 | 3 | done | Gallery admin page: bulk upload, categories, pins, photo dialog, publish guard (browser-tested; storage-full error not reproduced locally) | `apps/admin/tickets/89-gallery-page` |
-| 4 | partial | Gallery step in the year rollover wizard | `apps/admin/tickets/90-rollover-gallery-step` (built, typecheck and lint pass; not browser-tested) |
+| 4 | done | Gallery step in the year rollover wizard | `apps/admin/tickets/90-rollover-gallery-step` (browser-tested; publish outcomes verified in rolled-back SQL) |
 | 5 | done | Home mosaic from data, View gallery link, public gallery page, seed | `apps/sites/sunland/tickets/25-gallery` (empty-filter state not reachable from the page, by design) |
 
 ## References
