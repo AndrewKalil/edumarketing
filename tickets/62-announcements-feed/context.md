@@ -13,7 +13,7 @@ Visual design: the canvas "Announcements redesign: hero carousel, feed, composer
 Staff think of announcements as posts, and families expect a feed. The home page should lead with what is new instead of burying it below the fold.
 
 ## Design (owner decisions, 2026-12-09)
-- **Hero**: first slide is the existing hero, unchanged. After a few seconds it advances through up to **6** newest live announcements (pinned first, then newest first). Each announcement slide has a gold button to the announcements page. Pauses on hover and focus; respects `prefers-reduced-motion` (no autoplay; arrows and dots only). With zero announcements the hero does not move.
+- **Hero**: first slide is the existing hero, unchanged. After 3 seconds it advances through up to **6** newest live announcements (pinned first, then newest first). Each announcement slide has a gold button to the announcements page. Pauses on keyboard focus (not hover); respects `prefers-reduced-motion` (no autoplay; arrows and dots only). With zero announcements the hero does not move.
 - **Home**: `AnnouncementsCarousel` section and the pinned `NoticeStrip` are removed. Pinned posts are first in the hero.
 - **Feed page** (`/announcements`): one centred column of post cards, "Show older announcements" button plus infinite scroll replaces pagination. A photo-only post shows only the photo. Detail route `/announcements/:slug` stays for share links.
 - **Optional text**: a post needs at least one of headline, body, photo. Photo-only is allowed; its photo needs alt text like every public image.

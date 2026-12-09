@@ -28,8 +28,6 @@ export const Hero = (props: HeroProps) => {
     onPreviousHandler,
     onNextHandler,
     onSelectHandler,
-    onPointerEnterHandler,
-    onPointerLeaveHandler,
     onFocusHandler,
     onBlurHandler,
   } = useHeroSlides(announcements.length);
@@ -42,8 +40,6 @@ export const Hero = (props: HeroProps) => {
       className={cn(styles.hero, hasSlides && styles.withSlides)}
       onBlur={onBlurHandler}
       onFocus={onFocusHandler}
-      onPointerEnter={onPointerEnterHandler}
-      onPointerLeave={onPointerLeaveHandler}
       ref={heroRef}
     >
       {heroImagePath && (

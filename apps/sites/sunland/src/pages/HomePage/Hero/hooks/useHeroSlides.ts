@@ -7,18 +7,17 @@ import { HERO_AUTOPLAY_MS, REDUCED_MOTION_QUERY } from "../Hero.constants";
 import { getNextIndex, getPreviousIndex } from "../Hero.utils";
 
 // Slide 0 is the hero itself; slides 1..n are the announcements.
-// Autoplay starts after hydration and stops on hover, focus, a hidden tab and reduced motion.
+// Autoplay starts after hydration and stops on keyboard focus, a hidden tab and reduced motion.
 export const useHeroSlides = (announcementCount: number) => {
   const isHydrated = useIsHydrated();
   const slideCount = announcementCount + 1;
   const [requestedIndex, setRequestedIndex] = useState(0);
   const [isManual, setIsManual] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [isTabHidden, setIsTabHidden] = useState(false);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
   const activeIndex = requestedIndex % slideCount;
-  const isPaused = isHovered || isFocused || isTabHidden || isReducedMotion;
+  const isPaused = isFocused || isTabHidden || isReducedMotion;
 
   const goTo = useCallback((index: number) => {
     setRequestedIndex(index);
@@ -31,8 +30,6 @@ export const useHeroSlides = (announcementCount: number) => {
     (event: MouseEvent<HTMLButtonElement>) => goTo(Number(event.currentTarget.dataset.index)),
     [goTo],
   );
-  const onPointerEnterHandler = useCallback(() => setIsHovered(true), []);
-  const onPointerLeaveHandler = useCallback(() => setIsHovered(false), []);
   // Only keyboard focus pauses: a mouse click on a dot must not freeze autoplay.
   const onFocusHandler = useCallback((event: FocusEvent<HTMLElement>) => {
     setIsFocused(event.target.matches(":focus-visible"));
@@ -72,8 +69,6 @@ export const useHeroSlides = (announcementCount: number) => {
     onPreviousHandler,
     onNextHandler,
     onSelectHandler,
-    onPointerEnterHandler,
-    onPointerLeaveHandler,
     onFocusHandler,
     onBlurHandler,
   };

@@ -8,7 +8,7 @@ Hero/
   HeroAnnouncementSlide/   # label, date, title, excerpt, button, photo card
   HeroControls/            # dots + prev/next
   Hero.hooks.ts            # useHeroSlides(announcements): current index, go, pause handlers
-  Hero.constants.ts        # HERO_AUTOPLAY_MS = 6000
+  Hero.constants.ts        # HERO_AUTOPLAY_MS = 3000
 ```
 - Move `useCarousel` from `AnnouncementsCarousel/` into `Hero/hooks/` and delete `AnnouncementsCarousel/` and `NoticeStrip/` after nothing imports them.
 - `HomePage.tsx`: remove both usages; `useHomePage` returns `heroAnnouncements = getHeroAnnouncements(live, { now })` instead of `announcements` and `pinned`. Hero receives `announcements`.
