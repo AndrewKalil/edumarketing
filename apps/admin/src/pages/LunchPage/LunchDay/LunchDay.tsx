@@ -25,7 +25,7 @@ export const LunchDay = (props: LunchDayProps) => {
         isToday ? "border-[color:var(--color-primary)]" : "border-transparent",
       )}
     >
-      <header className="flex h-8 items-center justify-between gap-2">
+      <header className="flex min-h-8 flex-wrap items-center justify-between gap-x-2">
         <div className="flex items-center gap-2">
           <h3 className="m-0 whitespace-nowrap text-sm font-semibold text-[color:var(--color-ink)]">{formatDayLabel(date)}</h3>
           {isToday ? (

@@ -79,7 +79,7 @@ export const DivisionsSection = () => {
           size="large"
           aria-label={DIVISIONS_COPY.addTopLevel}
           icon={<Plus size={DIVISION_ICON_SIZE} aria-hidden="true" />}
-          className="!fixed bottom-6 right-6 z-20 !rounded-2xl shadow-md md:!hidden"
+          className="!fixed bottom-6 right-6 z-20 !rounded-2xl shadow-[var(--elevation-2)] md:!hidden"
           onClick={onAddTopLevelHandler}
         />
       )}

@@ -39,7 +39,7 @@
       padding: 0.125rem 0.375rem;
       font-size: 0.75rem;
       font-weight: 500;
-      color: #fff;
+      color: var(--color-on-primary);
     }
     .rbc-event.rbc-selected { box-shadow: 0 0 0 2px var(--color-ink); }
     .rbc-event-label { font-size: 0.7rem; opacity: 0.85; }

@@ -52,22 +52,24 @@ export const ActivityFilters = (props: ActivityFiltersProps) => {
 
   return (
     <div className="flex w-full flex-wrap items-center gap-3">
+      <div className="w-44">
       <Select<string>
-        className="w-44"
         name={ACTIVITY_PARAMS.section}
         aria-label={ACTIVITY_PAGE_COPY.sectionLabel}
         value={section ?? ALL_FILTER_VALUE}
         options={sectionOptions}
         onChange={onSectionChangeHandler}
       />
+      </div>
+      <div className="w-44">
       <Select<string>
-        className="w-44"
         name={ACTIVITY_PARAMS.person}
         aria-label={ACTIVITY_PAGE_COPY.personLabel}
         value={userId ?? ALL_FILTER_VALUE}
         options={personOptions}
         onChange={onPersonChangeHandler}
       />
+      </div>
       <DatePicker
         name={ACTIVITY_PARAMS.from}
         aria-label={ACTIVITY_PAGE_COPY.fromLabel}

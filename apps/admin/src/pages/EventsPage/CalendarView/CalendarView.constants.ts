@@ -5,7 +5,7 @@ export const CATEGORY_COLOR_VARS: Record<EventCategory, string> = {
   [EventCategory.School]: "var(--color-primary)",
   [EventCategory.Athletics]: "var(--color-accent)",
   [EventCategory.Chapel]: "var(--color-primary-deep)",
-  [EventCategory.Holiday]: "var(--color-primary-tint)",
+  [EventCategory.Holiday]: "var(--color-accent-dark)",
   [EventCategory.Exam]: "var(--color-danger)",
   [EventCategory.Other]: "var(--color-muted)",
 };
