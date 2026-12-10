@@ -21,7 +21,8 @@ import {
   HONOURS_COPY,
   HonourStatusFilter,
 } from "./HonoursSection.constants";
-import { getHonourEntries } from "./HonoursSection.utils";
+import { getHonourEntries, getNextSortOrder } from "./HonoursSection.utils";
+import type { NewHonourValues } from "./HonourDialog";
 import type { HonourEntry } from "./HonoursSection.types";
 
 const NO_HONOURS: Honour[] = [];
@@ -34,9 +35,9 @@ export const useHonoursSection = () => {
   const isReadOnly = useIsReadOnly();
   const { school } = useCurrentSchool();
   const schoolId = school?.id ?? "";
-  const { archiveRow, restoreRow, deleteRow } = useAutosaveRow();
+  const { createRow, archiveRow, restoreRow, deleteRow } = useAutosaveRow();
   const { reorder } = useAutosaveList();
-  const [, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const { data: liveHonours = NO_HONOURS, isLoading } = useQuery({
     queryKey: HONOURS_QUERY_KEYS.list(schoolId),
@@ -77,6 +78,11 @@ export const useHonoursSection = () => {
   );
   const groups = useMemo<YearLabelGroup<HonourEntry>[]>(() => groupByYearLabel(entries), [entries]);
 
+  // The open honour is the `edit` param; an id that matches nothing (deleted, other school) opens nothing.
+  const editId = searchParams.get(HONOUR_PARAMS.edit);
+  const isCreating = editId === HONOUR_NEW_ID && !isReadOnly;
+  const editHonour = useMemo(() => allHonours.find((honour) => honour.id === editId) ?? null, [allHonours, editId]);
+
   const onSearchChangeHandler = useCallback((event: ChangeEvent<HTMLInputElement>) => setSearch(event.target.value), []);
 
   const onOpenHandler = useCallback(
@@ -89,11 +95,38 @@ export const useHonoursSection = () => {
     [setSearchParams],
   );
 
+  const onCloseHandler = useCallback(
+    () =>
+      setSearchParams((previous) => {
+        const next = new URLSearchParams(previous);
+        next.delete(HONOUR_PARAMS.edit);
+        return next;
+      }),
+    [setSearchParams],
+  );
+
   // Nothing is written to the draft until the dialog has a title and a year.
   const onAddHandler = useCallback(() => {
     if (isReadOnly) return;
     onOpenHandler(HONOUR_NEW_ID);
   }, [isReadOnly, onOpenHandler]);
+
+  // The dialog hands over a complete title and year: make the row, then keep the dialog open on it.
+  const onCreateHandler = useCallback(
+    (values: NewHonourValues) => {
+      const honourId = createRow({
+        tableName: HONOURS_TABLE,
+        initialValues: {
+          yearLabel: values.yearLabel,
+          title: values.title,
+          isFeatured: false,
+          sortOrder: getNextSortOrder(allHonours),
+        },
+      });
+      onOpenHandler(honourId);
+    },
+    [createRow, allHonours, onOpenHandler],
+  );
 
   // Only the rows inside one year trade places, so only that year's rows are rewritten.
   const onReorderHandler = useCallback(
@@ -122,6 +155,11 @@ export const useHonoursSection = () => {
     [restoreRow],
   );
 
+  const onDeleteHandler = useCallback(
+    (honourId: string) => deleteRow({ tableName: HONOURS_TABLE, rowId: honourId }),
+    [deleteRow],
+  );
+
   return {
     isLoading,
     isReadOnly,
@@ -129,6 +167,10 @@ export const useHonoursSection = () => {
     isArchivedOnly,
     liveCount,
     hasAny: allHonours.length > 0,
+    allHonours,
+    isCreating,
+    editHonour,
+    isNewHonour: editHonour !== null && newRowIds.has(editHonour.id),
     groups,
     search,
     statusFilter,
@@ -137,8 +179,11 @@ export const useHonoursSection = () => {
     onStatusChangeHandler: setStatusFilter,
     onAddHandler,
     onOpenHandler,
+    onCloseHandler,
+    onCreateHandler,
     onReorderHandler,
     onArchiveHandler,
     onRestoreHandler,
+    onDeleteHandler,
   };
 };

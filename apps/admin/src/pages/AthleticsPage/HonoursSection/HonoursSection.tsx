@@ -4,6 +4,7 @@ import { Tag } from "antd";
 import { AddButton, BoardPage, PageLoader, StickyBar } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
+import { HonourDialog } from "./HonourDialog";
 import { HonourFilters } from "./HonourFilters";
 import { HonoursEmptyState } from "./HonoursEmptyState";
 import { HONOURS_COPY } from "./HonoursSection.constants";
@@ -20,6 +21,10 @@ export const HonoursSection = () => {
     isArchivedOnly,
     liveCount,
     hasAny,
+    allHonours,
+    isCreating,
+    editHonour,
+    isNewHonour,
     groups,
     search,
     statusFilter,
@@ -28,9 +33,12 @@ export const HonoursSection = () => {
     onStatusChangeHandler,
     onAddHandler,
     onOpenHandler,
+    onCloseHandler,
+    onCreateHandler,
     onReorderHandler,
     onArchiveHandler,
     onRestoreHandler,
+    onDeleteHandler,
   } = useHonoursSection();
 
   const countBadge = useMemo(() => createElement(Tag, null, liveCount), [liveCount]);
@@ -78,6 +86,17 @@ export const HonoursSection = () => {
           <p className="m-0 text-sm text-[color:var(--color-muted)]">{HONOURS_COPY.description}</p>
         </section>
       </div>
+      <HonourDialog
+        entry={editHonour}
+        honours={allHonours}
+        isNewHonour={isNewHonour}
+        isCreating={isCreating}
+        onCreate={onCreateHandler}
+        onClose={onCloseHandler}
+        onArchive={onArchiveHandler}
+        onRestore={onRestoreHandler}
+        onDelete={onDeleteHandler}
+      />
     </BoardPage>
   );
 };

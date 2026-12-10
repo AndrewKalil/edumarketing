@@ -83,7 +83,8 @@
 .person-dialog,
 .gallery-dialog,
 .team-dialog,
-.achievement-dialog {
+.achievement-dialog,
+.honour-dialog {
   .ant-modal-body {
     max-height: calc(100vh - 13.75rem);
     overflow-y: auto;
