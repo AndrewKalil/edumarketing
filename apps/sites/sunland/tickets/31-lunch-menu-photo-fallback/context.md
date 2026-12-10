@@ -22,4 +22,4 @@ Until a week menu is posted, the Lunch section shows "This week's menu hasn't be
 
 ## As built
 - `LunchMenuPhoto` is a sibling folder; the left column only exists when a PDF menu does. Typecheck and eslint pass; browser QA not yet done.
-- Photo is capped at 260px wide (full width on narrow screens).
+- Photo is capped at 340px wide (full width on narrow screens).
