@@ -23,7 +23,7 @@ In: the children below. Out: moving honours into the achievements table, editing
 | done | Domain | honour fields and featured cap | `packages/domain/tickets/31-honour-fields` |
 | done | Admin | shared section menu layout, Academics moved onto it | `apps/admin/tickets/105-shared-section-menu` |
 | partial (browser QA pending) | Admin | Athletics routes: Teams, Honours | `apps/admin/tickets/106-athletics-sections` |
-| todo | Admin | Honours list like achievements | `apps/admin/tickets/107-honours-list` |
+| partial (row opens dialog after 108; browser QA pending) | Admin | Honours list like achievements | `apps/admin/tickets/107-honours-list` |
 | todo | Admin | Honour dialog | `apps/admin/tickets/108-honour-dialog` |
 | todo | Admin | Admissions sections | `apps/admin/tickets/109-admissions-sections` |
 | todo | Admin | About sections | `apps/admin/tickets/110-about-sections` |

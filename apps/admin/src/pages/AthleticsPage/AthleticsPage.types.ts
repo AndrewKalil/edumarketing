@@ -23,11 +23,6 @@ export interface TeamEntry extends Team {
   coachDisplayName: string | null;
 }
 
-export interface HonourEntry extends Honour {
-  status: AthleticsStatus;
-  needsConfirming: boolean;
-}
-
 export interface GetAthleticsStatusOptions {
   isNew: boolean;
   hasPendingChanges: boolean;

@@ -9,6 +9,9 @@ export const HONOURS_QUERY_KEYS = {
 export enum HonourField {
   YearLabel = "year_label",
   Title = "title",
+  Description = "description",
+  ImageMediaId = "image_media_id",
+  IsFeatured = "is_featured",
   TeamId = "team_id",
   SortOrder = "sort_order",
 }

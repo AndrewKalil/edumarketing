@@ -53,7 +53,6 @@ export const getTeamInputId = (teamId: string, field: string): string => `team-$
 // The wrapper a chip or link focuses; kept apart from the input ids so "name" never means two elements.
 export const getTeamFocusId = (teamId: string, focus: TeamFocusField): string => `team-${teamId}-focus-${focus}`;
 
-export const getHonourInputId =(honourId: string, field: string): string => `honour-${honourId}-${field}`;
 
 // The field to open first when text still holds a [placeholder] the school must confirm.
 const getPlaceholderFocus = (team: Team): TeamFocusField | null => {
@@ -76,5 +75,3 @@ export const getTeamIssues = (team: Team): TeamIssue[] => {
   return issues.map(({ kind, focus }) => ({ kind, label: TEAM_ISSUE_COPY[kind], focus }));
 };
 
-export const honourNeedsConfirming = (honour: Honour): boolean =>
-  hasPlaceholderText(honour.yearLabel) || hasPlaceholderText(honour.title);
