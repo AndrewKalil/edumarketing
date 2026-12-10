@@ -34,7 +34,7 @@ export const SCHOOL_DAY_COPY = {
   heading: "The school day",
   note: "Monday to Friday, 8:25 am to 3:00 pm.",
   notes: [
-    "Chapel is held every [day] for the whole school. Students arriving after 8:20 am sign in at the school office.",
+    "Devotion is held every day for the whole school. Students arriving after 8:20 am sign in at the school office.",
     "Exams: GLAT in Grades 3 and 6, BJC in Grade 9, BGCSE in Grade 12.",
   ],
   emptyTitle: "School day times",
