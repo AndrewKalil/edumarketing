@@ -1,0 +1,26 @@
+diff --git a/es/Dom/scrollLocker.js b/es/Dom/scrollLocker.js
+index 970f80ab390afb831887ec9a68c6f9d58fe22b24..a2af471570645c30527780c57fdfeb032a926834 100644
+--- a/es/Dom/scrollLocker.js
++++ b/es/Dom/scrollLocker.js
+@@ -3,7 +3,7 @@ import setStyle from "../setStyle";
+ let uuid = 0;
+ let locks = [];
+ const scrollingEffectClassName = 'ant-scrolling-effect';
+-const scrollingEffectClassNameReg = new RegExp(`${scrollingEffectClassName}`, 'g');
++const scrollingEffectClassNameReg = new RegExp(`${scrollingEffectClassName}`);
+ 
+ // https://github.com/ant-design/ant-design/issues/19340
+ // https://github.com/ant-design/ant-design/issues/19332
+diff --git a/lib/Dom/scrollLocker.js b/lib/Dom/scrollLocker.js
+index 69bbce5c681a3a4796c7bd7b5c8b80bcfd1596bb..b355c6150dbd5244728339d48c88f230dbaf4741 100644
+--- a/lib/Dom/scrollLocker.js
++++ b/lib/Dom/scrollLocker.js
+@@ -10,7 +10,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
+ let uuid = 0;
+ let locks = [];
+ const scrollingEffectClassName = 'ant-scrolling-effect';
+-const scrollingEffectClassNameReg = new RegExp(`${scrollingEffectClassName}`, 'g');
++const scrollingEffectClassNameReg = new RegExp(`${scrollingEffectClassName}`);
+ 
+ // https://github.com/ant-design/ant-design/issues/19340
+ // https://github.com/ant-design/ant-design/issues/19332
