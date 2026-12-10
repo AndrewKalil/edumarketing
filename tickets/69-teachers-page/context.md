@@ -24,10 +24,10 @@ In: the children below. Out: division grouping, years served, former staff, a FA
 | done | Backend | `people.bio_md` column, public view, teacher seed. Draft update then publish verified in a rolled-back transaction | `backend/tickets/62-teacher-bio` |
 | partial | Admin | About field in the person dialog for teachers. Built, lint and typecheck clean; QA items needing the running admin are unticked | `apps/admin/tickets/98-teacher-bio-field` |
 | partial | Site | `/about/teachers` page, About link and menu item. Built and pre-rendered; visual QA (circle, markdown, empty state, 390px) unticked | `apps/sites/sunland/tickets/33-teachers-page` |
-| todo | Backend | `person_courses` link table, public view, seed links, teachers shown | `backend/tickets/63-person-courses` |
-| todo | Domain | `PersonCourse` type and helper | `packages/domain/tickets/29-person-courses` |
-| todo | Admin | Courses taught multi-select in the person dialog | `apps/admin/tickets/99-teacher-courses-field` |
-| todo | Site | Course links on teacher cards | `apps/sites/sunland/tickets/34-teacher-course-links` |
+| partial | Backend | `person_courses` link table, public view, seed links, teachers shown. Built without QA run; link counts checked (164 links, all public) | `backend/tickets/63-person-courses` |
+| partial | Domain | `PersonCourse` type and helper | `packages/domain/tickets/29-person-courses` |
+| partial | Admin | Courses taught multi-select in the person dialog | `apps/admin/tickets/99-teacher-courses-field` |
+| partial | Site | Course links on teacher cards | `apps/sites/sunland/tickets/34-teacher-course-links` |
 
 ## Order
 backend 62 → admin 98 and site 33 (built). Then backend 63 → domain 29 → admin 99 → site 34.

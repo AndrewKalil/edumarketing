@@ -2,6 +2,13 @@ import type { PersonCategory, PersonGender, PersonRole } from "@edumarketing/dom
 
 import type { ImageFields } from "~types";
 
+// A course a visible teacher teaches; only courses visible on the site are returned.
+export interface PublicPersonCourse {
+  id: string;
+  personId: string;
+  courseId: string;
+}
+
 export interface Person extends ImageFields {
   id: string;
   category: PersonCategory;

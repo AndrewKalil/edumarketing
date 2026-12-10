@@ -5,5 +5,6 @@ export const TEACHERS_COPY = {
   emptyTitle: "Our teachers",
   emptyText: "Teacher profiles will be listed here soon.",
   meetLink: "Meet our teachers",
+  teaches: "Teaches",
   listLabel: "Teachers",
 };

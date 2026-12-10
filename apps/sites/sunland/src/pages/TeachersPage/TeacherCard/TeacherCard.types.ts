@@ -1,5 +1,5 @@
-import type { Person } from "~services";
+import type { Teacher } from "../TeachersPage.types";
 
 export interface TeacherCardProps {
-  person: Person;
+  teacher: Teacher;
 }

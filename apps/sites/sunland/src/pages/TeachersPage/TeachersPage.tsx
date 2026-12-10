@@ -23,8 +23,8 @@ export const TeachersPage = () => {
         {teachers.length > 0 ? (
           <ul aria-label={TEACHERS_COPY.listLabel} className={`${ui.rows} ${styles.list}`}>
             {teachers.map((teacher) => (
-              <li key={teacher.id}>
-                <TeacherCard person={teacher} />
+              <li key={teacher.person.id}>
+                <TeacherCard teacher={teacher} />
               </li>
             ))}
           </ul>
