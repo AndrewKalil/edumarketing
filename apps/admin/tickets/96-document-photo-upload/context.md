@@ -24,3 +24,4 @@ Staff have the lunch menu as a photo, not a PDF. The Documents drop zone and the
 
 ## As built
 - Setup dialog, Lunch strip and drop zone share `DocumentUploadPanel`, so all three accept photos. `FilledFile` shows an image icon by mime; the Documents list card keeps the file icon (the list data has no mime type). Typecheck and eslint pass; browser QA not yet done.
+- Fixed a save-queue race found while testing this: an edit queued while the previous save was refreshing the draft was never sent. A new document's file link (queued right after its create) was lost, so publishing failed with "must reference a PDF". `SaveQueue.run` now restarts itself when entries remain.

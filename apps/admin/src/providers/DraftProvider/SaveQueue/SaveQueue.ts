@@ -187,6 +187,10 @@ export class SaveQueue {
       this.inFlightId = null;
       this.isRunning = false;
     }
+
+    // An entry added while the last save was settling (refreshing the draft) was ignored because `isRunning`
+    // was still true. Without this it waits for the next edit, and a file link that arrives right after a create is lost.
+    if (this.entries.length > 0 && this.isActive) void this.run();
   }
 
   // Locked: the school is closed to this user, so every waiting entry fails the same way.
