@@ -6,3 +6,6 @@ export const NUMERIC_YEAR_PATTERN = /^\d+$/;
 
 export const TEAM_ANCHOR_PREFIX = "team-";
 export const ATHLETICS_PATH = "/athletics";
+
+// Mirrors the featured_max trigger in backend ticket 67-honours-photo-featured.
+export const HONOURS_FEATURED_MAX = 3;

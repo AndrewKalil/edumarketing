@@ -1,9 +1,10 @@
 import { EventCategory } from "../enums";
 import { getPersonDisplayName } from "../people";
-import { ATHLETICS_PATH, NUMERIC_YEAR_PATTERN, PLACEHOLDER_PATTERN, TEAM_ANCHOR_PREFIX } from "./athletics.constants";
+import { ATHLETICS_PATH, HONOURS_FEATURED_MAX, NUMERIC_YEAR_PATTERN, PLACEHOLDER_PATTERN, TEAM_ANCHOR_PREFIX } from "./athletics.constants";
 import type {
   EventTeamLink,
   EventTeamSource,
+  Honour,
   HonourOrderSource,
   HonourYearGroup,
   Team,
@@ -61,3 +62,9 @@ export const getEventTeamLink = (
   if (!team || team.archivedAt !== null) return null;
   return { teamName: team.name, path: `${ATHLETICS_PATH}#${getTeamAnchorId(team.id)}` };
 };
+
+// An honour with no photo. The admin shows "Needs a photo" for it.
+export const honourNeedsPhoto = (honour: Pick<Honour, "imageMediaId">): boolean => honour.imageMediaId === null;
+
+export const isHonoursFeaturedLimitReached = (honours: Pick<Honour, "isFeatured" | "archivedAt">[]): boolean =>
+  honours.filter((honour) => honour.isFeatured && honour.archivedAt === null).length >= HONOURS_FEATURED_MAX;

@@ -19,6 +19,9 @@ export interface Honour {
   schoolId: string;
   yearLabel: string;
   title: string;
+  description: string | null;
+  imageMediaId: string | null;
+  isFeatured: boolean;
   teamId: string | null;
   sortOrder: number;
   archivedAt: string | null;
