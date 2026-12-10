@@ -1,0 +1,19 @@
+.cell {
+  @apply flex h-11 items-center justify-center rounded-lg border-0;
+  background: transparent;
+  color: var(--color-ink-2);
+
+  &:hover {
+    background: var(--color-row-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+}
+
+.selected {
+  background: var(--color-tint-1);
+  color: var(--color-primary);
+}

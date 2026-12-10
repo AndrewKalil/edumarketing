@@ -1,0 +1,5 @@
+.grid {
+  @apply grid gap-1 overflow-y-auto;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-height: 16rem;
+}

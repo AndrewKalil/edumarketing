@@ -1,0 +1,27 @@
+.trigger {
+  @apply flex h-10 w-full items-center gap-2 rounded-lg border border-solid px-3 text-left;
+  border-color: var(--color-line);
+  background: var(--color-white);
+  color: var(--color-ink);
+
+  &:hover:not(:disabled) {
+    background: var(--color-row-hover);
+  }
+
+  &:disabled {
+    @apply cursor-default;
+  }
+}
+
+.dimmed {
+  @apply opacity-50;
+}
+
+.label {
+  @apply truncate text-sm;
+}
+
+.popover {
+  width: 340px;
+  max-width: calc(100vw - 2rem);
+}

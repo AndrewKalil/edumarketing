@@ -1,0 +1,12 @@
+.root {
+  @apply flex flex-col gap-3;
+}
+
+.footer {
+  @apply flex justify-end;
+}
+
+.empty {
+  @apply py-6 text-center text-sm;
+  color: var(--color-muted);
+}
