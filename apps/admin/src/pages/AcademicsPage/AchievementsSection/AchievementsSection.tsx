@@ -4,6 +4,7 @@ import { Tag } from "antd";
 import { AddButton, BoardPage, PageLoader, StickyBar } from "~components";
 import { useSetPageTitle, useSetTitleBadge } from "~hooks";
 
+import { AchievementDialog } from "./AchievementDialog";
 import { AchievementFilters } from "./AchievementFilters";
 import { AchievementsEmptyState } from "./AchievementsEmptyState";
 import { ACHIEVEMENTS_COPY } from "./AchievementsSection.constants";
@@ -20,6 +21,9 @@ export const AchievementsSection = () => {
     isArchivedOnly,
     liveCount,
     hasAny,
+    allAchievements,
+    editAchievement,
+    isNewAchievement,
     groups,
     search,
     statusFilter,
@@ -28,9 +32,11 @@ export const AchievementsSection = () => {
     onStatusChangeHandler,
     onAddHandler,
     onOpenHandler,
+    onCloseHandler,
     onReorderHandler,
     onArchiveHandler,
     onRestoreHandler,
+    onDeleteHandler,
   } = useAchievementsSection();
 
   const countBadge = useMemo(() => createElement(Tag, null, liveCount), [liveCount]);
@@ -80,6 +86,15 @@ export const AchievementsSection = () => {
           <p className="m-0 text-sm text-[color:var(--color-muted)]">{ACHIEVEMENTS_COPY.description}</p>
         </section>
       </div>
+      <AchievementDialog
+        entry={editAchievement}
+        achievements={allAchievements}
+        isNewAchievement={isNewAchievement}
+        onClose={onCloseHandler}
+        onArchive={onArchiveHandler}
+        onRestore={onRestoreHandler}
+        onDelete={onDeleteHandler}
+      />
     </BoardPage>
   );
 };

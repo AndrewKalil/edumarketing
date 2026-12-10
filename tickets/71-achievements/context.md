@@ -23,8 +23,8 @@ In: the children below. Out: moving honours into the new table, categories, achi
 |---|---|---|---|
 | partial | Backend | `achievements` table, policies, draft registration, public view | `backend/tickets/64-achievements` |
 | partial | Domain | `Achievement` type, year grouping and merge helpers, featured cap | `packages/domain/tickets/30-achievements` |
-| partial | Admin | Academics › Achievements list page and menu entry | `apps/admin/tickets/101-achievements-list` |
-| todo | Admin | Achievement dialog (add and edit, photo, feature switch) | `apps/admin/tickets/102-achievement-dialog` |
+| done | Admin | Academics › Achievements list page and menu entry | `apps/admin/tickets/101-achievements-list` |
+| done | Admin | Achievement dialog (add and edit, photo, feature switch) | `apps/admin/tickets/102-achievement-dialog` |
 | todo | Site | `/achievements` page, nav item, link from Athletics | `apps/sites/sunland/tickets/35-achievements-page` |
 
 ## Order

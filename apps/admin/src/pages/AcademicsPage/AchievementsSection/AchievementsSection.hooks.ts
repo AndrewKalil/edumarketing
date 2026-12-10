@@ -30,7 +30,7 @@ export const useAchievementsSection = () => {
   const { createRow, archiveRow, restoreRow, deleteRow } = useAutosaveRow();
   const { reorder } = useAutosaveList();
   const { achievements, allAchievements, newRowIds, isLoading } = useAchievements();
-  const [, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
@@ -44,6 +44,13 @@ export const useAchievementsSection = () => {
   );
   const groups = useMemo<YearLabelGroup<AchievementEntry>[]>(() => groupByYearLabel(entries), [entries]);
 
+  // The open achievement is the `edit` param; an id that matches nothing (deleted, other school) opens nothing.
+  const editId = searchParams.get(ACHIEVEMENT_PARAMS.edit);
+  const editAchievement = useMemo(
+    () => allAchievements.find((achievement) => achievement.id === editId) ?? null,
+    [allAchievements, editId],
+  );
+
   const onSearchChangeHandler = useCallback((event: ChangeEvent<HTMLInputElement>) => setSearch(event.target.value), []);
 
   const onOpenHandler = useCallback(
@@ -51,6 +58,16 @@ export const useAchievementsSection = () => {
       setSearchParams((previous) => {
         const next = new URLSearchParams(previous);
         next.set(ACHIEVEMENT_PARAMS.edit, achievementId);
+        return next;
+      }),
+    [setSearchParams],
+  );
+
+  const onCloseHandler = useCallback(
+    () =>
+      setSearchParams((previous) => {
+        const next = new URLSearchParams(previous);
+        next.delete(ACHIEVEMENT_PARAMS.edit);
         return next;
       }),
     [setSearchParams],
@@ -98,6 +115,10 @@ export const useAchievementsSection = () => {
     (achievementId: string) => restoreRow({ tableName: ACHIEVEMENTS_TABLE, rowId: achievementId }),
     [restoreRow],
   );
+  const onDeleteHandler = useCallback(
+    (achievementId: string) => deleteRow({ tableName: ACHIEVEMENTS_TABLE, rowId: achievementId }),
+    [deleteRow],
+  );
 
   return {
     isLoading,
@@ -106,6 +127,9 @@ export const useAchievementsSection = () => {
     isArchivedOnly,
     liveCount: achievements.length,
     hasAny: allAchievements.length > 0,
+    allAchievements,
+    editAchievement,
+    isNewAchievement: editAchievement !== null && newRowIds.has(editAchievement.id),
     groups,
     search,
     statusFilter,
@@ -114,8 +138,10 @@ export const useAchievementsSection = () => {
     onStatusChangeHandler: setStatusFilter,
     onAddHandler,
     onOpenHandler,
+    onCloseHandler,
     onReorderHandler,
     onArchiveHandler,
     onRestoreHandler,
+    onDeleteHandler,
   };
 };
