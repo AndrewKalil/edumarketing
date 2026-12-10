@@ -1,5 +1,5 @@
 import { SectionKey } from "@edumarketing/domain";
-import { BookOpen, Clock, GraduationCap, Network, Users } from "lucide-react";
+import { BookOpen, Clock, GraduationCap, Network, Trophy, Users } from "lucide-react";
 import type { TimetableSlot } from "@edumarketing/domain";
 
 import { AcademicsSection } from "~constants";
@@ -22,6 +22,7 @@ export const ACADEMICS_SECTIONS: AcademicsSectionItem[] = [
   { section: AcademicsSection.Divisions, label: "Divisions", icon: Network, sectionKey: SectionKey.Academics },
   { section: AcademicsSection.Grades, label: "Grades", icon: GraduationCap, sectionKey: SectionKey.Academics },
   { section: AcademicsSection.Courses, label: "Courses", icon: BookOpen, sectionKey: SectionKey.Academics },
+  { section: AcademicsSection.Achievements, label: "Achievements", icon: Trophy, sectionKey: SectionKey.Academics },
   { section: AcademicsSection.People, label: "People", icon: Users, sectionKey: SectionKey.People },
   { section: AcademicsSection.SchoolDay, label: "School day", icon: Clock, sectionKey: SectionKey.Academics },
 ];

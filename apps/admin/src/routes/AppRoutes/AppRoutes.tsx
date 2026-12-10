@@ -57,6 +57,7 @@ const AcademicsIndexRedirect = lazy(() =>
 const DivisionsSection = lazy(() => import("~pages").then((module) => ({ default: module.DivisionsSection })));
 const GradesSection = lazy(() => import("~pages").then((module) => ({ default: module.GradesSection })));
 const CoursesSection = lazy(() => import("~pages").then((module) => ({ default: module.CoursesSection })));
+const AchievementsSection = lazy(() => import("~pages").then((module) => ({ default: module.AchievementsSection })));
 const CourseEditPage = lazy(() =>
   import("~pages").then((module) => ({ default: module.CourseEditPage })),
 );
@@ -248,6 +249,14 @@ export const AppRoutes = () => (
                 element={
                   <RequireScreen section={SectionKey.Academics}>
                     <CoursesSection />
+                  </RequireScreen>
+                }
+              />
+              <Route
+                path={AcademicsSection.Achievements}
+                element={
+                  <RequireScreen section={SectionKey.Academics}>
+                    <AchievementsSection />
                   </RequireScreen>
                 }
               />

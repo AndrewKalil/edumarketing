@@ -49,6 +49,7 @@ export enum AcademicsSection {
   Divisions = "divisions",
   Grades = "grades",
   Courses = "courses",
+  Achievements = "achievements",
   People = "people",
   SchoolDay = "school-day",
 }
