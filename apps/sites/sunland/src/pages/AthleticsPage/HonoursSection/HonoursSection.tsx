@@ -1,4 +1,7 @@
+import { Link } from "react-router-dom";
+
 import { EmptyNote, Section } from "~components";
+import { AppRoute } from "~constants";
 import { HONOURS_COPY } from "~constants/copy/athletics";
 import ui from "~styles/ui.module.scss";
 
@@ -27,6 +30,9 @@ export const HonoursSection = (props: HonoursSectionProps) => {
             ))}
           </ul>
           <p className={styles.closing}>{HONOURS_COPY.closing}</p>
+          <Link className={ui.more} to={AppRoute.Achievements}>
+            {HONOURS_COPY.seeAll}
+          </Link>
         </div>
       ) : (
         <EmptyNote text={HONOURS_COPY.emptyText} title={HONOURS_COPY.emptyTitle} />

@@ -1,3 +1,4 @@
+export * from "./AchievementsPage";
 export * from "./AnnouncementDetailPage";
 export * from "./AnnouncementsPage";
 export * from "./CalendarPage";

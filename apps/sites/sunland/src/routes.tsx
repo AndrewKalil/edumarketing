@@ -5,6 +5,7 @@ import { PageError } from "~components";
 import { AppRoute, NOT_FOUND_PRERENDER_PATH, ROOT_ROUTE_ID } from "~constants";
 import {
   AboutPage,
+  AchievementsPage,
   AcademicsPage,
   AdmissionsPage,
   AnnouncementDetailPage,
@@ -22,6 +23,7 @@ import {
   getAthleticsTitle,
   getCourseTitle,
   loadAboutPage,
+  loadAchievementsPage,
   loadAcademicsPage,
   loadAdmissionsPage,
   loadAnnouncementDetail,
@@ -67,6 +69,12 @@ export const routes: RouteObject[] = [
             loader: loadAthleticsPage,
             handle: { title: "Athletics", getTitle: getAthleticsTitle },
           },
+          {
+            path: AppRoute.Achievements,
+            element: <AchievementsPage />,
+            loader: loadAchievementsPage,
+            handle: { title: "Achievements" },
+          },
           { path: AppRoute.Calendar, element: <CalendarPage />, loader: loadCalendarPage, handle: { title: "Calendar" } },
           { path: AppRoute.Gallery, element: <GalleryPage />, loader: loadGalleryPage, handle: { title: "Gallery" } },
           {
@@ -102,6 +110,7 @@ const FIXED_PATHS: string[] = [
   AppRoute.Academics,
   AppRoute.Admissions,
   AppRoute.Athletics,
+  AppRoute.Achievements,
   AppRoute.Calendar,
   AppRoute.Gallery,
   AppRoute.Resources,
