@@ -33,7 +33,8 @@ const toRow = ({ division, leaderPersonId, depth }: LeadershipRowSource): Leader
   },
 });
 
-// One row per visible division with a visible leader, in tree order. A subdivision led by the same
+// One row per visible division with a visible leader, grouped by level: the principal, then the senior mistresses,
+// then the lead teachers. Within a level, rows keep the order of the divisions chart. A subdivision led by the same
 // person as its parent's row is folded into that row. Depth counts from the first shown ancestor.
 export const getLeadershipRows = (divisions: PublicDivision[]): LeadershipRow[] => {
   const rows: LeadershipRow[] = [];
@@ -56,5 +57,5 @@ export const getLeadershipRows = (divisions: PublicDivision[]): LeadershipRow[] 
     children.forEach((child) => visit({ node: child, parentRow: row, baseDepth: base }));
   };
   buildDivisionTree(divisions).forEach((node) => visit({ node, parentRow: null, baseDepth: null }));
-  return rows;
+  return [...rows].sort((first, second) => first.depth - second.depth);
 };
