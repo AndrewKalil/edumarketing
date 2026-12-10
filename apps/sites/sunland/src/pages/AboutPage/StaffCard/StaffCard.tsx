@@ -1,10 +1,9 @@
 import { getPersonDisplayName } from "@edumarketing/domain";
 
-import { DEFAULT_PORTRAIT_POSITION, Photo, PhotoRatio } from "~components";
+import { DEFAULT_PORTRAIT_POSITION, Photo, PhotoRatio, StaffInitials } from "~components";
 import { getImageSrcSet, getImageUrl } from "~services";
 
 import styles from "./StaffCard.module.scss";
-import { StaffInitials } from "./StaffInitials";
 import type { StaffCardProps } from "./StaffCard.types";
 
 // A square portrait beside the name and role.
