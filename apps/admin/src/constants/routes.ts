@@ -67,6 +67,13 @@ export enum AdmissionsSection {
   Fees = "fees",
 }
 
+// The sections of About, nested under SchoolRoutePath.About.
+export enum AboutSection {
+  WhyUs = "why-us",
+  History = "history",
+  Principles = "principles",
+}
+
 export const ACADEMICS_COURSE_PATH = "courses/:courseId";
 
 // The post composer opens over the announcements list: announcements/:announcementId (or "new").

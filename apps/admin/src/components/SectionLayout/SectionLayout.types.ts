@@ -15,11 +15,14 @@ export interface SectionListProps {
   items: SectionItem[];
   activeSection: string | null;
   menuLabel: string;
+  // How many items in a section still need the school's input, by section. Zero or missing shows nothing.
+  badgeCounts?: Record<string, number>;
 }
 
 export interface SectionLayoutProps {
   items: SectionItem[];
   menuLabel: string;
+  badgeCounts?: Record<string, number>;
   // The route segment the sections sit under, for example "academics".
   rootSegment: string;
 }

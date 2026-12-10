@@ -7,7 +7,7 @@ import type { SectionSheetProps } from "./SectionSheet.types";
 // The section menu on phones: a bottom sheet. antd Drawer gives the focus trap, Esc and focus return.
 // Choosing a section closes it.
 export const SectionSheet = (props: SectionSheetProps) => {
-  const { items, activeSection, menuLabel, isOpen, onClose } = props;
+  const { items, activeSection, menuLabel, badgeCounts, isOpen, onClose } = props;
 
   return (
     <Drawer
@@ -24,6 +24,7 @@ export const SectionSheet = (props: SectionSheetProps) => {
           <SectionLink
             key={item.section}
             item={item}
+            badgeCount={badgeCounts?.[item.section]}
             isActive={item.section === activeSection}
             size={SectionLinkSize.Sheet}
             onClick={onClose}
