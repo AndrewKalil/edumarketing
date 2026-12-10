@@ -57,6 +57,9 @@ export interface CategoryDialogState {
   mode: CategoryDialogMode;
   categoryId: string | null;
   name: string;
+  // The saved values; null for a new category and for an existing one never styled.
+  icon: string | null;
+  colour: string | null;
 }
 
 export interface SortOrderSource {

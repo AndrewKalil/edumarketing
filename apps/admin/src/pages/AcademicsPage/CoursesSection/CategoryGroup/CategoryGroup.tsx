@@ -2,7 +2,7 @@ import { createElement, useCallback } from "react";
 import { Button, Tooltip } from "antd";
 import { Archive, Pencil } from "lucide-react";
 
-import { SheetGroup, SortableList } from "~components";
+import { CategoryBadge, SheetGroup, SortableList } from "~components";
 
 import { CourseRow } from "../CourseRow";
 import { COURSE_ICON_SIZE, COURSES_COPY } from "../CoursesSection.constants";
@@ -32,6 +32,7 @@ export const CategoryGroup = (props: CategoryGroupProps) => {
   return (
     <SheetGroup
       title={category.name}
+      titleIcon={<CategoryBadge icon={category.icon} colour={category.colour} />}
       subtitle={COURSES_COPY.courseCount(courseCount)}
       tools={
         !isReadOnly && (

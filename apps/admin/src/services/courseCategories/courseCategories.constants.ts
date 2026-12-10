@@ -8,5 +8,7 @@ export const COURSE_CATEGORIES_QUERY_KEYS = {
 // snake_case column names, as record_change expects.
 export enum CourseCategoryField {
   Name = "name",
+  Icon = "icon",
+  Colour = "colour",
   SortOrder = "sort_order",
 }

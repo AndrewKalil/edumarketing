@@ -18,6 +18,7 @@ import type { FilterChipOption } from "~components";
 
 import { CategoryDialogMode, COURSE_PAGE_LINK, COURSES_COPY, SEARCH_DEBOUNCE_MS } from "./CoursesSection.constants";
 import { getCategoryEntries, getNextSortOrder, isFilteringCourses } from "./CoursesSection.utils";
+import type { CategoryDialogValues } from "./CategoryDialog";
 import type { CategoryDialogState, CategoryEntry, CourseEntry } from "./CoursesSection.types";
 
 // Courses grouped by category (live plus my draft), the filters, the category dialog, and every way to add, move or
@@ -52,6 +53,7 @@ export const useCoursesSection = () => {
     [grades],
   );
 
+  const usedColours = useMemo(() => categories.map((category) => category.colour), [categories]);
   const [dialog, setDialog] = useState<CategoryDialogState | null>(null);
 
   const onSearchChangeHandler = useCallback((event: ChangeEvent<HTMLInputElement>) => setSearch(event.target.value), []);
@@ -76,7 +78,7 @@ export const useCoursesSection = () => {
   );
 
   const onAddCategoryHandler = useCallback(() => {
-    setDialog({ mode: CategoryDialogMode.New, categoryId: null, name: "" });
+    setDialog({ mode: CategoryDialogMode.New, categoryId: null, name: "", icon: null, colour: null });
   }, []);
 
   const onOpenCourseHandler = useCallback(
@@ -122,7 +124,13 @@ export const useCoursesSection = () => {
   const onRenameCategoryHandler = useCallback(
     (targetCategoryId: string) => {
       const category = categories.find((item) => item.id === targetCategoryId);
-      if (category) setDialog({ mode: CategoryDialogMode.Rename, categoryId: category.id, name: category.name });
+      if (category) setDialog({
+          mode: CategoryDialogMode.Rename,
+          categoryId: category.id,
+          name: category.name,
+          icon: category.icon,
+          colour: category.colour,
+        });
     },
     [categories],
   );
@@ -146,22 +154,21 @@ export const useCoursesSection = () => {
   const onDialogCancelHandler = useCallback(() => setDialog(null), []);
 
   const onDialogConfirmHandler = useCallback(
-    (name: string) => {
+    (values: CategoryDialogValues) => {
       if (dialog === null || isReadOnly) return;
+      const { name, icon, colour } = values;
       if (dialog.mode === CategoryDialogMode.New) {
         createRow({
           tableName: COURSE_CATEGORIES_TABLE,
-          initialValues: { name, sortOrder: getNextSortOrder(categories) },
+          initialValues: { name, icon, colour, sortOrder: getNextSortOrder(categories) },
         });
       } else if (dialog.categoryId !== null) {
+        const { categoryId: rowId } = dialog;
+        // One batch; commitAll skips a field whose value did not change, so a rename keeps icon and colour.
         commitAll([
-          {
-            tableName: COURSE_CATEGORIES_TABLE,
-            rowId: dialog.categoryId,
-            field: CourseCategoryField.Name,
-            value: name,
-            effectiveValue: dialog.name,
-          },
+          { tableName: COURSE_CATEGORIES_TABLE, rowId, field: CourseCategoryField.Name, value: name, effectiveValue: dialog.name },
+          { tableName: COURSE_CATEGORIES_TABLE, rowId, field: CourseCategoryField.Icon, value: icon, effectiveValue: dialog.icon },
+          { tableName: COURSE_CATEGORIES_TABLE, rowId, field: CourseCategoryField.Colour, value: colour, effectiveValue: dialog.colour },
         ]);
       }
       setDialog(null);
@@ -182,6 +189,7 @@ export const useCoursesSection = () => {
     categoryId,
     gradeId,
     dialog,
+    usedColours,
     onCategoryFilterChangeHandler: setCategoryId,
     onGradeFilterChangeHandler: setGradeId,
     onSearchChangeHandler,

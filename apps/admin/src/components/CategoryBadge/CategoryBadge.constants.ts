@@ -1,0 +1,1 @@
+export const CATEGORY_BADGE_ICON_SIZE = 18;

@@ -63,6 +63,11 @@ export const CATEGORY_DIALOG_COPY = {
   nameLabel: "Name",
   namePlaceholder: "Sciences",
   nameField: "categoryName",
+  iconLabel: "Icon",
+  iconField: "icon",
+  colourLabel: "Colour",
+  colourField: "colour",
+  previewLabel: "On the website",
 };
 
 export const BOOKS_COPY: MaterialsCopy = {

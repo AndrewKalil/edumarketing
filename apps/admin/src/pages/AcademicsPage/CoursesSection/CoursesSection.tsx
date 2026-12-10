@@ -28,6 +28,7 @@ export const CoursesSection = () => {
     categoryId,
     gradeId,
     dialog,
+    usedColours,
     onCategoryFilterChangeHandler,
     onGradeFilterChangeHandler,
     onSearchChangeHandler,
@@ -113,7 +114,7 @@ export const CoursesSection = () => {
           )}
         </section>
       </div>
-      <CategoryDialog state={dialog} onConfirm={onDialogConfirmHandler} onCancel={onDialogCancelHandler} />
+      <CategoryDialog state={dialog} usedColours={usedColours} onConfirm={onDialogConfirmHandler} onCancel={onDialogCancelHandler} />
     </BoardPage>
   );
 };
