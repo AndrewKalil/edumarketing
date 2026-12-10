@@ -13,6 +13,12 @@
 - Copy in `constants/copy/resources.ts`: keep `heading`, `emptyTitle`, `emptyTextPrefix` if still used; add chip "All grades" and a "Print" hint only if the design PDFs show one (`sunland-design-pdfs/`); else no new copy.
 - No hex literals; theme tokens only.
 
+## Multi-select and PDF
+- `BooksSection.hooks.ts`: `selectedGrades: string[]` (empty = all); `onToggleGradeHandler(gradeId)` adds/removes; `onClearGradesHandler` (the "All grades" chip) empties it. A grade block is hidden when `selectedGrades` is non-empty and does not include it.
+- `BooksDownload/` sibling component: button "Download PDF" (busy and failed states like the calendar's). Hook `usePdfDownload` in `BooksSection/hooks`: dynamic `import("./booksPdf")` on click, builds from the visible grades, then `pdf.save(...)`.
+- `BooksSection/booksPdf/` (jsPDF, already a dependency, same pattern as the calendar PDF): `booksPdf.ts` (`createBooksPdf`, `downloadBooksPdf`), `.types.ts`, `.constants.ts`, `.utils.ts` (file name `<slug>-book-lists-<year>.pdf`, line wrapping). Portrait letter. Per grade: `addPage` (except the first), header (crest, school name, grade title), then courses: bold course name, books one per line wrapped. A course block that does not fit the page moves whole to the next page when it would fit there; a longer one splits. Continuation pages repeat the header. Footer: school year label and "Printed <date>".
+- The crest and theme colour code is shared with the calendar PDF: move `getPdfColors`, `loadCrest`, `PdfColors`, `PdfCrest`, `CREST_PIXELS`, `THEME_TOKEN` to `utils/pdfBranding/` and import them from both.
+
 ## Cleanup
 - `ResourcesPage.constants.ts` / `.types.ts`: remove book-document fields.
 - `constants/copy/resources.ts:5` lede mentions book lists; keep (still true).

@@ -6,16 +6,17 @@ import { Band } from "~utils";
 
 import { ResourcesSectionId } from "../ResourcesPage.constants";
 import { BookGradeChip } from "./BookGradeChip";
-import { ALL_GRADES_VALUE } from "./BooksSection.constants";
-import { useBooksSection } from "./BooksSection.hooks";
+import { BooksDownload } from "./BooksDownload";
 import styles from "./BooksSection.module.scss";
 import { GradeBooks } from "./GradeBooks";
+import { useBooksPdfDownload, useGradeSelection } from "./hooks";
 import type { BooksSectionProps } from "./BooksSection.types";
 
 export const BooksSection = (props: BooksSectionProps) => {
   const { grades } = props;
   const { schoolYearLabel } = useSchool();
-  const { selectedGrade, onSelectGradeHandler } = useBooksSection();
+  const { selectedIds, shownGrades, onToggleGradeHandler } = useGradeSelection(grades);
+  const { isBusy, hasFailed, onDownloadHandler } = useBooksPdfDownload(shownGrades);
   const { heading, noteSuffix, allGrades, filtersLabel, emptyTitle, emptyTextPrefix, emptyTextSuffix } = BOOKS_COPY;
 
   return (
@@ -32,27 +33,28 @@ export const BooksSection = (props: BooksSectionProps) => {
             <nav aria-label={filtersLabel}>
               <ul className={styles.chips}>
                 <BookGradeChip
-                  gradeId={ALL_GRADES_VALUE}
-                  isActive={selectedGrade === ALL_GRADES_VALUE}
+                  gradeId={null}
+                  isActive={selectedIds.length === 0}
                   label={allGrades}
-                  onSelect={onSelectGradeHandler}
+                  onSelect={onToggleGradeHandler}
                 />
                 {grades.map(({ grade }) => (
                   <BookGradeChip
                     gradeId={grade.id}
-                    isActive={selectedGrade === grade.id}
+                    isActive={selectedIds.includes(grade.id)}
                     key={grade.id}
                     label={grade.title}
-                    onSelect={onSelectGradeHandler}
+                    onSelect={onToggleGradeHandler}
                   />
                 ))}
               </ul>
             </nav>
           )}
+          <BooksDownload hasFailed={hasFailed} isBusy={isBusy} onDownload={onDownloadHandler} />
           {grades.map((bookGrade) => (
             <GradeBooks
               bookGrade={bookGrade}
-              isHidden={selectedGrade !== ALL_GRADES_VALUE && selectedGrade !== bookGrade.grade.id}
+              isHidden={!shownGrades.includes(bookGrade)}
               key={bookGrade.grade.id}
             />
           ))}

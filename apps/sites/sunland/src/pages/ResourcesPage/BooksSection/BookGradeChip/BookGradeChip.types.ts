@@ -1,6 +1,7 @@
 export interface BookGradeChipProps {
-  gradeId: string;
+  // Null is the "All grades" chip.
+  gradeId: string | null;
   label: string;
   isActive: boolean;
-  onSelect: (gradeId: string) => void;
+  onSelect: (gradeId: string | null) => void;
 }

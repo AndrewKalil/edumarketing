@@ -8,14 +8,14 @@ Two sources for the same data drift apart. Ticket 60 (owner decisions, 2026-12-0
 
 ## Owner decisions (2026-12-09)
 - Resources > Book lists is **generated** from course lists: one section per grade, subject then books. Grade filter. Print-friendly (browser Print / Save as PDF).
-- Generated per-grade PDF: **later**, out of scope.
+- Generated PDF of the chosen grade(s), each grade on its own page: **in scope** (site 30), changed 2026-12-09.
 - Existing `book_list` documents in real data: **deleted** (rows, their media rows, and their stored PDFs, plus any pending draft changes that touch them). Irreversible; the owner accepted this.
 - Year rollover option "archive book lists": **dropped**. Book lists carry over unchanged.
 - Never invent content: no titles or descriptions in code or seed.
 
 ## Scope
-In: DB enum, rollover RPC, domain enum and permission map, admin Documents / rollover / first-run checklist / settings copy, site Resources Books section, docs and training guide.
-Out: PDF generation; dropping `documents.grade` (column stays, no UI; separate cleanup); editing the book-list field on the course page (already built, ticket 87); tests (paused).
+In: DB enum, rollover RPC, site PDF download, domain enum and permission map, admin Documents / rollover / first-run checklist / settings copy, site Resources Books section, docs and training guide.
+Out: dropping `documents.grade` (column stays, no UI; separate cleanup); editing the book-list field on the course page (already built, ticket 87); tests (paused).
 
 ## Order
 backend 59 → domain 27 → admin 95 and site 30 (independent of each other, both need 27).

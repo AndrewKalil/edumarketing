@@ -1,0 +1,11 @@
+.root {
+  @apply mb-8 flex flex-wrap items-center gap-4;
+
+  p {
+    @apply m-0;
+  }
+
+  @media print {
+    @apply hidden;
+  }
+}
