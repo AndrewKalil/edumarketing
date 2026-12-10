@@ -1,15 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button, Spin, Tooltip } from "antd";
-import { FileText } from "lucide-react";
+import { FileText, Image } from "lucide-react";
 
-import { MEDIA_QUERY_KEYS, getMediaById, getMediaPublicUrl } from "~services";
+import { MEDIA_QUERY_KEYS, PDF_MIME_TYPE, getMediaById, getMediaPublicUrl } from "~services";
 import { formatBytes } from "~utils";
 
 import { FILE_FIELD_COPY } from "../FileField.constants";
 import { getFileNameFromPath } from "../FileField.utils";
 import type { FilledFileProps } from "./FilledFile.types";
 
-// The saved PDF: name, size, Open in a new tab, Replace and (when allowed) Remove.
+// The saved PDF or photo: name, size, Open in a new tab, Replace and (when allowed) Remove.
 export const FilledFile = (props: FilledFileProps) => {
   const { mediaId, isReadOnly, isRemovable, onReplace, onRemove } = props;
   const { data: media = null } = useQuery({
@@ -23,7 +23,7 @@ export const FilledFile = (props: FilledFileProps) => {
   return (
     <div className="flex flex-col items-start gap-2">
       <div className="flex items-center gap-2">
-        <FileText aria-hidden="true" />
+        {media.mimeType === PDF_MIME_TYPE ? <FileText aria-hidden="true" /> : <Image aria-hidden="true" />}
         <span className="font-medium">{getFileNameFromPath(media.path)}</span>
         <span className="text-sm">{formatBytes(media.sizeBytes)}</span>
       </div>

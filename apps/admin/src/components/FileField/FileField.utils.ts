@@ -1,28 +1,31 @@
 import { PDF_MIME_TYPE } from "~services";
 import { formatBytes } from "~utils";
 
-import { FILE_FIELD_COPY, FileUploadErrorCode, MAX_PDF_BYTES, PDF_MAGIC_BYTES } from "./FileField.constants";
+import { FILE_FIELD_COPY, FILE_SIGNATURES, FileUploadErrorCode, MAX_DOCUMENT_BYTES } from "./FileField.constants";
 import type { FileUploadError } from "./FileField.types";
 
-const readFirstBytes = async (file: File): Promise<string> => {
-  const buffer = await file.slice(0, PDF_MAGIC_BYTES.length).arrayBuffer();
-  return String.fromCharCode(...new Uint8Array(buffer));
+const hasSignature = async (file: File): Promise<boolean> => {
+  const signature = FILE_SIGNATURES[file.type];
+  if (signature === undefined) return false;
+  const bytes = new Uint8Array(await file.slice(0, signature.length).arrayBuffer());
+  return signature.every((expected, index) => expected === null || bytes[index] === expected);
 };
 
-// MIME type, the %PDF- header (a renamed .exe fails here) and the 10 MB limit.
-export const validatePdf = async (file: File): Promise<FileUploadErrorCode | null> => {
-  if (file.type !== PDF_MIME_TYPE) return FileUploadErrorCode.NotPdf;
-  if ((await readFirstBytes(file)) !== PDF_MAGIC_BYTES) return FileUploadErrorCode.NotPdf;
-  if (file.size > MAX_PDF_BYTES) return FileUploadErrorCode.TooLarge;
+// MIME type, the file's real header (a renamed .exe fails here) and the 10 MB limit.
+export const validateDocumentFile = async (file: File): Promise<FileUploadErrorCode | null> => {
+  if (!(await hasSignature(file))) return FileUploadErrorCode.UnsupportedType;
+  if (file.size > MAX_DOCUMENT_BYTES) return FileUploadErrorCode.TooLarge;
   return null;
 };
 
 export const getFileErrorMessage = (error: FileUploadError): string => {
   switch (error.code) {
-    case FileUploadErrorCode.NotPdf:
-      return FILE_FIELD_COPY.notPdf;
+    case FileUploadErrorCode.UnsupportedType:
+      return FILE_FIELD_COPY.unsupportedType;
     case FileUploadErrorCode.TooLarge:
-      return `This file is ${formatBytes(error.sizeBytes)}. The limit is ${formatBytes(MAX_PDF_BYTES)}. Try "Reduce file size" when saving the PDF.`;
+      return error.mimeType === PDF_MIME_TYPE
+        ? `This file is ${formatBytes(error.sizeBytes)}. The limit is ${formatBytes(MAX_DOCUMENT_BYTES)}. Try "Reduce file size" when saving the PDF.`
+        : `This file is ${formatBytes(error.sizeBytes)}. The limit is ${formatBytes(MAX_DOCUMENT_BYTES)}. Try a smaller photo.`;
     case FileUploadErrorCode.StorageFull:
       return FILE_FIELD_COPY.storageFull;
     case FileUploadErrorCode.UploadFailed:

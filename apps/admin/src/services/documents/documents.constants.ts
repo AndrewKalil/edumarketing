@@ -71,7 +71,7 @@ export enum DocumentDisplayStatus {
 }
 
 export const DOCUMENT_MISSING_FIELD_COPY = {
-  file: "Add a PDF",
+  file: "Add a PDF or photo",
   name: "Add a name",
   type: "Choose a type",
 };

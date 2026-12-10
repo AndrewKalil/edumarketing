@@ -5,7 +5,7 @@ import { AutosaveMode, useAutosaveField, useCurrentSchool } from "~hooks";
 import { StorageFullError, uploadDocumentFile } from "~services";
 
 import { FileUploadErrorCode } from "./FileField.constants";
-import { validatePdf } from "./FileField.utils";
+import { validateDocumentFile } from "./FileField.utils";
 import type { FileUploadError, UseFileFieldOptions } from "./FileField.types";
 
 // Validate, upload as chosen (no conversion), create the media row, then link it through the draft.
@@ -28,9 +28,9 @@ export const useFileField = (options: UseFileFieldOptions) => {
     async (file: File) => {
       lastFileRef.current = file;
       setError(null);
-      const validationError = await validatePdf(file);
+      const validationError = await validateDocumentFile(file);
       if (validationError !== null) {
-        setError({ code: validationError, sizeBytes: file.size });
+        setError({ code: validationError, sizeBytes: file.size, mimeType: file.type });
         return;
       }
       setIsUploading(true);

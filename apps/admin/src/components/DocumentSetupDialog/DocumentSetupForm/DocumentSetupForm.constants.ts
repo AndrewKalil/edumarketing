@@ -1,5 +1,5 @@
 export const DOCUMENT_SETUP_FORM_COPY = {
-  fileLabel: "PDF file",
+  fileLabel: "File",
   uploading: "Uploading the file. You can keep filling in the details.",
   retry: "Try again",
   nameLabel: "Name",

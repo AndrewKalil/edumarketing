@@ -16,6 +16,7 @@ export interface UseFileFieldOptions {
 export interface FileUploadError {
   code: FileUploadErrorCode;
   sizeBytes: number;
+  mimeType?: string;
 }
 
 export interface FileErrorAlertProps {

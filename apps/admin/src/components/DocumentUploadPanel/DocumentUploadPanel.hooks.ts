@@ -8,8 +8,8 @@ import { DOCUMENTS_TABLE, getStorageUsage, toSnakeCaseKeys } from "~services";
 import { checkUploadAllowed } from "~utils";
 import type { DroppedDocument } from "~hooks";
 
-import { getFileErrorMessage, validatePdf } from "../FileField";
-import { DOCUMENT_UPLOAD_COPY, PDF_EXTENSION_PATTERN } from "./DocumentUploadPanel.constants";
+import { getFileErrorMessage, validateDocumentFile } from "../FileField";
+import { DOCUMENT_UPLOAD_COPY, DOCUMENT_EXTENSION_PATTERN } from "./DocumentUploadPanel.constants";
 import { getTypeValues } from "./DocumentUploadPanel.utils";
 import type { DocumentUploadPanelProps, RejectedFile } from "./DocumentUploadPanel.types";
 
@@ -53,12 +53,12 @@ export const useDocumentUpload = (options: DocumentUploadPanelProps) => {
           return;
         }
 
-        const validations = await Promise.all(files.map((file) => validatePdf(file)));
+        const validations = await Promise.all(files.map((file) => validateDocumentFile(file)));
         const problems = files.flatMap<RejectedFile>((file, index) => {
           const code = validations[index];
           return code === null
             ? []
-            : [{ key: `${file.name}-${index}`, fileName: file.name, message: getFileErrorMessage({ code, sizeBytes: file.size }) }];
+            : [{ key: `${file.name}-${index}`, fileName: file.name, message: getFileErrorMessage({ code, sizeBytes: file.size, mimeType: file.type }) }];
         });
         if (problems.length > 0) {
           setRejected(problems);
@@ -75,7 +75,7 @@ export const useDocumentUpload = (options: DocumentUploadPanelProps) => {
               rowId: item.documentId,
               field: null,
               value: toSnakeCaseKeys({
-                name: item.file.name.replace(PDF_EXTENSION_PATTERN, ""),
+                name: item.file.name.replace(DOCUMENT_EXTENSION_PATTERN, ""),
                 schoolYearId: startingYearId,
                 ...getTypeValues({ presetType }),
               }),

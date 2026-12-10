@@ -8,7 +8,6 @@ import {
   MEDIA_CLEANUP_FINISH_RPC,
   MEDIA_CLEANUP_PENDING_RPC,
   MEDIA_TABLE,
-  PDF_MIME_TYPE,
   STORAGE_CACHE_CONTROL_SECONDS,
 } from "./media.constants";
 import type {
@@ -60,7 +59,7 @@ export const uploadDocumentFile = async (options: UploadDocumentFileOptions): Pr
     year: new Date().getFullYear(),
   });
   await uploadMediaFile({ bucket: MediaBucket.Documents, path, blob: file });
-  return createMedia({ schoolId, bucket: MediaBucket.Documents, path, mimeType: PDF_MIME_TYPE, sizeBytes: file.size });
+  return createMedia({ schoolId, bucket: MediaBucket.Documents, path, mimeType: file.type, sizeBytes: file.size });
 };
 
 // Files queued by the database when a document is deleted or its file is replaced (school admins only).

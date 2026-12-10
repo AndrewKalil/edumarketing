@@ -28,7 +28,7 @@ export const DOCUMENTS_PAGE_COPY = {
   allYears: "All years",
   sortLabel: "Sort documents",
   showArchived: "Show archived",
-  emptyNone: "No documents yet. Upload a PDF to get started.",
+  emptyNone: "No documents yet. Upload a PDF or photo to get started.",
   emptyFiltered: "No documents match these filters.",
   noSize: "-",
   uploading: "Uploading...",

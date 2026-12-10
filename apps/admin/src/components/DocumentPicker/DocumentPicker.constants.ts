@@ -3,7 +3,7 @@ export const DOCUMENT_PICKER_COPY = {
   uploadNew: "Upload a new PDF",
   remove: "Remove document",
   nameLabel: "Document name",
-  fileLabel: "PDF file",
+  fileLabel: "File",
   untitledDocument: "Untitled document",
   optionSeparator: " · ",
 };

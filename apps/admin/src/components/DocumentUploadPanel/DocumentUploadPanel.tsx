@@ -1,7 +1,7 @@
 import { Alert, Spin, Upload } from "antd";
 import { FilePlus } from "lucide-react";
 
-import { DOCUMENT_UPLOAD_COPY, PDF_ACCEPT } from "./DocumentUploadPanel.constants";
+import { DOCUMENT_UPLOAD_COPY, DOCUMENT_ACCEPT } from "./DocumentUploadPanel.constants";
 import { useDocumentUpload } from "./DocumentUploadPanel.hooks";
 import type { DocumentUploadPanelProps } from "./DocumentUploadPanel.types";
 
@@ -15,7 +15,7 @@ export const DocumentUploadPanel = (props: DocumentUploadPanelProps) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <Dragger multiple accept={PDF_ACCEPT} showUploadList={false} disabled={isChecking} beforeUpload={onFilesAddedHandler}>
+      <Dragger multiple accept={DOCUMENT_ACCEPT} showUploadList={false} disabled={isChecking} beforeUpload={onFilesAddedHandler}>
         <div className="flex flex-col items-center gap-2 py-4">
           {isChecking ? <Spin /> : <FilePlus size={ICON_SIZE} aria-hidden="true" />}
           <span className="font-medium">{isChecking ? DOCUMENT_UPLOAD_COPY.checking : DOCUMENT_UPLOAD_COPY.dropTitle}</span>

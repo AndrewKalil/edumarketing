@@ -4,7 +4,7 @@ import { FilePlus } from "lucide-react";
 
 import { useIsReadOnly } from "~hooks";
 
-import { FILE_FIELD_COPY, PDF_ACCEPT_ATTRIBUTE } from "./FileField.constants";
+import { FILE_FIELD_COPY, DOCUMENT_ACCEPT_ATTRIBUTE } from "./FileField.constants";
 import { useFileField } from "./FileField.hooks";
 import { getFileErrorMessage } from "./FileField.utils";
 import { FilledFile } from "./FilledFile";
@@ -24,7 +24,7 @@ export const FileField = (props: FileFieldProps) => {
         <input
           ref={inputRef}
           type="file"
-          accept={PDF_ACCEPT_ATTRIBUTE}
+          accept={DOCUMENT_ACCEPT_ATTRIBUTE}
           className="hidden"
           tabIndex={-1}
           aria-hidden="true"

@@ -1,11 +1,12 @@
+import { DOCUMENT_MIME_TYPES } from "~services";
 import { formatBytes } from "~utils";
 
-export const PDF_EXTENSION_PATTERN = /\.pdf$/i;
-export const PDF_ACCEPT = "application/pdf";
+export const DOCUMENT_EXTENSION_PATTERN = /\.(pdf|jpe?g|png|webp)$/i;
+export const DOCUMENT_ACCEPT = DOCUMENT_MIME_TYPES.join(",");
 
 export const DOCUMENT_UPLOAD_COPY = {
-  dropTitle: "Drop PDFs here, or choose files",
-  dropHint: "Up to 5 PDFs at a time, 10 MB each.",
+  dropTitle: "Drop PDFs or photos here, or choose files",
+  dropHint: "Up to 5 files at a time, 10 MB each. PDF, JPG, PNG or WebP.",
   checking: "Checking your files...",
   tooManyFiles: "You can upload up to 5 files at a time.",
   notEnoughStorage: (shortBytes: number) =>
