@@ -39,6 +39,7 @@ export * from "./useDivisions";
 export * from "./useGrades";
 export * from "./useCourseCategories";
 export * from "./useCourses";
+export * from "./useAchievements";
 export * from "./useCourseGrades";
 export * from "./usePersonCourses";
 export * from "./useGalleryPhotos";
