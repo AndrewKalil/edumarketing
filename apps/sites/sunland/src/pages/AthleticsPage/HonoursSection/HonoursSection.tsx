@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
 
-import { EmptyNote, Section } from "~components";
+import { EmptyNote, Photo, PhotoRatio, Section } from "~components";
 import { AppRoute } from "~constants";
 import { HONOURS_COPY } from "~constants/copy/athletics";
+import { getImageSrcSet, getImageUrl } from "~services";
 import ui from "~styles/ui.module.scss";
 
 import { AthleticsSectionId } from "../AthleticsPage.constants";
+import { HONOUR_THUMBNAIL_SIZES } from "./HonoursSection.constants";
 import styles from "./HonoursSection.module.scss";
 import type { HonoursSectionProps } from "./HonoursSection.types";
 
@@ -23,7 +25,23 @@ export const HonoursSection = (props: HonoursSectionProps) => {
                 <span className={styles.year}>{year.yearLabel}</span>
                 <ul className={styles.honours}>
                   {year.honours.map((honour) => (
-                    <li key={honour.id}>{honour.title}</li>
+                    <li className={styles.honour} key={honour.id}>
+                      {honour.imagePath && (
+                        <Photo
+                          alt={honour.imageAlt ?? ""}
+                          className={styles.thumbnail}
+                          position={honour.imagePosition}
+                          ratio={PhotoRatio.Square}
+                          sizes={HONOUR_THUMBNAIL_SIZES}
+                          src={getImageUrl(honour.imagePath)}
+                          srcSet={getImageSrcSet(honour.imagePath)}
+                        />
+                      )}
+                      <div>
+                        <p className={styles.title}>{honour.title}</p>
+                        {honour.description && <p className={styles.description}>{honour.description}</p>}
+                      </div>
+                    </li>
                   ))}
                 </ul>
               </li>

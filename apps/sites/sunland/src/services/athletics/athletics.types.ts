@@ -18,10 +18,12 @@ export interface PublicTeam extends ImageFields {
   sortOrder: number;
 }
 
-export interface PublicHonour {
+export interface PublicHonour extends ImageFields {
   id: string;
   yearLabel: string;
   title: string;
+  description: string | null;
+  isFeatured: boolean;
   teamId: string | null;
   teamName: string | null;
   sortOrder: number;

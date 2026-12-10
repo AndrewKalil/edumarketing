@@ -20,9 +20,14 @@ export const getAchievementsView = (data: AchievementsData | undefined, filter: 
   const achievements = data?.achievements ?? [];
   const honours = data?.honours ?? [];
   const kind = FILTER_KINDS[filter];
-  const feed = mergeAchievementFeed(achievements, honours).filter((item) => kind === null || item.kind === kind);
+  const fullFeed = mergeAchievementFeed(achievements, honours);
+  const feed = fullFeed.filter((item) => kind === null || item.kind === kind);
+  const highlights = [
+    ...pickFeatured(fullFeed.filter((item) => item.kind === AchievementKind.Academic)),
+    ...pickFeatured(fullFeed.filter((item) => item.kind === AchievementKind.Athletics)),
+  ];
   return {
-    highlights: pickFeatured(achievements),
+    highlights,
     isEmpty: achievements.length === 0 && honours.length === 0,
     groups: groupByYearLabel(feed),
   };

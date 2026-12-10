@@ -57,13 +57,16 @@ export const mergeAchievementFeed = (
   ),
   ...[...honours].sort(bySortOrder).map(
     (honour): AchievementFeedItem => ({
-      ...honour,
+      id: honour.id,
       kind: AchievementKind.Athletics,
-      description: null,
-      isFeatured: false,
-      imagePath: null,
-      imageAlt: null,
-      imagePosition: null,
+      yearLabel: honour.yearLabel,
+      title: honour.title,
+      description: honour.description,
+      isFeatured: honour.isFeatured,
+      sortOrder: honour.sortOrder,
+      imagePath: honour.imagePath,
+      imageAlt: honour.imageAlt,
+      imagePosition: honour.imagePosition,
     }),
   ),
 ];

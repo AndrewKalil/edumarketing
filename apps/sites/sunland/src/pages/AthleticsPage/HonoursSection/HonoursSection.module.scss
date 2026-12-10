@@ -13,3 +13,19 @@
 .closing {
   @apply mt-6;
 }
+
+.honour {
+  @apply flex items-start gap-3;
+}
+
+.thumbnail {
+  @apply w-16 shrink-0 overflow-hidden rounded-lg;
+}
+
+.title {
+  @apply m-0;
+}
+
+.description {
+  @apply m-0 text-sm text-muted;
+}

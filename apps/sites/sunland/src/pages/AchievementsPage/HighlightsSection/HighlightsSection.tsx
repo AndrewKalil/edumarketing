@@ -15,7 +15,7 @@ export const HighlightsSection = (props: HighlightsSectionProps) => {
       <h2 className={ui.h2}>{HIGHLIGHTS_COPY.heading}</h2>
       <ul className={styles.cards}>
         {highlights.map((highlight) => (
-          <HighlightCard highlight={highlight} key={highlight.id} />
+          <HighlightCard highlight={highlight} key={`${highlight.kind}-${highlight.id}`} />
         ))}
       </ul>
     </Section>

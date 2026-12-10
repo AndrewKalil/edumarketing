@@ -1,5 +1,5 @@
-import type { PublicAchievement } from "@edumarketing/domain";
+import type { AchievementFeedItem } from "@edumarketing/domain";
 
 export interface HighlightsSectionProps {
-  highlights: PublicAchievement[];
+  highlights: AchievementFeedItem[];
 }

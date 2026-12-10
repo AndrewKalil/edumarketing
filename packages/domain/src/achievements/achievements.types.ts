@@ -34,7 +34,12 @@ export interface PublicHonourSource {
   id: string;
   yearLabel: string;
   title: string;
+  description: string | null;
+  isFeatured: boolean;
   sortOrder: number;
+  imagePath: string | null;
+  imageAlt: string | null;
+  imagePosition: string | null;
 }
 
 // One row of the merged public ledger.
