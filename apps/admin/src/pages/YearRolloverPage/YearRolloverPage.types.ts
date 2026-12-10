@@ -13,7 +13,6 @@ export interface RolloverFormValues {
   startsOn: string;
   endsOn: string;
   archiveStudents: boolean;
-  archiveBookLists: boolean;
   copyTerms: boolean;
   makeCurrent: boolean;
   themeText: string;

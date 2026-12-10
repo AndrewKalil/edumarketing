@@ -9,7 +9,7 @@ import type { ReviewChangesProps } from "./ReviewChanges.types";
 // Step 2: what the rollover will do, counted by the server, each part untickable.
 export const ReviewChanges = (props: ReviewChangesProps) => {
   const { values, currentYearLabel, preview, isLoading, onChange } = props;
-  const { archiveStudents, archiveBookLists, copyTerms, makeCurrent } = values;
+  const { archiveStudents, copyTerms, makeCurrent } = values;
   const yearLabel = currentYearLabel ?? REVIEW_CHANGES_COPY.previousYear;
 
   return (
@@ -19,9 +19,6 @@ export const ReviewChanges = (props: ReviewChangesProps) => {
         <>
           <FormControlLabel label={REVIEW_CHANGES_COPY.archiveStudents(preview.students, yearLabel)} name="archiveStudents" layout="vertical">
             <Switch id="archiveStudents" name="archiveStudents" value={archiveStudents} onChange={onChange} />
-          </FormControlLabel>
-          <FormControlLabel label={REVIEW_CHANGES_COPY.archiveBookLists(preview.bookLists)} name="archiveBookLists" layout="vertical">
-            <Switch id="archiveBookLists" name="archiveBookLists" value={archiveBookLists} onChange={onChange} />
           </FormControlLabel>
           <FormControlLabel label={REVIEW_CHANGES_COPY.copyTerms(preview.terms)} name="copyTerms" layout="vertical">
             <Switch id="copyTerms" name="copyTerms" value={copyTerms} onChange={onChange} />

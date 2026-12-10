@@ -4,7 +4,6 @@ import type { RolloverPreview } from "~services";
 
 export interface ReviewChangesValues {
   archiveStudents: boolean;
-  archiveBookLists: boolean;
   copyTerms: boolean;
   makeCurrent: boolean;
 }

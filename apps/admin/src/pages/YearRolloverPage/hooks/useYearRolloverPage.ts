@@ -85,7 +85,6 @@ export const useYearRolloverPage = () => {
   const options = useMemo(
     () => ({
       archiveStudents: values.archiveStudents,
-      archiveBookLists: values.archiveBookLists,
       copyTerms: values.copyTerms,
       makeCurrent: values.makeCurrent,
       themeText: values.themeText,

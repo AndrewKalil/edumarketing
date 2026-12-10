@@ -35,7 +35,7 @@ export const YearRolloverPage = () => {
   if (isLoading) return <PageLoader label={YEAR_ROLLOVER_COPY.loading} />;
 
   const { label, startsOn, endsOn } = values;
-  const { archiveStudents, archiveBookLists, copyTerms, makeCurrent, themeText, themeReference } = values;
+  const { archiveStudents, copyTerms, makeCurrent, themeText, themeReference } = values;
   const { label: labelError, startsOn: startsOnError, endsOn: endsOnError } = errors;
 
   return isDone ? (
@@ -56,7 +56,7 @@ export const YearRolloverPage = () => {
       ) : null}
       {step === RolloverStep.Review ? (
         <ReviewChanges
-          values={{ archiveStudents, archiveBookLists, copyTerms, makeCurrent }}
+          values={{ archiveStudents, copyTerms, makeCurrent }}
           currentYearLabel={currentYearLabel}
           preview={preview}
           isLoading={isPreviewLoading}

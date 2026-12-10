@@ -6,7 +6,6 @@ export interface RolloverGalleryOption {
 
 export interface RolloverOptions {
   archiveStudents: boolean;
-  archiveBookLists: boolean;
   copyTerms: boolean;
   makeCurrent: boolean;
   themeText: string;
@@ -16,7 +15,6 @@ export interface RolloverOptions {
 
 export interface RolloverPreview {
   students: number;
-  bookLists: number;
   terms: number;
   galleryKeep: number;
   galleryEvergreen: number;

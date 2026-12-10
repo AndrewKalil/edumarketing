@@ -9,6 +9,5 @@ export const SUCCESS_COPY = {
 
 export const SUCCESS_NEXT_STEPS = [
   { label: "Add the term dates", path: SchoolRoutePath.TermDates },
-  { label: "Upload the book lists", path: SchoolRoutePath.Documents },
   { label: "Add the student leaders", path: SchoolRoutePath.AcademicsPeople },
 ];

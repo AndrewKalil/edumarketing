@@ -5,7 +5,6 @@ export const CONFIRM_COPY = {
   makeCurrent: "It becomes the current year when published",
   keepCurrent: "The current year stays as it is",
   students: (count: number): string => `${count} student leader(s) archived`,
-  bookLists: (count: number): string => `${count} book list(s) archived`,
   terms: (count: number): string => `${count} term(s) copied with blank dates`,
   gallery: (counts: { kept: number; evergreen: number; leftBehind: number }): string =>
     `Gallery: ${counts.kept} kept, ${counts.evergreen} evergreen, ${counts.leftBehind} left behind`,

@@ -7,7 +7,6 @@ export const toConfirmLines = (props: ConfirmProps): string[] => {
   const lines = [CONFIRM_COPY.year(values.label, `${values.startsOn} to ${values.endsOn}`)];
   lines.push(values.makeCurrent ? CONFIRM_COPY.makeCurrent : CONFIRM_COPY.keepCurrent);
   if (values.archiveStudents && preview) lines.push(CONFIRM_COPY.students(preview.students));
-  if (values.archiveBookLists && preview) lines.push(CONFIRM_COPY.bookLists(preview.bookLists));
   if (values.copyTerms && preview) lines.push(CONFIRM_COPY.terms(preview.terms));
   if (preview && preview.galleryKeep + preview.galleryEvergreen + preview.galleryLeftBehind > 0) {
     lines.push(CONFIRM_COPY.gallery({

@@ -45,7 +45,6 @@ export const ROLLOVER_INITIAL_VALUES: RolloverFormValues = {
   startsOn: "",
   endsOn: "",
   archiveStudents: true,
-  archiveBookLists: true,
   copyTerms: true,
   makeCurrent: true,
   themeText: "",
