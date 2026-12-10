@@ -12,7 +12,7 @@ export const useSectionItems = (options: UseSectionItemsOptions) => {
   const { pathname } = useLocation();
   const { can } = usePermissions();
 
-  const items = useMemo(() => allItems.filter((item) => can.editSection(item.sectionKey)), [allItems, can]);
+  const items = useMemo(() => allItems.filter((item) => item.sectionKey === undefined || can.editSection(item.sectionKey)), [allItems, can]);
   const activeSection = getActiveSection({ pathname, items, rootSegment });
 
   return { items, activeSection };

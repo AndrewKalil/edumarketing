@@ -8,6 +8,7 @@ import {
   ANNOUNCEMENT_ID_ROUTE_PARAM_PATH,
   AcademicsSection,
   AboutSection,
+  SettingsSection,
   AdmissionsSection,
   AthleticsSection,
   AppRoute,
@@ -81,7 +82,13 @@ const AboutIndexRedirect = lazy(() => import("~pages").then((module) => ({ defau
 const WhyUsSection = lazy(() => import("~pages").then((module) => ({ default: module.WhyUsSection })));
 const HistorySection = lazy(() => import("~pages").then((module) => ({ default: module.HistorySection })));
 const PrinciplesSection = lazy(() => import("~pages").then((module) => ({ default: module.PrinciplesSection })));
-const SettingsPage = lazy(() => import("~pages").then((module) => ({ default: module.SettingsPage })));
+const SettingsLayout = lazy(() => import("~pages").then((module) => ({ default: module.SettingsLayout })));
+const SettingsIndexRedirect = lazy(() => import("~pages").then((module) => ({ default: module.SettingsIndexRedirect })));
+const ContactDetailsSection = lazy(() => import("~pages").then((module) => ({ default: module.ContactDetailsSection })));
+const SchoolYearSection = lazy(() => import("~pages").then((module) => ({ default: module.SchoolYearSection })));
+const BrandingSection = lazy(() => import("~pages").then((module) => ({ default: module.BrandingSection })));
+const BankDetailsSection = lazy(() => import("~pages").then((module) => ({ default: module.BankDetailsSection })));
+const SettingsAthleticsSection = lazy(() => import("~pages").then((module) => ({ default: module.SettingsAthleticsSection })));
 const PeoplePage = lazy(() => import("~pages").then((module) => ({ default: module.PeoplePage })));
 const MessagesPage = lazy(() => import("~pages").then((module) => ({ default: module.MessagesPage })));
 const ActivityPage = lazy(() => import("~pages").then((module) => ({ default: module.ActivityPage })));
@@ -329,10 +336,17 @@ export const AppRoutes = () => (
               path={SchoolRoutePath.Settings}
               element={
                 <RequireScreen capability={Capability.ManageSettings}>
-                  <SettingsPage />
+                  <SettingsLayout />
                 </RequireScreen>
               }
-            />
+            >
+              <Route index element={<SettingsIndexRedirect />} />
+              <Route path={SettingsSection.Contact} element={<ContactDetailsSection />} />
+              <Route path={SettingsSection.SchoolYear} element={<SchoolYearSection />} />
+              <Route path={SettingsSection.Branding} element={<BrandingSection />} />
+              <Route path={SettingsSection.Bank} element={<BankDetailsSection />} />
+              <Route path={SettingsSection.Athletics} element={<SettingsAthleticsSection />} />
+            </Route>
             <Route
               path={SchoolRoutePath.Messages}
               element={

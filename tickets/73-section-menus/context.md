@@ -27,7 +27,7 @@ In: the children below. Out: moving honours into the achievements table, editing
 | partial (browser QA pending) | Admin | Honour dialog | `apps/admin/tickets/108-honour-dialog` |
 | partial (browser QA pending) | Admin | Admissions sections | `apps/admin/tickets/109-admissions-sections` |
 | partial (browser QA pending) | Admin | About sections | `apps/admin/tickets/110-about-sections` |
-| todo | Admin | Settings sections | `apps/admin/tickets/111-settings-sections` |
+| partial (browser QA pending) | Admin | Settings sections | `apps/admin/tickets/111-settings-sections` |
 | todo | Site | honour photos on the Achievements page | `apps/sites/sunland/tickets/38-honour-photos` |
 
 ## Order

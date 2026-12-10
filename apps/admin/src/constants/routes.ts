@@ -74,6 +74,15 @@ export enum AboutSection {
   Principles = "principles",
 }
 
+// The sections of Settings, nested under SchoolRoutePath.Settings.
+export enum SettingsSection {
+  Contact = "contact",
+  SchoolYear = "school-year",
+  Branding = "branding",
+  Bank = "bank",
+  Athletics = "athletics",
+}
+
 export const ACADEMICS_COURSE_PATH = "courses/:courseId";
 
 // The post composer opens over the announcements list: announcements/:announcementId (or "new").

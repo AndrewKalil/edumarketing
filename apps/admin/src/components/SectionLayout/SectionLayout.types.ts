@@ -6,8 +6,8 @@ export interface SectionItem {
   section: string;
   label: string;
   icon: LucideIcon;
-  // The permission that opens the section.
-  sectionKey: SectionKey;
+  // The permission that opens the section. Left out when the whole page is already gated, as Settings is.
+  sectionKey?: SectionKey;
 }
 
 // The menu and the phone sheet draw the same list.
