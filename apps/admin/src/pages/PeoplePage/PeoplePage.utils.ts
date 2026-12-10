@@ -34,6 +34,7 @@ export const normalizePerson = (row: NormalizePersonInput): Person => ({
   consentRecordedAt: row.consentRecordedAt ?? null,
   consentRecordedBy: row.consentRecordedBy ?? null,
   consentNote: row.consentNote ?? null,
+  bioMd: row.bioMd ?? null,
   showOnSite: row.showOnSite ?? true,
   sortOrder: row.sortOrder ?? 0,
   archivedAt: row.archivedAt ?? null,

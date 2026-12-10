@@ -1,3 +1,5 @@
+import { PersonRole } from "@edumarketing/domain";
+
 import { AcademicsSection } from "~constants";
 
 export enum PeopleTab {
@@ -37,6 +39,10 @@ export const PEOPLE_PARAMS = {
   focus: "focus",
 };
 export const PEOPLE_CONSENT_MISSING = "missing";
+
+// Roles shown on the Teachers page, so the only ones that get an About field.
+export const TEACHER_ROLES: PersonRole[] = [PersonRole.Teacher, PersonRole.LeadTeacher];
+export const PERSON_BIO_ROWS = 5;
 
 export const PEOPLE_ICON_SIZE = 20;
 export const PEOPLE_SMALL_ICON_SIZE = 16;

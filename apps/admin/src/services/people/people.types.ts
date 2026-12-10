@@ -19,5 +19,7 @@ export interface Person {
   consentNote: string | null;
   showOnSite: boolean;
   sortOrder: number;
+  // A short bio and the subjects taught; shown on the Teachers page.
+  bioMd: string | null;
   archivedAt: string | null;
 }

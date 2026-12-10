@@ -16,6 +16,8 @@ export const PERSON_DIALOG_COPY = {
   divisionPlaceholder: "Choose a division",
   schoolYearLabel: "School year",
   showOnSiteLabel: "Show on website",
+  bioLabel: "About",
+  bioHint: "A short bio and the subjects this teacher teaches. Shown on the Teachers page.",
   photoLabel: "Photo",
   removePhoto: "Remove photo",
   titleLabel: "Title shown on the website",

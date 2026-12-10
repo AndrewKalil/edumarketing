@@ -24,7 +24,7 @@ In: the children below. Out: course links, division grouping, years served, form
 | Status | Area | Ticket | Folder |
 |---|---|---|---|
 | partial | Backend | `people.bio_md` column, public view, teacher seed. Built and applied locally; 1 QA item (draft update then publish) needs the admin, left unticked | `backend/tickets/62-teacher-bio` |
-| todo | Admin | About field in the person dialog for teachers | `apps/admin/tickets/98-teacher-bio-field` |
+| partial | Admin | About field in the person dialog for teachers. Built, lint and typecheck clean; QA items needing the running admin are unticked | `apps/admin/tickets/98-teacher-bio-field` |
 | todo | Site | `/about/teachers` page, About link and menu item | `apps/sites/sunland/tickets/33-teachers-page` |
 
 ## Order

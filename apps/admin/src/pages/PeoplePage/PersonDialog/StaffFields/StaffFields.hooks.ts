@@ -8,6 +8,7 @@ import {
   getPersonRoleOptions,
 } from "@edumarketing/domain";
 
+import { TEACHER_ROLES } from "../../PeoplePage.constants";
 import { PERSON_DIALOG_COPY } from "../PersonDialog.constants";
 import type { StaffFieldsProps } from "./StaffFields.types";
 
@@ -34,5 +35,7 @@ export const useStaffFields = (props: StaffFieldsProps) => {
     return other === null ? null : PERSON_DIALOG_COPY.principalWarning(getPersonDisplayName(other));
   }, [person.role, person.id, people]);
 
-  return { honorificOptions, roleOptions, genderOptions, principalWarning };
+  const isTeacher = TEACHER_ROLES.includes(person.role);
+
+  return { honorificOptions, roleOptions, genderOptions, principalWarning, isTeacher };
 };

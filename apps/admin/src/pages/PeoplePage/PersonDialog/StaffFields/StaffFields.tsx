@@ -1,7 +1,7 @@
-import { CardSection, SelectField, SwitchField, TextField } from "~components";
+import { CardSection, MarkdownField, SelectField, SwitchField, TextField } from "~components";
 import { PEOPLE_TABLE, PersonField } from "~services";
 
-import { PersonFocusField } from "../../PeoplePage.constants";
+import { PERSON_BIO_ROWS, PersonFocusField } from "../../PeoplePage.constants";
 import { getPersonInputId } from "../../PeoplePage.utils";
 import { PERSON_DIALOG_COPY } from "../PersonDialog.constants";
 import { TitleOverrideField } from "../TitleOverrideField";
@@ -11,7 +11,7 @@ import type { StaffFieldsProps } from "./StaffFields.types";
 // Everything a staff card on the website is made of, in the order it reads.
 export const StaffFields = (props: StaffFieldsProps) => {
   const { person, divisionOptions } = props;
-  const { honorificOptions, roleOptions, genderOptions, principalWarning } = useStaffFields(props);
+  const { honorificOptions, roleOptions, genderOptions, principalWarning, isTeacher } = useStaffFields(props);
 
   return (
     <CardSection isFlush title={PERSON_DIALOG_COPY.detailsTitle}>
@@ -68,6 +68,19 @@ export const StaffFields = (props: StaffFieldsProps) => {
         options={divisionOptions}
         placeholder={PERSON_DIALOG_COPY.divisionPlaceholder}
       />
+      {isTeacher && (
+        <div className="flex min-w-0 flex-col gap-2">
+          <MarkdownField
+            label={PERSON_DIALOG_COPY.bioLabel}
+            tableName={PEOPLE_TABLE}
+            rowId={person.id}
+            field={PersonField.BioMd}
+            effectiveValue={person.bioMd}
+            rows={PERSON_BIO_ROWS}
+          />
+          <p className="m-0 text-xs text-[color:var(--color-muted)]">{PERSON_DIALOG_COPY.bioHint}</p>
+        </div>
+      )}
       <div id={getPersonInputId(person.id, PersonFocusField.Visibility)}>
         <SwitchField
           label={PERSON_DIALOG_COPY.showOnSiteLabel}

@@ -18,5 +18,6 @@ export enum PersonField {
   ShowOnSite = "show_on_site",
   ConsentRecordedAt = "consent_recorded_at",
   ConsentNote = "consent_note",
+  BioMd = "bio_md",
   SortOrder = "sort_order",
 }

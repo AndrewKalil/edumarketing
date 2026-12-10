@@ -29,6 +29,7 @@ export const FIELD_LABELS: Record<string, string> = {
   mapEmbedUrl: "map link",
   contactTopics: "contact topics",
   bodyMd: "text",
+  bioMd: "about",
   slug: "web address",
   publishAt: "show from",
   expiresAt: "remove on",
