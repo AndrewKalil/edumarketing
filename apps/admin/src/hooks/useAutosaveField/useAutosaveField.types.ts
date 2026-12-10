@@ -28,4 +28,6 @@ export interface UseAutosaveFieldResult<TValue> {
   error: string | undefined;
   onChange: (event: AutosaveChangeEventLike<TValue>) => void;
   onBlur: () => void;
+  // Save a value now, whatever the mode: for a pick that is a finished edit (a suggestion chip).
+  onCommit: (value: TValue) => void;
 }

@@ -74,10 +74,19 @@ export const useAutosaveField = <TValue,>(
     if (mode === AutosaveMode.Blur && isEditing) commit(localValue);
   }, [mode, isEditing, commit, localValue]);
 
+  const onCommitHandler = useCallback(
+    (nextValue: TValue) => {
+      setLocalValue(nextValue);
+      commit(nextValue);
+    },
+    [commit],
+  );
+
   return {
     value: localValue,
     error: error ?? undefined,
     onChange: onChangeHandler,
     onBlur: onBlurHandler,
+    onCommit: onCommitHandler,
   };
 };

@@ -82,7 +82,8 @@
 // and the Done button are all reachable without a tiny floating window.
 .person-dialog,
 .gallery-dialog,
-.team-dialog {
+.team-dialog,
+.achievement-dialog {
   .ant-modal-body {
     max-height: calc(100vh - 13.75rem);
     overflow-y: auto;
