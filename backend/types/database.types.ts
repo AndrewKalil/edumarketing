@@ -889,6 +889,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"person_courses": {
+                  Row: {
+                    "course_id": string,"id": string,"person_id": string,"school_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "course_id": string,"id"?: string,"person_id": string,"school_id": string
+                  }
+                  Update: {
+                    "course_id"?: string,"id"?: string,"person_id"?: string,"school_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "person_courses_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "person_courses_person_id_fkey"
+      columns: ["person_id"]
+isOneToOne: false
+      referencedRelation: "people"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "person_courses_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"platform_admins": {
                   Row: {
                     "user_id": string
@@ -1946,6 +1978,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "people_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"person_courses": {
+                  Row: {
+                    "course_id": string,"id": string,"person_id": string,"school_id": string,"school_slug": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "person_courses_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "person_courses_person_id_fkey"
+      columns: ["person_id"]
+isOneToOne: false
+      referencedRelation: "divisions"
+      referencedColumns: ["leader_person_id"]
+    },{
+      foreignKeyName: "person_courses_person_id_fkey"
+      columns: ["person_id"]
+isOneToOne: false
+      referencedRelation: "people"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "person_courses_school_id_fkey"
       columns: ["school_id"]
 isOneToOne: false
       referencedRelation: "schools"
