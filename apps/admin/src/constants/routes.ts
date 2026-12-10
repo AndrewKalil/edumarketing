@@ -60,6 +60,13 @@ export enum AthleticsSection {
   Honours = "honours",
 }
 
+// The sections of Admissions, nested under SchoolRoutePath.Admissions.
+export enum AdmissionsSection {
+  Apply = "apply",
+  Dates = "dates",
+  Fees = "fees",
+}
+
 export const ACADEMICS_COURSE_PATH = "courses/:courseId";
 
 // The post composer opens over the announcements list: announcements/:announcementId (or "new").

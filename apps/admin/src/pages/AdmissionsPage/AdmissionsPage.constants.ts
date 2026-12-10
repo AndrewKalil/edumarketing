@@ -1,5 +1,8 @@
+import { SectionKey } from "@edumarketing/domain";
+import { Calendar, FileText, Wallet } from "lucide-react";
 import type { AdmissionDate, AdmissionStep, Fee, PaymentMethod, RequiredDocument } from "@edumarketing/domain";
 
+import { AdmissionsSection } from "~constants";
 import {
   AdmissionDateField,
   AdmissionStepField,
@@ -7,7 +10,7 @@ import {
   PaymentMethodField,
   RequiredDocumentField,
 } from "~services";
-import type { RepeaterColumn, RepeaterCopy } from "~components";
+import type { RepeaterColumn, RepeaterCopy, SectionItem } from "~components";
 
 export const APPLICATION_FORM_ICON_SIZE = 20;
 export const APPLICATION_FORM_TOAST_KEY = "application-form-removed";
@@ -23,6 +26,7 @@ const FIELD_FULL = "basis-full";
 export const ADMISSIONS_PAGE_COPY = {
   title: "Admissions",
   loading: "Loading admissions",
+  menuLabel: "Admissions sections",
   description:
     "Drag to change the order each list appears in on the website. Everything saves to your draft as you type. Dates and amounts show exactly as typed.",
   stepsTitle: "How to apply",
@@ -39,6 +43,13 @@ export const ADMISSIONS_PAGE_COPY = {
   unconfirmedCount: (count: number) => `${count} need confirming`,
   stripPlaceholder: "Text in [square brackets] shows as a placeholder on the website.",
 };
+
+// The order of the section menu. All three need Admissions.
+export const ADMISSIONS_SECTIONS: SectionItem[] = [
+  { section: AdmissionsSection.Apply, label: "How to apply", icon: FileText, sectionKey: SectionKey.Admissions },
+  { section: AdmissionsSection.Dates, label: "Key dates", icon: Calendar, sectionKey: SectionKey.Admissions },
+  { section: AdmissionsSection.Fees, label: "Fees & payment", icon: Wallet, sectionKey: SectionKey.Admissions },
+];
 
 export const APPLICATION_FORM_COPY = {
   title: "Application form",

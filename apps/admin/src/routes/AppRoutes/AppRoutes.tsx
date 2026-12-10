@@ -7,6 +7,7 @@ import {
   ACADEMICS_COURSE_PATH,
   ANNOUNCEMENT_ID_ROUTE_PARAM_PATH,
   AcademicsSection,
+  AdmissionsSection,
   AthleticsSection,
   AppRoute,
   SchoolRoutePath,
@@ -55,7 +56,13 @@ const AthleticsIndexRedirect = lazy(() =>
 );
 const TeamsSection = lazy(() => import("~pages").then((module) => ({ default: module.TeamsSection })));
 const HonoursSection = lazy(() => import("~pages").then((module) => ({ default: module.HonoursSection })));
-const AdmissionsPage = lazy(() => import("~pages").then((module) => ({ default: module.AdmissionsPage })));
+const AdmissionsLayout = lazy(() => import("~pages").then((module) => ({ default: module.AdmissionsLayout })));
+const AdmissionsIndexRedirect = lazy(() =>
+  import("~pages").then((module) => ({ default: module.AdmissionsIndexRedirect })),
+);
+const ApplySection = lazy(() => import("~pages").then((module) => ({ default: module.ApplySection })));
+const DatesSection = lazy(() => import("~pages").then((module) => ({ default: module.DatesSection })));
+const FeesSection = lazy(() => import("~pages").then((module) => ({ default: module.FeesSection })));
 const AcademicsLayout = lazy(() => import("~pages").then((module) => ({ default: module.AcademicsLayout })));
 const AcademicsIndexRedirect = lazy(() =>
   import("~pages").then((module) => ({ default: module.AcademicsIndexRedirect })),
@@ -225,10 +232,15 @@ export const AppRoutes = () => (
               path={SchoolRoutePath.Admissions}
               element={
                 <RequireScreen section={SectionKey.Admissions}>
-                  <AdmissionsPage />
+                  <AdmissionsLayout />
                 </RequireScreen>
               }
-            />
+            >
+              <Route index element={<AdmissionsIndexRedirect />} />
+              <Route path={AdmissionsSection.Apply} element={<ApplySection />} />
+              <Route path={AdmissionsSection.Dates} element={<DatesSection />} />
+              <Route path={AdmissionsSection.Fees} element={<FeesSection />} />
+            </Route>
             <Route
               path={SchoolRoutePath.Academics}
               element={
