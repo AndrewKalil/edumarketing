@@ -8,6 +8,8 @@ export enum SchoolProfileField {
   Address = "address",
   BankName = "bank_name",
   BankAccountNumber = "bank_account_number",
+  ShowAthleticsRequirements = "show_athletics_requirements",
+  AthleticsRequirementsMd = "athletics_requirements_md",
 }
 
 export const ADMISSIONS_YEAR_MAX_LENGTH = 20;
