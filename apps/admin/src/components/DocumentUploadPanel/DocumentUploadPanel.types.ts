@@ -19,5 +19,4 @@ export interface RejectedFile {
 
 export interface GetTypeValuesOptions {
   presetType: DocumentType | undefined;
-  grade: string | null;
 }

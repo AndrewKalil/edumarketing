@@ -9,7 +9,6 @@ export * from "./processImage";
 export * from "./getVisibilitySentence";
 export * from "./getStorageLevel";
 export * from "./getCreatableDocumentTypes";
-export * from "./guessGradeFromFileName";
 export * from "./groupDocuments";
 export * from "./getStorageBreakdown";
 export * from "./runWithConcurrency";

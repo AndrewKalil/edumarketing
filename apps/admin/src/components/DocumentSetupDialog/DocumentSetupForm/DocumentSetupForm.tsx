@@ -12,8 +12,8 @@ import type { DocumentSetupFormProps } from "./DocumentSetupForm.types";
 // The details of one document. Every field autosaves into my draft; a missing detail shows a quiet message under it.
 export const DocumentSetupForm = (props: DocumentSetupFormProps) => {
   const { document, upload } = props;
-  const { id, name, type, grade, schoolYearId, description, fileMediaId } = document;
-  const { onRetryUploadHandler, typeOptions, gradeOptions, yearOptions, isBookList, typeMessage, gradeMessage } =
+  const { id, name, type, schoolYearId, description, fileMediaId } = document;
+  const { onRetryUploadHandler, typeOptions, yearOptions, typeMessage } =
     useDocumentSetupForm(props);
   const isUploading = upload?.status === DocumentUploadStatus.Uploading;
   const hasUploadFailed = upload?.status === DocumentUploadStatus.Failed;
@@ -69,21 +69,6 @@ export const DocumentSetupForm = (props: DocumentSetupFormProps) => {
         />
         {typeMessage !== null && <span className="text-sm text-[color:var(--color-warning)]">{typeMessage}</span>}
       </div>
-      {isBookList && (
-        <div className="flex flex-col gap-1">
-          <SelectField<string>
-            label={DOCUMENT_SETUP_FORM_COPY.gradeLabel}
-            tableName={DOCUMENTS_TABLE}
-            rowId={id}
-            field={DocumentField.Grade}
-            effectiveValue={grade}
-            options={gradeOptions}
-            placeholder={DOCUMENT_SETUP_FORM_COPY.gradePlaceholder}
-            isRequired
-          />
-          {gradeMessage !== null && <span className="text-sm text-[color:var(--color-warning)]">{gradeMessage}</span>}
-        </div>
-      )}
       <SelectField<string>
         label={DOCUMENT_SETUP_FORM_COPY.yearLabel}
         tableName={DOCUMENTS_TABLE}

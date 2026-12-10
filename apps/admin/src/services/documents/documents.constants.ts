@@ -18,7 +18,6 @@ export enum DocumentField {
 
 // Display order of the groups on the Documents screen (design 11.10).
 export const DOCUMENT_TYPE_ORDER: DocumentType[] = [
-  DocumentType.BookList,
   DocumentType.UniformGuide,
   DocumentType.ApplicationForm,
   DocumentType.MedicalForm,
@@ -35,7 +34,6 @@ export const DOCUMENT_TYPE_ORDER: DocumentType[] = [
 export const RETIRED_DOCUMENT_TYPES: DocumentType[] = [DocumentType.Calendar];
 
 export const DOCUMENT_TYPE_LABELS: Record<DocumentType, string> = {
-  [DocumentType.BookList]: "Book lists",
   [DocumentType.UniformGuide]: "Uniform guide",
   [DocumentType.ApplicationForm]: "Application forms",
   [DocumentType.MedicalForm]: "Medical forms",
@@ -50,7 +48,6 @@ export const DOCUMENT_TYPE_LABELS: Record<DocumentType, string> = {
 
 // Where documents of a type show up besides announcements; null when only linked by hand.
 export const DOCUMENT_TYPE_PAGE_AREAS: Record<DocumentType, string | null> = {
-  [DocumentType.BookList]: "Academics",
   [DocumentType.UniformGuide]: "Uniforms",
   [DocumentType.ApplicationForm]: "Admissions",
   [DocumentType.MedicalForm]: null,
@@ -62,23 +59,6 @@ export const DOCUMENT_TYPE_PAGE_AREAS: Record<DocumentType, string | null> = {
   [DocumentType.AnnouncementAttachment]: null,
   [DocumentType.Other]: null,
 };
-
-// Stored in documents.grade as these exact labels. The order is the sort order of book lists.
-export const DOCUMENT_GRADES: string[] = [
-  "Pre-K",
-  "Grade 1",
-  "Grade 2",
-  "Grade 3",
-  "Grade 4",
-  "Grade 5",
-  "Grade 6",
-  "Grade 7",
-  "Grade 8",
-  "Grade 9",
-  "Grade 10",
-  "Grade 11",
-  "Grade 12",
-];
 
 export const UNTITLED_DOCUMENT = "Untitled document";
 
@@ -94,5 +74,4 @@ export const DOCUMENT_MISSING_FIELD_COPY = {
   file: "Add a PDF",
   name: "Add a name",
   type: "Choose a type",
-  grade: "Choose a grade for this book list",
 };

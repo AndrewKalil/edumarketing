@@ -5,8 +5,6 @@ export const DOCUMENT_SETUP_FORM_COPY = {
   nameLabel: "Name",
   typeLabel: "Type",
   typePlaceholder: "Choose a type",
-  gradeLabel: "Grade",
-  gradePlaceholder: "Choose a grade",
   yearLabel: "School year",
   yearPlaceholder: "No school year",
   descriptionLabel: "Description",

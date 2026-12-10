@@ -5,7 +5,7 @@ import { DOCUMENT_UPLOAD_MAX_FILES, UploadRefusal } from "~constants";
 import { useCurrentSchool } from "~hooks";
 import { useDraftStatus } from "~providers";
 import { DOCUMENTS_TABLE, getStorageUsage, toSnakeCaseKeys } from "~services";
-import { checkUploadAllowed, guessGradeFromFileName } from "~utils";
+import { checkUploadAllowed } from "~utils";
 import type { DroppedDocument } from "~hooks";
 
 import { getFileErrorMessage, validatePdf } from "../FileField";
@@ -69,9 +69,7 @@ export const useDocumentUpload = (options: DocumentUploadPanelProps) => {
         // One batch, so every document reaches the draft together. The file is attached when its upload finishes.
         enqueue({
           isBatch: true,
-          changes: items.map((item) => {
-            const grade = guessGradeFromFileName(item.file.name);
-            return {
+          changes: items.map((item) => ({
               op: ChangeOp.Create,
               tableName: DOCUMENTS_TABLE,
               rowId: item.documentId,
@@ -79,10 +77,9 @@ export const useDocumentUpload = (options: DocumentUploadPanelProps) => {
               value: toSnakeCaseKeys({
                 name: item.file.name.replace(PDF_EXTENSION_PATTERN, ""),
                 schoolYearId: startingYearId,
-                ...getTypeValues({ presetType, grade }),
+                ...getTypeValues({ presetType }),
               }),
-            };
-          }),
+            })),
         });
         onDropped(items);
       } finally {

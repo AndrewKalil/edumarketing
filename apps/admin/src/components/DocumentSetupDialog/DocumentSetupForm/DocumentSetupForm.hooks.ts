@@ -1,10 +1,8 @@
 import { useCallback, useMemo } from "react";
-import { DocumentType } from "@edumarketing/domain";
 import { useQuery } from "@tanstack/react-query";
 
 import { useCurrentSchool, usePermissions } from "~hooks";
 import {
-  DOCUMENT_GRADES,
   DOCUMENT_MISSING_FIELD_COPY,
   DOCUMENT_TYPE_LABELS,
   SCHOOL_YEARS_QUERY_KEYS,
@@ -36,7 +34,6 @@ export const useDocumentSetupForm = (options: DocumentSetupFormProps) => {
       : [...allowed, { value: document.type, label: DOCUMENT_TYPE_LABELS[document.type], disabled: true }];
   }, [membership, document.type]);
 
-  const gradeOptions = useMemo(() => DOCUMENT_GRADES.map((grade) => ({ value: grade, label: grade })), []);
   const yearOptions = useMemo(
     () =>
       (schoolYears ?? [])
@@ -45,11 +42,9 @@ export const useDocumentSetupForm = (options: DocumentSetupFormProps) => {
     [schoolYears],
   );
 
-  const isBookList = document.type === DocumentType.BookList;
   const typeMessage = document.type === null ? DOCUMENT_MISSING_FIELD_COPY.type : null;
-  const gradeMessage = isBookList && document.grade === null ? DOCUMENT_MISSING_FIELD_COPY.grade : null;
 
   const onRetryUploadHandler = useCallback(() => onRetryUpload(document.id), [onRetryUpload, document.id]);
 
-  return { onRetryUploadHandler, typeOptions, gradeOptions, yearOptions, isBookList, typeMessage, gradeMessage };
+  return { onRetryUploadHandler, typeOptions, yearOptions, typeMessage };
 };
