@@ -23,6 +23,7 @@ export const ACTIVITY_TITLE_COLUMNS = {
   people: "full_name",
   teams: "name",
   honours: "title",
+  achievements: "title",
   admission_steps: "title",
   admission_dates: "label",
   required_documents: "label",

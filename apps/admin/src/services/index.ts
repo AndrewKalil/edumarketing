@@ -15,6 +15,7 @@ export * from "./uniforms";
 export * from "./people";
 export * from "./teams";
 export * from "./honours";
+export * from "./achievements";
 export * from "./admissions";
 export * from "./academics";
 export * from "./divisions";
