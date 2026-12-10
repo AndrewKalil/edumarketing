@@ -77,6 +77,7 @@ sql_paths = [
   "../seed-assets/lunch/lunch-week-2026-11-16.sql",
   "../seed-assets/uniforms/uniforms.sql",
   "../seed-assets/people/people.sql",
+  "../seed-assets/people/teachers.sql",
   "../seed-assets/announcements/announcements.sql",
   "../seed-assets/admissions/admissions.sql",
   "../seed-assets/athletics/athletics.sql",
