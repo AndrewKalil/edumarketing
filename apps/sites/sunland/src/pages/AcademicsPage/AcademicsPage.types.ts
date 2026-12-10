@@ -1,9 +1,6 @@
-import type { To } from "react-router-dom";
-
 import type {
   PublicCourse,
   PublicCourseCategory,
-  PublicCourseGrade,
   PublicDivision,
   PublicGrade,
   PublicSchedule,
@@ -16,7 +13,6 @@ export interface AcademicsData {
   grades: PublicGrade[];
   categories: PublicCourseCategory[];
   courses: PublicCourse[];
-  courseGrades: PublicCourseGrade[];
   schedules: PublicSchedule[];
   slots: PublicSlot[];
 }
@@ -39,39 +35,17 @@ export interface AcademicsSection {
   band: Band;
 }
 
-// Everything the course filters and list read. Grades are in school order.
-export interface CourseCatalog {
-  grades: PublicGrade[];
-  categories: PublicCourseCategory[];
-  courses: PublicCourse[];
-  courseGrades: PublicCourseGrade[];
-}
-
 export interface DayTimetable extends PublicSchedule {
   slots: PublicSlot[];
 }
 
 export interface AcademicsView {
   sections: AcademicsSection[];
-  catalog: CourseCatalog;
-  coursesBand: Band;
   timetables: DayTimetable[];
 }
 
 export interface SectionSourceParams {
   divisions: PublicDivision[];
   grades: PublicGrade[];
-}
-
-export interface CourseRowData {
-  course: PublicCourse;
-  // "Grades 7 to 12"; empty when the course is not taught in any visible grade.
-  rangeLabel: string;
-  to: To;
-}
-
-export interface CourseGroup {
-  category: PublicCourseCategory;
-  rows: CourseRowData[];
 }
 

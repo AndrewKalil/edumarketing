@@ -3,12 +3,11 @@ import { ACADEMICS_COPY } from "~constants/copy/academics";
 
 import { useAcademicsPage } from "./AcademicsPage.hooks";
 import { getDivisionPhoto } from "./AcademicsPage.utils";
-import { CoursesSection } from "./CoursesSection";
 import { DivisionSection } from "./DivisionSection";
 import { SchoolDaySection } from "./SchoolDaySection";
 
 export const AcademicsPage = () => {
-  const { sections, catalog, coursesBand, timetables } = useAcademicsPage();
+  const { sections, timetables } = useAcademicsPage();
 
   return (
     <>
@@ -22,7 +21,6 @@ export const AcademicsPage = () => {
           section={section}
         />
       ))}
-      <CoursesSection band={coursesBand} catalog={catalog} />
       <SchoolDaySection timetables={timetables} />
     </>
   );

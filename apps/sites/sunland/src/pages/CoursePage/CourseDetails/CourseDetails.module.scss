@@ -13,3 +13,15 @@
     @apply m-0 text-ink-2;
   }
 }
+
+.subject {
+  @apply flex items-center gap-3;
+}
+
+.subjectLink {
+  @apply text-ink-2 underline;
+
+  &:hover {
+    @apply text-primary;
+  }
+}

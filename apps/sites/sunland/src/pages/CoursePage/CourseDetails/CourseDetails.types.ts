@@ -1,4 +1,6 @@
+import type { PublicCourseCategory } from "~services";
+
 export interface CourseDetailsProps {
-  subjectArea: string | null;
+  category: PublicCourseCategory | null;
   taughtIn: string;
 }

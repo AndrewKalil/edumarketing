@@ -1,7 +1,7 @@
 import cn from "classnames";
 
 import { PageHead, Photo, PhotoRatio, Section } from "~components";
-import { AcademicsSectionId, AppRoute } from "~constants";
+import { AppRoute } from "~constants";
 import { ACADEMICS_COPY, COURSE_PAGE_COPY } from "~constants/copy/academics";
 import { getImageSrcSet, getImageUrl } from "~services";
 import ui from "~styles/ui.module.scss";
@@ -10,11 +10,12 @@ import { Band } from "~utils";
 import { NotFoundPage } from "../NotFoundPage";
 import { CourseDetails } from "./CourseDetails";
 import { CourseMaterials } from "./CourseMaterials";
-import { useCoursePage } from "./CoursePage.hooks";
+import { useCourseGradeSearch, useCoursePage } from "./CoursePage.hooks";
 import { MoreInCategory } from "./MoreInCategory";
 
 export const CoursePage = () => {
   const view = useCoursePage();
+  const gradeSearch = useCourseGradeSearch();
 
   if (view === null) return <NotFoundPage />;
   if (!view) return null;
@@ -23,7 +24,7 @@ export const CoursePage = () => {
   const { name, description, imagePath, imageAlt, imagePosition } = course;
   const parents = [
     { label: ACADEMICS_COPY.title, to: AppRoute.Academics },
-    { label: COURSE_PAGE_COPY.backToCourses, to: `${AppRoute.Academics}#${AcademicsSectionId.Courses}` },
+    { label: COURSE_PAGE_COPY.backToCourses, to: { pathname: AppRoute.Courses, search: gradeSearch } },
   ];
 
   return (
@@ -41,7 +42,7 @@ export const CoursePage = () => {
           />
         )}
         <div className={cn(!imagePath && ui.measure)}>
-          <CourseDetails subjectArea={category?.name ?? null} taughtIn={taughtIn} />
+          <CourseDetails category={category} taughtIn={taughtIn} />
         </div>
       </Section>
       {tabs.length > 0 && (
@@ -51,7 +52,7 @@ export const CoursePage = () => {
       )}
       {category && related.length > 0 && (
         <Section>
-          <MoreInCategory categoryName={category.name} courses={related} />
+          <MoreInCategory category={category} courses={related} />
         </Section>
       )}
     </>

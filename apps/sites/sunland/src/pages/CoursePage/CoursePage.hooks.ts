@@ -1,7 +1,8 @@
 import { useMemo } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 
-import { usePageData } from "~hooks";
+import { AcademicsSearchParam } from "~constants";
+import { useIsHydrated, usePageData } from "~hooks";
 import { COURSE_QUERY_KEYS } from "~services";
 import { createPageLoader } from "~utils";
 
@@ -17,4 +18,11 @@ export const useCoursePage = () => {
   const slug = useParams()[SLUG_PARAM] ?? "";
   const data = usePageData({ queryKey: COURSE_QUERY_KEYS.bySlug(slug), queryFn: () => getCoursePageData(slug) });
   return useMemo(() => (data ? getCourseView(data) : data), [data]);
+};
+
+// "?grade=ID" when the visitor came from a grade-filtered list, so the way back keeps it. Empty until hydration.
+export const useCourseGradeSearch = (): string => {
+  const isHydrated = useIsHydrated();
+  const gradeId = useSearchParams()[0].get(AcademicsSearchParam.Grade);
+  return isHydrated && gradeId ? `?${AcademicsSearchParam.Grade}=${gradeId}` : "";
 };

@@ -1,6 +1,6 @@
-import type { PublicCourse } from "~services";
+import type { PublicCourse, PublicCourseCategory } from "~services";
 
 export interface MoreInCategoryProps {
-  categoryName: string;
+  category: PublicCourseCategory;
   courses: PublicCourse[];
 }

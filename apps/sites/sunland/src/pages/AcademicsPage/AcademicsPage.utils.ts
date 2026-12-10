@@ -4,7 +4,6 @@ import type { DivisionNode } from "@edumarketing/domain";
 import { DIVISION_COPY } from "~constants/copy/academics";
 import {
   getCourseCategories,
-  getCourseGrades,
   getCourses,
   getDivisions,
   getGrades,
@@ -27,16 +26,15 @@ import type {
 import type { DivisionPhoto } from "./DivisionSection/DivisionSection.types";
 
 export const getAcademicsPageData = async (): Promise<AcademicsData> => {
-  const [divisions, grades, categories, courses, courseGrades, schedules, slots] = await Promise.all([
+  const [divisions, grades, categories, courses, schedules, slots] = await Promise.all([
     getDivisions(),
     getGrades(),
     getCourseCategories(),
     getCourses(),
-    getCourseGrades(),
     getSchedules(),
     getSlots(),
   ]);
-  return { divisions, grades, categories, courses, courseGrades, schedules, slots };
+  return { divisions, grades, categories, courses, schedules, slots };
 };
 
 const bySortOrder = (first: { sortOrder: number }, second: { sortOrder: number }): number =>
@@ -108,13 +106,6 @@ export const getAcademicsView = (data: AcademicsData | undefined): AcademicsView
   const sections = getSections({ divisions, grades });
   return {
     sections,
-    catalog: {
-      grades,
-      categories: [...(data?.categories ?? [])].sort(bySortOrder),
-      courses: [...(data?.courses ?? [])].sort(bySortOrder),
-      courseGrades: data?.courseGrades ?? [],
-    },
-    coursesBand: getBand(sections.length),
     timetables: getTimetables(data),
   };
 };
