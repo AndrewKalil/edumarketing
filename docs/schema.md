@@ -428,7 +428,9 @@ erDiagram
     uuid image_media_id FK
     bool show_on_site }
   course_categories { uuid id PK "★"
-    text name "Sciences" }
+    text name "Sciences"
+    text icon "lucide name; null = BookOpen"
+    text colour "swatch key; null = brand" }
   courses { uuid id PK "★"
     uuid category_id FK "one each"
     text name "Biology"

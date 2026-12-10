@@ -171,14 +171,14 @@ isOneToOne: false
                   ]
                 },"course_categories": {
                   Row: {
-                    "archived_at": string | null,"created_at": string,"created_by": string | null,"id": string,"name": string,"published_at": string | null,"school_id": string,"sort_order": number,"updated_at": string,"updated_by": string | null
+                    "archived_at": string | null,"colour": string | null,"created_at": string,"created_by": string | null,"icon": string | null,"id": string,"name": string,"published_at": string | null,"school_id": string,"sort_order": number,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"name": string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                    "archived_at"?: string | null,"colour"?: string | null,"created_at"?: string,"created_by"?: string | null,"icon"?: string | null,"id"?: string,"name": string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"name"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
+                    "archived_at"?: string | null,"colour"?: string | null,"created_at"?: string,"created_by"?: string | null,"icon"?: string | null,"id"?: string,"name"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -1788,7 +1788,7 @@ isOneToOne: false
                   ]
                 },"course_categories": {
                   Row: {
-                    "id": string,"name": string,"school_id": string,"school_slug": string,"sort_order": number
+                    "colour": string | null,"icon": string | null,"id": string,"name": string,"school_id": string,"school_slug": string,"sort_order": number
                   }
                   ComputedFields: never
                   Relationships: [
