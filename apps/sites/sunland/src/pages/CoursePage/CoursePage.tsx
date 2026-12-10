@@ -20,7 +20,7 @@ export const CoursePage = () => {
   if (view === null) return <NotFoundPage />;
   if (!view) return null;
 
-  const { course, category, taughtIn, tabs, isShared, related } = view;
+  const { course, category, taughtIn, tabs, isShared, hasMaterials, related } = view;
   const { name, description, imagePath, imageAlt, imagePosition } = course;
   const parents = [
     { label: ACADEMICS_COPY.title, to: AppRoute.Academics },
@@ -45,7 +45,7 @@ export const CoursePage = () => {
           <CourseDetails category={category} taughtIn={taughtIn} />
         </div>
       </Section>
-      {tabs.length > 0 && (
+      {hasMaterials && (
         <Section band={Band.Tint}>
           <CourseMaterials isShared={isShared} tabs={tabs} />
         </Section>

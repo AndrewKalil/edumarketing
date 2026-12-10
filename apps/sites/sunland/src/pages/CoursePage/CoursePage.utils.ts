@@ -57,6 +57,7 @@ export const getCourseView = (data: CoursePageData): CourseView => {
     category,
     taughtIn: getGradeRangeLabel(taughtGrades, grades),
     tabs,
+    hasMaterials: tabs.some(({ books, curriculum }) => books.length > 0 || curriculum !== null),
     isShared: hasSharedMaterials({
       rows: courseGrades.filter(({ gradeId }) => taughtGrades.some(({ id }) => id === gradeId)),
       getBookList: (row) => row.bookList,

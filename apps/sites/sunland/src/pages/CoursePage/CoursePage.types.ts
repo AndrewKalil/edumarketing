@@ -31,6 +31,8 @@ export interface CourseView {
   tabs: MaterialsTab[];
   // Every grade has the same books and curriculum: one list, no tabs.
   isShared: boolean;
+  // At least one grade has a book or a curriculum file; otherwise the materials section is left out.
+  hasMaterials: boolean;
   related: PublicCourse[];
 }
 

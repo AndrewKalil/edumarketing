@@ -1,5 +1,5 @@
-import { EmptyNote, Section } from "~components";
-import { BOOKS_COPY, RESOURCES_COPY } from "~constants/copy/resources";
+import { Section } from "~components";
+import { BOOKS_COPY } from "~constants/copy/resources";
 import { useSchool } from "~providers";
 import ui from "~styles/ui.module.scss";
 import { Band } from "~utils";
@@ -17,55 +17,48 @@ export const BooksSection = (props: BooksSectionProps) => {
   const { schoolYearLabel } = useSchool();
   const { selectedIds, shownGrades, onToggleGradeHandler } = useGradeSelection(grades);
   const { isBusy, hasFailed, onDownloadHandler } = useBooksPdfDownload(shownGrades);
-  const { heading, noteSuffix, allGrades, filtersLabel, emptyTitle, emptyTextPrefix, emptyTextSuffix } = BOOKS_COPY;
+  const { heading, noteSuffix, allGrades, filtersLabel } = BOOKS_COPY;
+
+  // No book lists published: leave the whole section out.
+  if (grades.length === 0) return null;
 
   return (
     <Section band={Band.Grey} className={ui.split48} id={ResourcesSectionId.Books}>
       <div>
         <h2 className={ui.h2}>{heading}</h2>
-        {grades.length > 0 && (
-          <p className={ui.muted}>{schoolYearLabel ? `${schoolYearLabel}, ${noteSuffix}` : noteSuffix}</p>
-        )}
+        <p className={ui.muted}>{schoolYearLabel ? `${schoolYearLabel}, ${noteSuffix}` : noteSuffix}</p>
       </div>
-      {grades.length > 0 ? (
-        <div>
-          {grades.length > 1 && (
-            <nav aria-label={filtersLabel}>
-              <ul className={styles.chips}>
+      <div>
+        {grades.length > 1 && (
+          <nav aria-label={filtersLabel}>
+            <ul className={styles.chips}>
+              <BookGradeChip
+                gradeId={null}
+                isActive={selectedIds.length === 0}
+                label={allGrades}
+                onSelect={onToggleGradeHandler}
+              />
+              {grades.map(({ grade }) => (
                 <BookGradeChip
-                  gradeId={null}
-                  isActive={selectedIds.length === 0}
-                  label={allGrades}
+                  gradeId={grade.id}
+                  isActive={selectedIds.includes(grade.id)}
+                  key={grade.id}
+                  label={grade.title}
                   onSelect={onToggleGradeHandler}
                 />
-                {grades.map(({ grade }) => (
-                  <BookGradeChip
-                    gradeId={grade.id}
-                    isActive={selectedIds.includes(grade.id)}
-                    key={grade.id}
-                    label={grade.title}
-                    onSelect={onToggleGradeHandler}
-                  />
-                ))}
-              </ul>
-            </nav>
-          )}
-          <BooksDownload hasFailed={hasFailed} isBusy={isBusy} onDownload={onDownloadHandler} />
-          {grades.map((bookGrade) => (
-            <GradeBooks
-              bookGrade={bookGrade}
-              isHidden={!shownGrades.includes(bookGrade)}
-              key={bookGrade.grade.id}
-            />
-          ))}
-        </div>
-      ) : (
-        <EmptyNote
-          isOnTint
-          text={`${emptyTextPrefix} ${schoolYearLabel ?? RESOURCES_COPY.fallbackYear} ${emptyTextSuffix}`}
-          title={emptyTitle}
-        />
-      )}
+              ))}
+            </ul>
+          </nav>
+        )}
+        <BooksDownload hasFailed={hasFailed} isBusy={isBusy} onDownload={onDownloadHandler} />
+        {grades.map((bookGrade) => (
+          <GradeBooks
+            bookGrade={bookGrade}
+            isHidden={!shownGrades.includes(bookGrade)}
+            key={bookGrade.grade.id}
+          />
+        ))}
+      </div>
     </Section>
   );
 };

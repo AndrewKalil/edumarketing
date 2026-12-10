@@ -28,9 +28,6 @@ export const BOOKS_COPY = {
   pdfDocumentTitle: "book-lists",
   pdfPrinted: "Printed",
   noteSuffix: "by grade. Available from [bookstores] in Freeport.",
-  emptyTitle: "Book lists coming soon",
-  emptyTextPrefix: "Book lists for",
-  emptyTextSuffix: "will be posted before the start of term.",
 };
 
 export const LUNCH_COPY = {
