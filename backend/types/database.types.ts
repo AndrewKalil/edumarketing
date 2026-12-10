@@ -637,17 +637,23 @@ isOneToOne: false
                   ]
                 },"honours": {
                   Row: {
-                    "archived_at": string | null,"created_at": string,"created_by": string | null,"id": string,"published_at": string | null,"school_id": string,"sort_order": number,"team_id": string | null,"title": string,"updated_at": string,"updated_by": string | null,"year_label": string
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"description": string | null,"id": string,"image_media_id": string | null,"is_featured": boolean,"published_at": string | null,"school_id": string,"sort_order": number,"team_id": string | null,"title": string,"updated_at": string,"updated_by": string | null,"year_label": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"team_id"?: string | null,"title": string,"updated_at"?: string,"updated_by"?: string | null,"year_label": string
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_featured"?: boolean,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"team_id"?: string | null,"title": string,"updated_at"?: string,"updated_by"?: string | null,"year_label": string
                   }
                   Update: {
-                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"team_id"?: string | null,"title"?: string,"updated_at"?: string,"updated_by"?: string | null,"year_label"?: string
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_featured"?: boolean,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"team_id"?: string | null,"title"?: string,"updated_at"?: string,"updated_by"?: string | null,"year_label"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "honours_image_media_id_fkey"
+      columns: ["image_media_id"]
+isOneToOne: false
+      referencedRelation: "media"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "honours_school_id_fkey"
       columns: ["school_id"]
 isOneToOne: false
@@ -1978,7 +1984,7 @@ isOneToOne: false
                   ]
                 },"honours": {
                   Row: {
-                    "id": string,"school_id": string,"school_slug": string,"sort_order": number,"team_id": string | null,"team_name": string | null,"title": string,"year_label": string
+                    "description": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"is_featured": boolean,"school_id": string,"school_slug": string,"sort_order": number,"team_id": string | null,"team_name": string | null,"title": string,"year_label": string
                   }
                   ComputedFields: never
                   Relationships: [
