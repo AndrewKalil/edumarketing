@@ -10,7 +10,7 @@ import type { AchievementDialogHeaderProps } from "./AchievementDialogHeader.typ
 export const AchievementDialogHeader = (props: AchievementDialogHeaderProps) => {
   const { entry, isNewAchievement, onArchive, onDelete } = props;
   const { onRestoreHandler } = useAchievementDialogHeader(props);
-  const isArchived = entry.archivedAt !== null;
+  const isArchived = entry !== null && entry.archivedAt !== null;
 
   return (
     <div className="flex flex-wrap items-center gap-3 pr-8">
@@ -18,7 +18,7 @@ export const AchievementDialogHeader = (props: AchievementDialogHeaderProps) => 
         {isNewAchievement ? ACHIEVEMENT_DIALOG_COPY.newTitle : ACHIEVEMENT_DIALOG_COPY.editTitle}
       </span>
       <span className="ml-auto flex items-center gap-1">
-        {isNewAchievement && (
+        {entry !== null && isNewAchievement && (
           <PopConfirmButton
             Icon={Trash2}
             size={ACHIEVEMENT_DIALOG_ICON_SIZE}

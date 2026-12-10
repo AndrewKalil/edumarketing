@@ -1,26 +1,23 @@
-import { FormControlLabel } from "@kalortech/shared-components";
+import { ImageAspectRatio, ImageField, ImageInputVariant } from "~components";
+import { ACHIEVEMENTS_TABLE, AchievementField } from "~services";
 
-import { ImageAspectRatio, ImageTileInput } from "~components";
-
-import { ACHIEVEMENT_DIALOG_COPY, ACHIEVEMENT_PHOTO_TILE_SUFFIX } from "../AchievementDialog.constants";
-import { useAchievementPhotoField } from "./AchievementPhotoField.hooks";
+import { ACHIEVEMENT_DIALOG_COPY } from "../AchievementDialog.constants";
 import type { AchievementPhotoFieldProps } from "./AchievementPhotoField.types";
 
-// The photo is the control. A description (alt text) is required on upload: the website shows this photo as a highlight.
+// A description (alt text) is required on upload: the website shows this photo as a highlight. Remove clears it.
 export const AchievementPhotoField = (props: AchievementPhotoFieldProps) => {
   const { achievement } = props;
-  const { mediaId, onChange } = useAchievementPhotoField(props);
-  const tileId = `achievement-${achievement.id}-${ACHIEVEMENT_PHOTO_TILE_SUFFIX}`;
 
   return (
-    <FormControlLabel label={ACHIEVEMENT_DIALOG_COPY.photoLabel} name={tileId} layout="vertical">
-      <ImageTileInput
-        id={tileId}
-        value={mediaId}
-        aspectRatio={ImageAspectRatio.Wide}
-        fallback={null}
-        onChange={onChange}
-      />
-    </FormControlLabel>
+    <ImageField
+      label={ACHIEVEMENT_DIALOG_COPY.photoLabel}
+      tableName={ACHIEVEMENTS_TABLE}
+      rowId={achievement.id}
+      field={AchievementField.ImageMediaId}
+      inputId={`achievement-${achievement.id}-photo`}
+      effectiveValue={achievement.imageMediaId}
+      aspectRatio={ImageAspectRatio.Wide}
+      variant={ImageInputVariant.Compact}
+    />
   );
 };

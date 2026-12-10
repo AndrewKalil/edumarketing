@@ -5,7 +5,8 @@ import type { AchievementDialogHeaderProps } from "./AchievementDialogHeader.typ
 export const useAchievementDialogHeader = (props: AchievementDialogHeaderProps) => {
   const { entry, onRestore } = props;
 
-  const onRestoreHandler = useCallback(() => onRestore(entry.id), [onRestore, entry.id]);
+  const entryId = entry?.id ?? "";
+  const onRestoreHandler = useCallback(() => onRestore(entryId), [onRestore, entryId]);
 
   return { onRestoreHandler };
 };
