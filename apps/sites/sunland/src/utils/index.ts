@@ -7,3 +7,4 @@ export * from "./formatFileSize";
 export * from "./getRouteTitle";
 export * from "./sortLeadership";
 export * from "./topDivisions";
+export * from "./pdfBranding";

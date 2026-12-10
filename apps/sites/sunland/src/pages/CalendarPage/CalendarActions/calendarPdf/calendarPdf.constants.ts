@@ -19,7 +19,6 @@ export const MAX_LINES_PER_ENTRY = 2;
 export const LIST_LINE_HEIGHT = 13;
 export const LIST_DATE_WIDTH = 130;
 export const LINE_WIDTH = 0.5;
-export const CREST_PIXELS = 200;
 
 export const FONT_SIZE = {
   school: 15,
@@ -31,11 +30,3 @@ export const FONT_SIZE = {
   note: 8,
   footer: 8,
 };
-
-export const THEME_TOKEN = {
-  primary: "--color-primary",
-  ink: "--color-ink",
-  muted: "--color-muted",
-  line: "--color-line",
-  tint: "--color-tint-1",
-} as const;

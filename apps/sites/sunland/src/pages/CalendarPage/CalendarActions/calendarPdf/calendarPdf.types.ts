@@ -2,6 +2,7 @@ import type { CalendarEntry, MonthDay, MonthGrid } from "@edumarketing/domain";
 import type { jsPDF } from "jspdf";
 
 import type { School, SchoolEvent, Term } from "~services";
+import type { PdfColors, PdfCrest } from "~utils";
 
 export interface CalendarPdfData {
   terms: Term[];
@@ -13,20 +14,6 @@ export interface CalendarPdfOptions {
   data: CalendarPdfData;
   now: Date;
   siteUrl: string;
-}
-
-export interface PdfColors {
-  primary: string;
-  ink: string;
-  muted: string;
-  line: string;
-  tint: string;
-}
-
-export interface PdfCrest {
-  dataUrl: string;
-  width: number;
-  height: number;
 }
 
 export interface PdfContext {

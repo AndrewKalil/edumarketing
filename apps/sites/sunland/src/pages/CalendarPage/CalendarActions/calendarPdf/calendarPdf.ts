@@ -2,12 +2,12 @@ import { buildCalendarEntries, buildMonthGrids, getYearRange } from "@edumarketi
 import { jsPDF } from "jspdf";
 
 import { AppRoute } from "~constants";
-import { formatLongDateWithYear } from "~utils";
+import { formatLongDateWithYear, getPdfColors, loadCrest } from "~utils";
 
 import { PDF_PAGE_FORMAT } from "./calendarPdf.constants";
 import { drawMonthList } from "./calendarPdf.list";
 import { drawMonthPage } from "./calendarPdf.month";
-import { getDisclaimer, getFileName, getMonthNotes, getPdfColors, loadCrest } from "./calendarPdf.utils";
+import { getDisclaimer, getFileName, getMonthNotes } from "./calendarPdf.utils";
 import type { CalendarPdfOptions, PdfContext } from "./calendarPdf.types";
 
 // One landscape page per month; a month too full for its grid is also listed in full after it.
