@@ -5,7 +5,5 @@ export * from "./findCurrentDocument";
 export * from "./formatDates";
 export * from "./formatFileSize";
 export * from "./getRouteTitle";
-export * from "./sortByGrade";
 export * from "./sortLeadership";
-export * from "./splitIntoColumns";
 export * from "./topDivisions";
