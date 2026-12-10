@@ -14,6 +14,8 @@ export interface NavGroup {
 
 export interface NavigationGroupsParams {
   athleticsLabel: string;
+  // The Joining a team section only exists when staff turn it on and write its text.
+  hasJoinSection: boolean;
   // One link per top-level division, to its section on the Academics page.
   divisionLinks: NavLinkItem[];
 }

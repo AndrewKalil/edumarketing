@@ -2,6 +2,7 @@ import { PageHead, Photo, PhotoRatio } from "~components";
 import { ATHLETICS_COPY, ATHLETICS_PHOTO } from "~constants/copy/athletics";
 import { useSchool } from "~providers";
 import ui from "~styles/ui.module.scss";
+import { getAthleticsRequirements } from "~utils";
 
 import { useAthleticsPage } from "./AthleticsPage.hooks";
 import { getAthleticsLabel } from "./AthleticsPage.utils";
@@ -11,7 +12,8 @@ import { TeamsSection } from "./TeamsSection";
 
 export const AthleticsPage = () => {
   const { teams, years, permissionForm } = useAthleticsPage();
-  const { athleticsName } = useSchool();
+  const { athleticsName, showAthleticsRequirements, athleticsRequirementsMd } = useSchool();
+  const requirementsMd = getAthleticsRequirements({ isShown: showAthleticsRequirements, markdown: athleticsRequirementsMd });
   const label = getAthleticsLabel(athleticsName);
 
   return (
@@ -29,7 +31,7 @@ export const AthleticsPage = () => {
       </div>
       <HonoursSection years={years} />
       <TeamsSection teams={teams} />
-      <JoinSection form={permissionForm} />
+      {requirementsMd !== "" && <JoinSection form={permissionForm} requirementsMd={requirementsMd} />}
     </>
   );
 };

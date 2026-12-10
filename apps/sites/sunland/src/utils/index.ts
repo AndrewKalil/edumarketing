@@ -1,4 +1,5 @@
 export * from "./alternateBackgrounds";
+export * from "./getAthleticsRequirements";
 export * from "./createPageLoader";
 export * from "./createQueryClient";
 export * from "./findCurrentDocument";

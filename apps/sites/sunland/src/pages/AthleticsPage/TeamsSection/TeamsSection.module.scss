@@ -1,3 +1,7 @@
 .boxes {
   @apply mt-8 grid grid-cols-3 gap-7 narrow:grid-cols-1 narrow:gap-5;
 }
+
+.square {
+  @apply grid-cols-2 narrow:grid-cols-1;
+}

@@ -17,6 +17,8 @@ export interface School {
   mapEmbedUrl: string | null;
   contactTopics: string[] | null;
   admissionsYearLabel: string | null;
+  showAthleticsRequirements: boolean;
+  athleticsRequirementsMd: string | null;
   brandPrimary: string | null;
   brandAccent: string | null;
   themeTokens: Record<string, string>;

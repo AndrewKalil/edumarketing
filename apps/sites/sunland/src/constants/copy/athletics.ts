@@ -27,9 +27,5 @@ export const TEAMS_COPY = {
 
 export const JOIN_COPY = {
   heading: "Joining a team",
-  body: [
-    "To play for the Stingers, students need a [C] average or better, a signed permission form and a current medical form. Tryouts are announced at the start of each season.",
-    "Game schedules go home with players and are posted on the school's social media.",
-  ],
   form: "Athletics permission form",
 };

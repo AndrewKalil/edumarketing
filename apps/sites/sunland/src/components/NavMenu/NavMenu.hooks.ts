@@ -2,11 +2,11 @@ import { useMemo } from "react";
 
 import { ATHLETICS_FALLBACK_LABEL, AppRoute, getNavigationGroups } from "~constants";
 import { useSchool } from "~providers";
-import { getDivisionAnchors, getTopDivisions } from "~utils";
+import { getAthleticsRequirements, getDivisionAnchors, getTopDivisions } from "~utils";
 import type { NavGroup } from "~constants";
 
 export const useNavigationGroups = (): NavGroup[] => {
-  const { athleticsName, divisions } = useSchool();
+  const { athleticsName, divisions, showAthleticsRequirements, athleticsRequirementsMd } = useSchool();
   return useMemo(() => {
     const topDivisions = getTopDivisions(divisions);
     const anchors = getDivisionAnchors(topDivisions);
@@ -14,6 +14,7 @@ export const useNavigationGroups = (): NavGroup[] => {
       label: division.name,
       to: `${AppRoute.Academics}#${anchors[division.id]}`,
     }));
-    return getNavigationGroups({ athleticsLabel: athleticsName ?? ATHLETICS_FALLBACK_LABEL, divisionLinks });
-  }, [athleticsName, divisions]);
+    const hasJoinSection = getAthleticsRequirements({ isShown: showAthleticsRequirements, markdown: athleticsRequirementsMd }) !== "";
+    return getNavigationGroups({ athleticsLabel: athleticsName ?? ATHLETICS_FALLBACK_LABEL, divisionLinks, hasJoinSection });
+  }, [athleticsName, divisions, showAthleticsRequirements, athleticsRequirementsMd]);
 };
