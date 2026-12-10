@@ -5,7 +5,7 @@ import type { NavGroup, NavLinkItem, NavigationGroupsParams } from "./navigation
 // This site's menu (design spec 3.2 to 3.4). The athletics group is named after the school's own brand;
 // the academics links start with the school's divisions.
 export const getNavigationGroups = (params: NavigationGroupsParams): NavGroup[] => {
-  const { athleticsLabel, divisionLinks, hasJoinSection } = params;
+  const { athleticsLabel, divisionLinks, hasJoinSection, hasBookLists } = params;
   return [
   {
     id: "about",
@@ -61,7 +61,7 @@ export const getNavigationGroups = (params: NavigationGroupsParams): NavGroup[] 
     paths: [AppRoute.Resources],
     links: [
       { label: "Uniforms", to: `${AppRoute.Resources}#uniforms` },
-      { label: "Book lists", to: `${AppRoute.Resources}#books` },
+      ...(hasBookLists ? [{ label: "Book lists", to: `${AppRoute.Resources}#books` }] : []),
       { label: "Lunch menu", to: `${AppRoute.Resources}#lunch` },
       { label: "Fees and payment", to: `${AppRoute.Resources}#fees` },
       { label: "Forms", to: `${AppRoute.Resources}#forms` },

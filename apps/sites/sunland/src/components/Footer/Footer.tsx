@@ -6,7 +6,7 @@ import { useSchool } from "~providers";
 import ui from "~styles/ui.module.scss";
 
 import { Wordmark } from "../Wordmark";
-import { CONTACT_LINKS, PARENT_LINKS, getSchoolLinks } from "./Footer.constants";
+import { CONTACT_LINKS, getParentLinks, getSchoolLinks } from "./Footer.constants";
 import styles from "./Footer.module.scss";
 import { getContactLines } from "./Footer.utils";
 import { FooterColumn } from "./FooterColumn";
@@ -14,7 +14,7 @@ import { FooterColumn } from "./FooterColumn";
 export const Footer = () => {
   const school = useSchool();
   const now = useNow();
-  const { name, motto, athleticsName, facebookUrl } = school;
+  const { name, motto, athleticsName, facebookUrl, hasBookLists } = school;
   const contactLines = getContactLines(school);
 
   return (
@@ -34,7 +34,7 @@ export const Footer = () => {
             )}
           </div>
           <FooterColumn links={getSchoolLinks(athleticsName ?? ATHLETICS_FALLBACK_LABEL)} title="School" />
-          <FooterColumn links={PARENT_LINKS} title="Parents" />
+          <FooterColumn links={getParentLinks(hasBookLists)} title="Parents" />
           <FooterColumn links={CONTACT_LINKS} title="Contact">
             {facebookUrl && (
               <li>

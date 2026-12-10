@@ -6,7 +6,7 @@ import { getAthleticsRequirements, getDivisionAnchors, getTopDivisions } from "~
 import type { NavGroup } from "~constants";
 
 export const useNavigationGroups = (): NavGroup[] => {
-  const { athleticsName, divisions, showAthleticsRequirements, athleticsRequirementsMd } = useSchool();
+  const { athleticsName, divisions, showAthleticsRequirements, athleticsRequirementsMd, hasBookLists } = useSchool();
   return useMemo(() => {
     const topDivisions = getTopDivisions(divisions);
     const anchors = getDivisionAnchors(topDivisions);
@@ -15,6 +15,6 @@ export const useNavigationGroups = (): NavGroup[] => {
       to: `${AppRoute.Academics}#${anchors[division.id]}`,
     }));
     const hasJoinSection = getAthleticsRequirements({ isShown: showAthleticsRequirements, markdown: athleticsRequirementsMd }) !== "";
-    return getNavigationGroups({ athleticsLabel: athleticsName ?? ATHLETICS_FALLBACK_LABEL, divisionLinks, hasJoinSection });
-  }, [athleticsName, divisions, showAthleticsRequirements, athleticsRequirementsMd]);
+    return getNavigationGroups({ athleticsLabel: athleticsName ?? ATHLETICS_FALLBACK_LABEL, divisionLinks, hasJoinSection, hasBookLists });
+  }, [athleticsName, divisions, showAthleticsRequirements, athleticsRequirementsMd, hasBookLists]);
 };

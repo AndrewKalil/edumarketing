@@ -38,6 +38,8 @@ export interface School {
   heroImagePosition: string | null;
   // Visible divisions, for the Academics menu.
   divisions: SchoolDivision[];
+  // At least one visible grade has a book list; the menu and footer link to book lists only then.
+  hasBookLists: boolean;
 }
 
 export interface SchoolDivision {

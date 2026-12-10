@@ -7,10 +7,10 @@ export const getSchoolLinks = (athleticsLabel: string) => [
   { label: athleticsLabel, to: AppRoute.Athletics },
 ];
 
-export const PARENT_LINKS = [
+export const getParentLinks = (hasBookLists: boolean) => [
   { label: "Calendar", to: AppRoute.Calendar },
   { label: "Uniforms", to: `${AppRoute.Resources}#uniforms` },
-  { label: "Book lists", to: `${AppRoute.Resources}#books` },
+  ...(hasBookLists ? [{ label: "Book lists", to: `${AppRoute.Resources}#books` }] : []),
   { label: "Lunch menu", to: `${AppRoute.Resources}#lunch` },
 ];
 
