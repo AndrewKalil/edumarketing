@@ -1,7 +1,7 @@
-.columns {
-  @apply grid grid-cols-3 gap-x-8 narrow:grid-cols-1 narrow:gap-y-6;
+.chips {
+  @apply m-0 mb-8 flex list-none flex-wrap gap-2 p-0;
 
-  > ul {
-    @apply self-start;
+  @media print {
+    @apply hidden;
   }
 }

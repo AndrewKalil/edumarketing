@@ -20,6 +20,8 @@ export const UNIFORMS_COPY = {
 
 export const BOOKS_COPY = {
   heading: "Book lists",
+  allGrades: "All grades",
+  filtersLabel: "Book lists by grade",
   noteSuffix: "by grade. Available from [bookstores] in Freeport.",
   emptyTitle: "Book lists coming soon",
   emptyTextPrefix: "Book lists for",

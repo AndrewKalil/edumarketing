@@ -18,5 +18,3 @@ export const FORM_DOCUMENT_TYPES: DocumentType[] = [
   DocumentType.AthleticsForm,
   DocumentType.Handbook,
 ];
-
-export const BOOK_LIST_COLUMNS = 3;

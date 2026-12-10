@@ -1,0 +1,15 @@
+.chip {
+  @apply min-h-[44px] cursor-pointer rounded-[2px] border border-solid border-primary bg-transparent px-4 text-base font-semibold text-primary;
+
+  &:hover {
+    @apply bg-tint-1;
+  }
+}
+
+.active {
+  @apply bg-primary text-white;
+
+  &:hover {
+    @apply bg-primary-hover text-white;
+  }
+}

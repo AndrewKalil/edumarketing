@@ -1,5 +1,5 @@
-import type { SchoolDocument } from "~services";
+import type { BookGrade } from "../ResourcesPage.types";
 
 export interface BooksSectionProps {
-  columns: SchoolDocument[][];
+  grades: BookGrade[];
 }

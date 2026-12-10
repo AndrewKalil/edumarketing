@@ -8,14 +8,14 @@ import { useResourcesPage } from "./ResourcesPage.hooks";
 import { UniformsSection } from "./UniformsSection";
 
 export const ResourcesPage = () => {
-  const { uniformGroups, uniformGuide, bookColumns, lunchWeek, lunchDocument, forms, paymentMethods } =
+  const { uniformGroups, uniformGuide, bookGrades, lunchWeek, lunchDocument, forms, paymentMethods } =
     useResourcesPage();
 
   return (
     <>
       <PageHead current={RESOURCES_COPY.title} lede={RESOURCES_COPY.lede} title={RESOURCES_COPY.title} />
       <UniformsSection groups={uniformGroups} guide={uniformGuide} />
-      <BooksSection columns={bookColumns} />
+      <BooksSection grades={bookGrades} />
       <LunchSection lunchWeek={lunchWeek} menuDocument={lunchDocument} />
       <FeesAndForms forms={forms} paymentMethods={paymentMethods} />
     </>

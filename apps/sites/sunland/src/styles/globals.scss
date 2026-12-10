@@ -62,4 +62,13 @@
       scroll-behavior: auto !important;
     }
   }
+
+  // Printed pages carry content only.
+  @media print {
+    header,
+    footer,
+    nav {
+      display: none !important;
+    }
+  }
 }

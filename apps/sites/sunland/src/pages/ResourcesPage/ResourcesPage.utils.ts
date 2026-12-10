@@ -1,32 +1,61 @@
-import { DocumentType } from "@edumarketing/domain";
+import { DocumentType, splitBookList } from "@edumarketing/domain";
 
-import { getCurrentLunchWeek, getDocuments, getPaymentMethods, getUniformGroups } from "~services";
-import { findCurrentDocument, sortByGrade, splitIntoColumns } from "~utils";
+import {
+  getCourseGrades,
+  getCourses,
+  getCurrentLunchWeek,
+  getDivisions,
+  getDocuments,
+  getGrades,
+  getPaymentMethods,
+  getUniformGroups,
+} from "~services";
+import { findCurrentDocument, getVisibleGrades } from "~utils";
 import type { SchoolDocument } from "~services";
 
-import { BOOK_LIST_COLUMNS, FORM_DOCUMENT_TYPES } from "./ResourcesPage.constants";
-import type { ResourcesData, ResourcesView } from "./ResourcesPage.types";
+import { FORM_DOCUMENT_TYPES } from "./ResourcesPage.constants";
+import type { BookGrade, ResourcesData, ResourcesView } from "./ResourcesPage.types";
 
 export const getResourcesPageData = async (): Promise<ResourcesData> => {
-  const [documents, uniformGroups, lunchWeek, paymentMethods] = await Promise.all([
+  const [documents, uniformGroups, lunchWeek, paymentMethods, divisions, grades, courses, courseGrades] = await Promise.all([
     getDocuments(),
     getUniformGroups(),
     getCurrentLunchWeek(),
     getPaymentMethods(),
+    getDivisions(),
+    getGrades(),
+    getCourses(),
+    getCourseGrades(),
   ]);
-  return { documents, uniformGroups, lunchWeek, paymentMethods };
+  return { documents, uniformGroups, lunchWeek, paymentMethods, divisions, grades, courses, courseGrades };
 };
 
 const getForms = (documents: SchoolDocument[]): SchoolDocument[] =>
   FORM_DOCUMENT_TYPES.flatMap((type) => documents.filter((document) => document.type === type));
 
+// Grades in school order, each with the courses that have book text for it, in course order.
+// A grade with no book text is left out.
+const getBookGrades = (data: ResourcesData | undefined): BookGrade[] => {
+  if (!data) return [];
+  const { divisions, grades, courses, courseGrades } = data;
+  const orderedCourses = [...courses].sort((first, second) => first.sortOrder - second.sortOrder);
+  return getVisibleGrades({ divisions, grades }).flatMap((grade) => {
+    const rows = courseGrades.filter(({ gradeId }) => gradeId === grade.id);
+    const bookCourses = orderedCourses.flatMap((course) => {
+      const row = rows.find(({ courseId }) => courseId === course.id);
+      const books = splitBookList(row?.bookList);
+      return books.length > 0 ? [{ courseId: course.id, courseName: course.name, books }] : [];
+    });
+    return bookCourses.length > 0 ? [{ grade, courses: bookCourses }] : [];
+  });
+};
+
 export const getResourcesView = (data: ResourcesData | undefined): ResourcesView => {
   const documents = data?.documents ?? [];
-  const bookLists = documents.filter((document) => document.type === DocumentType.BookList && document.isCurrentYear);
   return {
     uniformGroups: data?.uniformGroups ?? [],
     paymentMethods: data?.paymentMethods ?? [],
-    bookColumns: splitIntoColumns(sortByGrade(bookLists), BOOK_LIST_COLUMNS),
+    bookGrades: getBookGrades(data),
     forms: getForms(documents),
     uniformGuide: findCurrentDocument(documents, DocumentType.UniformGuide),
     lunchDocument: findCurrentDocument(documents, DocumentType.LunchMenu),
