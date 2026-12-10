@@ -9,7 +9,7 @@ import styles from "./TeamBox.module.scss";
 import { getCoachName } from "./TeamBox.utils";
 import type { TeamBoxProps } from "./TeamBox.types";
 
-// The team's photo shows faintly behind the text on hover, on focus, on touch screens and when linked to.
+// The team's photo always shows faintly behind the text, a little stronger on hover, on focus and when linked to.
 export const TeamBox = (props: TeamBoxProps) => {
   const { team, isTargeted } = props;
   const { id, name, groupsText, imagePath, imagePosition } = team;

@@ -4,13 +4,7 @@
   &:hover .background,
   &:focus-within .background,
   &:focus .background {
-    @apply opacity-20;
-  }
-
-  @media (hover: none) {
-    .background {
-      @apply opacity-[0.12];
-    }
+    @apply opacity-40;
   }
 }
 
@@ -18,15 +12,21 @@
   @apply border-primary;
 
   .background {
-    @apply opacity-20;
+    @apply opacity-40;
   }
 }
 
+// The photo is always there, faint, like fog behind the text. A white fade keeps the text easy to read.
 .background {
-  @apply pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 motion-reduce:transition-none;
+  @apply pointer-events-none absolute inset-0 opacity-25 transition-opacity duration-500 motion-reduce:transition-none;
 
   img {
     @apply h-full w-full object-cover;
+  }
+
+  &::after {
+    content: "";
+    @apply absolute inset-0 bg-gradient-to-r from-white/70 via-white/30 to-transparent;
   }
 }
 
