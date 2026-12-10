@@ -8,6 +8,8 @@ export const normalizeCourseCategory = (row: NormalizeCourseCategoryInput): Cour
   schoolId: row.schoolId ?? "",
   name: row.name ?? "",
   sortOrder: row.sortOrder ?? 0,
+  icon: row.icon ?? null,
+  colour: row.colour ?? null,
   archivedAt: row.archivedAt ?? null,
   publishedAt: row.publishedAt ?? null,
 });
