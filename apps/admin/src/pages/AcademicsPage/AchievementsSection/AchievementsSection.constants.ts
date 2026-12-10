@@ -3,11 +3,13 @@ import { ACHIEVEMENTS_FEATURED_MAX } from "@edumarketing/domain";
 export const ACHIEVEMENT_ICON_SIZE = 16;
 export const ACHIEVEMENT_SEARCH_DEBOUNCE_MS = 250;
 export const ACHIEVEMENT_EXCERPT_LENGTH = 90;
-export const ACHIEVEMENT_FALLBACK_YEAR = String(new Date().getFullYear());
 
 export const ACHIEVEMENT_PARAMS = {
   edit: "edit",
 };
+
+// The `edit` value while the dialog is open for an achievement that is not in the draft yet.
+export const ACHIEVEMENT_NEW_ID = "new";
 
 export enum AchievementStatusFilter {
   Archived = "archived",

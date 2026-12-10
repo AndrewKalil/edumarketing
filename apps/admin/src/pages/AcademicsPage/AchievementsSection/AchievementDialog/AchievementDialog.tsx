@@ -12,35 +12,35 @@ import { useAchievementDialog } from "./AchievementDialog.hooks";
 import { AchievementDialogHeader } from "./AchievementDialogHeader";
 import { AchievementFeaturedField } from "./AchievementFeaturedField";
 import { AchievementPhotoField } from "./AchievementPhotoField";
+import { NewAchievementForm } from "./NewAchievementForm";
 import { YearLabelField } from "./YearLabelField";
 import type { AchievementDialogProps } from "./AchievementDialog.types";
 
 // One achievement, edited without leaving the list. Every field autosaves into my draft, so the only button is Done.
 export const AchievementDialog = (props: AchievementDialogProps) => {
-  const { entry, isNewAchievement, onClose, onRestore } = props;
+  const { entry, isCreating, isNewAchievement, onClose, onCreate, onRestore } = props;
   const { achievementId, yearSuggestions, featuredCount, featuredMax, isFeaturedBlocked, onArchiveHandler, onDeleteHandler } =
     useAchievementDialog(props);
 
   return (
     <Modal
-      open={entry !== null}
+      open={entry !== null || isCreating}
       destroyOnHidden
       width={ACHIEVEMENT_DIALOG_MAX_WIDTH}
       className="achievement-dialog"
       title={
-        entry && (
-          <AchievementDialogHeader
-            entry={entry}
-            isNewAchievement={isNewAchievement}
-            onArchive={onArchiveHandler}
-            onRestore={onRestore}
-            onDelete={onDeleteHandler}
-          />
-        )
+        <AchievementDialogHeader
+          entry={entry}
+          isNewAchievement={isNewAchievement}
+          onArchive={onArchiveHandler}
+          onRestore={onRestore}
+          onDelete={onDeleteHandler}
+        />
       }
       onCancel={onClose}
       footer={<DialogDoneFooter onDone={onClose} />}
     >
+      {entry === null && isCreating && <NewAchievementForm suggestions={yearSuggestions} onCreate={onCreate} />}
       {entry && (
         <div key={achievementId} className="flex min-w-0 flex-col gap-5">
           <TextField

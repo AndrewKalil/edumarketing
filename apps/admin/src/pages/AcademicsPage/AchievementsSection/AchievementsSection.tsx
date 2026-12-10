@@ -22,6 +22,7 @@ export const AchievementsSection = () => {
     liveCount,
     hasAny,
     allAchievements,
+    isCreating,
     editAchievement,
     isNewAchievement,
     groups,
@@ -32,6 +33,7 @@ export const AchievementsSection = () => {
     onStatusChangeHandler,
     onAddHandler,
     onOpenHandler,
+    onCreateHandler,
     onCloseHandler,
     onReorderHandler,
     onArchiveHandler,
@@ -90,6 +92,8 @@ export const AchievementsSection = () => {
         entry={editAchievement}
         achievements={allAchievements}
         isNewAchievement={isNewAchievement}
+        isCreating={isCreating}
+        onCreate={onCreateHandler}
         onClose={onCloseHandler}
         onArchive={onArchiveHandler}
         onRestore={onRestoreHandler}

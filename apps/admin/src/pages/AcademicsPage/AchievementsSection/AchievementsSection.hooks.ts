@@ -10,13 +10,14 @@ import { ACHIEVEMENTS_TABLE } from "~services";
 import type { FilterChipOption } from "~components";
 
 import {
-  ACHIEVEMENT_FALLBACK_YEAR,
+  ACHIEVEMENT_NEW_ID,
   ACHIEVEMENT_PARAMS,
   ACHIEVEMENT_SEARCH_DEBOUNCE_MS,
   ACHIEVEMENTS_COPY,
   AchievementStatusFilter,
 } from "./AchievementsSection.constants";
 import { getAchievementEntries, getNextSortOrder } from "./AchievementsSection.utils";
+import type { NewAchievementValues } from "./AchievementDialog";
 import type { AchievementEntry } from "./AchievementsSection.types";
 
 const STATUS_OPTIONS: FilterChipOption[] = [
@@ -46,6 +47,7 @@ export const useAchievementsSection = () => {
 
   // The open achievement is the `edit` param; an id that matches nothing (deleted, other school) opens nothing.
   const editId = searchParams.get(ACHIEVEMENT_PARAMS.edit);
+  const isCreating = editId === ACHIEVEMENT_NEW_ID && !isReadOnly;
   const editAchievement = useMemo(
     () => allAchievements.find((achievement) => achievement.id === editId) ?? null,
     [allAchievements, editId],
@@ -73,21 +75,28 @@ export const useAchievementsSection = () => {
     [setSearchParams],
   );
 
-  // A new achievement starts in the newest year, where staff most often add one.
+  // Nothing is written to the draft until the dialog has a title and a year (see onCreateHandler).
   const onAddHandler = useCallback(() => {
     if (isReadOnly) return;
-    const newestYear = groupByYearLabel(achievements.filter((achievement) => achievement.yearLabel.trim() !== ""))[0];
-    const achievementId = createRow({
-      tableName: ACHIEVEMENTS_TABLE,
-      initialValues: {
-        yearLabel: newestYear?.yearLabel ?? ACHIEVEMENT_FALLBACK_YEAR,
-        title: "",
-        isFeatured: false,
-        sortOrder: getNextSortOrder(allAchievements),
-      },
-    });
-    onOpenHandler(achievementId);
-  }, [isReadOnly, createRow, achievements, allAchievements, onOpenHandler]);
+    onOpenHandler(ACHIEVEMENT_NEW_ID);
+  }, [isReadOnly, onOpenHandler]);
+
+  // The dialog hands over a complete title and year: make the row, then keep the dialog open on it.
+  const onCreateHandler = useCallback(
+    (values: NewAchievementValues) => {
+      const achievementId = createRow({
+        tableName: ACHIEVEMENTS_TABLE,
+        initialValues: {
+          yearLabel: values.yearLabel,
+          title: values.title,
+          isFeatured: false,
+          sortOrder: getNextSortOrder(allAchievements),
+        },
+      });
+      onOpenHandler(achievementId);
+    },
+    [createRow, allAchievements, onOpenHandler],
+  );
 
   // Only the rows inside one year trade places, so only that year's rows are rewritten.
   const onReorderHandler = useCallback(
@@ -128,6 +137,7 @@ export const useAchievementsSection = () => {
     liveCount: achievements.length,
     hasAny: allAchievements.length > 0,
     allAchievements,
+    isCreating,
     editAchievement,
     isNewAchievement: editAchievement !== null && newRowIds.has(editAchievement.id),
     groups,
@@ -137,6 +147,7 @@ export const useAchievementsSection = () => {
     onSearchChangeHandler,
     onStatusChangeHandler: setStatusFilter,
     onAddHandler,
+    onCreateHandler,
     onOpenHandler,
     onCloseHandler,
     onReorderHandler,

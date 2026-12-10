@@ -1,11 +1,11 @@
 export const ACHIEVEMENT_DIALOG_MAX_WIDTH = "min(640px, calc(100vw - 16px))";
 export const ACHIEVEMENT_DIALOG_ICON_SIZE = 16;
 export const ACHIEVEMENT_DESCRIPTION_ROWS = 4;
-export const ACHIEVEMENT_PHOTO_TILE_SUFFIX = "photo-tile";
 
 export const ACHIEVEMENT_DIALOG_COPY = {
   newTitle: "New achievement",
   editTitle: "Edit achievement",
+  createHint: "Add a title and a year to save this achievement.",
   titleLabel: "Title",
   titlePlaceholder: "State champions, robotics",
   descriptionLabel: "Description",
