@@ -14,6 +14,7 @@ export const ATHLETICS_PHOTO = {
 export const HONOURS_COPY = {
   heading: "Honours",
   closing: "Many Stingers have gone on to play college basketball on athletic scholarships.",
+  seeAll: "See all achievements",
   emptyTitle: "Honours",
   emptyText: "Our honours list is being updated.",
 };

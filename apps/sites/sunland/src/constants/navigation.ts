@@ -71,6 +71,7 @@ export const getNavigationGroups = (params: NavigationGroupsParams): NavGroup[] 
 };
 
 export const CONTACT_LINK: NavLinkItem = { label: "Contact", to: AppRoute.Contact };
+export const ACHIEVEMENTS_LINK: NavLinkItem = { label: "Achievements", to: AppRoute.Achievements };
 export const ADMISSIONS_LINK: NavLinkItem = { label: "Admissions", to: AppRoute.Admissions };
 
 export const NOT_FOUND_LINKS: NavLinkItem[] = [

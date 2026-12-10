@@ -8,6 +8,7 @@ export * from "./media";
 export * from "./people";
 export * from "./school";
 export * from "./about";
+export * from "./achievements";
 export * from "./academics";
 export * from "./admissions";
 export * from "./athletics";

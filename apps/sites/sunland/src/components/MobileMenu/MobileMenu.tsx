@@ -1,7 +1,7 @@
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { ADMISSIONS_LINK, CONTACT_LINK } from "~constants";
+import { ACHIEVEMENTS_LINK, ADMISSIONS_LINK, CONTACT_LINK } from "~constants";
 import { MENU_BUTTON_LABEL } from "~constants/copy/shell";
 import ui from "~styles/ui.module.scss";
 
@@ -37,7 +37,7 @@ export const MobileMenu = () => {
               </ul>
             </details>
           ))}
-          {[CONTACT_LINK, ADMISSIONS_LINK].map((link) => (
+          {[ACHIEVEMENTS_LINK, CONTACT_LINK, ADMISSIONS_LINK].map((link) => (
             <Link className={styles.single} key={link.to} to={link.to}>
               {link.label}
             </Link>
