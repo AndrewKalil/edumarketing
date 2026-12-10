@@ -44,3 +44,5 @@ export * from "./usePersonCourses";
 export * from "./useGalleryPhotos";
 export * from "./useGalleryPhotosNeedingDescription";
 export * from "./useGalleryCategories";
+export * from "./useScrollLockGuard";
+export * from "./useCloseAtDesktopWidth";

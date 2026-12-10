@@ -57,7 +57,8 @@ export const useDocumentSetupDialog = () => {
       okText: DOCUMENT_SETUP_DIALOG_COPY.removeOk,
       cancelText: DOCUMENT_SETUP_DIALOG_COPY.cancel,
       okButtonProps: { danger: true },
-      onOk: () => {
+      // After the confirm has closed, so the dialog behind it never unmounts at the same time (stuck scroll lock).
+      afterClose: () => {
         deleteRow({ tableName: DOCUMENTS_TABLE, rowId: currentId });
         if (queue.length <= 1) close();
       },

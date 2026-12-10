@@ -63,7 +63,9 @@ export const useDocumentActions = (options: DocumentActionsOptions) => {
       okText: DOCUMENT_ACTIONS_COPY.deleteOk,
       cancelText: DOCUMENT_ACTIONS_COPY.cancel,
       okButtonProps: { danger: true },
-      onOk: () => {
+      // Run after the confirm has closed: removing the row closes the parent dialog, and two overlays unmounting in
+      // the same tick leaves antd's page scroll lock behind.
+      afterClose: () => {
         deleteRow(target);
         onDeleted?.();
       },

@@ -4,6 +4,7 @@ import { useDisclosure } from "@kalortech/shared-logic";
 import { useLocation } from "react-router-dom";
 
 import { PLATFORM_THEME_TOKENS } from "~constants";
+import { useCloseAtDesktopWidth, useScrollLockGuard } from "~hooks";
 import { applyCssVariables } from "~utils";
 
 import { PLATFORM_DOCUMENT_TITLE_SEPARATOR, PLATFORM_DOCUMENT_TITLE_SUFFIX } from "./PlatformShell.constants";
@@ -13,6 +14,9 @@ export const usePlatformShell = () => {
   const { pathname } = useLocation();
   const { pageTitle } = usePageTitle();
   const { isOpen, onOpenHandler, onCloseHandler } = useDisclosure();
+
+  useScrollLockGuard();
+  useCloseAtDesktopWidth(onCloseHandler);
 
   useLayoutEffect(() => applyCssVariables(document.documentElement, PLATFORM_THEME_TOKENS), []);
 

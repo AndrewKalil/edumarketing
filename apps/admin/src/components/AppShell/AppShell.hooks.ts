@@ -4,7 +4,7 @@ import { useDisclosure } from "@kalortech/shared-logic";
 import { useLocation, useParams } from "react-router-dom";
 
 import { SCHOOL_SLUG_PARAM } from "~constants";
-import { useCurrentSchoolQuery } from "~hooks";
+import { useCloseAtDesktopWidth, useCurrentSchoolQuery, useScrollLockGuard } from "~hooks";
 
 import { DOCUMENT_TITLE_SEPARATOR, DOCUMENT_TITLE_SUFFIX } from "./AppShell.constants";
 
@@ -25,6 +25,8 @@ export const useAppShell = () => {
   const { pathname } = useLocation();
   const { isOpen, onOpenHandler, onCloseHandler } = useDisclosure();
   useDocumentTitle();
+  useScrollLockGuard();
+  useCloseAtDesktopWidth(onCloseHandler);
 
   // Following any link closes the drawer, including links outside the menu.
   useEffect(() => {
