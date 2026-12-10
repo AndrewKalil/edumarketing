@@ -22,6 +22,7 @@ export * from "./grades";
 export * from "./courseCategories";
 export * from "./courses";
 export * from "./courseGrades";
+export * from "./personCourses";
 export * from "./about";
 export * from "./schoolProfile";
 export * from "./schoolBranding";

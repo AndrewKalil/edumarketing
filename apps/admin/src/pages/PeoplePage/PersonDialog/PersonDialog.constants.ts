@@ -17,7 +17,7 @@ export const PERSON_DIALOG_COPY = {
   schoolYearLabel: "School year",
   showOnSiteLabel: "Show on website",
   bioLabel: "About",
-  bioHint: "A short bio and the subjects this teacher teaches. Shown on the Teachers page.",
+  bioHint: "A short bio. The courses taught are listed beside it on the Teachers page.",
   photoLabel: "Photo",
   removePhoto: "Remove photo",
   titleLabel: "Title shown on the website",

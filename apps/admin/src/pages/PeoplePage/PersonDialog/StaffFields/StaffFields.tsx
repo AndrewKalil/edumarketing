@@ -6,6 +6,7 @@ import { getPersonInputId } from "../../PeoplePage.utils";
 import { PERSON_DIALOG_COPY } from "../PersonDialog.constants";
 import { TitleOverrideField } from "../TitleOverrideField";
 import { useStaffFields } from "./StaffFields.hooks";
+import { TeacherCourses } from "./TeacherCourses";
 import type { StaffFieldsProps } from "./StaffFields.types";
 
 // Everything a staff card on the website is made of, in the order it reads.
@@ -68,6 +69,7 @@ export const StaffFields = (props: StaffFieldsProps) => {
         options={divisionOptions}
         placeholder={PERSON_DIALOG_COPY.divisionPlaceholder}
       />
+      {isTeacher && <TeacherCourses person={person} />}
       {isTeacher && (
         <div className="flex min-w-0 flex-col gap-2">
           <MarkdownField

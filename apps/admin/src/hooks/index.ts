@@ -40,6 +40,7 @@ export * from "./useGrades";
 export * from "./useCourseCategories";
 export * from "./useCourses";
 export * from "./useCourseGrades";
+export * from "./usePersonCourses";
 export * from "./useGalleryPhotos";
 export * from "./useGalleryPhotosNeedingDescription";
 export * from "./useGalleryCategories";
