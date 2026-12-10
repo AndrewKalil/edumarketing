@@ -1,11 +1,12 @@
 import type { PublicCourseCategory, PublicGrade } from "~services";
 import type { Band } from "~utils";
 
-import type { CourseCatalog, CourseGroup } from "../AcademicsPage.types";
+import type { CourseCatalog, CourseGroup } from "../CoursesPage.types";
 
 export interface CoursesSectionProps {
   catalog: CourseCatalog;
   band: Band;
+  isAfterHead?: boolean;
 }
 
 export interface CourseListParams {

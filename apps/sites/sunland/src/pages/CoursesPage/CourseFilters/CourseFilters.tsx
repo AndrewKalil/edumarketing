@@ -1,5 +1,6 @@
 import cn from "classnames";
 
+import { CategoryBadge } from "~components";
 import { COURSES_COPY } from "~constants/copy/academics";
 
 import { ALL_OPTION_VALUE, GRADE_SELECT_ID, SUBJECT_SELECT_ID } from "./CourseFilters.constants";
@@ -72,7 +73,8 @@ export const CourseFilters = (props: CourseFiltersProps) => {
                 type="button"
                 value={subject.id}
               >
-                {subject.name}
+                <CategoryBadge colour={subject.colour} icon={subject.icon} />
+                <span>{subject.name}</span>
               </button>
             </li>
           ))}

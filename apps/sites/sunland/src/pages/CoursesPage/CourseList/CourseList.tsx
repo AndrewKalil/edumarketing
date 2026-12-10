@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 
+import { CategoryBadge } from "~components";
 import { COURSES_COPY } from "~constants/copy/academics";
 import ui from "~styles/ui.module.scss";
 
@@ -14,7 +15,10 @@ export const CourseList = (props: CourseListProps) => {
     <div className={styles.groups}>
       {groups.map(({ category, rows }) => (
         <div key={category.id}>
-          <h3 className={styles.category}>{category.name}</h3>
+          <h3 className={styles.category}>
+            <CategoryBadge colour={category.colour} icon={category.icon} />
+            {category.name}
+          </h3>
           <ul className={styles.rows}>
             {rows.map(({ course, rangeLabel, to }) => (
               <li key={course.id}>

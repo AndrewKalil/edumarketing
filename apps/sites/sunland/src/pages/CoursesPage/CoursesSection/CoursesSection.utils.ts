@@ -4,7 +4,7 @@ import { generatePath } from "react-router-dom";
 import { AcademicsSearchParam, AppRoute } from "~constants";
 import type { PublicCourse } from "~services";
 
-import type { CourseGroup, CourseRowData } from "../AcademicsPage.types";
+import type { CourseGroup, CourseRowData } from "../CoursesPage.types";
 import type { CourseListParams, CourseListView } from "./CoursesSection.types";
 
 const getGradeIdsByCourse = (params: CourseListParams): Map<string, Set<string>> => {

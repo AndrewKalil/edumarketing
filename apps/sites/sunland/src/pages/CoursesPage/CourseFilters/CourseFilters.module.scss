@@ -27,7 +27,7 @@
 }
 
 .subject {
-  @apply w-full cursor-pointer border-0 border-l-[3px] border-solid border-transparent bg-transparent py-2 pl-3 pr-0 text-left text-base text-ink-2;
+  @apply flex w-full items-center gap-2 cursor-pointer border-0 border-l-[3px] border-solid border-transparent bg-transparent py-2 pl-3 pr-0 text-left text-base text-ink-2;
 
   &:hover {
     @apply text-primary;

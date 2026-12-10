@@ -6,7 +6,7 @@ import { AcademicsSearchParam } from "~constants";
 import { useIsHydrated } from "~hooks";
 
 import { getCourseListView } from "./CoursesSection.utils";
-import type { CourseCatalog } from "../AcademicsPage.types";
+import type { CourseCatalog } from "../CoursesPage.types";
 
 // The filters live in the address (?grade=, ?subject=). The pre-rendered page has none, so they
 // apply only after hydration.

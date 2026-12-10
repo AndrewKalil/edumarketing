@@ -1,5 +1,4 @@
 import { EmptyNote, Section } from "~components";
-import { AcademicsSectionId } from "~constants";
 import { COURSES_COPY } from "~constants/copy/academics";
 import ui from "~styles/ui.module.scss";
 import { Band } from "~utils";
@@ -11,15 +10,14 @@ import type { CoursesSectionProps } from "./CoursesSection.types";
 
 // Filters on the left, the courses grouped by subject area on the right.
 export const CoursesSection = (props: CoursesSectionProps) => {
-  const { catalog, band } = props;
+  const { catalog, band, isAfterHead } = props;
   const { view, onGradeChangeHandler, onSubjectChangeHandler, onSubjectClickHandler } = useCourseFilters(catalog);
   const { selectedGrade, subjects, activeSubjectId, groups } = view;
   const hasCourses = catalog.courses.length > 0;
 
   return (
-    <Section band={band} className={ui.split48} id={AcademicsSectionId.Courses}>
+    <Section band={band} className={ui.split48} isAfterHead={isAfterHead}>
       <div>
-        <h2 className={ui.h2}>{COURSES_COPY.heading}</h2>
         {hasCourses && (
           <CourseFilters
             activeSubjectId={activeSubjectId}
