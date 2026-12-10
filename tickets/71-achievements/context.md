@@ -13,7 +13,7 @@ The school wants to show what students accomplish in the classroom as well as on
 - The site gets its **own page `/achievements`**. It merges both lists in one year-by-year ledger with All / Academic / Athletics filter chips. The Athletics page keeps its Honours section and links to the new page.
 - Up to **3 featured** academic achievements show as photo highlights above the ledger. Honours have no photo and cannot be featured.
 - The design mockup (artifact "Achievements – site + admin design") is a **guide only**. Build with existing components and styles: `PageHead`, `Section`, `ui.*` classes, `HonoursSection` rows on the site; `SectionMenu`, `SortableList`, `HonourYearGroup`, `FilterChip`, `DialogDoneFooter` in the admin. No new visual language.
-- Titles, descriptions and years are entered by the school. Seed ships **no** achievements (nothing to invent).
+- Titles, descriptions and years are entered by the school. Seed ships only what the owner supplied or a cited source states (backend 65); nothing invented.
 
 ## Scope
 In: the children below. Out: moving honours into the new table, categories, achievements on the home page, student names or per-person links, FACTS sync, tests (paused).
@@ -25,6 +25,7 @@ In: the children below. Out: moving honours into the new table, categories, achi
 | partial | Domain | `Achievement` type, year grouping and merge helpers, featured cap | `packages/domain/tickets/30-achievements` |
 | done | Admin | Academics › Achievements list page and menu entry | `apps/admin/tickets/101-achievements-list` |
 | done | Admin | Achievement dialog (add and edit, photo, feature switch) | `apps/admin/tickets/102-achievement-dialog` |
+| done | Seed | Owner-supplied achievements and honours with photos | `backend/tickets/65-achievements-seed` |
 | done | Site | `/achievements` page, nav item, link from Athletics | `apps/sites/sunland/tickets/35-achievements-page` |
 
 ## Order

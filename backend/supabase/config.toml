@@ -82,6 +82,7 @@ sql_paths = [
   "../seed-assets/admissions/admissions.sql",
   "../seed-assets/athletics/athletics.sql",
   "../seed-assets/academics/academics.sql",
+  "../seed-assets/achievements/achievements.sql",
   "../seed-assets/about/about.sql",
   "../seed-assets/school/contact.sql",
   "../seed-assets/school/crest.sql",
