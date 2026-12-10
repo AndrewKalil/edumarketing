@@ -74,17 +74,16 @@ sql_paths = [
   "./seed.dev.sql",
   "../seed-assets/terms/terms.sql",
   "../seed-assets/events/events.sql",
-  "../seed-assets/documents/documents.sql",
   "../seed-assets/lunch/lunch-week-2026-11-16.sql",
   "../seed-assets/uniforms/uniforms.sql",
   "../seed-assets/people/people.sql",
+  "../seed-assets/announcements/announcements.sql",
   "../seed-assets/admissions/admissions.sql",
   "../seed-assets/athletics/athletics.sql",
   "../seed-assets/academics/academics.sql",
   "../seed-assets/about/about.sql",
   "../seed-assets/school/contact.sql",
   "../seed-assets/school/crest.sql",
-  "../seed-assets/gallery/gallery.sql",
 ]
 
 [db.network_restrictions]
