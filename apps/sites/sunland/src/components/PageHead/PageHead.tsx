@@ -18,7 +18,7 @@ export const PageHead = (props: PageHeadProps) => {
           <nav aria-label={BREADCRUMB_LABEL} className={styles.crumb}>
             <Link to={AppRoute.Home}>{BREADCRUMB_HOME_LABEL}</Link>
             {parents.map((parent) => (
-              <span key={parent.to}>
+              <span key={parent.label}>
                 {" / "}
                 <Link to={parent.to}>{parent.label}</Link>
               </span>

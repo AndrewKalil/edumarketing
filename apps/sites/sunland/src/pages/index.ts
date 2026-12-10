@@ -4,6 +4,7 @@ export * from "./AnnouncementsPage";
 export * from "./CalendarPage";
 export * from "./ContactPage";
 export * from "./CoursePage";
+export * from "./CoursesPage";
 export * from "./GalleryPage";
 export * from "./HomePage";
 export * from "./PlaceholderPage";
