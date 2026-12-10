@@ -1,0 +1,15 @@
+.card {
+  @apply flex flex-col gap-3;
+}
+
+.kind {
+  @apply m-0 text-sm font-semibold text-muted;
+}
+
+.title {
+  @apply m-0 text-xl font-semibold leading-[1.3] text-primary;
+}
+
+.description {
+  @apply m-0;
+}

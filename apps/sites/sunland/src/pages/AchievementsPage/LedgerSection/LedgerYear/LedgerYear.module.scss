@@ -1,0 +1,24 @@
+.row {
+  @apply grid grid-cols-[110px_minmax(0,1fr)] items-baseline gap-6 narrow:grid-cols-1 narrow:gap-1.5;
+}
+
+// The gold rail is decoration only.
+.year {
+  @apply border-0 border-l-4 border-solid border-accent pl-3 text-2xl font-bold leading-[1.1] text-primary;
+}
+
+.items {
+  @apply m-0 flex list-none flex-col gap-4 p-0;
+}
+
+.kind {
+  @apply m-0 text-sm font-semibold text-muted;
+}
+
+.title {
+  @apply m-0 font-semibold text-ink;
+}
+
+.description {
+  @apply m-0 mt-1;
+}
