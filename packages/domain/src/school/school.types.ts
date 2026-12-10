@@ -12,4 +12,7 @@ export interface SchoolProfile extends SchoolDetails {
   schoolId: string;
   // The year admissions are open for, e.g. "2027–28". Shown in website titles.
   admissionsYearLabel: string | null;
+  // Whether the athletics page shows "Joining a team", and the text it shows.
+  showAthleticsRequirements: boolean;
+  athleticsRequirementsMd: string | null;
 }

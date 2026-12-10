@@ -53,6 +53,8 @@ export const FIELD_LABELS: Record<string, string> = {
   isCurrent: "current year",
   themeText: "theme",
   themeReference: "theme reference",
+  showAthleticsRequirements: "show athletics requirements",
+  athleticsRequirementsMd: "athletics requirements",
   heroMediaId: "background photo",
   altText: "alt text",
   isDecorative: "decorative flag",
