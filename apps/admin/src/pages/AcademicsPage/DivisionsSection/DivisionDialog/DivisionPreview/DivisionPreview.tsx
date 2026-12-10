@@ -2,16 +2,15 @@ import { Button } from "antd";
 
 import { ImageAltTextField, ImageAspectRatio, ImageTileInput } from "~components";
 
-import { DivisionAvatar, DivisionAvatarSize } from "../../DivisionAvatar";
 import { DIVISION_DIALOG_COPY } from "../../DivisionsSection.constants";
 import { useDivisionPreview } from "./DivisionPreview.hooks";
 import type { DivisionPreviewProps } from "./DivisionPreview.types";
 
-// A live render of the About page entry. The photo is the control: choosing one overrides the leader's photo.
+// The division's photo for the Academics page. The photo is the control; nothing stands in when it is empty.
 export const DivisionPreview = (props: DivisionPreviewProps) => {
   const { view, isReadOnly } = props;
-  const { division, leader } = view;
-  const { mediaId, onChange, onUseLeaderPhotoHandler } = useDivisionPreview(props);
+  const { division } = view;
+  const { mediaId, onChange, onRemovePhotoHandler } = useDivisionPreview(props);
 
   return (
     <figure
@@ -22,23 +21,18 @@ export const DivisionPreview = (props: DivisionPreviewProps) => {
       <ImageTileInput
         id={`${division.id}-photo`}
         value={mediaId}
-        aspectRatio={ImageAspectRatio.Square}
+        aspectRatio={ImageAspectRatio.Wide}
+        fallback={null}
         isReadOnly={isReadOnly}
-        fallback={<DivisionAvatar name={leader?.name ?? null} imageMediaId={leader?.imageMediaId ?? null} size={DivisionAvatarSize.Preview} />}
         onChange={onChange}
       />
-      <div className="flex flex-col">
-        <span className="text-base font-semibold text-[color:var(--color-ink)]">{leader?.name ?? DIVISION_DIALOG_COPY.previewEmptyName}</span>
-        {division.leaderTitle && <span className="text-sm text-[color:var(--color-muted)]">{division.leaderTitle}</span>}
-        <span className="text-sm text-[color:var(--color-muted)]">{division.name}</span>
-      </div>
       {mediaId === null ? (
-        <p className="m-0 text-xs text-[color:var(--color-muted)]">{DIVISION_DIALOG_COPY.usesLeaderPhoto}</p>
+        <p className="m-0 text-xs text-[color:var(--color-muted)]">{DIVISION_DIALOG_COPY.noPhotoHint}</p>
       ) : (
         <div className="flex flex-col gap-2">
           <ImageAltTextField mediaId={mediaId} />
-          <Button type="link" size="small" className="self-start px-0" disabled={isReadOnly} onClick={onUseLeaderPhotoHandler}>
-            {DIVISION_DIALOG_COPY.useLeaderPhoto}
+          <Button type="link" size="small" className="self-start px-0" disabled={isReadOnly} onClick={onRemovePhotoHandler}>
+            {DIVISION_DIALOG_COPY.removePhoto}
           </Button>
         </div>
       )}

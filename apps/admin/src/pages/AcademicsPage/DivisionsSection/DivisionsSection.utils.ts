@@ -76,7 +76,7 @@ export const getDivisionViews = (params: GetDivisionViewsParams): Map<string, Di
       const view: DivisionView = {
         division,
         leader,
-        photoMediaId: division.imageMediaId ?? leader?.imageMediaId ?? null,
+        photoMediaId: leader?.imageMediaId ?? null,
         isLedByParentLeader: leader !== null && parent?.leaderPersonId === leader.id,
         gradeRangeLabel: getGradeRangeLabel(subtreeGrades, grades),
         hasGradesInSubdivisions: subtreeGrades.length > directGradeCount,

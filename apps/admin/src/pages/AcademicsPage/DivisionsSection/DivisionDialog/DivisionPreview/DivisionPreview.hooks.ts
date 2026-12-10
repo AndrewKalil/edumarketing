@@ -5,7 +5,7 @@ import { DIVISIONS_TABLE, DivisionField } from "~services";
 
 import type { DivisionPreviewProps } from "./DivisionPreview.types";
 
-// The photo override: empty means the About page uses the leader's photo.
+// The division's own photo, shown next to it on the Academics page.
 export const useDivisionPreview = (props: DivisionPreviewProps) => {
   const { view } = props;
   const { mediaId, onChange } = useImageField({
@@ -15,7 +15,7 @@ export const useDivisionPreview = (props: DivisionPreviewProps) => {
     effectiveValue: view.division.imageMediaId,
   });
 
-  const onUseLeaderPhotoHandler = useCallback(() => onChange({ target: { value: null } }), [onChange]);
+  const onRemovePhotoHandler = useCallback(() => onChange({ target: { value: null } }), [onChange]);
 
-  return { mediaId, onChange, onUseLeaderPhotoHandler };
+  return { mediaId, onChange, onRemovePhotoHandler };
 };

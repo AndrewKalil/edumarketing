@@ -18,7 +18,7 @@ export interface DivisionLeader {
 export interface DivisionView {
   division: Division;
   leader: DivisionLeader | null;
-  // The override photo, else the leader's.
+  // The leader's photo; the division's own photo is not shown on this chart.
   photoMediaId: string | null;
   // The same person leads the parent: the card says "Led by" instead of repeating the photo.
   isLedByParentLeader: boolean;
