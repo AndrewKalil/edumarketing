@@ -1,2 +1,4 @@
-export * from "./useAboutPage";
-export * from "./useAboutTab";
+export * from "./useAboutBadgeCounts";
+export * from "./useHistorySection";
+export * from "./usePrinciplesSection";
+export * from "./useWhyUsSection";

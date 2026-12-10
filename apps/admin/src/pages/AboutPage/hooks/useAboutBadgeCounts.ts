@@ -1,4 +1,5 @@
 import { countNeedingConfirmation } from "~components";
+import { AboutSection } from "~constants";
 import { useCurrentSchool, useOverlayTable, useSchoolDetails } from "~hooks";
 import {
   ABOUT_QUERY_KEYS,
@@ -10,11 +11,11 @@ import {
   getReasons,
 } from "~services";
 
-import { AboutTab, HISTORY_COLUMNS, PRINCIPLE_COLUMNS, REASON_COLUMNS } from "../AboutPage.constants";
+import { HISTORY_COLUMNS, PRINCIPLE_COLUMNS, REASON_COLUMNS } from "../AboutPage.constants";
 import { normalizeHistoryItem, normalizePrinciple, normalizeReason } from "../AboutPage.utils";
 
-// The three lists behind the website's About page, plus the counts the topbar shows.
-export const useAboutPage = () => {
+// How many items in each About list still need the school's input, for the section menu.
+export const useAboutBadgeCounts = (): Record<string, number> => {
   const { school } = useCurrentSchool();
   const schoolId = school?.id ?? "";
   const { details } = useSchoolDetails();
@@ -41,21 +42,9 @@ export const useAboutPage = () => {
     normalize: normalizePrinciple,
   });
 
-  const itemCount = reasons.rows.length + history.rows.length + principles.rows.length;
-  const unconfirmedByTab: Record<AboutTab, number> = {
-    [AboutTab.Reasons]: countNeedingConfirmation({ rows: reasons.rows, columns: REASON_COLUMNS, details }),
-    [AboutTab.History]: countNeedingConfirmation({ rows: history.rows, columns: HISTORY_COLUMNS, details }),
-    [AboutTab.Principles]: countNeedingConfirmation({ rows: principles.rows, columns: PRINCIPLE_COLUMNS, details }),
-  };
-  const unconfirmedCount = Object.values(unconfirmedByTab).reduce((total, count) => total + count, 0);
-
   return {
-    isLoading: reasons.isLoading || history.isLoading || principles.isLoading,
-    reasons,
-    history,
-    principles,
-    itemCount,
-    unconfirmedCount,
-    unconfirmedByTab,
+    [AboutSection.WhyUs]: countNeedingConfirmation({ rows: reasons.rows, columns: REASON_COLUMNS, details }),
+    [AboutSection.History]: countNeedingConfirmation({ rows: history.rows, columns: HISTORY_COLUMNS, details }),
+    [AboutSection.Principles]: countNeedingConfirmation({ rows: principles.rows, columns: PRINCIPLE_COLUMNS, details }),
   };
 };

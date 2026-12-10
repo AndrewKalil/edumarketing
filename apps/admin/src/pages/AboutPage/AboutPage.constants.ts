@@ -1,7 +1,10 @@
+import { SectionKey } from "@edumarketing/domain";
+import { BookOpen, Clock, Heart } from "lucide-react";
 import type { HistoryItem, Principle, Reason } from "@edumarketing/domain";
 
+import { AboutSection } from "~constants";
 import { HistoryItemField, PrincipleField, ReasonField } from "~services";
-import type { RepeaterColumn, RepeaterCopy } from "~components";
+import type { RepeaterColumn, RepeaterCopy, SectionItem } from "~components";
 
 export const ABOUT_LONG_LIST_WARNING = "Long lists are harder for parents to read.";
 
@@ -10,6 +13,7 @@ const FIELD_FULL = "basis-full";
 // 110 px, semibold tabular numerals so the years line up like a timeline.
 const FIELD_YEAR = "w-28 shrink-0 [&_input]:font-semibold [&_input]:tabular-nums";
 
+// The old ?tab= values, kept so links made before the section menu still land.
 export enum AboutTab {
   Reasons = "reasons",
   History = "history",
@@ -21,11 +25,9 @@ export const ABOUT_TAB_PARAM = "tab";
 export const ABOUT_PAGE_COPY = {
   title: "About",
   loading: "Loading about",
+  menuLabel: "About sections",
   description:
     "Drag to change the order each list appears in on the website. Everything saves to your draft as you type. Text shows exactly as typed.",
-  tabReasons: "Why us?",
-  tabHistory: "History",
-  tabPrinciples: "Principles",
   reasonsTitle: "Why families choose Sunland",
   reasonsDescription: "One short reason per row: a title and a sentence or two.",
   historyTitle: "Our history",
@@ -37,6 +39,13 @@ export const ABOUT_PAGE_COPY = {
   unconfirmedCount: (count: number) => `${count} need confirming`,
   stripPlaceholder: "Text in [square brackets] shows as a placeholder on the website.",
 };
+
+// The order of the section menu. All three need About.
+export const ABOUT_SECTIONS: SectionItem[] = [
+  { section: AboutSection.WhyUs, label: "Why us?", icon: Heart, sectionKey: SectionKey.About },
+  { section: AboutSection.History, label: "History", icon: Clock, sectionKey: SectionKey.About },
+  { section: AboutSection.Principles, label: "Principles", icon: BookOpen, sectionKey: SectionKey.About },
+];
 
 export const REASONS_COPY: RepeaterCopy = {
   itemLabel: "reason",

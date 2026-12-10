@@ -1,5 +1,7 @@
 import type { HistoryItem, JsonValue, Principle, Reason } from "@edumarketing/domain";
 
+import { AboutSection } from "~constants";
+
 import { AboutTab } from "./AboutPage.constants";
 import type { NormalizeHistoryItemInput, NormalizePrincipleInput, NormalizeReasonInput } from "./AboutPage.types";
 
@@ -75,5 +77,15 @@ export const getReasonName = (row: Reason): string => row.title || "new reason";
 export const getHistoryItemName = (row: HistoryItem): string => row.yearLabel || "new moment";
 export const getPrincipleName = (row: Principle): string => row.title || "new principle";
 
-export const parseAboutTab = (value: string | null): AboutTab =>
-  Object.values(AboutTab).find((tab) => tab === value) ?? AboutTab.Reasons;
+// The section an old ?tab= value stands for. Anything unknown opens Why us?.
+export const getAboutSectionFromTab = (tab: string | null): AboutSection => {
+  switch (tab) {
+    case AboutTab.History:
+      return AboutSection.History;
+    case AboutTab.Principles:
+      return AboutSection.Principles;
+    case AboutTab.Reasons:
+    default:
+      return AboutSection.WhyUs;
+  }
+};
