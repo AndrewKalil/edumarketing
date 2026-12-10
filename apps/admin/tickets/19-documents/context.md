@@ -3,6 +3,8 @@
 ## Parent
 `tickets/08-admin-content-screens/context.md`. The redesign is also tracked under `tickets/38-documents-redesign/context.md`, which lists this ticket as a child.
 
+> Retired by `tickets/66-retire-book-list-document`: the Book list document type no longer exists; book lists are typed per course and grade.
+
 ## Why this ticket exists
 The school's PDF library: book lists by grade, forms, menus, handbooks. Staff need to find, upload, replace, and archive files knowing what pages use them.
 

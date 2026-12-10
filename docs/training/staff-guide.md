@@ -93,12 +93,12 @@ Each section works the same way: change the fields, let them save, then review a
 | **Events** | The calendar | Views: **Month**, **Week**, **Day**, **Agenda**, **Year**. Press **+** (**Add an event**). Tick **Hide from the website** to keep a private entry. |
 | **Term dates** | Term start and end dates for each school year | Pick the **School year**, then **Add a term**. A school year must exist first (school admins set it in Settings). |
 | **Lunch menus** | The weekly lunch menu | Adding or editing a menu item opens a side panel with its own **Save** button: the only Save button in the admin. Use **Repeat this menu** to copy a week forward. |
-| **Documents** | PDFs families download: forms, handbooks, book lists | See section 6. |
+| **Documents** | PDFs families download: forms, handbooks | See section 6. |
 | **Uniforms** | Uniform groups, options and photos | The uniform part of the website stays hidden until there is at least one group. |
 | **People** | Staff and student leaders | Each person shows a preview of how they appear on the website. |
 | **Athletics** | Teams and honours | **Add a team**, **Add an honour**. |
 | **Admissions** | Steps, dates, fees, payment methods, required documents | Each list has its own **Add** button. |
-| **Academics** | Courses and the school day | Build the course grid column by column. |
+| **Academics** | Courses and the school day | Type each course's book list on its page, per grade, one book per line. The website builds its Book lists page from them. |
 | **About** | Principles, history and reasons to choose the school | Each list has its own **Add** button. |
 
 To change the order of a list, drag the handle at the left of a row.

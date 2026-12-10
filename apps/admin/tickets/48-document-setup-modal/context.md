@@ -3,6 +3,8 @@
 ## Parent
 `tickets/38-documents-redesign/context.md`
 
+> Retired by `tickets/66-retire-book-list-document`: the Book list document type no longer exists; book lists are typed per course and grade.
+
 ## Why
 After upload (ticket 47) each document needs a type and sometimes a grade. The same form is needed to edit an existing document. One modal serves both, so the separate `DocumentEditPage` can go. That page also still throws "Maximum update depth exceeded".
 

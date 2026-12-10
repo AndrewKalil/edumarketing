@@ -1,8 +1,8 @@
 import { useMemo } from "react";
-import { PersonCategory, DocumentType } from "@edumarketing/domain";
+import { PersonCategory } from "@edumarketing/domain";
 import { skipToken, useQuery } from "@tanstack/react-query";
 
-import { useCurrentSchool, useDocumentOverlay, useLunchOverlay, usePermissions, useSchoolDetails } from "~hooks";
+import { useCurrentSchool, useLunchOverlay, usePermissions, useSchoolDetails } from "~hooks";
 import { useOverlayRows, useSession } from "~providers";
 import {
   PEOPLE_QUERY_KEYS,
@@ -38,7 +38,6 @@ export const useChecklistInputs = () => {
   const canManageUsers = can.manageUsers();
 
   const { details, isLoading: isDetailsLoading } = useSchoolDetails();
-  const { entries: documentEntries, isLoading: isDocumentsLoading } = useDocumentOverlay();
   const { weeks, isLoading: isLunchLoading } = useLunchOverlay();
 
   const people = useQuery({
@@ -87,7 +86,6 @@ export const useChecklistInputs = () => {
     !timeZone ||
     !userId ||
     isDetailsLoading ||
-    isDocumentsLoading ||
     isLunchLoading ||
     people.isLoading ||
     terms.isLoading ||
@@ -110,13 +108,10 @@ export const useChecklistInputs = () => {
         ({ row }) => row.category === PersonCategory.Staff && (row.archivedAt ?? null) === null,
       ),
       [ChecklistKey.Lunch]: weeks.some((view) => view.week.weekStart === currentMonday),
-      [ChecklistKey.BookLists]: documentEntries.some(
-        (entry) => entry.document.type === DocumentType.BookList && entry.document.archivedAt === null,
-      ),
       // Anyone besides me, or any pending invitation.
       [ChecklistKey.Team]: (schoolUsers.data ?? []).some((member) => member.userId !== userId),
     };
-  }, [isLoading, timeZone, userId, details, termRows, yearRows, peopleRows, weeks, documentEntries, schoolUsers.data]);
+  }, [isLoading, timeZone, userId, details, termRows, yearRows, peopleRows, weeks, schoolUsers.data]);
 
   return { inputs, schoolId: schoolId ?? "", userId: userId ?? "" };
 };

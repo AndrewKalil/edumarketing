@@ -3,6 +3,8 @@
 ## Parent
 `tickets/38-documents-redesign/context.md`
 
+> Retired by `tickets/66-retire-book-list-document`: the Book list document type no longer exists; book lists are typed per course and grade.
+
 ## Why
 Today a new document opens a blank edit page before any file exists. Staff should drop files first and describe them after. This ticket is the upload half: take up to 5 PDFs, check storage, upload them, and create one draft document per file. Ticket 48 then walks the user through the details.
 

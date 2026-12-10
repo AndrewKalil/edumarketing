@@ -3,6 +3,8 @@
 ## Parent
 `tickets/08-admin-content-screens/context.md`
 
+> Retired by `tickets/66-retire-book-list-document`: the Book list document type no longer exists; book lists are typed per course and grade.
+
 ## Why this ticket exists
 Every August the school rolls over: archive last year's student leaders and book lists, copy terms (dates blank), set the new theme. A four-step wizard makes it safe and reviewable.
 

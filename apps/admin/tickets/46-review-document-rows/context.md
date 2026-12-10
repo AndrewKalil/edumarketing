@@ -3,6 +3,8 @@
 ## Parent
 `tickets/38-documents-redesign/context.md`
 
+> Retired by `tickets/66-retire-book-list-document`: the Book list document type no longer exists; book lists are typed per course and grade.
+
 ## Why
 The Review screen already shows document names (`useLiveRowNames`) and media thumbnails (`MediaValue`). With the Documents page, a school admin reviews whole documents and file replacements, so rows need to say exactly what changes: "Document: Grade 4 book list", file X (182 KB) replaced by file Y (201 KB), and a missing grade on a book list.
 

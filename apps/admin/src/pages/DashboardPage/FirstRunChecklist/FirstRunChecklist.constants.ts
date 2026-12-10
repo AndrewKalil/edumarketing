@@ -6,7 +6,6 @@ export enum ChecklistKey {
   TermDates = "term-dates",
   Staff = "staff",
   Lunch = "lunch",
-  BookLists = "book-lists",
   Team = "team",
 }
 
@@ -16,7 +15,6 @@ export const CHECKLIST_ORDER: ChecklistKey[] = [
   ChecklistKey.TermDates,
   ChecklistKey.Staff,
   ChecklistKey.Lunch,
-  ChecklistKey.BookLists,
   ChecklistKey.Team,
 ];
 
@@ -26,7 +24,6 @@ export const CHECKLIST_LABELS: Record<ChecklistKey, string> = {
   [ChecklistKey.TermDates]: "Add term dates",
   [ChecklistKey.Staff]: "Add your staff",
   [ChecklistKey.Lunch]: "Post this week's lunch menu",
-  [ChecklistKey.BookLists]: "Upload book lists",
   [ChecklistKey.Team]: "Invite your team",
 };
 
@@ -36,7 +33,6 @@ export const CHECKLIST_PATHS: Record<ChecklistKey, SchoolRoutePath> = {
   [ChecklistKey.TermDates]: SchoolRoutePath.TermDates,
   [ChecklistKey.Staff]: SchoolRoutePath.AcademicsPeople,
   [ChecklistKey.Lunch]: SchoolRoutePath.Lunch,
-  [ChecklistKey.BookLists]: SchoolRoutePath.Documents,
   [ChecklistKey.Team]: SchoolRoutePath.Users,
 };
 
