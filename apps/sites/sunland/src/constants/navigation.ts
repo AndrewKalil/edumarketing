@@ -27,7 +27,7 @@ export const getNavigationGroups = (params: NavigationGroupsParams): NavGroup[] 
     paths: [AppRoute.Academics],
     links: [
       ...divisionLinks,
-      { label: "Courses", to: `${AppRoute.Academics}#${AcademicsSectionId.Courses}` },
+      { label: "Courses", to: AppRoute.Courses },
       { label: "The school day", to: `${AppRoute.Academics}#${AcademicsSectionId.Day}` },
     ],
   },

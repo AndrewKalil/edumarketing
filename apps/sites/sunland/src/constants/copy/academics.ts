@@ -7,8 +7,12 @@ export const DIVISION_COPY = {
   coursesFor: (grade: string) => `Courses for ${grade}`,
 };
 
+export const COURSES_PAGE_COPY = {
+  title: "Courses",
+  lede: "Every course we teach, by subject area. Choose a grade to see what is taught in it.",
+};
+
 export const COURSES_COPY = {
-  heading: "Courses",
   grade: "Grade",
   allGrades: "All grades",
   subjectArea: "Subject area",
@@ -28,6 +32,7 @@ export const COURSE_PAGE_COPY = {
   noBooks: "No books listed yet.",
   moreIn: (category: string) => `More in ${category}`,
   backToCourses: "Courses",
+  allInCategory: (category: string) => `All ${category} courses`,
 };
 
 export const SCHOOL_DAY_COPY = {

@@ -9,4 +9,30 @@
   --color-danger: #9b2c24;
   --color-danger-bg: #fbeae8;
   --color-danger-border: #ebc3bf;
+
+  // Course category swatches (same values as the admin). Brand and Accent follow the school's colours.
+  --category-brand-fg: var(--color-primary);
+  --category-accent-fg: var(--color-accent-dark);
+  --category-red-fg: #B42318;
+  --category-orange-fg: #A84307;
+  --category-amber-fg: #8A5A00;
+  --category-green-fg: #1B6E3C;
+  --category-teal-fg: #0E6B6B;
+  --category-blue-fg: #1D4E9E;
+  --category-indigo-fg: #4338A8;
+  --category-purple-fg: #7A2E9E;
+  --category-pink-fg: #B0245E;
+  --category-slate-fg: #3F4B5B;
+  --category-brand-bg: color-mix(in srgb, var(--category-brand-fg) 14%, white);
+  --category-accent-bg: color-mix(in srgb, var(--category-accent-fg) 14%, white);
+  --category-red-bg: color-mix(in srgb, var(--category-red-fg) 14%, white);
+  --category-orange-bg: color-mix(in srgb, var(--category-orange-fg) 14%, white);
+  --category-amber-bg: color-mix(in srgb, var(--category-amber-fg) 14%, white);
+  --category-green-bg: color-mix(in srgb, var(--category-green-fg) 14%, white);
+  --category-teal-bg: color-mix(in srgb, var(--category-teal-fg) 14%, white);
+  --category-blue-bg: color-mix(in srgb, var(--category-blue-fg) 14%, white);
+  --category-indigo-bg: color-mix(in srgb, var(--category-indigo-fg) 14%, white);
+  --category-purple-bg: color-mix(in srgb, var(--category-purple-fg) 14%, white);
+  --category-pink-bg: color-mix(in srgb, var(--category-pink-fg) 14%, white);
+  --category-slate-bg: color-mix(in srgb, var(--category-slate-fg) 14%, white);
 }

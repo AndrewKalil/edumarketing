@@ -10,6 +10,7 @@ export enum AppRoute {
   Resources = "/resources",
   Announcements = "/announcements",
   AnnouncementDetail = "/announcements/:slug",
+  Courses = "/academics/courses",
   CourseDetail = "/academics/courses/:slug",
   Contact = "/contact",
   Teachers = "/about/teachers",

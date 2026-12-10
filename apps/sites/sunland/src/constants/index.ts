@@ -5,3 +5,4 @@ export * from "./navigation.types";
 export * from "./query";
 export * from "./routes";
 export * from "./school";
+export * from "./categoryIcons";

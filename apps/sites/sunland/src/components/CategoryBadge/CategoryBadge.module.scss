@@ -1,0 +1,13 @@
+.badge {
+  @apply inline-flex shrink-0 items-center justify-center rounded-lg;
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+}
+
+.small {
+  @apply h-8 w-8;
+}
+
+.large {
+  @apply h-12 w-12 rounded-xl;
+}

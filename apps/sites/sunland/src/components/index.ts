@@ -14,3 +14,4 @@ export * from "./StaffInitials";
 export * from "./SmartImage";
 export * from "./PageError";
 export * from "./PostCard";
+export * from "./CategoryBadge";

@@ -53,6 +53,9 @@ export interface PublicCourseCategory {
   id: string;
   name: string;
   sortOrder: number;
+  // The names and keys staff chose in the admin; null means the default (see domain categoryStyle).
+  icon: string | null;
+  colour: string | null;
 }
 
 export interface PublicCourse extends ImageFields {
