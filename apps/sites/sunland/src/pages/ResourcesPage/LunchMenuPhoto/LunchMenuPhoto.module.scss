@@ -1,5 +1,5 @@
 .link {
-  @apply block;
+  @apply block max-w-[420px] narrow:max-w-full;
 }
 
 .image {
