@@ -1,11 +1,6 @@
 import type { JsonValue, TimetableSchedule, TimetableSlot } from "@edumarketing/domain";
 
-import { SchoolRoutePath } from "~constants";
-import type { AcademicsSection} from "~constants";
-
-import { PATH_SEPARATOR } from "./AcademicsPage.constants";
 import type {
-  AcademicsSectionItem,
   NormalizeTimetableScheduleInput,
   NormalizeTimetableSlotInput,
 } from "./AcademicsPage.types";
@@ -54,11 +49,3 @@ export const getSlotValues = (row: TimetableSlot, sortOrder: number): Record<str
 });
 
 export const getSlotName = (row: TimetableSlot): string => row.activity || row.timeText || "new time";
-
-// The section the page is on: the path segment right after "academics".
-export const getActiveSection = (pathname: string, items: AcademicsSectionItem[]): AcademicsSection | null => {
-  const segments = pathname.split(PATH_SEPARATOR);
-  const academicsIndex = segments.indexOf(SchoolRoutePath.Academics);
-  const segment = academicsIndex === -1 ? undefined : segments[academicsIndex + 1];
-  return items.find((item) => item.section === segment)?.section ?? null;
-};

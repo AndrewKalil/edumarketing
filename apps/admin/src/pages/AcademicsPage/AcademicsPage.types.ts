@@ -1,7 +1,4 @@
-import type { SectionKey, TimetableSchedule, TimetableSlot } from "@edumarketing/domain";
-import type { LucideIcon } from "lucide-react";
-
-import type { AcademicsSection } from "~constants";
+import type { TimetableSchedule, TimetableSlot } from "@edumarketing/domain";
 
 // A row created in my draft only carries the fields I set; the rest default as the database would.
 export interface NormalizeTimetableScheduleInput extends Partial<TimetableSchedule> {
@@ -22,16 +19,3 @@ export interface UseAcademicsTableOptions<TRow extends { id: string }> {
   prepare?: (rows: TRow[]) => TRow[];
 }
 
-export interface AcademicsSectionItem {
-  section: AcademicsSection;
-  label: string;
-  icon: LucideIcon;
-  // The permission that opens the section.
-  sectionKey: SectionKey;
-}
-
-// The menu and the phone sheet draw the same list.
-export interface AcademicsSectionListProps {
-  items: AcademicsSectionItem[];
-  activeSection: AcademicsSection | null;
-}

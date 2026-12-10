@@ -4,9 +4,7 @@ import type { TimetableSlot } from "@edumarketing/domain";
 
 import { AcademicsSection } from "~constants";
 import { TimetableSlotField } from "~services";
-import type { RepeaterColumn, RepeaterCopy } from "~components";
-
-import type { AcademicsSectionItem } from "./AcademicsPage.types";
+import type { RepeaterColumn, RepeaterCopy, SectionItem } from "~components";
 
 export const ACADEMICS_PAGE_COPY = {
   title: "Academics",
@@ -14,11 +12,8 @@ export const ACADEMICS_PAGE_COPY = {
   menuLabel: "Academics sections",
 };
 
-export const ACADEMICS_MENU_ICON_SIZE = 18;
-export const PATH_SEPARATOR = "/";
-
 // The order of the section menu. People keeps its own permission; the rest need Academics.
-export const ACADEMICS_SECTIONS: AcademicsSectionItem[] = [
+export const ACADEMICS_SECTIONS: SectionItem[] = [
   { section: AcademicsSection.Divisions, label: "Divisions", icon: Network, sectionKey: SectionKey.Academics },
   { section: AcademicsSection.Grades, label: "Grades", icon: GraduationCap, sectionKey: SectionKey.Academics },
   { section: AcademicsSection.Courses, label: "Courses", icon: BookOpen, sectionKey: SectionKey.Academics },

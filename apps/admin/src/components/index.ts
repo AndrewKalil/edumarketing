@@ -28,6 +28,7 @@ export * from "./AnnouncementComposer";
 export * from "./EventStatusBadge";
 export * from "./SortableList";
 export * from "./StorageMeter";
+export * from "./SectionLayout";
 export * from "./DocumentStatusBadge";
 export * from "./DocumentUploadPanel";
 export * from "./DocumentUploadDialog";

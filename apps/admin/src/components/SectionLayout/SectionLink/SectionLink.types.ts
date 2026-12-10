@@ -1,8 +1,8 @@
-import type { AcademicsSectionItem } from "../AcademicsPage.types";
+import type { SectionItem } from "../SectionLayout.types";
 import type { SectionLinkSize } from "./SectionLink.constants";
 
 export interface SectionLinkProps {
-  item: AcademicsSectionItem;
+  item: SectionItem;
   isActive: boolean;
   size: SectionLinkSize;
   onClick?: () => void;

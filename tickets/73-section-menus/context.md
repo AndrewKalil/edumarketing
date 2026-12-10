@@ -21,7 +21,7 @@ In: the children below. Out: moving honours into the achievements table, editing
 |---|---|---|---|
 | done | Backend | honours description, photo, featured | `backend/tickets/67-honours-photo-featured` |
 | done | Domain | honour fields and featured cap | `packages/domain/tickets/31-honour-fields` |
-| todo | Admin | shared section menu layout, Academics moved onto it | `apps/admin/tickets/105-shared-section-menu` |
+| done | Admin | shared section menu layout, Academics moved onto it | `apps/admin/tickets/105-shared-section-menu` |
 | todo | Admin | Athletics routes: Teams, Honours | `apps/admin/tickets/106-athletics-sections` |
 | todo | Admin | Honours list like achievements | `apps/admin/tickets/107-honours-list` |
 | todo | Admin | Honour dialog | `apps/admin/tickets/108-honour-dialog` |
