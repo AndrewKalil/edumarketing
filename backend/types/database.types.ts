@@ -1776,7 +1776,7 @@ isOneToOne: false
                   ]
                 },"divisions": {
                   Row: {
-                    "description": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"leader_full_name": string | null,"leader_gender": Database["public"]['Enums']["person_gender"] | null,"leader_honorific": string | null,"leader_person_id": string | null,"leader_title": string | null,"name": string,"parent_id": string | null,"school_id": string,"school_slug": string,"sort_order": number
+                    "description": string | null,"division_image_alt": string | null,"division_image_path": string | null,"division_image_position": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"leader_full_name": string | null,"leader_gender": Database["public"]['Enums']["person_gender"] | null,"leader_honorific": string | null,"leader_person_id": string | null,"leader_title": string | null,"name": string,"parent_id": string | null,"school_id": string,"school_slug": string,"sort_order": number
                   }
                   ComputedFields: never
                   Relationships: [
