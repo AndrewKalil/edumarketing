@@ -9,6 +9,7 @@ export * from "./calendar";
 export * from "./lunch";
 export * from "./people";
 export * from "./athletics";
+export * from "./achievements";
 export * from "./admissions";
 export * from "./academics";
 export * from "./about";
