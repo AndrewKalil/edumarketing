@@ -1,13 +1,15 @@
 import { PageHead } from "~components";
 import { ACADEMICS_COPY } from "~constants/copy/academics";
 
-import { useAcademicsPage } from "./AcademicsPage.hooks";
+import { useAcademicsPage, useLegacyCoursesRedirect } from "./AcademicsPage.hooks";
 import { getDivisionPhoto } from "./AcademicsPage.utils";
 import { DivisionSection } from "./DivisionSection";
 import { SchoolDaySection } from "./SchoolDaySection";
+import { SubjectAreasSection } from "./SubjectAreasSection";
 
 export const AcademicsPage = () => {
-  const { sections, timetables } = useAcademicsPage();
+  useLegacyCoursesRedirect();
+  const { sections, subjectAreas, subjectAreasBand, timetables } = useAcademicsPage();
 
   return (
     <>
@@ -21,6 +23,7 @@ export const AcademicsPage = () => {
           section={section}
         />
       ))}
+      <SubjectAreasSection band={subjectAreasBand} subjectAreas={subjectAreas} />
       <SchoolDaySection timetables={timetables} />
     </>
   );

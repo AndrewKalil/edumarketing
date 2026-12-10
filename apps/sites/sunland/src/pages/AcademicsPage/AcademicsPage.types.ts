@@ -1,3 +1,5 @@
+import type { To } from "react-router-dom";
+
 import type {
   PublicCourse,
   PublicCourseCategory,
@@ -41,6 +43,8 @@ export interface DayTimetable extends PublicSchedule {
 
 export interface AcademicsView {
   sections: AcademicsSection[];
+  subjectAreas: SubjectArea[];
+  subjectAreasBand: Band;
   timetables: DayTimetable[];
 }
 
@@ -49,3 +53,11 @@ export interface SectionSourceParams {
   grades: PublicGrade[];
 }
 
+
+// One tile on the Academics page: a category with at least one visible course.
+export interface SubjectArea {
+  category: PublicCourseCategory;
+  courseCount: number;
+  // The Courses page filtered to this category.
+  to: To;
+}

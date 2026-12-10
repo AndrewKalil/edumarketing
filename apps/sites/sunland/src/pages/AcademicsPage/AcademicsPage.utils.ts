@@ -1,6 +1,7 @@
 import { getDivisionDescendantIds, getGradeRangeLabel, getPersonDisplayName } from "@edumarketing/domain";
 import type { DivisionNode } from "@edumarketing/domain";
 
+import { AcademicsSearchParam, AppRoute } from "~constants";
 import { DIVISION_COPY } from "~constants/copy/academics";
 import {
   getCourseCategories,
@@ -22,6 +23,7 @@ import type {
   DayTimetable,
   GradeColumn,
   SectionSourceParams,
+  SubjectArea,
 } from "./AcademicsPage.types";
 import type { DivisionPhoto } from "./DivisionSection/DivisionSection.types";
 
@@ -100,12 +102,25 @@ const getSections = (params: SectionSourceParams): AcademicsSection[] => {
   });
 };
 
+// Categories in the admin's order, each with its visible courses; one without any is left out.
+const getSubjectAreas = (data: AcademicsData | undefined): SubjectArea[] =>
+  [...(data?.categories ?? [])]
+    .sort(bySortOrder)
+    .map((category) => ({
+      category,
+      courseCount: (data?.courses ?? []).filter((course) => course.categoryId === category.id).length,
+      to: { pathname: AppRoute.Courses, search: `?${AcademicsSearchParam.Subject}=${category.id}` },
+    }))
+    .filter((subjectArea) => subjectArea.courseCount > 0);
+
 export const getAcademicsView = (data: AcademicsData | undefined): AcademicsView => {
   const divisions = data?.divisions ?? [];
   const grades = getVisibleGrades({ divisions, grades: data?.grades ?? [] });
   const sections = getSections({ divisions, grades });
   return {
     sections,
+    subjectAreas: getSubjectAreas(data),
+    subjectAreasBand: getBand(sections.length),
     timetables: getTimetables(data),
   };
 };

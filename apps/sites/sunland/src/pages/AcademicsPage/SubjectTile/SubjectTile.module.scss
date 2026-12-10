@@ -1,0 +1,25 @@
+.tile {
+  @apply flex h-full flex-col gap-3 rounded-xl border border-solid border-line bg-white p-5 text-ink no-underline;
+
+  &:hover {
+    @apply bg-tint-hover;
+  }
+
+  &:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+@media (max-width: 600px) {
+  .tile {
+    @apply flex-row items-center;
+  }
+}
+
+.name {
+  @apply block font-semibold;
+}
+
+.count {
+  @apply block text-sm text-ink-2;
+}

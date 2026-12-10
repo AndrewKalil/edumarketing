@@ -44,8 +44,8 @@ In: the children below. Out: tests (paused); splitting the admin Courses section
 | done | Domain | Icon list, colour keys, defaults, search and next-colour helpers | `packages/domain/tickets/31-category-style` |
 | partial | Admin | Reusable icon picker and swatch fields | `apps/admin/tickets/103-icon-and-swatch-fields` |
 | partial | Admin | Icon and colour in the category dialog and category lists | `apps/admin/tickets/104-category-icon-colour` |
-| todo | Site | `/academics/courses` page, menu, rewired links, badge | `apps/sites/sunland/tickets/36-courses-page` |
-| todo | Site | Subject-area tiles on Academics, legacy-link redirect | `apps/sites/sunland/tickets/37-academics-subject-areas` |
+| partial | Site | `/academics/courses` page, menu, rewired links, badge | `apps/sites/sunland/tickets/36-courses-page` |
+| partial | Site | Subject-area tiles on Academics, legacy-link redirect | `apps/sites/sunland/tickets/37-academics-subject-areas` |
 
 ## Order
 backend 66 → domain 31 → admin 103 → admin 104. Site 36 needs backend 66 and domain 31; site 37 needs site 36. **Ship site 36 and 37 together**: after 36 alone, Academics has no course section.

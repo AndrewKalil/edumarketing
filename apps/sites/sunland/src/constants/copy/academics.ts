@@ -12,6 +12,13 @@ export const COURSES_PAGE_COPY = {
   lede: "Every course we teach, by subject area. Choose a grade to see what is taught in it.",
 };
 
+export const SUBJECT_AREAS_COPY = {
+  heading: "Courses",
+  lede: "We teach courses across these subject areas.",
+  seeAll: "See all courses",
+  courseCount: (count: number) => (count === 1 ? "1 course" : `${count} courses`),
+};
+
 export const COURSES_COPY = {
   grade: "Grade",
   allGrades: "All grades",
