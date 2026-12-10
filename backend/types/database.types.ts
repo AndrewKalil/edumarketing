@@ -25,6 +25,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"achievements": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"created_by": string | null,"description": string | null,"id": string,"image_media_id": string | null,"is_featured": boolean,"published_at": string | null,"school_id": string,"sort_order": number,"title": string,"updated_at": string,"updated_by": string | null,"year_label": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_featured"?: boolean,"published_at"?: string | null,"school_id": string,"sort_order"?: number,"title": string,"updated_at"?: string,"updated_by"?: string | null,"year_label": string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"image_media_id"?: string | null,"is_featured"?: boolean,"published_at"?: string | null,"school_id"?: string,"sort_order"?: number,"title"?: string,"updated_at"?: string,"updated_by"?: string | null,"year_label"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "achievements_image_media_id_fkey"
+      columns: ["image_media_id"]
+isOneToOne: false
+      referencedRelation: "media"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "achievements_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"activity_log": {
                   Row: {
                     "action": Database["public"]['Enums']["activity_action"],"created_at": string,"id": number,"row_id": string | null,"school_id": string,"section": Database["public"]['Enums']["section_key"] | null,"summary": string | null,"table_name": string,"user_id": string | null
@@ -1698,6 +1724,20 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "about_reasons_school_id_fkey"
+      columns: ["school_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["school_id"]
+    }
+                  ]
+                },"achievements": {
+                  Row: {
+                    "description": string | null,"id": string,"image_alt": string | null,"image_path": string | null,"image_position": string | null,"is_featured": boolean,"school_id": string,"school_slug": string,"sort_order": number,"title": string,"year_label": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "achievements_school_id_fkey"
       columns: ["school_id"]
 isOneToOne: false
       referencedRelation: "schools"
