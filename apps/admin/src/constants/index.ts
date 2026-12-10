@@ -7,3 +7,4 @@ export * from "./storage";
 export * from "./theme";
 export * from "./validation";
 export * from "./documents";
+export * from "./categoryIcons";
