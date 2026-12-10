@@ -25,7 +25,7 @@ In: the children below. Out: moving honours into the new table, categories, achi
 | partial | Domain | `Achievement` type, year grouping and merge helpers, featured cap | `packages/domain/tickets/30-achievements` |
 | done | Admin | Academics › Achievements list page and menu entry | `apps/admin/tickets/101-achievements-list` |
 | done | Admin | Achievement dialog (add and edit, photo, feature switch) | `apps/admin/tickets/102-achievement-dialog` |
-| todo | Site | `/achievements` page, nav item, link from Athletics | `apps/sites/sunland/tickets/35-achievements-page` |
+| done | Site | `/achievements` page, nav item, link from Athletics | `apps/sites/sunland/tickets/35-achievements-page` |
 
 ## Order
 backend 64 → domain 30 → admin 101 → admin 102. Site 35 needs backend 64 and domain 30; it can run in parallel with the admin.
