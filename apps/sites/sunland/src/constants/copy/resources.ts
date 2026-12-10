@@ -36,7 +36,7 @@ export const BOOKS_COPY = {
 export const LUNCH_COPY = {
   heading: "Lunch",
   note: "Hot lunch is served every school day.",
-  price: "Lunch costs [$] a day or [$] a week, paid at the canteen. Please tell the office in writing about allergies.",
+  photoLinkLabel: "Open the full menu",
   documentSuffix: "(PDF)",
   weekTitles: { current: "This week's menu", next: "Next week's menu", last: "Last week's menu" },
   weekOf: "Week of",

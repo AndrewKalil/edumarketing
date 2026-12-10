@@ -11,4 +11,5 @@ export interface SchoolDocument {
   sortOrder: number;
   filePath: string;
   sizeBytes: number;
+  mimeType: string;
 }
