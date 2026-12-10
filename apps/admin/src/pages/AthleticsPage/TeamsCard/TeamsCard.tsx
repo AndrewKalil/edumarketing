@@ -1,4 +1,4 @@
-import { CardSection, SortableList } from "~components";
+import { SortableList } from "~components";
 
 import { ArchivedTeams } from "../ArchivedTeams";
 import { AthleticsEmptyState } from "../AthleticsEmptyState";
@@ -13,7 +13,8 @@ export const TeamsCard = (props: TeamsCardProps) => {
   const { renderItemHandler, getHandleLabelHandler } = useTeamsCard(props);
 
   return (
-    <CardSection title={ATHLETICS_PAGE_COPY.teamsTitle}>
+    <section className="flex min-w-0 flex-col gap-4 rounded-2xl bg-[color:var(--color-white)] p-4 md:p-5">
+      <h2 className="m-0 text-base font-semibold text-[color:var(--color-ink)]">{ATHLETICS_PAGE_COPY.teamsTitle}</h2>
       {activeTeams.length === 0 ? (
         <AthleticsEmptyState
           title={ATHLETICS_EMPTY_COPY.teamsTitle}
@@ -31,6 +32,6 @@ export const TeamsCard = (props: TeamsCardProps) => {
         />
       )}
       <ArchivedTeams teams={archivedTeams} onOpen={onOpen} onArchive={onArchive} onRestore={onRestore} />
-    </CardSection>
+    </section>
   );
 };

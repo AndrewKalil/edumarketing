@@ -7,6 +7,7 @@ import {
   ACADEMICS_COURSE_PATH,
   ANNOUNCEMENT_ID_ROUTE_PARAM_PATH,
   AcademicsSection,
+  AthleticsSection,
   AppRoute,
   SchoolRoutePath,
 } from "~constants";
@@ -48,7 +49,12 @@ const TermsPage = lazy(() => import("~pages").then((module) => ({ default: modul
 const LunchPage = lazy(() => import("~pages").then((module) => ({ default: module.LunchPage })));
 const UniformsPage = lazy(() => import("~pages").then((module) => ({ default: module.UniformsPage })));
 const GalleryPage = lazy(() => import("~pages").then((module) => ({ default: module.GalleryPage })));
-const AthleticsPage = lazy(() => import("~pages").then((module) => ({ default: module.AthleticsPage })));
+const AthleticsLayout = lazy(() => import("~pages").then((module) => ({ default: module.AthleticsLayout })));
+const AthleticsIndexRedirect = lazy(() =>
+  import("~pages").then((module) => ({ default: module.AthleticsIndexRedirect })),
+);
+const TeamsSection = lazy(() => import("~pages").then((module) => ({ default: module.TeamsSection })));
+const HonoursSection = lazy(() => import("~pages").then((module) => ({ default: module.HonoursSection })));
 const AdmissionsPage = lazy(() => import("~pages").then((module) => ({ default: module.AdmissionsPage })));
 const AcademicsLayout = lazy(() => import("~pages").then((module) => ({ default: module.AcademicsLayout })));
 const AcademicsIndexRedirect = lazy(() =>
@@ -199,10 +205,14 @@ export const AppRoutes = () => (
               path={SchoolRoutePath.Athletics}
               element={
                 <RequireScreen section={SectionKey.Athletics}>
-                  <AthleticsPage />
+                  <AthleticsLayout />
                 </RequireScreen>
               }
-            />
+            >
+              <Route index element={<AthleticsIndexRedirect />} />
+              <Route path={AthleticsSection.Teams} element={<TeamsSection />} />
+              <Route path={AthleticsSection.Honours} element={<HonoursSection />} />
+            </Route>
             <Route
               path={SchoolRoutePath.Gallery}
               element={

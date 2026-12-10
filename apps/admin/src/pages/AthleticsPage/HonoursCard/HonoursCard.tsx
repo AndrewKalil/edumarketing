@@ -1,8 +1,6 @@
 import { Button } from "antd";
 import { Plus } from "lucide-react";
 
-import { CardSection } from "~components";
-
 import { AthleticsEmptyState } from "../AthleticsEmptyState";
 import { ATHLETICS_EMPTY_COPY, ATHLETICS_PAGE_COPY, ATHLETICS_SMALL_ICON_SIZE } from "../AthleticsPage.constants";
 import { HonourYearGroup } from "../HonourYearGroup";
@@ -13,7 +11,8 @@ export const HonoursCard = (props: HonoursCardProps) => {
   const { groups, onAdd, onReorder, onArchive } = props;
 
   return (
-    <CardSection title={ATHLETICS_PAGE_COPY.honoursTitle}>
+    <section className="flex min-w-0 flex-col gap-4 rounded-2xl bg-[color:var(--color-white)] p-4 md:p-5">
+      <h2 className="m-0 text-base font-semibold text-[color:var(--color-ink)]">{ATHLETICS_PAGE_COPY.honoursTitle}</h2>
       {groups.length === 0 ? (
         <AthleticsEmptyState
           title={ATHLETICS_EMPTY_COPY.honoursTitle}
@@ -41,6 +40,6 @@ export const HonoursCard = (props: HonoursCardProps) => {
           </div>
         </>
       )}
-    </CardSection>
+    </section>
   );
 };

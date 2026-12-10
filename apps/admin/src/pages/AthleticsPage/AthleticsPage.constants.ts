@@ -1,3 +1,9 @@
+import { SectionKey } from "@edumarketing/domain";
+import { Trophy, Users } from "lucide-react";
+
+import { AthleticsSection } from "~constants";
+import type { SectionItem } from "~components";
+
 export enum AthleticsStatus {
   Draft = "draft",
   Changed = "changed",
@@ -24,6 +30,12 @@ export const ATHLETICS_PARAMS = {
   focus: "focus",
 };
 
+// The order of the section menu. Both sections need Athletics.
+export const ATHLETICS_SECTIONS: SectionItem[] = [
+  { section: AthleticsSection.Teams, label: "Teams", icon: Users, sectionKey: SectionKey.Athletics },
+  { section: AthleticsSection.Honours, label: "Honours", icon: Trophy, sectionKey: SectionKey.Athletics },
+];
+
 export const ATHLETICS_ICON_SIZE = 20;
 export const ATHLETICS_SMALL_ICON_SIZE = 16;
 export const ATHLETICS_FALLBACK_YEAR = String(new Date().getFullYear());
@@ -31,7 +43,7 @@ export const NUMERIC_YEAR_PATTERN = /^\d+$/;
 
 export const ATHLETICS_PAGE_COPY = {
   title: "Athletics",
-  description: "Drag teams to change the order they appear on the website. Honours are listed by year, newest first.",
+  menuLabel: "Athletics sections",
   loading: "Loading athletics",
   addTeam: "Add team",
   teamCount: (count: number) => `${count} ${count === 1 ? "team" : "teams"}`,

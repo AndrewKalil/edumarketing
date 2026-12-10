@@ -1,2 +1,2 @@
-export * from "./useAthleticsPage";
-export * from "./useAthleticsParams";
+export * from "./useAthleticsHonours";
+export * from "./useAthleticsTeams";

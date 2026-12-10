@@ -54,6 +54,12 @@ export enum AcademicsSection {
   SchoolDay = "school-day",
 }
 
+// The sections of Athletics, nested under SchoolRoutePath.Athletics.
+export enum AthleticsSection {
+  Teams = "teams",
+  Honours = "honours",
+}
+
 export const ACADEMICS_COURSE_PATH = "courses/:courseId";
 
 // The post composer opens over the announcements list: announcements/:announcementId (or "new").
