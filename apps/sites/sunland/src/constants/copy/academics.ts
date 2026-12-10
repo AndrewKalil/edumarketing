@@ -1,13 +1,5 @@
 export const ACADEMICS_COPY = {
   title: "Academics",
-  lede: "Sunland is two schools on one campus: an elementary school from pre-K to Grade 6, and a high school from Grade 7 to Grade 12.",
-};
-
-export const ACADEMICS_PHOTO = {
-  src: "/images/home/science.jpg",
-  alt: "A teacher and elementary students testing a science experiment",
-  position: "center 35%",
-  caption: "A hands-on science lesson in the elementary school.",
 };
 
 export const DIVISION_COPY = {
@@ -40,7 +32,7 @@ export const COURSE_PAGE_COPY = {
 
 export const SCHOOL_DAY_COPY = {
   heading: "The school day",
-  note: "Monday to Friday. [Confirm times.]",
+  note: "Monday to Friday, 8:25 am to 3:00 pm.",
   notes: [
     "Chapel is held every [day] for the whole school. Students arriving after 8:20 am sign in at the school office.",
     "Exams: GLAT in Grades 3 and 6, BJC in Grade 9, BGCSE in Grade 12.",

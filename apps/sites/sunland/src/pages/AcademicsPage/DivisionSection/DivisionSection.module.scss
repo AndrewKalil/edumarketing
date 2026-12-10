@@ -13,3 +13,7 @@
 .leader {
   @apply mb-3 mt-0;
 }
+
+.photoReversed {
+  @apply order-2 narrow:order-none;
+}

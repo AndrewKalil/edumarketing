@@ -28,6 +28,10 @@
   @apply grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-[72px] narrow:grid-cols-1 narrow:gap-9;
 }
 
+.split75 {
+  @apply grid grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-start gap-[72px] narrow:grid-cols-1 narrow:gap-9;
+}
+
 .split48 {
   @apply grid grid-cols-[minmax(0,4fr)_minmax(0,8fr)] items-start gap-[72px] narrow:grid-cols-1 narrow:gap-9;
 }

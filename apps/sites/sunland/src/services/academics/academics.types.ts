@@ -35,6 +35,10 @@ export interface PublicDivision extends ImageFields {
   leaderGender: PersonGender | null;
   description: string | null;
   sortOrder: number;
+  // The division's own photo (Academics). `imagePath` and friends are the leader's photo (About).
+  divisionImagePath: string | null;
+  divisionImageAlt: string | null;
+  divisionImagePosition: string | null;
 }
 
 export interface PublicGrade extends ImageFields {

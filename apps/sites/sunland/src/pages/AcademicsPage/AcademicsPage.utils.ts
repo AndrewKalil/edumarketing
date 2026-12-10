@@ -8,6 +8,8 @@ import {
   getCourses,
   getDivisions,
   getGrades,
+  getImageSrcSet,
+  getImageUrl,
   getSchedules,
   getSlots,
 } from "~services";
@@ -22,6 +24,7 @@ import type {
   GradeColumn,
   SectionSourceParams,
 } from "./AcademicsPage.types";
+import type { DivisionPhoto } from "./DivisionSection/DivisionSection.types";
 
 export const getAcademicsPageData = async (): Promise<AcademicsData> => {
   const [divisions, grades, categories, courses, courseGrades, schedules, slots] = await Promise.all([
@@ -113,5 +116,17 @@ export const getAcademicsView = (data: AcademicsData | undefined): AcademicsView
     },
     coursesBand: getBand(sections.length),
     timetables: getTimetables(data),
+  };
+};
+
+// The division's own photo, or none: nothing stands in for a missing one.
+export const getDivisionPhoto = (division: PublicDivision): DivisionPhoto | undefined => {
+  const { divisionImagePath, divisionImageAlt, divisionImagePosition } = division;
+  if (!divisionImagePath) return undefined;
+  return {
+    src: getImageUrl(divisionImagePath),
+    srcSet: getImageSrcSet(divisionImagePath),
+    alt: divisionImageAlt ?? "",
+    position: divisionImagePosition,
   };
 };

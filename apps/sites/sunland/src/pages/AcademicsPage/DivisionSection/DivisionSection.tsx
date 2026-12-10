@@ -9,21 +9,23 @@ import type { DivisionSectionProps } from "./DivisionSection.types";
 
 // One top-level division. Subdivisions sit side by side; without a photo the text keeps a readable measure.
 export const DivisionSection = (props: DivisionSectionProps) => {
-  const { section, photo, isAfterHead } = props;
+  const { section, photo, isAfterHead, isReversed } = props;
   const { anchor, band, division, subline, columns } = section;
   const isSplit = columns.length > 1;
 
   return (
-    <Section band={band} className={cn(photo && ui.split57)} id={anchor} isAfterHead={isAfterHead}>
+    <Section band={band} className={cn(photo && (isReversed ? ui.split75 : ui.split57))} id={anchor} isAfterHead={isAfterHead}>
       {photo && (
-        <Photo
-          alt={photo.alt}
-          caption={photo.caption}
-          position={photo.position}
-          ratio={PhotoRatio.Wide}
-          sizes="(max-width: 960px) 100vw, 480px"
-          src={photo.src}
-        />
+        <div className={cn(isReversed && styles.photoReversed)}>
+          <Photo
+            alt={photo.alt}
+            position={photo.position}
+            ratio={PhotoRatio.Wide}
+            sizes="(max-width: 960px) 100vw, 480px"
+            src={photo.src}
+            srcSet={photo.srcSet}
+          />
+        </div>
       )}
       <div className={cn(!photo && !isSplit && ui.measure)}>
         <h2 className={ui.h2}>{division.name}</h2>
