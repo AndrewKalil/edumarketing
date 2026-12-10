@@ -1,7 +1,14 @@
 import { PersonCategory, PersonRole } from "../enums";
 import { PERSON_TITLE_TABLE, STAFF_ROLES, STUDENT_ROLES } from "./people.constants";
 import type { PersonGender } from "../enums";
-import type { PersonNameSource, PersonOption, PersonPrincipalSource, PersonTitleSource } from "./people.types";
+import type {
+  GetCoursesOfPersonOptions,
+  PersonCourseSource,
+  PersonNameSource,
+  PersonOption,
+  PersonPrincipalSource,
+  PersonTitleSource,
+} from "./people.types";
 
 // A manual title wins; blank text is ignored. Never guesses gender: unspecified uses the neutral wording.
 export const getPersonTitle = (person: PersonTitleSource): string => {
@@ -33,4 +40,15 @@ export const getDuplicatePrincipal = (
     )
     .sort((first, second) => first.sortOrder - second.sortOrder);
   return others[0] ?? null;
+};
+
+// The courses a person teaches, in course order then name. A link whose course is missing is skipped.
+export const getCoursesOfPerson = <TCourse extends PersonCourseSource>(
+  options: GetCoursesOfPersonOptions<TCourse>,
+): TCourse[] => {
+  const { personId, links, courses } = options;
+  const courseIds = new Set(links.filter((link) => link.personId === personId).map((link) => link.courseId));
+  return courses
+    .filter((course) => courseIds.has(course.id))
+    .sort((first, second) => first.sortOrder - second.sortOrder || first.name.localeCompare(second.name));
 };

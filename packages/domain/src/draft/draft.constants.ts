@@ -30,6 +30,7 @@ export const FIELD_LABELS: Record<string, string> = {
   contactTopics: "contact topics",
   bodyMd: "text",
   bioMd: "about",
+  courseId: "course",
   slug: "web address",
   publishAt: "show from",
   expiresAt: "remove on",
