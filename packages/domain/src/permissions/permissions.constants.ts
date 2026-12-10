@@ -49,7 +49,6 @@ export const DOCUMENT_TYPE_SECTIONS: Record<DocumentType, SectionKey> = {
   [DocumentType.ApplicationForm]: SectionKey.Admissions,
   [DocumentType.Calendar]: SectionKey.Events,
   [DocumentType.AnnouncementAttachment]: SectionKey.Announcements,
-  [DocumentType.BookList]: SectionKey.Documents,
   [DocumentType.MedicalForm]: SectionKey.Documents,
   [DocumentType.PermissionForm]: SectionKey.Documents,
   [DocumentType.Handbook]: SectionKey.Documents,

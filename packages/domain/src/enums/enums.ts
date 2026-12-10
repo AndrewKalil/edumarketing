@@ -21,7 +21,6 @@ export enum MemberRole {
 }
 
 export enum DocumentType {
-  BookList = "book_list",
   UniformGuide = "uniform_guide",
   ApplicationForm = "application_form",
   MedicalForm = "medical_form",
