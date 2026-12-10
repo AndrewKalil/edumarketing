@@ -1,9 +1,9 @@
 .box {
   @apply relative min-h-[190px] scroll-mt-[120px] overflow-hidden border border-solid border-line bg-white p-9 narrow:px-[22px] narrow:py-[26px];
 
-  &:hover .background,
-  &:focus-within .background,
-  &:focus .background {
+  &:hover .background img,
+  &:focus-within .background img,
+  &:focus .background img {
     @apply opacity-40;
   }
 }
@@ -11,22 +11,17 @@
 .targeted {
   @apply border-primary;
 
-  .background {
+  .background img {
     @apply opacity-40;
   }
 }
 
-// The photo is always there, faint, like fog behind the text. A white fade keeps the text easy to read.
+// The photo is always there, faint, like fog behind the text on the white box.
 .background {
-  @apply pointer-events-none absolute inset-0 opacity-25 transition-opacity duration-500 motion-reduce:transition-none;
+  @apply pointer-events-none absolute inset-0;
 
   img {
-    @apply h-full w-full object-cover;
-  }
-
-  &::after {
-    content: "";
-    @apply absolute inset-0 bg-gradient-to-r from-white/70 via-white/30 to-transparent;
+    @apply h-full w-full object-cover opacity-25 transition-opacity duration-500 motion-reduce:transition-none;
   }
 }
 

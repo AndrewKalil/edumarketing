@@ -19,4 +19,4 @@
 - `getAthleticsRequirements` (util) decides on/off for both the section and the menu link. A published change reaches the site through the existing publish-triggered rebuild (`trigger-rebuild`).
 - Also in this ticket (owner request, 2026-12-10): when the Teams section has exactly four teams it is a 2 by 2 grid (`TeamsSection.module.scss` `.square`; one column on narrow screens).
 - Typecheck and eslint pass. Browser QA not yet done.
-- Also (owner request, 2026-12-10): team boxes show their photo all the time as a faint "fog" behind the text (25% opacity with a white fade from the left), 40% on hover, focus or when linked to. Boxes without a photo are unchanged.
+- Also (owner request, 2026-12-10): team boxes show their photo all the time as a faint "fog" behind the text (25% opacity), 40% on hover, focus or when linked to. Boxes without a photo are unchanged.
