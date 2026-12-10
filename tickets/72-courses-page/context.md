@@ -42,7 +42,7 @@ In: the children below. Out: tests (paused); splitting the admin Courses section
 |---|---|---|---|
 | partial | Backend | `icon` and `colour` columns on `course_categories`, public view | `backend/tickets/66-course-category-style` |
 | done | Domain | Icon list, colour keys, defaults, search and next-colour helpers | `packages/domain/tickets/31-category-style` |
-| todo | Admin | Reusable icon picker and swatch fields | `apps/admin/tickets/103-icon-and-swatch-fields` |
+| partial | Admin | Reusable icon picker and swatch fields | `apps/admin/tickets/103-icon-and-swatch-fields` |
 | todo | Admin | Icon and colour in the category dialog and category lists | `apps/admin/tickets/104-category-icon-colour` |
 | todo | Site | `/academics/courses` page, menu, rewired links, badge | `apps/sites/sunland/tickets/36-courses-page` |
 | todo | Site | Subject-area tiles on Academics, legacy-link redirect | `apps/sites/sunland/tickets/37-academics-subject-areas` |

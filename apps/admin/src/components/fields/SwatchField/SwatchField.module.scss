@@ -1,0 +1,27 @@
+.group {
+  @apply flex flex-wrap gap-2;
+}
+
+.swatch {
+  @apply flex h-9 w-9 items-center justify-center rounded-lg border-2 border-solid;
+  border-color: transparent;
+  background: var(--swatch-bg);
+  color: var(--swatch-fg);
+
+  &:hover:not(:disabled) {
+    border-color: var(--swatch-fg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--swatch-fg);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    @apply cursor-default;
+  }
+}
+
+.selected {
+  border-color: var(--swatch-fg);
+}

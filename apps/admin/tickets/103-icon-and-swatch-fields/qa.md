@@ -9,5 +9,5 @@
 - [ ] Under 640px the picker opens as a bottom sheet and the grid is easy to tap (44px cells)
 - [ ] The swatch row shows 12 swatches; Brand and Accent follow the school's colours; the selected one has a check; arrow keys move between them
 - [ ] A read-only editor sees both controls but cannot open or change them
-- [ ] No hex literals outside `theme-defaults.scss`; `eslint` and typecheck clean
+- [x] No hex literals outside `theme-defaults.scss`; `eslint` and typecheck clean
 - [ ] Mobile 390px: no sideways scroll
