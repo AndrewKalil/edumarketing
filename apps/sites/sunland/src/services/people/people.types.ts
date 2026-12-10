@@ -11,5 +11,7 @@ export interface Person extends ImageFields {
   fullName: string;
   gender: PersonGender;
   schoolYearLabel: string | null;
+  // Markdown: a short bio that also says what the teacher teaches. Null when the school has not written one.
+  bioMd: string | null;
   sortOrder: number;
 }

@@ -7,6 +7,7 @@ export * from "./GalleryPage";
 export * from "./HomePage";
 export * from "./PlaceholderPage";
 export * from "./ResourcesPage";
+export * from "./TeachersPage";
 export * from "./AboutPage";
 export * from "./AcademicsPage";
 export * from "./AdmissionsPage";

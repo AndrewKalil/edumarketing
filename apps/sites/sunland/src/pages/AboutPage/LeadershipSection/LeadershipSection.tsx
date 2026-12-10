@@ -1,7 +1,10 @@
 import cn from "classnames";
+import { Link } from "react-router-dom";
 
 import { EmptyNote, Section } from "~components";
+import { AppRoute } from "~constants";
 import { LEADERSHIP_COPY } from "~constants/copy/about";
+import { TEACHERS_COPY } from "~constants/copy/teachers";
 import { useSchool } from "~providers";
 import ui from "~styles/ui.module.scss";
 import { Band } from "~utils";
@@ -37,6 +40,11 @@ export const LeadershipSection = (props: LeadershipSectionProps) => {
       ) : (
         <EmptyNote isOnTint text={LEADERSHIP_COPY.emptyText} title={LEADERSHIP_COPY.emptyTitle} />
       )}
+      <p className={styles.teachers}>
+        <Link className={ui.more} to={AppRoute.Teachers}>
+          {TEACHERS_COPY.meetLink}
+        </Link>
+      </p>
     </Section>
   );
 };

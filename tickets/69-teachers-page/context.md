@@ -25,7 +25,7 @@ In: the children below. Out: course links, division grouping, years served, form
 |---|---|---|---|
 | partial | Backend | `people.bio_md` column, public view, teacher seed. Built and applied locally; 1 QA item (draft update then publish) needs the admin, left unticked | `backend/tickets/62-teacher-bio` |
 | partial | Admin | About field in the person dialog for teachers. Built, lint and typecheck clean; QA items needing the running admin are unticked | `apps/admin/tickets/98-teacher-bio-field` |
-| todo | Site | `/about/teachers` page, About link and menu item | `apps/sites/sunland/tickets/33-teachers-page` |
+| partial | Site | `/about/teachers` page, About link and menu item. Built and pre-rendered; visual QA (circle, markdown, empty state, 390px) unticked | `apps/sites/sunland/tickets/33-teachers-page` |
 
 ## Order
 backend 62 → admin 98 and site 33. No domain ticket needed.

@@ -11,10 +11,11 @@ export const getNavigationGroups = (params: NavigationGroupsParams): NavGroup[] 
     id: "about",
     label: "About us",
     to: AppRoute.About,
-    paths: [AppRoute.About],
+    paths: [AppRoute.About, AppRoute.Teachers],
     links: [
       { label: "Why Sunland", to: `${AppRoute.About}#why` },
       { label: "Leadership", to: `${AppRoute.About}#leadership` },
+      { label: "Teachers", to: AppRoute.Teachers },
       { label: "Our history", to: `${AppRoute.About}#history` },
       { label: "Principles", to: `${AppRoute.About}#principles` },
     ],

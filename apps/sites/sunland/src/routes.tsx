@@ -17,6 +17,7 @@ import {
   HomePage,
   NotFoundPage,
   ResourcesPage,
+  TeachersPage,
   getAnnouncementTitle,
   getAthleticsTitle,
   getCourseTitle,
@@ -31,6 +32,7 @@ import {
   loadGalleryPage,
   loadHomePage,
   loadResourcesPage,
+  loadTeachersPage,
 } from "~pages";
 import { getAnnouncements, getCourses, getSchool } from "~services";
 import { createPageLoader } from "~utils";
@@ -50,6 +52,7 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, element: <HomePage />, loader: loadHomePage },
           { path: AppRoute.About, element: <AboutPage />, loader: loadAboutPage, handle: { title: "About us" } },
+          { path: AppRoute.Teachers, element: <TeachersPage />, loader: loadTeachersPage, handle: { title: "Teachers" } },
           { path: AppRoute.Academics, element: <AcademicsPage />, loader: loadAcademicsPage, handle: { title: "Academics" } },
           {
             path: AppRoute.CourseDetail,
@@ -95,6 +98,7 @@ export const routes: RouteObject[] = [
 const FIXED_PATHS: string[] = [
   AppRoute.Home,
   AppRoute.About,
+  AppRoute.Teachers,
   AppRoute.Academics,
   AppRoute.Admissions,
   AppRoute.Athletics,

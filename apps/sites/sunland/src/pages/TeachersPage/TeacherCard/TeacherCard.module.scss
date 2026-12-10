@@ -1,0 +1,19 @@
+.card {
+  @apply grid h-full grid-cols-[96px_minmax(0,1fr)] items-start gap-5 rounded-lg bg-white p-5;
+}
+
+.photo {
+  @apply w-24;
+
+  > div {
+    @apply rounded-full;
+  }
+}
+
+.body {
+  @apply min-w-0;
+}
+
+.name {
+  @apply m-0 mb-2 text-xl font-semibold leading-[1.3] text-primary;
+}
