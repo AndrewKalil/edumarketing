@@ -16,3 +16,7 @@ backend/seed-assets/
 
 # Encrypted backups produced by scripts/backup
 /backup/
+
+# Supabase staging secrets
+backend/supabase/.env.staging
+.env.staging
