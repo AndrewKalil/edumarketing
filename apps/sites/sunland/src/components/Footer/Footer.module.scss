@@ -16,7 +16,12 @@
 }
 
 .columns {
-  @apply grid grid-cols-[minmax(0,5fr)_repeat(3,minmax(0,2fr))] gap-12 narrow:grid-cols-2 narrow:gap-8;
+  @apply grid grid-cols-[minmax(0,5fr)_repeat(3,minmax(0,2fr))] gap-12 narrow:grid-cols-3 narrow:gap-x-4 narrow:gap-y-10;
+}
+
+// The brand block sits on its own centred row above the three link columns.
+.brand {
+  @apply narrow:col-span-3 narrow:flex narrow:flex-col narrow:items-center narrow:text-center;
 }
 
 // The brand link is never underlined.
