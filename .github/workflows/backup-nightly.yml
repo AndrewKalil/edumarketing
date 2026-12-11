@@ -21,6 +21,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - uses: supabase/setup-cli@v1
+        with:
+          version: 2.122.1
       - run: sudo apt-get update && sudo apt-get install -y age
       - run: bash scripts/backup/backup.sh
         env:
