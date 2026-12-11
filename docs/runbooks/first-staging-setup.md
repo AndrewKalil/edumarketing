@@ -45,6 +45,8 @@ From `backend/`:
 ```
 Run `link` with the token loaded, or it fails with a privileges error.
 
+Hosted projects do not auto-grant table privileges to the API roles. Migration `20260101011600_hosted_table_grants.sql` grants `select` to `authenticated` and full access to `service_role`; without it the admin fails after sign-in with `permission denied for table school_members` (42501). It is applied by `db push` like any other migration.
+
 ## 3. Expose `public_api` to the REST API
 `db push` does not carry the "exposed schemas" setting. Local `config.toml` exposes `public, public_api, graphql_public`; a new remote project exposes only `public, graphql_public`, so the site's reads fail. Set it with the Management API (a full `supabase config push` would also overwrite Auth settings):
 ```powershell
