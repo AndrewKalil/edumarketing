@@ -43,3 +43,5 @@ Custom SMTP, `otp_expiry = 86400`, redirect URLs for the admin, sign-ups disable
 | Site | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_SITE_URL` |
 
 The service-role key lives only in Supabase function environment and GitHub secrets. Never in a `VITE_` variable. CI fails if `service_role` appears under `apps/`.
+
+First-time manual setup of a hosted environment (Supabase, seeds, Storage, Cloudflare Pages): see `first-staging-setup.md`.
