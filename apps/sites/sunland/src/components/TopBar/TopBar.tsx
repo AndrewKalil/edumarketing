@@ -25,7 +25,7 @@ export const TopBar = () => {
           {teacherPortalUrl && (
             <a href={teacherPortalUrl} target="_blank" rel="noopener noreferrer">{PORTAL_LINKS_COPY.teacher}</a>
           )}
-          {phone && <a href={`tel:${phone}`} className={styles.regular}>{phone}</a>}
+          {phone && <a href={`tel:${phone}`}>{phone}</a>}
         </nav>
       </div>
     </div>

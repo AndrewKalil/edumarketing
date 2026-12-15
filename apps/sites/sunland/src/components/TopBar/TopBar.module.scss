@@ -11,7 +11,7 @@
 }
 
 .links {
-  @apply ml-auto flex gap-[22px];
+  @apply ml-auto flex gap-[22px] narrow:gap-4;
 
   a {
     @apply text-white no-underline narrow:flex narrow:min-h-[44px] narrow:items-center;
@@ -26,7 +26,7 @@
   }
 }
 
-// With a portal link set, the narrow bar keeps only the portal links.
+// With a portal link set, the narrow bar keeps the portal links and the phone number.
 .hasPortals .regular {
   @apply narrow:hidden;
 }
