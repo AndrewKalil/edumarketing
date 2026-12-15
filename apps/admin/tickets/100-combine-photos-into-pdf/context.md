@@ -7,7 +7,7 @@
 Photos dropped together become separate documents, so the site can offer only one of them. Staff want one downloadable PDF.
 
 ## End state
-A drop on the Documents page (and wherever `DocumentUploadPanel` is used):
+A drop in `DocumentUploadPanel` (the upload dialog and the empty Documents page; Replace in the setup dialog uses `FileField` and is unchanged):
 
 | Dropped | Result |
 |---|---|

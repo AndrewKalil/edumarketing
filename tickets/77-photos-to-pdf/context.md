@@ -19,12 +19,12 @@ The Uniform guide had two documents (`uniform_1`, `uniform_2`) while the site's 
 - Photo order is the order of selection; the order step is a separate, later child (101).
 
 ## Scope
-In: admin Documents drop zone and setup-dialog Replace (same upload panel). Out: backend, the Sunland site and `packages/domain`; the Lunch page strip (`TermMenuStrip`, one photo, unchanged); editing or reordering pages of an already stored PDF; tests (paused).
+In: admin Documents drop zone (`DocumentUploadPanel`, used by the upload dialog and the empty Documents page); Replace in the setup dialog (`FileField`) is unchanged. Out: backend, the Sunland site and `packages/domain`; the Lunch page strip (`TermMenuStrip`, one photo, unchanged); editing or reordering pages of an already stored PDF; tests (paused).
 
 ## Children
 | Status | Area | Ticket | Folder |
 |---|---|---|---|
-| todo | Admin | combine photos into one PDF on drop | `apps/admin/tickets/100-combine-photos-into-pdf` |
+| partial: built, browser QA pending | Admin | combine photos into one PDF on drop | `apps/admin/tickets/100-combine-photos-into-pdf` |
 | todo | Admin | choose the page order of the photos | `apps/admin/tickets/101-photo-order-step` |
 
 ## Order

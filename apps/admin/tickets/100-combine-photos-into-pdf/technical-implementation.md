@@ -3,7 +3,7 @@
 New dependency: `pnpm --filter admin add pdf-lib`. (WebP and PNG are decoded by the browser canvas, so pdf-lib only ever embeds JPEG.)
 
 ## 1. Constants
-`constants/` (the file that holds `DOCUMENT_UPLOAD_MAX_FILES`): add `DOCUMENT_COMBINE_MAX_FILES = 20`.
+`constants/documents.ts` (next to `DOCUMENT_UPLOAD_MAX_FILES`): add `DOCUMENT_COMBINE_MAX_FILES = 20`.
 
 `utils/combineDocuments/combineDocuments.constants.ts`:
 ```ts
@@ -14,9 +14,9 @@ export const PHOTO_MAX_SIDE_PIXELS = 1600;
 export const PHOTO_JPEG_QUALITIES = [0.82, 0.7, 0.6];   // tried in order until the result fits
 export const PHOTO_SHRUNK_MAX_SIDE_PIXELS = 1200;        // last resort
 export const COMBINED_MIME_TYPE = "application/pdf";
-export enum CombineRefusal { TooManyPdfs = "too-many-pdfs", PdfUnreadable = "pdf-unreadable", TooLarge = "too-large" }
+export enum CombineRefusal { TooManyPdfs = "too-many-pdfs", PdfUnreadable = "pdf-unreadable", PhotoUnreadable = "photo-unreadable", TooLarge = "too-large" }
 ```
-Copy for the messages goes in `DocumentUploadPanel.constants.ts` (`DOCUMENT_UPLOAD_COPY`: `combining`, `mixedPdfs`, `pdfUnreadable`, `combinedTooLarge(sizeLabel)`).
+Copy for the messages goes in `DocumentUploadPanel.constants.ts` (`DOCUMENT_UPLOAD_COPY`: `combining`, `mixedPdfs`, `pdfUnreadable`, `combinedTooLarge(sizeLabel)`). `tooManyFiles` and `dropHint` become functions of the limit, and the drop hint says "Up to 20 photos, or 5 PDFs, at a time".
 
 ## 2. `utils/combineDocuments/` (module: `combineDocuments.ts`, `.utils.ts`, `.types.ts`, `.constants.ts`, `index.ts`)
 ```ts
@@ -62,3 +62,8 @@ pnpm --filter admin typecheck
 npx eslint --fix <each changed file>
 ```
 No colour or radius literals. At most 15 files per commit: split the `combineDocuments` module, then the drop wiring.
+
+## As built
+- `ENCODED_PHOTO_MIME_TYPE` (not `JPEG_MIME_TYPE`, which `processImage` already exports). `PHOTO_ATTEMPTS` holds the four size/quality tries. `willCombineFiles` is exported for ticket 101.
+- A photo the browser cannot decode is refused with "We could not read one of the photos." (`PhotoUnreadable`).
+- Typecheck and eslint pass. Not run in a browser yet (canvas and PDF output are unchecked).
