@@ -5,7 +5,7 @@ import type { MovePhotoOptions } from "../PhotoOrderCard/PhotoOrderCard.types";
 import type { PhotoOrderItem, UsePhotoOrderOptions } from "./PhotoOrderDialog.types";
 
 export const usePhotoOrder = (options: UsePhotoOrderOptions) => {
-  const { photos, hasPdf, onConfirm } = options;
+  const { photos, hasPdf, onCombine, onKeepSeparate } = options;
   const [items, setItems] = useState<PhotoOrderItem[]>(() => photos.map((file) => ({ id: crypto.randomUUID(), file })));
   const minimum = hasPdf ? MIN_PHOTOS_WITH_PDF : MIN_PHOTOS_WITHOUT_PDF;
 
@@ -27,7 +27,17 @@ export const usePhotoOrder = (options: UsePhotoOrderOptions) => {
     });
   }, []);
 
-  const onConfirmHandler = useCallback(() => onConfirm(items.map((item) => item.file)), [items, onConfirm]);
+  const onCombineHandler = useCallback(() => onCombine(items.map((item) => item.file)), [items, onCombine]);
+  const onKeepSeparateHandler = useCallback(() => onKeepSeparate(items.map((item) => item.file)), [items, onKeepSeparate]);
 
-  return { items, minimum, isConfirmDisabled: items.length < minimum, onReorderHandler, onRemoveHandler, onMoveHandler, onConfirmHandler };
+  return {
+    items,
+    isCombineDisabled: items.length < minimum,
+    isKeepSeparateDisabled: items.length === 0,
+    onReorderHandler,
+    onRemoveHandler,
+    onMoveHandler,
+    onCombineHandler,
+    onKeepSeparateHandler,
+  };
 };

@@ -12,7 +12,7 @@ const ICON_SIZE = 28;
 // Drop zone for the upload modal and the empty state of the Documents page. Files that pass the checks leave
 // straight away; only problems stay on screen.
 export const DocumentUploadPanel = (props: DocumentUploadPanelProps) => {
-  const { notice, rejected, isChecking, isCombining, pending, onFilesAddedHandler, onConfirmOrderHandler, onCancelOrderHandler } = useDocumentUpload(props);
+  const { notice, rejected, isChecking, isCombining, pending, onFilesAddedHandler, onCombineHandler, onKeepSeparateHandler, onCancelOrderHandler } = useDocumentUpload(props);
 
   const busyTitle = isCombining ? DOCUMENT_UPLOAD_COPY.combining : DOCUMENT_UPLOAD_COPY.checking;
   const title = isChecking || isCombining ? busyTitle : DOCUMENT_UPLOAD_COPY.dropTitle;
@@ -31,7 +31,8 @@ export const DocumentUploadPanel = (props: DocumentUploadPanelProps) => {
           pdfName={pending.pdf?.name ?? null}
           photos={pending.photos}
           onCancel={onCancelOrderHandler}
-          onConfirm={onConfirmOrderHandler}
+          onCombine={onCombineHandler}
+          onKeepSeparate={onKeepSeparateHandler}
         />
       )}
       {notice !== null && <Alert type="error" showIcon title={notice} />}

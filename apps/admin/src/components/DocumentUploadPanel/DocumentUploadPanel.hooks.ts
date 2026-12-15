@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { ChangeOp } from "@edumarketing/domain";
+import { ChangeOp, DocumentType } from "@edumarketing/domain";
 
 import { DOCUMENT_COMBINE_MAX_FILES, DOCUMENT_UPLOAD_MAX_FILES, UploadRefusal } from "~constants";
 import { useCurrentSchool } from "~hooks";
@@ -11,7 +11,7 @@ import type { DroppedDocument } from "~hooks";
 import { MAX_DOCUMENT_BYTES, getFileErrorMessage, validateDocumentFile } from "../FileField";
 import { DOCUMENT_UPLOAD_COPY, DOCUMENT_EXTENSION_PATTERN } from "./DocumentUploadPanel.constants";
 import { getTypeValues } from "./DocumentUploadPanel.utils";
-import type { DocumentUploadPanelProps, PendingDrop, RejectedFile } from "./DocumentUploadPanel.types";
+import type { CreateDocumentsOptions, DocumentUploadPanelProps, PendingDrop, RejectedFile } from "./DocumentUploadPanel.types";
 
 // Drop PDFs or photos: check the files, ask for the page order when photos will be merged, then create the draft documents right away.
 // The uploads themselves run in the background (useDocumentUploads); the setup modal opens straight after the drop.
@@ -70,12 +70,13 @@ export const useDocumentUpload = (options: DocumentUploadPanelProps) => {
     [schoolId],
   );
 
-  // Merge photos into one PDF when there are several, then create one draft document per resulting file right away.
+  // Optionally merge the photos into one Uniform guide PDF, then create one draft document per resulting file right away.
   const createDocuments = useCallback(
-    async (files: File[]) => {
+    async (options: CreateDocumentsOptions) => {
+      const { files, isMerge } = options;
       setIsCombining(true);
       try {
-        const combined = await combineDocuments({ files, maxBytes: MAX_DOCUMENT_BYTES });
+        const combined = isMerge ? await combineDocuments({ files, maxBytes: MAX_DOCUMENT_BYTES }) : { isCombined: false as const, files };
         if ("refusal" in combined) {
           setNotice(
             combined.refusal === CombineRefusal.TooLarge
@@ -98,7 +99,7 @@ export const useDocumentUpload = (options: DocumentUploadPanelProps) => {
             value: toSnakeCaseKeys({
               name: item.file.name.replace(DOCUMENT_EXTENSION_PATTERN, ""),
               schoolYearId: startingYearId,
-              ...getTypeValues({ presetType }),
+              ...(isMerge ? { type: DocumentType.UniformGuide } : getTypeValues({ presetType })),
             }),
           })),
         });
@@ -118,24 +119,33 @@ export const useDocumentUpload = (options: DocumentUploadPanelProps) => {
       try {
         if (!(await checkFiles(files))) return;
         const pdfs = files.filter((file) => file.type === PDF_MIME_TYPE);
-        // Several PDFs with photos is refused by the merge itself, with its message, so it skips the order step.
-        if (willCombineFiles(files) && pdfs.length <= 1) {
+        // Only a Uniform guide is merged, and only when the person says so; the screen's own preset type (lunch menus) never is.
+        if (presetType === undefined && willCombineFiles(files) && pdfs.length <= 1) {
           setPending({ pdf: pdfs[0] ?? null, photos: files.filter((file) => file.type !== PDF_MIME_TYPE) });
           return;
         }
-        await createDocuments(files);
+        await createDocuments({ files, isMerge: false });
       } finally {
         setIsChecking(false);
       }
     },
-    [checkFiles, createDocuments],
+    [checkFiles, createDocuments, presetType],
   );
 
-  const onConfirmOrderHandler = useCallback(
+  const onCombineHandler = useCallback(
     async (photos: File[]) => {
       const pdf = pending?.pdf ?? null;
       setPending(null);
-      await createDocuments(pdf ? [pdf, ...photos] : photos);
+      await createDocuments({ files: pdf ? [pdf, ...photos] : photos, isMerge: true });
+    },
+    [pending, createDocuments],
+  );
+
+  const onKeepSeparateHandler = useCallback(
+    async (photos: File[]) => {
+      const pdf = pending?.pdf ?? null;
+      setPending(null);
+      await createDocuments({ files: pdf ? [pdf, ...photos] : photos, isMerge: false });
     },
     [pending, createDocuments],
   );
@@ -151,5 +161,5 @@ export const useDocumentUpload = (options: DocumentUploadPanelProps) => {
     [addFiles],
   );
 
-  return { notice, rejected, isChecking, isCombining, pending, onFilesAddedHandler, onConfirmOrderHandler, onCancelOrderHandler };
+  return { notice, rejected, isChecking, isCombining, pending, onFilesAddedHandler, onCombineHandler, onKeepSeparateHandler, onCancelOrderHandler };
 };

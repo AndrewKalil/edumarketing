@@ -7,7 +7,7 @@ export const DOCUMENT_ACCEPT = DOCUMENT_MIME_TYPES.join(",");
 
 export const DOCUMENT_UPLOAD_COPY = {
   dropTitle: "Drop PDFs or photos here, or choose files",
-  dropHint: `Up to ${DOCUMENT_COMBINE_MAX_FILES} photos, or ${DOCUMENT_UPLOAD_MAX_FILES} PDFs, at a time, 10 MB each. Photos dropped together become one PDF.`,
+  dropHint: `Up to ${DOCUMENT_COMBINE_MAX_FILES} photos, or ${DOCUMENT_UPLOAD_MAX_FILES} PDFs, at a time, 10 MB each.`,
   checking: "Checking your files...",
   tooManyFiles: (limit: number) => `You can upload up to ${limit} files at a time.`,
   combining: "Combining your files...",

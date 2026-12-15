@@ -23,6 +23,12 @@ export interface PendingDrop {
   photos: File[];
 }
 
+export interface CreateDocumentsOptions {
+  files: File[];
+  // Merge the photos (and the PDF, if any) into one Uniform guide PDF instead of keeping each file as it is.
+  isMerge: boolean;
+}
+
 export interface GetTypeValuesOptions {
   presetType: DocumentType | undefined;
 }

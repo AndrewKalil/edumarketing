@@ -5,8 +5,10 @@ export interface PhotoOrderDialogProps {
   pdfName: string | null;
   // In the order they were selected.
   photos: File[];
-  // The photos in the chosen order.
-  onConfirm: (photos: File[]) => void;
+  // Make one Uniform guide PDF; the photos in the chosen order.
+  onCombine: (photos: File[]) => void;
+  // Keep every file as its own document.
+  onKeepSeparate: (photos: File[]) => void;
   onCancel: () => void;
 }
 
@@ -25,5 +27,6 @@ export interface GetPhotoCardOptions {
 export interface UsePhotoOrderOptions {
   photos: File[];
   hasPdf: boolean;
-  onConfirm: (photos: File[]) => void;
+  onCombine: (photos: File[]) => void;
+  onKeepSeparate: (photos: File[]) => void;
 }

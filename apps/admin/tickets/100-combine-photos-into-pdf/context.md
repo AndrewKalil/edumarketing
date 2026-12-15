@@ -7,23 +7,20 @@
 Photos dropped together become separate documents, so the site can offer only one of them. Staff want one downloadable PDF.
 
 ## End state
-A drop in `DocumentUploadPanel` (the upload dialog and the empty Documents page; Replace in the setup dialog uses `FileField` and is unchanged):
+`combineDocuments` is the merge engine; **ticket 101 decides when it runs**. It runs only when the person chooses "Combine into a Uniform guide" for a drop of:
 
-| Dropped | Result |
+| Chosen files | Result |
 |---|---|
-| 1 PDF | One document, the PDF as is |
-| 2+ PDFs | One document per PDF, as today |
-| 1 photo | One document, the photo as is (ticket 96, lunch menus) |
-| 2+ photos | **One** document: a new PDF, one page per photo |
-| 1 PDF + 1+ photos | **One** document: the PDF's pages, then one page per photo |
-| 2+ PDFs + photos | Refused: "Add photos to one PDF at a time." Nothing uploads |
+| 2+ photos | One new PDF, one page per photo |
+| 1 PDF + 1+ photos | The PDF's pages, then one page per photo |
 
-- The new document is named from the PDF if there is one, otherwise from the first photo (without extension). Staff can rename it in the setup dialog as now.
-- Up to 20 files in a drop that contains photos (otherwise 5, as now). Each file is still checked (real header, ≤ 10 MB).
+- The document is named from the PDF if there is one, otherwise from the first photo (without extension); staff can rename it in the setup dialog. Its type is Uniform guide.
+- Up to 20 files in a drop that contains photos (otherwise 5). Each file is still checked (real header, ≤ 10 MB).
 - A page is A4, portrait or landscape to suit the photo; the photo is scaled to fit with a margin and centred, never stretched.
-- If the finished PDF is over 10 MB, the drop is refused: "The combined PDF is 14 MB, over the 10 MB limit. Remove some photos and try again."
-- A PDF that cannot be opened for adding pages (password-protected or damaged) is refused: "We can't add photos to this PDF. Upload the photos on their own, or use an unprotected PDF."
+- Over 10 MB after shrinking: "The combined PDF is 14 MB, over the 10 MB limit. Remove some photos and try again."
+- A PDF that cannot be opened (password-protected or damaged): "We can't add photos to this PDF. Upload the photos on their own, or use an unprotected PDF."
 - While merging, the panel shows "Combining your files…".
+- Without that choice (PDF only, one photo, several PDFs, a preset type, or "Keep as separate files") nothing is merged and files upload one document each, as before.
 
 ## Builds on
 `apps/admin/tickets/47-document-upload-modal`, `96-document-photo-upload`

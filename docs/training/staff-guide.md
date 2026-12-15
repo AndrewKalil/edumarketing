@@ -123,8 +123,7 @@ iPhone photos sometimes come in a format the admin cannot read. Send them as JPG
 
 1. Open **Documents** and press **+** (**Upload documents**).
 2. Drop up to 5 PDFs at a time, 10 MB each.
-   - Drop several photos together (or one PDF and some photos) and they become **one PDF**, up to 20 photos at a time. The photos go in the order you selected them, after the PDF's own pages. One photo on its own stays a photo.
-   - Several PDFs together with photos is not accepted. Add photos to one PDF at a time.
+   - Drop several photos together (or one PDF and some photos) and you are asked whether to **combine them into one Uniform guide PDF**. Put the pages in order, then choose **Combine into a Uniform guide**, or **Keep as separate files** to upload each as its own document. Only a Uniform guide is ever combined. Up to 20 photos at a time.
 3. For each file, choose its **Document type** (and **School year** or grade where asked) in **Set up document**.
 
 To swap a file for a newer version, open the document and use **Replace file**. Pages that link to it use the new file once the change is published.

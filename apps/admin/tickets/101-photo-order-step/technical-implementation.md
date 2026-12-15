@@ -39,3 +39,8 @@ At most 15 files per commit.
 - The dialog is mounted only while a drop is pending (`pending` in `useDocumentUpload`), so its order state starts fresh each time. Previews are created and released per `PhotoOrderCard`.
 - `addFiles` is split into `checkFiles` and `createDocuments`; several PDFs with photos skip the dialog and get the merge's own refusal.
 - Typecheck and eslint pass. Not run in a browser yet.
+
+## Revised (merge only for a Uniform guide)
+- Dialog props are now `onCombine(photos)`, `onKeepSeparate(photos)`, `onCancel`. `createDocuments({ files, isMerge })` merges only when `isMerge` and then sets `type` to `DocumentType.UniformGuide`.
+- The dialog opens only when `presetType` is undefined, `willCombineFiles(files)` and there is at most one PDF.
+- Staff guide and drop hint updated: "Photos dropped together become one PDF" is gone.

@@ -5,7 +5,7 @@
 - [ ] Drop 1 PDF alone: one document, byte-for-byte the same file
 - [ ] Drop 2 PDFs: two documents, as before
 - [ ] Drop 1 photo alone: one document that is still a photo (Lunch menu flow of ticket 96 still works)
-- [ ] Drop 2 PDFs and 1 photo: nothing uploads and "Add photos to one PDF at a time." shows
+- [ ] Drop 2 PDFs and 1 photo: no dialog; three separate documents
 - [ ] A wide photo gets a landscape page, a tall one a portrait page; neither is stretched
 - [ ] A PNG with a transparent background shows on white, not black
 - [ ] A WebP photo is included
