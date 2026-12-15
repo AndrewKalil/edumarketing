@@ -8,7 +8,7 @@
 
 // Same line as every other month, only its colour changes.
 .currentRule {
-  @apply !border-accent;
+  @apply border-accent !important;
 }
 
 .badge {
