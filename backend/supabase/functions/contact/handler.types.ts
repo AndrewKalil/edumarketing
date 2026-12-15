@@ -25,9 +25,25 @@ export interface StoreMessageInput {
   ipHash: string;
 }
 
+export interface AbuseCountsInput {
+  schoolId: string;
+  ipHash: string;
+  email: string;
+  body: string;
+}
+
+export interface AbuseCounts {
+  ipHour: number;
+  ipDay: number;
+  emailHour: number;
+  schoolHour: number;
+  schoolEmailedDay: number;
+  isDuplicate: boolean;
+}
+
 export interface ContactDeps {
   getSchool: (slug: string) => Promise<ContactSchool | null>;
-  recentCount: (schoolId: string, ipHash: string) => Promise<number>;
+  abuseCounts: (input: AbuseCountsInput) => Promise<AbuseCounts>;
   storeMessage: (input: StoreMessageInput) => Promise<{ id: string }>;
   markEmailed: (messageId: string) => Promise<void>;
   sendEmail: SendEmail;

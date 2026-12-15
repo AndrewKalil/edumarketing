@@ -27,13 +27,22 @@ const buildDeps = (): ContactDeps => {
         contactTopics: profile?.contact_topics ?? [],
       };
     },
-    recentCount: async (schoolId, ipHash) => {
-      const { data, error } = await service.rpc("contact_recent_count", {
-        p_school: schoolId,
-        p_ip_hash: ipHash,
+    abuseCounts: async (input) => {
+      const { data, error } = await service.rpc("contact_abuse_counts", {
+        p_school: input.schoolId,
+        p_ip_hash: input.ipHash,
+        p_email: input.email,
+        p_body: input.body,
       });
       if (error) throw error;
-      return data ?? 0;
+      return {
+        ipHour: data.ip_hour,
+        ipDay: data.ip_day,
+        emailHour: data.email_hour,
+        schoolHour: data.school_hour,
+        schoolEmailedDay: data.school_emailed_day,
+        isDuplicate: data.is_duplicate,
+      };
     },
     storeMessage: async (input) => {
       const { data, error } = await service

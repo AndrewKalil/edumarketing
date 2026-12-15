@@ -10,12 +10,12 @@ import { assertPost, readJsonBody } from "../_shared/guard.ts";
 import {
   CONTACT_SUBJECT_PREFIX,
   ContactErrorCode,
-  HONEYPOT_FIELD,
   FIELD_ERROR_TOPIC,
+  HONEYPOT_FIELD,
   HTTP_TOO_MANY_REQUESTS,
-  RATE_LIMIT_PER_HOUR,
+  SCHOOL_EMAILS_PER_DAY,
 } from "./constants.ts";
-import { clientIp, hashIp, renderMessageEmail } from "./contact.utils.ts";
+import { clientIp, hashIp, isOverLimit, renderMessageEmail } from "./contact.utils.ts";
 import type { ContactDeps, ContactSchool } from "./handler.types.ts";
 import { ContactInvalidError, parseContact } from "./schema.ts";
 
@@ -51,7 +51,15 @@ export const handleContact = async (
     }
 
     const ipHash = await hashIp(clientIp(request), deps.salt);
-    if ((await deps.recentCount(school.id, ipHash)) >= RATE_LIMIT_PER_HOUR) {
+    const counts = await deps.abuseCounts({
+      schoolId: school.id,
+      ipHash,
+      email: input.email,
+      body: input.message,
+    });
+    // The same person sending the same text again (a double click, a retry): answer success, store nothing.
+    if (counts.isDuplicate) return jsonResponse(HTTP_OK, { ok: true }, request);
+    if (isOverLimit(counts)) {
       return jsonResponse(
         HTTP_TOO_MANY_REQUESTS,
         { ok: false, code: ContactErrorCode.RateLimited },
@@ -77,6 +85,12 @@ export const handleContact = async (
         { ok: false, code: ContactErrorCode.StoreFailed },
         request,
       );
+    }
+
+    // Daily email budget spent: the message is stored for staff in Messages, but no more email goes out today.
+    if (counts.schoolEmailedDay >= SCHOOL_EMAILS_PER_DAY) {
+      console.warn("contact email budget spent for school", school.id);
+      return jsonResponse(HTTP_OK, { ok: true }, request);
     }
 
     try {

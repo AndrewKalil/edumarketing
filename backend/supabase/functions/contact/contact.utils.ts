@@ -2,9 +2,19 @@ import { escapeHtml } from "../_shared/email.utils.ts";
 import {
   HEADER_CLOUDFLARE_IP,
   HEADER_FORWARDED_FOR,
+  IP_LIMIT_PER_DAY,
+  IP_LIMIT_PER_HOUR,
+  SCHOOL_LIMIT_PER_HOUR,
+  SENDER_EMAIL_LIMIT_PER_HOUR,
   UNKNOWN_IP,
 } from "./constants.ts";
-import type { MessageEmailInput } from "./handler.types.ts";
+import type { AbuseCounts, MessageEmailInput } from "./handler.types.ts";
+
+export const isOverLimit = (counts: AbuseCounts): boolean =>
+  counts.ipHour >= IP_LIMIT_PER_HOUR ||
+  counts.ipDay >= IP_LIMIT_PER_DAY ||
+  counts.emailHour >= SENDER_EMAIL_LIMIT_PER_HOUR ||
+  counts.schoolHour >= SCHOOL_LIMIT_PER_HOUR;
 
 export const clientIp = (request: Request): string => {
   const cloudflare = request.headers.get(HEADER_CLOUDFLARE_IP);

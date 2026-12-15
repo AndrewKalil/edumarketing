@@ -36,3 +36,5 @@ Tickets 16 (`messages`, done), 23 (`_shared`).
 - `sunland-website-project/docs/04_TECHNICAL_DESIGN.md` §8
 - `sunland-website-project/docs/07_DESIGN_SYSTEM.md` §6.10, §13.1 (copy), §11.20
 - `sunland-design-pdfs/02_public-states/13_contact-form-states.pdf`
+
+**Abuse limits (added 2026-12-15).** The free email plan allows 300 a day across all schools, so one visitor must not use it up. `contact_abuse_counts` (migration `20260101012100`) returns the last day's counts for one school; thresholds are constants in `contact/constants.ts`: 5 per IP per hour, 10 per IP per day, 3 per sender address per hour, 30 per school per hour (all answer 429). An identical message (same address and text) in 24 hours gets a normal success and is not stored. Past `SCHOOL_EMAILS_PER_DAY` (40) the message is stored but not emailed. The email retry job, when built, must respect that same daily cap.
