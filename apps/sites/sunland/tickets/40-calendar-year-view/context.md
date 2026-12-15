@@ -8,7 +8,7 @@ The Events section lists the whole school year, so this month is hard to find.
 
 ## What you will have at the end
 - `/calendar`, Events: previous, current and next month, and "View the full year".
-- `/calendar/view`: one calendar grid per month of the school year, with events, holidays, term dates and today marked. On phones, a day-by-day list.
+- `/calendar/view`: one calendar grid per month of the school year, with events, holidays, term dates and today marked, every day the same size. On phones, a day-by-day list.
 
 ## Builds on
 `06-calendar`, `21-calendar-pdf`; `packages/domain/tickets/22-calendar-export`.

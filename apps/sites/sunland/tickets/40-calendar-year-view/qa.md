@@ -16,7 +16,8 @@
 - [ ] The first grid is the school year's first month and the last is its last month
 - [ ] Every event, holiday and term first and last day is on the same day as in the printable PDF
 - [ ] An event over several days appears on each of them
-- [ ] A busy day shows all its entries, none cut off
+- [ ] Every day box is the same size; a long entry is cut with an ellipsis on one line
+- [ ] Hovering a day shows all its entries in a tooltip, including ones that do not fit in the box
 - [ ] Holidays are tinted, term dates are solid, today is ringed, past days are grey
 - [ ] A month with a mid-term note shows it under the grid
 - [ ] Month links land with the month heading visible below the sticky bar
@@ -24,7 +25,7 @@
 - [ ] Subscribe and Download printable calendar work as on /calendar
 - [ ] The Events menu item is highlighted
 - [ ] Opening the address directly, or reloading it, shows the page
-- [ ] On a phone each month is a list of days with entries, and no page scrolls sideways at 360px
+- [ ] On a phone each month is a list of days with entries, in full (no ellipsis), and no page scrolls sideways at 360px
 - [ ] With term dates to be confirmed, the page still shows events and holidays
 
 ## Unchanged

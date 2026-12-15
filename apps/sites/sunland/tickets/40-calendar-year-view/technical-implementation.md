@@ -61,7 +61,7 @@ Move `getEntryText` and `getMonthNotes` from `calendarPdf.utils.ts` to `Calendar
 | `JumpBar/` | Month links and the legend |
 | `MonthTable/` | Desktop grid |
 | `MonthList/` | Phone list |
-| `EntryLabel/` | One entry, styled by kind |
+| `EntryLabel/` | One entry, styled by kind; `isSingleLine` truncates it for the grid |
 
 `getYearView` uses `buildCalendarEntries` and `buildMonthGrids` with `getYearRange`, the same calls as the PDF, so the two always agree (including the stretch to an entry outside the school year). It precomputes everything the components show:
 ```ts
@@ -72,7 +72,7 @@ export interface YearMonth { key: string; label: string; shortLabel: string; isC
 The data uses `CALENDAR_QUERY_KEY`, so both pages share one cache.
 
 ### Layout
-- `MonthTable`: `h2` "December 2026", then a `<table>` with `table-layout: fixed`, weekday `<th>`s Sunday first. Cells grow to fit every entry; nothing is cut or counted as "+N more". Mid-term notes under the table.
+- `MonthTable`: `h2` "December 2026", then a `<table>` with `table-layout: fixed`, weekday `<th>`s Sunday first. Every day cell is the same size (128px high; contents clipped at 112px). Each entry is one line cut with an ellipsis, and the cell's `title` lists every entry, one per line, so clipped ones stay readable on hover. The phone list is not clipped. Mid-term notes under the table.
 - Cells: holiday `bg-tint-1`; outside the month `bg-tint-2`; today a 2px `accent` inset ring and "Today"; past day numbers and ordinary events `text-muted`.
 - Entries: event plain; holiday bold primary; term start or end white on primary.
 - `MonthList` replaces the table below `narrow` (960px): only days that have entries. Both are rendered and CSS shows one, so the pre-rendered page is right on any screen.
@@ -81,6 +81,7 @@ The data uses `CALENDAR_QUERY_KEY`, so both pages share one cache.
 - Colours are theme tokens only.
 
 ## Not included
+A tooltip on touch screens (the phone list shows everything instead).
 Event attachments and links are not shown in the grid; they remain in the three months on `/calendar`.
 
 ## Commits
