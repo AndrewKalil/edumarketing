@@ -19,6 +19,8 @@ export interface School {
   admissionsYearLabel: string | null;
   showAthleticsRequirements: boolean;
   athleticsRequirementsMd: string | null;
+  parentPortalUrl: string | null;
+  teacherPortalUrl: string | null;
   brandPrimary: string | null;
   brandAccent: string | null;
   themeTokens: Record<string, string>;

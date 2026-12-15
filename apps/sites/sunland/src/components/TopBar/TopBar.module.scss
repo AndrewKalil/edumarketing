@@ -25,3 +25,8 @@
     @apply outline-accent-on-dark;
   }
 }
+
+// With a portal link set, the narrow bar keeps only the portal links.
+.hasPortals .regular {
+  @apply narrow:hidden;
+}
