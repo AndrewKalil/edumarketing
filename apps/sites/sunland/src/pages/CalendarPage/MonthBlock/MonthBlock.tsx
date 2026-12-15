@@ -1,5 +1,6 @@
 import cn from "classnames";
 
+import { EVENTS_COPY } from "~constants/copy/calendar";
 import ui from "~styles/ui.module.scss";
 
 import { EventRow } from "../EventRow";
@@ -8,11 +9,15 @@ import type { MonthBlockProps } from "./MonthBlock.types";
 
 export const MonthBlock = (props: MonthBlockProps) => {
   const { month } = props;
-  const { label, events, hasPassed } = month;
+  const { label, events, hasPassed, isCurrent } = month;
 
   return (
     <div>
-      <h3 className={cn(styles.heading, hasPassed && styles.past)}>{label}</h3>
+      <h3 className={cn(styles.heading, hasPassed && styles.past, isCurrent && styles.current)}>
+        {label}
+        {isCurrent && <span className={styles.badge}>{EVENTS_COPY.thisMonth}</span>}
+      </h3>
+      {events.length === 0 && <p className={cn(ui.muted, styles.empty)}>{EVENTS_COPY.emptyMonth}</p>}
       <ul className={ui.rows}>
         {events.map((event) => (
           <EventRow event={event} key={event.id} />

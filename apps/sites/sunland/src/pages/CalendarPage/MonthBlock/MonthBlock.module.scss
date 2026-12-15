@@ -5,3 +5,15 @@
 .past {
   @apply text-muted;
 }
+
+.current {
+  @apply border-0 border-b-[3px] border-solid border-accent pb-2;
+}
+
+.badge {
+  @apply ml-3 align-middle text-sm font-normal text-muted;
+}
+
+.empty {
+  @apply m-0 text-[15px];
+}

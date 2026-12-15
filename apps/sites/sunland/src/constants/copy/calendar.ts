@@ -45,7 +45,9 @@ export const TERMS_COPY = {
 
 export const EVENTS_COPY = {
   heading: "Events",
-  noUpcoming: "There are no upcoming events posted at the moment.",
+  viewYear: "View the full year",
+  thisMonth: "This month",
+  emptyMonth: "No events posted for this month yet.",
   emptyTitle: "Events",
   emptyText: "Events for this school year haven't been posted yet.",
   past: "(past)",
@@ -56,4 +58,14 @@ export const HOLIDAYS_COPY = {
   note: "The school is closed on these days.",
   emptyTitle: "Public holidays",
   emptyText: "Public holidays for this year will be listed soon.",
+};
+
+export const CALENDAR_YEAR_COPY = {
+  crumb: "Full year",
+  lede: "Every event, holiday and term date of the school year.",
+  jumpLabel: "Jump to a month",
+  legendHoliday: "Holiday, school closed",
+  legendTerm: "Term date",
+  today: "Today",
+  emptyMonth: "Nothing posted for this month yet.",
 };

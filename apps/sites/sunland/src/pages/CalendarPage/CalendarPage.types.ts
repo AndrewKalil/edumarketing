@@ -12,6 +12,8 @@ export interface CalendarEvent extends SchoolEvent {
 export interface CalendarMonth {
   key: string;
   label: string;
+  isCurrent: boolean;
+  // The month is before today's month.
   hasPassed: boolean;
   events: CalendarEvent[];
 }
@@ -19,6 +21,12 @@ export interface CalendarMonth {
 export interface CalendarView {
   terms: Term[];
   months: CalendarMonth[];
-  hasUpcoming: boolean;
+  hasEvents: boolean;
   holidays: SchoolEvent[];
+}
+
+export interface MonthWindowOptions {
+  range: { from: string; to: string };
+  // "2026-12"
+  todayKey: string;
 }

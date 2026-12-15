@@ -2,6 +2,7 @@ import { CalendarEntryKind } from "@edumarketing/domain";
 
 import { PDF_COPY } from "~constants/copy/calendar";
 
+import { getEntryText } from "../../CalendarPage.utils";
 import {
   CELL_PADDING,
   DAY_NUMBER_HEIGHT,
@@ -19,7 +20,6 @@ import {
   WEEKDAYS,
 } from "./calendarPdf.constants";
 import { drawFrame } from "./calendarPdf.frame";
-import { getEntryText } from "./calendarPdf.utils";
 import type { DayCellInput, EntryBlock, MonthPageInput } from "./calendarPdf.types";
 
 const isBoldKind = (kind: CalendarEntryKind): boolean => kind !== CalendarEntryKind.Event;

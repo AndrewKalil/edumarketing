@@ -6,6 +6,7 @@ export enum AppRoute {
   Athletics = "/athletics",
   Achievements = "/achievements",
   Calendar = "/calendar",
+  CalendarYear = "/calendar/view",
   Gallery = "/gallery",
   Resources = "/resources",
   Announcements = "/announcements",

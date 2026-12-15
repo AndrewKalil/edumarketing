@@ -5,3 +5,5 @@ export enum CalendarSectionId {
   Events = "events",
   Holidays = "holidays",
 }
+
+export const MONTH_WINDOW_SIZE = 3;

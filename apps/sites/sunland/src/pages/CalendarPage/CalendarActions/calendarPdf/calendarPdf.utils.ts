@@ -1,16 +1,9 @@
-import { formatTime, getDaySpan, toTermName } from "@edumarketing/domain";
+import { formatTime, getDaySpan } from "@edumarketing/domain";
 import type { CalendarEntry, MonthGrid } from "@edumarketing/domain";
 
 import { PDF_COPY } from "~constants/copy/calendar";
 import { formatCalendarDay } from "~utils";
-import type { School, Term } from "~services";
-
-// "3:00 pm Sports day" on the first day; the title alone for all-day entries and later days.
-export const getEntryText = (entry: CalendarEntry, options: { date: string; timezone: string }): string => {
-  const { date, timezone } = options;
-  if (entry.isAllDay || getDaySpan(entry, timezone).firstDay !== date) return entry.title;
-  return `${formatTime(entry.startsAt, timezone)} ${entry.title}`;
-};
+import type { School } from "~services";
 
 export const getListDate = (entry: CalendarEntry, timezone: string): string => {
   const { firstDay, lastDay } = getDaySpan(entry, timezone);
@@ -28,16 +21,6 @@ export const getMonthEntries = (grid: MonthGrid): CalendarEntry[] => {
   const entries = grid.weeks.flat().flatMap((day) => day.entries);
   return [...new Map(entries.map((entry) => [entry.uid, entry])).values()];
 };
-
-// The mid-term break is free text on a term, so it is noted on every month that term touches.
-export const getMonthNotes = (terms: Term[], key: string): string[] =>
-  terms
-    .filter((term) => {
-      const { startsOn, endsOn, midtermNote } = term;
-      if (!startsOn || !endsOn || !midtermNote || midtermNote.includes("[")) return false;
-      return startsOn.slice(0, key.length) <= key && endsOn.slice(0, key.length) >= key;
-    })
-    .map((term) => `${toTermName(term.name)} ${PDF_COPY.midterm} ${term.midtermNote}`);
 
 export const getDisclaimer = (options: { siteUrl: string; printedOn: string; path: string }): string => {
   const address = `${options.siteUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")}${options.path}`;

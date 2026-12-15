@@ -10,7 +10,7 @@ import { TermsSection } from "./TermsSection";
 
 export const CalendarPage = () => {
   const { schoolYearLabel } = useSchool();
-  const { terms, months, hasUpcoming, holidays } = useCalendarPage();
+  const { terms, months, hasEvents, holidays } = useCalendarPage();
 
   return (
     <>
@@ -21,7 +21,7 @@ export const CalendarPage = () => {
         title={schoolYearLabel ? `${CALENDAR_COPY.title} ${schoolYearLabel}` : CALENDAR_COPY.title}
       />
       <TermsSection terms={terms} />
-      <EventsSection hasUpcoming={hasUpcoming} months={months} />
+      <EventsSection hasEvents={hasEvents} months={months} />
       <HolidaysSection holidays={holidays} />
     </>
   );
