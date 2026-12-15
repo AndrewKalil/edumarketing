@@ -5,7 +5,7 @@
 // POST /contact   (no auth header required; verify_jwt = false for this function in config.toml)
 interface ContactRequest {
   schoolSlug: string; name: string; email: string; phone?: string;
-  topic: string; message: string; company?: string;   // honeypot
+  topic: string; message: string; contactHpField?: string;   // honeypot
 }
 // 200 { ok: true }
 // 422 { ok: false, errors: { name?: string; email?: string; topic?: string; message?: string } }
@@ -19,7 +19,7 @@ Field error copy comes from the design system (§13.1); they are constants in `s
 const handler = async (request: Request, deps: ContactDeps): Promise<Response> => {
   if (request.method === 'OPTIONS') return preflight(request);
   const body = await parseJson(request);
-  if (body.company) return json({ ok: true });                       // honeypot
+  if (body.contactHpField) return json({ ok: true });                       // honeypot
   const input = await validate(contactSchema, body);                 // 422 on failure
   const school = await deps.getSchool(input.schoolSlug);             // 404 if unknown/inactive
   if (!school.contactTopics.includes(input.topic)) throw invalid('topic');

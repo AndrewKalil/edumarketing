@@ -10,6 +10,7 @@ import { assertPost, readJsonBody } from "../_shared/guard.ts";
 import {
   CONTACT_SUBJECT_PREFIX,
   ContactErrorCode,
+  HONEYPOT_FIELD,
   FIELD_ERROR_TOPIC,
   HTTP_TOO_MANY_REQUESTS,
   RATE_LIMIT_PER_HOUR,
@@ -21,7 +22,7 @@ import { ContactInvalidError, parseContact } from "./schema.ts";
 const isHoneypotFilled = (body: unknown): boolean =>
   typeof body === "object" &&
   body !== null &&
-  Boolean((body as Record<string, unknown>).company);
+  Boolean((body as Record<string, unknown>)[HONEYPOT_FIELD]);
 
 const loadSchool = async (
   deps: ContactDeps,

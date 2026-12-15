@@ -16,7 +16,7 @@ export const ContactForm = (props: ContactFormProps) => {
   const { topics, phone } = props;
   const { formik, issues, isSent, notice, isSubmitting, summaryRef, onSubmitHandler, onSendAnotherHandler } = useContactForm();
   const { values, errors, onChange } = formik;
-  const { name, email, phone: phoneValue, topic, message, company } = values;
+  const { name, email, phone: phoneValue, topic, message, contactHpField } = values;
   const { fields } = CONTACT_FORM_COPY;
   const noticeText = notice === ContactFormNotice.RateLimited ? CONTACT_FORM_COPY.rateLimited : phone ? CONTACT_FORM_COPY.failedWithPhone(phone) : CONTACT_FORM_COPY.failedGeneric;
 
@@ -62,8 +62,8 @@ export const ContactForm = (props: ContactFormProps) => {
             <textarea aria-describedby={errors.message ? `${getFieldId("message")}-error` : undefined} aria-invalid={Boolean(errors.message)} className={styles.control} id={getFieldId("message")} name="message" readOnly={isSubmitting} rows={CONTACT_MESSAGE_ROWS} value={message} onChange={onChange} />
           </ContactField>
           <div aria-hidden="true" className={styles.honeypot}>
-            <label htmlFor={getFieldId("company")}>{CONTACT_FORM_COPY.honeypot}</label>
-            <input autoComplete="off" id={getFieldId("company")} name="company" tabIndex={-1} type="text" value={company} onChange={onChange} />
+            <label htmlFor={getFieldId("contactHpField")}>{CONTACT_FORM_COPY.honeypot}</label>
+            <input autoComplete="off" id={getFieldId("contactHpField")} name="contactHpField" tabIndex={-1} type="text" value={contactHpField} onChange={onChange} />
           </div>
           {notice !== ContactFormNotice.None && (
             <p className={styles.notice} role="alert">

@@ -5,7 +5,7 @@ export interface ContactMessage {
   topic: string;
   message: string;
   // The honeypot. A person never fills it; the function answers a filled one with a normal success.
-  company: string;
+  contactHpField: string;
 }
 
 export type ContactFieldErrors = Partial<Record<"name" | "email" | "phone" | "topic" | "message", string>>;

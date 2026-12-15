@@ -22,7 +22,7 @@ export const CONTACT_INITIAL_VALUES: ContactMessage = {
   phone: "",
   topic: "",
   message: "",
-  company: "",
+  contactHpField: "",
 };
 
 // The same rules as the contact function, so the visitor sees the same messages from either side.

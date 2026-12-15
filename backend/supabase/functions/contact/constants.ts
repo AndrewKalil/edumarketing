@@ -2,6 +2,8 @@ export const RATE_LIMIT_PER_HOUR = 5;
 export const MESSAGE_MAX_LENGTH = 5000;
 export const NAME_MAX_LENGTH = 200;
 export const PHONE_MAX_LENGTH = 50;
+// The hidden spam-trap field. Named so browser autofill never recognises it (it was "company", which autofill filled).
+export const HONEYPOT_FIELD = "contactHpField";
 
 export const ENV_CONTACT_TO = "CONTACT_TO";
 export const ENV_CONTACT_IP_SALT = "CONTACT_IP_SALT";

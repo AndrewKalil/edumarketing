@@ -19,7 +19,7 @@ Tickets 16 (`messages`, done), 23 (`_shared`).
 ## Key concepts
 **Order of operations matters.** Validate → honeypot → rate limit → **store** → email. If email fails the message is still stored (`was_emailed = false`) and the visitor sees success, because the school will see it in the admin and the retry job resends it. Only a failed *store* returns an error.
 
-**Honeypot.** A hidden `company` field. If filled, respond 200 silently and store nothing.
+**Honeypot.** A hidden `contactHpField` field (not `company`: browser autofill fills that name). If filled, respond 200 silently and store nothing.
 
 **Rate limit without a KV store.** Count rows in `messages` with the same `ip_hash` and school in the last hour; five or more → 429. `ip_hash = sha256(ip + CONTACT_IP_SALT)`; the raw IP is never stored.
 

@@ -1,7 +1,7 @@
 # Ticket 24 — QA checklist
 
 - [ ] `curl` a valid POST to the local function → `{ ok: true }`; a row appears in `messages`; an email appears in Inbucket addressed to the school with `reply-to` = sender (row verified; email not: local stack has no Resend key or Inbucket route)
-- [x] Posting with `company` filled returns 200 and stores nothing
+- [x] Posting with `contactHpField` filled returns 200 and stores nothing
 - [x] Invalid email returns 422 with `errors.email` using the design-system copy
 - [x] A topic not in the school's list returns 422
 - [x] The sixth post within an hour from the same IP returns 429
