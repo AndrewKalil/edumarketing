@@ -25,7 +25,7 @@ In: admin Documents drop zone (`DocumentUploadPanel`, used by the upload dialog 
 | Status | Area | Ticket | Folder |
 |---|---|---|---|
 | partial: built, browser QA pending | Admin | combine photos into one PDF on drop | `apps/admin/tickets/100-combine-photos-into-pdf` |
-| todo | Admin | choose the page order of the photos | `apps/admin/tickets/101-photo-order-step` |
+| partial: built, browser QA pending | Admin | choose the page order of the photos | `apps/admin/tickets/101-photo-order-step` |
 
 ## Order
 100 → 101. 100 is useful on its own (photos go in selection order).

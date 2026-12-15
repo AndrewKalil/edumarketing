@@ -17,6 +17,12 @@ export interface RejectedFile {
   message: string;
 }
 
+// A drop that will be merged into one PDF, waiting for the person to choose the page order.
+export interface PendingDrop {
+  pdf: File | null;
+  photos: File[];
+}
+
 export interface GetTypeValuesOptions {
   presetType: DocumentType | undefined;
 }

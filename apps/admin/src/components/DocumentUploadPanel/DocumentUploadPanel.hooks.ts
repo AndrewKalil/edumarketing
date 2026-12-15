@@ -5,15 +5,15 @@ import { DOCUMENT_COMBINE_MAX_FILES, DOCUMENT_UPLOAD_MAX_FILES, UploadRefusal } 
 import { useCurrentSchool } from "~hooks";
 import { useDraftStatus } from "~providers";
 import { DOCUMENTS_TABLE, PDF_MIME_TYPE, getStorageUsage, toSnakeCaseKeys } from "~services";
-import { CombineRefusal, checkUploadAllowed, combineDocuments, formatBytes } from "~utils";
+import { CombineRefusal, checkUploadAllowed, combineDocuments, formatBytes, willCombineFiles } from "~utils";
 import type { DroppedDocument } from "~hooks";
 
 import { MAX_DOCUMENT_BYTES, getFileErrorMessage, validateDocumentFile } from "../FileField";
 import { DOCUMENT_UPLOAD_COPY, DOCUMENT_EXTENSION_PATTERN } from "./DocumentUploadPanel.constants";
 import { getTypeValues } from "./DocumentUploadPanel.utils";
-import type { DocumentUploadPanelProps, RejectedFile } from "./DocumentUploadPanel.types";
+import type { DocumentUploadPanelProps, PendingDrop, RejectedFile } from "./DocumentUploadPanel.types";
 
-// Drop PDFs or photos: check the count, the room left and each file, merge photos into one PDF when there are several, then create one draft document per resulting file right away.
+// Drop PDFs or photos: check the files, ask for the page order when photos will be merged, then create the draft documents right away.
 // The uploads themselves run in the background (useDocumentUploads); the setup modal opens straight after the drop.
 export const useDocumentUpload = (options: DocumentUploadPanelProps) => {
   const { defaultYearId, presetType, onDropped } = options;
@@ -23,52 +23,58 @@ export const useDocumentUpload = (options: DocumentUploadPanelProps) => {
   const [rejected, setRejected] = useState<RejectedFile[]>([]);
   const [isChecking, setIsChecking] = useState(false);
   const [isCombining, setIsCombining] = useState(false);
+  const [pending, setPending] = useState<PendingDrop | null>(null);
   const schoolId = school?.id ?? "";
   const startingYearId = defaultYearId === "all" || defaultYearId === "" ? null : defaultYearId;
 
-  const addFiles = useCallback(
-    async (files: File[]) => {
-      setNotice(null);
-      setRejected([]);
-      setIsChecking(true);
+  // Count, room left and each file. False when something was wrong (the reason is already on screen).
+  const checkFiles = useCallback(
+    async (files: File[]): Promise<boolean> => {
+      // A drop with photos may be a whole guide that becomes one PDF, so it may hold more files.
+      const maxFiles = files.some((file) => file.type !== PDF_MIME_TYPE) ? DOCUMENT_COMBINE_MAX_FILES : DOCUMENT_UPLOAD_MAX_FILES;
+      let usage;
       try {
-        // A drop with photos may be a whole guide that becomes one PDF, so it may hold more files.
-        const maxFiles = files.some((file) => file.type !== PDF_MIME_TYPE) ? DOCUMENT_COMBINE_MAX_FILES : DOCUMENT_UPLOAD_MAX_FILES;
-        let usage;
-        try {
-          usage = await getStorageUsage(schoolId);
-        } catch {
-          setNotice(DOCUMENT_UPLOAD_COPY.storageUnknown);
-          return;
-        }
-        const check = checkUploadAllowed({
-          files,
-          bytesUsed: usage.bytesUsed,
-          bytesLimit: usage.bytesLimit,
-          maxFiles,
-        });
-        if (!check.isAllowed) {
-          setNotice(
-            check.reason === UploadRefusal.TooManyFiles
-              ? DOCUMENT_UPLOAD_COPY.tooManyFiles(maxFiles)
-              : DOCUMENT_UPLOAD_COPY.notEnoughStorage(check.shortBytes),
-          );
-          return;
-        }
+        usage = await getStorageUsage(schoolId);
+      } catch {
+        setNotice(DOCUMENT_UPLOAD_COPY.storageUnknown);
+        return false;
+      }
+      const check = checkUploadAllowed({
+        files,
+        bytesUsed: usage.bytesUsed,
+        bytesLimit: usage.bytesLimit,
+        maxFiles,
+      });
+      if (!check.isAllowed) {
+        setNotice(
+          check.reason === UploadRefusal.TooManyFiles
+            ? DOCUMENT_UPLOAD_COPY.tooManyFiles(maxFiles)
+            : DOCUMENT_UPLOAD_COPY.notEnoughStorage(check.shortBytes),
+        );
+        return false;
+      }
 
-        const validations = await Promise.all(files.map((file) => validateDocumentFile(file)));
-        const problems = files.flatMap<RejectedFile>((file, index) => {
-          const code = validations[index];
-          return code === null
-            ? []
-            : [{ key: `${file.name}-${index}`, fileName: file.name, message: getFileErrorMessage({ code, sizeBytes: file.size, mimeType: file.type }) }];
-        });
-        if (problems.length > 0) {
-          setRejected(problems);
-          return;
-        }
+      const validations = await Promise.all(files.map((file) => validateDocumentFile(file)));
+      const problems = files.flatMap<RejectedFile>((file, index) => {
+        const code = validations[index];
+        return code === null
+          ? []
+          : [{ key: `${file.name}-${index}`, fileName: file.name, message: getFileErrorMessage({ code, sizeBytes: file.size, mimeType: file.type }) }];
+      });
+      if (problems.length > 0) {
+        setRejected(problems);
+        return false;
+      }
+      return true;
+    },
+    [schoolId],
+  );
 
-        setIsCombining(true);
+  // Merge photos into one PDF when there are several, then create one draft document per resulting file right away.
+  const createDocuments = useCallback(
+    async (files: File[]) => {
+      setIsCombining(true);
+      try {
         const combined = await combineDocuments({ files, maxBytes: MAX_DOCUMENT_BYTES });
         if ("refusal" in combined) {
           setNotice(
@@ -85,25 +91,56 @@ export const useDocumentUpload = (options: DocumentUploadPanelProps) => {
         enqueue({
           isBatch: true,
           changes: items.map((item) => ({
-              op: ChangeOp.Create,
-              tableName: DOCUMENTS_TABLE,
-              rowId: item.documentId,
-              field: null,
-              value: toSnakeCaseKeys({
-                name: item.file.name.replace(DOCUMENT_EXTENSION_PATTERN, ""),
-                schoolYearId: startingYearId,
-                ...getTypeValues({ presetType }),
-              }),
-            })),
+            op: ChangeOp.Create,
+            tableName: DOCUMENTS_TABLE,
+            rowId: item.documentId,
+            field: null,
+            value: toSnakeCaseKeys({
+              name: item.file.name.replace(DOCUMENT_EXTENSION_PATTERN, ""),
+              schoolYearId: startingYearId,
+              ...getTypeValues({ presetType }),
+            }),
+          })),
         });
         onDropped(items);
       } finally {
-        setIsChecking(false);
         setIsCombining(false);
       }
     },
-    [schoolId, startingYearId, presetType, enqueue, onDropped],
+    [startingYearId, presetType, enqueue, onDropped],
   );
+
+  const addFiles = useCallback(
+    async (files: File[]) => {
+      setNotice(null);
+      setRejected([]);
+      setIsChecking(true);
+      try {
+        if (!(await checkFiles(files))) return;
+        const pdfs = files.filter((file) => file.type === PDF_MIME_TYPE);
+        // Several PDFs with photos is refused by the merge itself, with its message, so it skips the order step.
+        if (willCombineFiles(files) && pdfs.length <= 1) {
+          setPending({ pdf: pdfs[0] ?? null, photos: files.filter((file) => file.type !== PDF_MIME_TYPE) });
+          return;
+        }
+        await createDocuments(files);
+      } finally {
+        setIsChecking(false);
+      }
+    },
+    [checkFiles, createDocuments],
+  );
+
+  const onConfirmOrderHandler = useCallback(
+    async (photos: File[]) => {
+      const pdf = pending?.pdf ?? null;
+      setPending(null);
+      await createDocuments(pdf ? [pdf, ...photos] : photos);
+    },
+    [pending, createDocuments],
+  );
+
+  const onCancelOrderHandler = useCallback(() => setPending(null), []);
 
   // antd calls beforeUpload once per file with the whole selection; act on the selection once, on its first file.
   const onFilesAddedHandler = useCallback(
@@ -114,5 +151,5 @@ export const useDocumentUpload = (options: DocumentUploadPanelProps) => {
     [addFiles],
   );
 
-  return { notice, rejected, isChecking, isCombining, onFilesAddedHandler };
+  return { notice, rejected, isChecking, isCombining, pending, onFilesAddedHandler, onConfirmOrderHandler, onCancelOrderHandler };
 };

@@ -3,6 +3,7 @@ import { FilePlus } from "lucide-react";
 
 import { DOCUMENT_UPLOAD_COPY, DOCUMENT_ACCEPT } from "./DocumentUploadPanel.constants";
 import { useDocumentUpload } from "./DocumentUploadPanel.hooks";
+import { PhotoOrderDialog } from "./PhotoOrderDialog";
 import type { DocumentUploadPanelProps } from "./DocumentUploadPanel.types";
 
 const { Dragger } = Upload;
@@ -11,20 +12,28 @@ const ICON_SIZE = 28;
 // Drop zone for the upload modal and the empty state of the Documents page. Files that pass the checks leave
 // straight away; only problems stay on screen.
 export const DocumentUploadPanel = (props: DocumentUploadPanelProps) => {
-  const { notice, rejected, isChecking, isCombining, onFilesAddedHandler } = useDocumentUpload(props);
+  const { notice, rejected, isChecking, isCombining, pending, onFilesAddedHandler, onConfirmOrderHandler, onCancelOrderHandler } = useDocumentUpload(props);
 
   const busyTitle = isCombining ? DOCUMENT_UPLOAD_COPY.combining : DOCUMENT_UPLOAD_COPY.checking;
-  const title = isChecking ? busyTitle : DOCUMENT_UPLOAD_COPY.dropTitle;
+  const title = isChecking || isCombining ? busyTitle : DOCUMENT_UPLOAD_COPY.dropTitle;
 
   return (
     <div className="flex flex-col gap-4">
-      <Dragger multiple accept={DOCUMENT_ACCEPT} showUploadList={false} disabled={isChecking} beforeUpload={onFilesAddedHandler}>
+      <Dragger multiple accept={DOCUMENT_ACCEPT} showUploadList={false} disabled={isChecking || isCombining} beforeUpload={onFilesAddedHandler}>
         <div className="flex flex-col items-center gap-2 py-4">
-          {isChecking ? <Spin /> : <FilePlus size={ICON_SIZE} aria-hidden="true" />}
+          {isChecking || isCombining ? <Spin /> : <FilePlus size={ICON_SIZE} aria-hidden="true" />}
           <span className="font-medium">{title}</span>
           <span className="text-sm text-[color:var(--color-muted)]">{DOCUMENT_UPLOAD_COPY.dropHint}</span>
         </div>
       </Dragger>
+      {pending !== null && (
+        <PhotoOrderDialog
+          pdfName={pending.pdf?.name ?? null}
+          photos={pending.photos}
+          onCancel={onCancelOrderHandler}
+          onConfirm={onConfirmOrderHandler}
+        />
+      )}
       {notice !== null && <Alert type="error" showIcon title={notice} />}
       {rejected.length > 0 && (
         <div className="flex flex-col gap-2">
