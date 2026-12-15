@@ -42,6 +42,8 @@ export interface School {
   divisions: SchoolDivision[];
   // At least one visible grade has a book list; the menu and footer link to book lists only then.
   hasBookLists: boolean;
+  // At least one handbook is uploaded; the Resources menu links to its section only then.
+  hasHandbooks: boolean;
 }
 
 export interface SchoolDivision {

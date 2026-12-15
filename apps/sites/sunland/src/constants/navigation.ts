@@ -1,3 +1,5 @@
+import { DocumentType } from "@edumarketing/domain";
+
 import { AcademicsSectionId } from "./academics";
 import { AppRoute } from "./routes";
 import type { NavGroup, NavLinkItem, NavigationGroupsParams } from "./navigation.types";
@@ -5,7 +7,7 @@ import type { NavGroup, NavLinkItem, NavigationGroupsParams } from "./navigation
 // This site's menu (design spec 3.2 to 3.4). The athletics group is named after the school's own brand;
 // the academics links start with the school's divisions.
 export const getNavigationGroups = (params: NavigationGroupsParams): NavGroup[] => {
-  const { athleticsLabel, divisionLinks, hasJoinSection, hasBookLists } = params;
+  const { athleticsLabel, divisionLinks, hasJoinSection, hasBookLists, hasHandbooks } = params;
   return [
   {
     id: "about",
@@ -65,6 +67,7 @@ export const getNavigationGroups = (params: NavigationGroupsParams): NavGroup[] 
       { label: "Lunch menu", to: `${AppRoute.Resources}#lunch` },
       { label: "Fees and payment", to: `${AppRoute.Resources}#fees` },
       { label: "Forms", to: `${AppRoute.Resources}#forms` },
+      ...(hasHandbooks ? [{ label: "Handbooks", to: `${AppRoute.Resources}#${DocumentType.Handbook}` }] : []),
     ],
   },
 ];
