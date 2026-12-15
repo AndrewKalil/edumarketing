@@ -57,6 +57,8 @@ export const FIELD_LABELS: Record<string, string> = {
   themeReference: "theme reference",
   showAthleticsRequirements: "show athletics requirements",
   athleticsRequirementsMd: "athletics requirements",
+  parentPortalUrl: "parent portal address",
+  teacherPortalUrl: "teacher portal address",
   heroMediaId: "background photo",
   altText: "alt text",
   isDecorative: "decorative flag",

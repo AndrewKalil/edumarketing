@@ -15,4 +15,7 @@ export interface SchoolProfile extends SchoolDetails {
   // Whether the athletics page shows "Joining a team", and the text it shows.
   showAthleticsRequirements: boolean;
   athleticsRequirementsMd: string | null;
+  // Addresses of the school's parent and teacher portals. Null hides the link.
+  parentPortalUrl: string | null;
+  teacherPortalUrl: string | null;
 }
