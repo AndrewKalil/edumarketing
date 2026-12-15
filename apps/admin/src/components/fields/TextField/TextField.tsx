@@ -19,6 +19,8 @@ export const TextField = (props: TextFieldProps) => {
     placeholder,
     maxLength,
     detailContext,
+    validate,
+    helpText,
   } = props;
   const isContextReadOnly = useIsReadOnly();
   const { value, error, onChange, onBlur } = useAutosaveField<string | null>({
@@ -28,6 +30,7 @@ export const TextField = (props: TextFieldProps) => {
     effectiveValue,
     mode: AutosaveMode.Blur,
     normalize: emptyToNull,
+    validate,
   });
 
   const onAcceptDetailHandler = useCallback(
@@ -49,6 +52,7 @@ export const TextField = (props: TextFieldProps) => {
           onChange={onChange}
           onBlur={onBlur}
         />
+        {helpText && <p className="mt-1 text-sm text-[color:var(--color-muted)]">{helpText}</p>}
       </FormControlLabel>
     </DetailAssist>
   );

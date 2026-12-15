@@ -17,3 +17,4 @@ export * from "./theme";
 export * from "./brandColourChanges";
 export * from "./isNavigationPathActive";
 export * from "./combineDocuments";
+export * from "./isHttpUrl";

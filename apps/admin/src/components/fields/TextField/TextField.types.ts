@@ -6,4 +6,8 @@ export interface TextFieldProps extends AutosaveFieldBaseProps {
   // Only list rows pass it.
   detailContext?: DetailContext;
   maxLength?: number;
+  // Soft check run on blur; a returned message blocks the save and shows under the input.
+  validate?: (value: string | null) => string | null;
+  // A muted line under the input.
+  helpText?: string;
 }

@@ -1,4 +1,4 @@
-import { Calendar, Droplet, Mail, Trophy, Wallet } from "lucide-react";
+import { Calendar, Droplet, ExternalLink, Mail, Trophy, Wallet } from "lucide-react";
 
 import { SettingsSection } from "~constants";
 import type { SectionItem } from "~components";
@@ -17,4 +17,5 @@ export const SETTINGS_SECTIONS: SectionItem[] = [
   { section: SettingsSection.Branding, label: "Branding", icon: Droplet },
   { section: SettingsSection.Bank, label: "Bank details", icon: Wallet },
   { section: SettingsSection.Athletics, label: "Athletics", icon: Trophy },
+  { section: SettingsSection.Portals, label: "Portals", icon: ExternalLink },
 ];

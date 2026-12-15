@@ -6,7 +6,7 @@ import { useOverlayRows } from "~providers";
 import { SCHOOL_PROFILES_TABLE, SCHOOL_PROFILE_QUERY_KEYS, getSchoolProfile } from "~services";
 
 import { useCurrentSchool } from "../useCurrentSchool";
-import type { AthleticsSettings, UseSchoolDetailsResult } from "./useSchoolDetails.types";
+import type { AthleticsSettings, PortalSettings, UseSchoolDetailsResult } from "./useSchoolDetails.types";
 
 // The school's profile as I see it: the live row plus my draft.
 export const useSchoolDetails = (): UseSchoolDetailsResult => {
@@ -43,5 +43,9 @@ export const useSchoolDetails = (): UseSchoolDetailsResult => {
   const requirementsMd = profile?.athleticsRequirementsMd ?? null;
   const athletics = useMemo<AthleticsSettings>(() => ({ showRequirements, requirementsMd }), [showRequirements, requirementsMd]);
 
-  return { schoolId, profile, details, athletics, isLoading };
+  const parentPortalUrl = profile?.parentPortalUrl ?? null;
+  const teacherPortalUrl = profile?.teacherPortalUrl ?? null;
+  const portals = useMemo<PortalSettings>(() => ({ parentPortalUrl, teacherPortalUrl }), [parentPortalUrl, teacherPortalUrl]);
+
+  return { schoolId, profile, details, athletics, portals, isLoading };
 };

@@ -6,10 +6,17 @@ export interface AthleticsSettings {
   requirementsMd: string | null;
 }
 
+// The portal addresses the website's top bar links to, as I see them (live plus my draft).
+export interface PortalSettings {
+  parentPortalUrl: string | null;
+  teacherPortalUrl: string | null;
+}
+
 export interface UseSchoolDetailsResult {
   schoolId: string;
   profile: SchoolProfile | null;
   details: SchoolDetails;
   athletics: AthleticsSettings;
+  portals: PortalSettings;
   isLoading: boolean;
 }

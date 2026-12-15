@@ -81,6 +81,7 @@ export enum SettingsSection {
   Branding = "branding",
   Bank = "bank",
   Athletics = "athletics",
+  Portals = "portals",
 }
 
 export const ACADEMICS_COURSE_PATH = "courses/:courseId";

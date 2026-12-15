@@ -89,6 +89,7 @@ const SchoolYearSection = lazy(() => import("~pages").then((module) => ({ defaul
 const BrandingSection = lazy(() => import("~pages").then((module) => ({ default: module.BrandingSection })));
 const BankDetailsSection = lazy(() => import("~pages").then((module) => ({ default: module.BankDetailsSection })));
 const SettingsAthleticsSection = lazy(() => import("~pages").then((module) => ({ default: module.SettingsAthleticsSection })));
+const SettingsPortalsSection = lazy(() => import("~pages").then((module) => ({ default: module.SettingsPortalsSection })));
 const PeoplePage = lazy(() => import("~pages").then((module) => ({ default: module.PeoplePage })));
 const MessagesPage = lazy(() => import("~pages").then((module) => ({ default: module.MessagesPage })));
 const ActivityPage = lazy(() => import("~pages").then((module) => ({ default: module.ActivityPage })));
@@ -346,6 +347,7 @@ export const AppRoutes = () => (
               <Route path={SettingsSection.Branding} element={<BrandingSection />} />
               <Route path={SettingsSection.Bank} element={<BankDetailsSection />} />
               <Route path={SettingsSection.Athletics} element={<SettingsAthleticsSection />} />
+              <Route path={SettingsSection.Portals} element={<SettingsPortalsSection />} />
             </Route>
             <Route
               path={SchoolRoutePath.Messages}

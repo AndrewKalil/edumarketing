@@ -95,6 +95,7 @@ Each section works the same way: change the fields, let them save, then review a
 | **Lunch menus** | The weekly lunch menu | Adding or editing a menu item opens a side panel with its own **Save** button: the only Save button in the admin. Use **Repeat this menu** to copy a week forward. |
 | **Documents** | PDFs and photos families download: forms, handbooks, a lunch menu photo | See section 6. A photo with the type **Lunch menus** shows on the website only while no weekly menu is posted. |
 | **Settings > Athletics** | The "Joining a team" section of the athletics page | School admins only. Turn on **Show requirements**, then write the requirements. Turned off, the section and its menu link are hidden. |
+| **Settings > Portals** | The Parent Portal and Teacher Portal links in the top bar of the website | School admins only. Paste each portal address (it must start with `https://`). Leave one empty to hide that link. |
 | **Uniforms** | Uniform groups, options and photos | The uniform part of the website stays hidden until there is at least one group. |
 | **People** | Staff and student leaders | Each person shows a preview of how they appear on the website. |
 | **Athletics** | Teams and honours | **Add a team**, **Add an honour**. |
