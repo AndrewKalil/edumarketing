@@ -16,6 +16,8 @@ export enum DocumentUploadStatus {
 
 export const DOCUMENT_UPLOAD_CONCURRENCY = 3;
 export const DOCUMENT_UPLOAD_MAX_FILES = 5;
+// A drop that holds photos may be a whole guide, merged into one PDF.
+export const DOCUMENT_COMBINE_MAX_FILES = 20;
 
 // URL params that open the document modal: ?setup=id,id (one task per id) or ?edit=id (one document).
 export const DOCUMENT_SETUP_PARAM = "setup";
