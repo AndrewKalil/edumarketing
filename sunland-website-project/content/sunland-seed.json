@@ -1471,41 +1471,25 @@
         "id": "a0aa851e-08d0-50dc-a672-587da8bcb0fb",
         "status": "published",
         "sort_order": 0,
-        "cells": [
-          "English language",
-          "English language",
-          "English language"
-        ]
+        "cells": ["English language", "English language", "English language"]
       },
       {
         "id": "e7679941-ccf3-5a03-8284-d76cc8123f5f",
         "status": "published",
         "sort_order": 1,
-        "cells": [
-          "Mathematics",
-          "Mathematics",
-          "Mathematics"
-        ]
+        "cells": ["Mathematics", "Mathematics", "Mathematics"]
       },
       {
         "id": "52929710-b4f9-52b3-b646-00e0a0a2bb7e",
         "status": "published",
         "sort_order": 2,
-        "cells": [
-          "Science",
-          "General science",
-          "Biology, chemistry, physics"
-        ]
+        "cells": ["Science", "General science", "Biology, chemistry, physics"]
       },
       {
         "id": "68bec2a3-fbb7-5001-acaa-cfa3e4419e6a",
         "status": "published",
         "sort_order": 3,
-        "cells": [
-          "Social studies",
-          "Social studies",
-          "History, geography"
-        ]
+        "cells": ["Social studies", "Social studies", "History, geography"]
       },
       {
         "id": "a82b83cd-090e-53cd-b754-24b7b703b4cb",
@@ -1521,21 +1505,13 @@
         "id": "409bb4b1-6c1d-5a38-87fa-05b9ee0030a7",
         "status": "published",
         "sort_order": 5,
-        "cells": [
-          "Art and music",
-          "Art, Spanish",
-          "Art and design, Spanish"
-        ]
+        "cells": ["Art and music", "Art, Spanish", "Art and design, Spanish"]
       },
       {
         "id": "034166ff-d579-59c1-8155-e6f17947db7d",
         "status": "published",
         "sort_order": 6,
-        "cells": [
-          "Physical education",
-          "Health science",
-          "Commerce, economics"
-        ]
+        "cells": ["Physical education", "Health science", "Commerce, economics"]
       },
       {
         "id": "0fc55923-bc25-5aa2-a122-77c89c1f031d",
@@ -1741,7 +1717,7 @@
       "sort_order": 2,
       "page_key": "home",
       "section_key": "intro",
-      "heading": "A Baptist school for Freeport families, from pre-K to Grade 12",
+      "heading": "A Christian school for Freeport families, from pre-K to Grade 12",
       "body_md": "Sunland Baptist Academy teaches discipline, Christian values and knowledge, the three words on our crest. Children can start with us in pre-K and stay until they graduate.\n\nOur elementary school covers pre-K to Grade 6, and our high school Grades 7 to 12. Every school day begins with devotions, and every student is known by name.",
       "data": {
         "lede_paragraphs": 1,
@@ -1865,7 +1841,7 @@
       "page_key": "about",
       "section_key": "head",
       "heading": "About Sunland",
-      "body_md": "A Baptist school in Freeport, Grand Bahama, teaching children from pre-K to Grade 12 to work hard, live honestly and follow Christ.",
+      "body_md": "A Christian school in Freeport, Grand Bahama, teaching children from pre-K to Grade 12 to work hard, live honestly and follow Christ.",
       "data": {
         "quote": "Soaring to excellence.",
         "quote_source": "A watchword of the Sunland family"

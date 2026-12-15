@@ -28,33 +28,33 @@ Implement the tokens below as CSS custom properties.
 
 ### 2.1 Colour
 
-| Token | Sunland value | Role |
-|---|---|---|
-| `--color-primary` | `#173F2A` | School colour: headings, links, primary buttons, top bar, footer, table header rules |
-| `--color-primary-hover` | `#0E2A1B` | Hover state of primary buttons and links |
-| `--color-primary-deep` (+ `-rgb`) | `#0E2A1B` | Hero overlay gradient, shadows (`rgb(var(--color-primary-deep-rgb) / .82)`) |
-| `--color-primary-rgb` | `23 63 42` | Dropdown and card shadows |
-| `--color-accent` | `#B8892B` | Active nav underline, focus outline, `.more` underline, step numbers, quote rule |
-| `--color-accent-light` | `#D9C08A` | Footer column headings, wordmark line two on the footer |
-| `--color-accent-dark` | `#6B5A2E` | Wordmark line two on white, "Today", "Special" |
-| `--color-accent-on-dark` | derived | Focus outline on the top bar and footer |
-| `--color-tint-1` | `#E3EFE6` | Brand-tinted section background ("mint"), dropdown hover, light button hover, empty notes |
-| `--color-tint-1-border` | `#CFE0D4` | Border of tinted boxes |
-| `--color-tint-hover` | derived | Row hover in admin lists |
-| `--color-tint-2` | `#F3F5F4` | Soft grey section background ("Oxford grey") |
-| `--color-surface-subtle` | derived | Admin subtle surfaces (month headers, item cards) |
-| `--color-ink` | `#1A1F1C` | Body text |
-| `--color-ink-2` | `#3A4540` | Lede text |
-| `--color-muted` | `#5A6560` | Captions, secondary text, breadcrumbs |
-| `--color-line` | `#DCE3DE` | Dividers, header bottom border, table row lines |
-| `--color-input-border` | `#8E9490` | Form field borders (3:1; the earlier `#93A39A` failed WCAG 1.4.11) |
-| `--color-placeholder-bg` / `-border` / `-icon` | `#EEF0EF` / `#A9B6AE` / derived | Photo placeholders (design-time only) |
-| `--color-skeleton`, `--color-toggle-off` | derived | Admin loading bars, switch off state |
-| `--color-on-primary` | `#FFFFFF` | Text on primary |
-| `--color-on-primary-soft` | `#E3EFE6` | Top bar text, hero subtitle |
-| `--color-footer-text` | `#D3E2D8` | Footer body text |
-| `--color-footer-base` | `#B5CABC` | Footer copyright line |
-| `--color-white` | `#FFFFFF` | Page background (fixed) |
+| Token                                          | Sunland value                   | Role                                                                                      |
+| ---------------------------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------- |
+| `--color-primary`                              | `#173F2A`                       | School colour: headings, links, primary buttons, top bar, footer, table header rules      |
+| `--color-primary-hover`                        | `#0E2A1B`                       | Hover state of primary buttons and links                                                  |
+| `--color-primary-deep` (+ `-rgb`)              | `#0E2A1B`                       | Hero overlay gradient, shadows (`rgb(var(--color-primary-deep-rgb) / .82)`)               |
+| `--color-primary-rgb`                          | `23 63 42`                      | Dropdown and card shadows                                                                 |
+| `--color-accent`                               | `#B8892B`                       | Active nav underline, focus outline, `.more` underline, step numbers, quote rule          |
+| `--color-accent-light`                         | `#D9C08A`                       | Footer column headings, wordmark line two on the footer                                   |
+| `--color-accent-dark`                          | `#6B5A2E`                       | Wordmark line two on white, "Today", "Special"                                            |
+| `--color-accent-on-dark`                       | derived                         | Focus outline on the top bar and footer                                                   |
+| `--color-tint-1`                               | `#E3EFE6`                       | Brand-tinted section background ("mint"), dropdown hover, light button hover, empty notes |
+| `--color-tint-1-border`                        | `#CFE0D4`                       | Border of tinted boxes                                                                    |
+| `--color-tint-hover`                           | derived                         | Row hover in admin lists                                                                  |
+| `--color-tint-2`                               | `#F3F5F4`                       | Soft grey section background ("Oxford grey")                                              |
+| `--color-surface-subtle`                       | derived                         | Admin subtle surfaces (month headers, item cards)                                         |
+| `--color-ink`                                  | `#1A1F1C`                       | Body text                                                                                 |
+| `--color-ink-2`                                | `#3A4540`                       | Lede text                                                                                 |
+| `--color-muted`                                | `#5A6560`                       | Captions, secondary text, breadcrumbs                                                     |
+| `--color-line`                                 | `#DCE3DE`                       | Dividers, header bottom border, table row lines                                           |
+| `--color-input-border`                         | `#8E9490`                       | Form field borders (3:1; the earlier `#93A39A` failed WCAG 1.4.11)                        |
+| `--color-placeholder-bg` / `-border` / `-icon` | `#EEF0EF` / `#A9B6AE` / derived | Photo placeholders (design-time only)                                                     |
+| `--color-skeleton`, `--color-toggle-off`       | derived                         | Admin loading bars, switch off state                                                      |
+| `--color-on-primary`                           | `#FFFFFF`                       | Text on primary                                                                           |
+| `--color-on-primary-soft`                      | `#E3EFE6`                       | Top bar text, hero subtitle                                                               |
+| `--color-footer-text`                          | `#D3E2D8`                       | Footer body text                                                                          |
+| `--color-footer-base`                          | `#B5CABC`                       | Footer copyright line                                                                     |
+| `--color-white`                                | `#FFFFFF`                       | Page background (fixed)                                                                   |
 
 **Contrast:** every theme, derived or pinned, must pass the pairs in `07` §16.4. Saving a theme that fails is blocked.
 
@@ -64,23 +64,24 @@ Implement the tokens below as CSS custom properties.
 - **Fallback stack:** `'Open Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif`.
 - **One family only.** There is no serif or display face. The wordmark is also Open Sans.
 
-| Style | Size / line height | Weight | Tracking | Colour | Mobile (≤960px) |
-|---|---|---|---|---|---|
-| Hero title | 60px / 1.12 | 700 | −0.02em | white | 36px |
-| H1 (page title) | 52px / 1.12 | 700 | −0.02em | primary | 36px |
-| H2 (section) | 36px / 1.2 | 700 | −0.015em | primary | 32px |
-| H3 | 22px / 1.3 | 600 | 0 | primary | 22px |
-| H4 (list item title) | 18px / 1.4 | 600 | 0 | ink | 18px |
-| Lede | 21px / 1.6 | 400 | 0 | ink-2 | 19px |
-| Body | 17px / 1.7 | 400 | 0 | ink | 17px |
-| Small | 15px / 1.6 | 400 | 0 | muted | 15px |
-| Caption | 14px / 1.45 | 400 (bold lead-in 600) | 0 | muted | 14px |
-| Nav item | 16px | 500 | 0 | ink | 15px at ≤1120px |
-| Button | 16px | 600 | 0 | n/a | n/a |
-| Wordmark line 1 ("SUNLAND") | 22px / 1 | 700 | 0.06em | primary | 19px |
-| Wordmark line 2 ("BAPTIST ACADEMY") | 11px / 1 | 600 | 0.12em | accent-dark | 10px |
+| Style                               | Size / line height | Weight                 | Tracking | Colour      | Mobile (≤960px) |
+| ----------------------------------- | ------------------ | ---------------------- | -------- | ----------- | --------------- |
+| Hero title                          | 60px / 1.12        | 700                    | −0.02em  | white       | 36px            |
+| H1 (page title)                     | 52px / 1.12        | 700                    | −0.02em  | primary     | 36px            |
+| H2 (section)                        | 36px / 1.2         | 700                    | −0.015em | primary     | 32px            |
+| H3                                  | 22px / 1.3         | 600                    | 0        | primary     | 22px            |
+| H4 (list item title)                | 18px / 1.4         | 600                    | 0        | ink         | 18px            |
+| Lede                                | 21px / 1.6         | 400                    | 0        | ink-2       | 19px            |
+| Body                                | 17px / 1.7         | 400                    | 0        | ink         | 17px            |
+| Small                               | 15px / 1.6         | 400                    | 0        | muted       | 15px            |
+| Caption                             | 14px / 1.45        | 400 (bold lead-in 600) | 0        | muted       | 14px            |
+| Nav item                            | 16px               | 500                    | 0        | ink         | 15px at ≤1120px |
+| Button                              | 16px               | 600                    | 0        | n/a         | n/a             |
+| Wordmark line 1 ("SUNLAND")         | 22px / 1           | 700                    | 0.06em   | primary     | 19px            |
+| Wordmark line 2 ("BAPTIST ACADEMY") | 11px / 1           | 600                    | 0.12em   | accent-dark | 10px            |
 
 Rules:
+
 - **Sentence case** for all headings, buttons and labels. The only uppercase text is the wordmark.
 - **Measure:** body text stays under about 75 characters per line. Ledes are capped at 36em.
 - **Headings:** `h1` max-width 13em on page heads.
@@ -107,12 +108,12 @@ Rules:
 
 ### 2.5 Breakpoints
 
-| Name | Range | Main changes |
-|---|---|---|
-| Desktop | > 1120px | Full menu at 16px |
-| Compact desktop | 961–1120px | Nav items at 15px with 9px padding, wordmark 21px |
-| Mobile | ≤ 960px | Menu button replaces the menu, single-column layouts, smaller type (see table above) |
-| Minimum supported width | 360px | No horizontal scrolling |
+| Name                    | Range      | Main changes                                                                         |
+| ----------------------- | ---------- | ------------------------------------------------------------------------------------ |
+| Desktop                 | > 1120px   | Full menu at 16px                                                                    |
+| Compact desktop         | 961–1120px | Nav items at 15px with 9px padding, wordmark 21px                                    |
+| Mobile                  | ≤ 960px    | Menu button replaces the menu, single-column layouts, smaller type (see table above) |
+| Minimum supported width | 360px      | No horizontal scrolling                                                              |
 
 ### 2.6 Iconography
 
@@ -162,12 +163,12 @@ Rules:
 - **Opening and closing:** opens on pointer enter, closes on pointer leave. Click or tap toggles it. Escape closes it and returns focus to its button. A click outside closes it.
 - **Gap:** there must be no gap between the button and the panel.
 
-| Group | Links |
-|---|---|
-| About us | Why Sunland, Leadership, Our history, Principles |
-| Academics | Elementary school, High school, Courses, The school day |
-| Stingers | Teams, Honours, Joining a team |
-| Events | Calendar, Term dates, Public holidays |
+| Group     | Links                                                     |
+| --------- | --------------------------------------------------------- |
+| About us  | Why Sunland, Leadership, Our history, Principles          |
+| Academics | Elementary school, High school, Courses, The school day   |
+| Stingers  | Teams, Honours, Joining a team                            |
+| Events    | Calendar, Term dates, Public holidays                     |
 | Resources | Uniforms, Book lists, Lunch menu, Fees and payment, Forms |
 
 Dropdown links point to the page, plus a section anchor where one exists (for example `/about#leadership`).
@@ -183,11 +184,11 @@ Dropdown links point to the page, plus a section anchor where one exists (for ex
 
 ### 3.5 Buttons and links
 
-| Variant | Default | Hover |
-|---|---|---|
-| Primary (`btn-fill`) | Primary background, white text, 1px primary border | Primary-hover background |
-| Secondary (`btn-line`) | Transparent background, primary text and border | Mint background, primary-hover text |
-| Light (`btn-light`, for dark backgrounds) | White background, primary text | Mint background |
+| Variant                                   | Default                                            | Hover                               |
+| ----------------------------------------- | -------------------------------------------------- | ----------------------------------- |
+| Primary (`btn-fill`)                      | Primary background, white text, 1px primary border | Primary-hover background            |
+| Secondary (`btn-line`)                    | Transparent background, primary text and border    | Mint background, primary-hover text |
+| Light (`btn-light`, for dark backgrounds) | White background, primary text                     | Mint background                     |
 
 - **All buttons:** minimum height 48px, 24px horizontal padding, 16px text at 600 weight, 2px radius. Icon (optional) is 18px with an 8px gap.
 - **Button groups:** flex, 12px gap, wrapping.
@@ -201,20 +202,21 @@ Dropdown links point to the page, plus a section anchor where one exists (for ex
 - `<figure>` containing a frame (`overflow: hidden`, mint background while loading) with the image set to `object-fit: cover`. Each image uses its own focal point (the optional `image_position` field, a CSS `object-position` value).
 - **Aspect ratios:**
 
-| Name | Ratio | Used for |
-|---|---|---|
-| hero | 16:9 | Page-wide photos on interior pages |
-| wide | 3:2 | Section photos, mosaic large items |
-| port | 4:5 | Portraits (student leaders, principal) |
-| tall | 3:4 | Spare |
-| sq | 1:1 | Staff headshots (fixed 120×120), mosaic small items |
-| uniform | 3:5 | Uniform option photos, with the image anchored to the top |
+| Name    | Ratio | Used for                                                  |
+| ------- | ----- | --------------------------------------------------------- |
+| hero    | 16:9  | Page-wide photos on interior pages                        |
+| wide    | 3:2   | Section photos, mosaic large items                        |
+| port    | 4:5   | Portraits (student leaders, principal)                    |
+| tall    | 3:4   | Spare                                                     |
+| sq      | 1:1   | Staff headshots (fixed 120×120), mosaic small items       |
+| uniform | 3:5   | Uniform option photos, with the image anchored to the top |
 
 - **Caption:** 14px muted text with a 10px gap above. It can start with a bold lead-in in ink colour (for example **"Stinger Nation."** followed by the rest of the caption).
 
 ### 3.7 Photo placeholder
 
 Shown when a photo is not yet available.
+
 - A frame of the same aspect ratio, with the placeholder background, a 1px dashed placeholder border, a centred 44px photo icon and the label "Photo" (13px / 600).
 - Has `role="img"` and `aria-label="Photo placeholder"`.
 - The caption below describes the shot needed (for example "Map showing the school's location in Freeport.").
@@ -337,7 +339,7 @@ The section order is fixed. The data source for each section is noted in bracket
    - The hero photo must have meaningful alt text.
 2. **Quick links** [fixed in code, labels from `page_content: home/quick_links`]: Admissions ("Places for 2027–28"), Calendar ("Term dates and events"), Uniforms ("What to wear, by grade"), Stingers ("Teams and honours"). See §3.13.
 3. **Introduction** (white, 5/7 split)
-   - Left: H2, for example "A Baptist school for Freeport families, from pre-K to Grade 12".
+   - Left: H2, for example "A Christian school for Freeport families, from pre-K to Grade 12".
    - Right: lede, a body paragraph, then buttons "About Sunland" (primary) and "Arrange a visit" (secondary), 28px above.
 4. **Student leadership** (mint)
    - Header row (5/7 split, aligned to the bottom, 48px below): H2 "Student leadership 2026–27" on the left, a muted intro on the right.
@@ -417,6 +419,7 @@ The section order is fixed. The data source for each section is noted in bracket
 ### 4.9 Announcements (Phase 2: `/announcements` and `/announcements/:slug`) [`announcements`]
 
 Not in the static reference. Build it from the existing components:
+
 - **Listing:** page head, then a rows list (newest first, pinned items first) showing the date (small muted), H3 title linking to the detail page, and a one-line excerpt.
 - **Detail:** page head (breadcrumb Home / Announcements, H1 as the title, the date as the lede), an optional wide photo, then the body in the 40em measure.
 - **Pinned notice on Home:** a mint strip directly under the menu bar, 14px vertical padding, containing the title (600 weight) and a "Read more" `.more` link. It is not sticky. Only one is shown (the most recent pinned).
@@ -427,54 +430,54 @@ Not in scope. All pages have a fixed structure. Editable text inside them comes 
 
 ### 4.11 Section to data mapping
 
-| Page | Section | Source |
-|---|---|---|
-| Global | Top bar, footer, contact details | `schools` (phone, email, address, office_hours, facebook_url) |
-| Home | Hero | `schools` theme fields and hero image |
-| Home | Introduction, welcome, Life at Sunland, admissions teaser | `page_content` (page_key `home`) |
-| Home | Student leadership | `people` (student, current year) |
-| Home | Coming up | `events`: next 3 upcoming, published, not hidden |
-| Home | Pinned notice (Phase 2) | `announcements`: most recent pinned, visible |
-| About | Why families choose Sunland | `about_reasons` |
-| About | Leadership | `people` (staff, show_on_site, sort_order) |
-| About | History | `history_items` |
-| About | Principles | `principles` |
-| Academics | Divisions | `page_content` (academics/elementary, academics/high) plus `people` lead teachers |
-| Academics | Courses | `course_columns` + `course_rows` |
-| Academics | School day | `timetable_rows` + `page_content: academics/day_notes` |
-| Admissions | Steps, key dates, documents, fees | `admissions_steps`, `admissions_dates`, `required_documents`, `fees` |
-| Admissions | Application form button | `documents` type application_form |
-| Stingers | Honours | `honours` |
-| Stingers | Teams | `teams` |
-| Stingers | Permission form | `documents` type athletics_form |
-| Calendar | Term dates | `terms` |
-| Calendar | Events by month | `events` (grouped by month in America/Nassau time) |
-| Calendar | Public holidays | `events` category holiday |
-| Calendar | Download | `documents` type calendar |
-| Resources | Uniforms | `uniform_groups` + `uniform_options`; guide from `documents` type uniform_guide |
-| Resources | Book lists | `documents` type book_list, grouped by grade |
-| Resources | Lunch | `lunch_weeks` / `lunch_days` / `lunch_items` (current week); term PDF from `documents` type lunch_menu; price and allergy text from `page_content: resources/lunch` |
-| Resources | Fees and payment | `page_content: resources/payment` |
-| Resources | Forms | `documents` types application_form, medical_form, permission_form, athletics_form |
-| Contact | Details | `schools` |
-| Contact | Form | posts to the contact function; stored in `form_submissions` in Phase 2 |
+| Page       | Section                                                   | Source                                                                                                                                                              |
+| ---------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Global     | Top bar, footer, contact details                          | `schools` (phone, email, address, office_hours, facebook_url)                                                                                                       |
+| Home       | Hero                                                      | `schools` theme fields and hero image                                                                                                                               |
+| Home       | Introduction, welcome, Life at Sunland, admissions teaser | `page_content` (page_key `home`)                                                                                                                                    |
+| Home       | Student leadership                                        | `people` (student, current year)                                                                                                                                    |
+| Home       | Coming up                                                 | `events`: next 3 upcoming, published, not hidden                                                                                                                    |
+| Home       | Pinned notice (Phase 2)                                   | `announcements`: most recent pinned, visible                                                                                                                        |
+| About      | Why families choose Sunland                               | `about_reasons`                                                                                                                                                     |
+| About      | Leadership                                                | `people` (staff, show_on_site, sort_order)                                                                                                                          |
+| About      | History                                                   | `history_items`                                                                                                                                                     |
+| About      | Principles                                                | `principles`                                                                                                                                                        |
+| Academics  | Divisions                                                 | `page_content` (academics/elementary, academics/high) plus `people` lead teachers                                                                                   |
+| Academics  | Courses                                                   | `course_columns` + `course_rows`                                                                                                                                    |
+| Academics  | School day                                                | `timetable_rows` + `page_content: academics/day_notes`                                                                                                              |
+| Admissions | Steps, key dates, documents, fees                         | `admissions_steps`, `admissions_dates`, `required_documents`, `fees`                                                                                                |
+| Admissions | Application form button                                   | `documents` type application_form                                                                                                                                   |
+| Stingers   | Honours                                                   | `honours`                                                                                                                                                           |
+| Stingers   | Teams                                                     | `teams`                                                                                                                                                             |
+| Stingers   | Permission form                                           | `documents` type athletics_form                                                                                                                                     |
+| Calendar   | Term dates                                                | `terms`                                                                                                                                                             |
+| Calendar   | Events by month                                           | `events` (grouped by month in America/Nassau time)                                                                                                                  |
+| Calendar   | Public holidays                                           | `events` category holiday                                                                                                                                           |
+| Calendar   | Download                                                  | `documents` type calendar                                                                                                                                           |
+| Resources  | Uniforms                                                  | `uniform_groups` + `uniform_options`; guide from `documents` type uniform_guide                                                                                     |
+| Resources  | Book lists                                                | `documents` type book_list, grouped by grade                                                                                                                        |
+| Resources  | Lunch                                                     | `lunch_weeks` / `lunch_days` / `lunch_items` (current week); term PDF from `documents` type lunch_menu; price and allergy text from `page_content: resources/lunch` |
+| Resources  | Fees and payment                                          | `page_content: resources/payment`                                                                                                                                   |
+| Resources  | Forms                                                     | `documents` types application_form, medical_form, permission_form, athletics_form                                                                                   |
+| Contact    | Details                                                   | `schools`                                                                                                                                                           |
+| Contact    | Form                                                      | posts to the contact function; stored in `form_submissions` in Phase 2                                                                                              |
 
 ---
 
 ## 5. Interaction and behaviour summary
 
-| Behaviour | Specification |
-|---|---|
-| Sticky menu | Menu bar `position: sticky; top: 0`. Always visible while scrolling, on desktop and mobile. |
-| Top bar hides on scroll | The top bar sits in normal flow above the sticky menu bar, so it scrolls out of view immediately. No JavaScript, and no reappearing on scroll up. |
-| Anchored sections | Sections with ids use `scroll-margin-top` equal to the menu bar height plus 16px, so headings are not hidden under the sticky bar. |
-| Dropdowns | Pointer: open on enter, close on leave. Click or tap toggles. Keyboard: Enter or Space toggles, arrows move, Escape closes. `aria-expanded` is kept in sync. |
-| Mobile menu | Button toggles the panel. Groups use `<details>`. The panel closes when a link is chosen. |
-| Team photo hover | Fades to 0.2 opacity over 0.45s on hover. Shown permanently at 0.12 on touch devices. |
-| Upcoming events | The home page shows the next 3 published, future events. Phase 1: computed at build time and again in the browser on load, so a stale build never shows a past event. Phase 2: read live from the database. |
-| Expiry | Expired announcements and past events are hidden without manual work. |
-| Reduced motion | All transitions disabled. |
-| Preview (admin, Phase 2) | Draft content renders in the real page components in a preview route, with a width switch for 390px, 768px and 1440px. Preview never changes the public site. |
+| Behaviour                | Specification                                                                                                                                                                                               |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sticky menu              | Menu bar `position: sticky; top: 0`. Always visible while scrolling, on desktop and mobile.                                                                                                                 |
+| Top bar hides on scroll  | The top bar sits in normal flow above the sticky menu bar, so it scrolls out of view immediately. No JavaScript, and no reappearing on scroll up.                                                           |
+| Anchored sections        | Sections with ids use `scroll-margin-top` equal to the menu bar height plus 16px, so headings are not hidden under the sticky bar.                                                                          |
+| Dropdowns                | Pointer: open on enter, close on leave. Click or tap toggles. Keyboard: Enter or Space toggles, arrows move, Escape closes. `aria-expanded` is kept in sync.                                                |
+| Mobile menu              | Button toggles the panel. Groups use `<details>`. The panel closes when a link is chosen.                                                                                                                   |
+| Team photo hover         | Fades to 0.2 opacity over 0.45s on hover. Shown permanently at 0.12 on touch devices.                                                                                                                       |
+| Upcoming events          | The home page shows the next 3 published, future events. Phase 1: computed at build time and again in the browser on load, so a stale build never shows a past event. Phase 2: read live from the database. |
+| Expiry                   | Expired announcements and past events are hidden without manual work.                                                                                                                                       |
+| Reduced motion           | All transitions disabled.                                                                                                                                                                                   |
+| Preview (admin, Phase 2) | Draft content renders in the real page components in a preview route, with a width switch for 390px, 768px and 1440px. Preview never changes the public site.                                               |
 
 ---
 
@@ -519,16 +522,17 @@ Not in scope. All pages have a fixed structure. Editable text inside them comes 
 
 The `design-reference/` folder contains:
 
-| File | Contents |
-|---|---|
+| File                                                                                                                               | Contents                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | `home.html`, `about.html`, `academics.html`, `admissions.html`, `stingers.html`, `calendar.html`, `resources.html`, `contact.html` | Each page as rendered in the approved design, with Sunland's seed content |
-| `home-drop.html` | Home with the Academics dropdown open |
-| `home-mobmenu.html` | Home with the mobile menu open (view at 390px width) |
-| `assets/site.css` | The complete stylesheet used by the reference pages |
-| `assets/img/` | All photographs and uniform images, cropped as used |
-| `assets/fonts/` | Open Sans variable font files and licence |
+| `home-drop.html`                                                                                                                   | Home with the Academics dropdown open                                     |
+| `home-mobmenu.html`                                                                                                                | Home with the mobile menu open (view at 390px width)                      |
+| `assets/site.css`                                                                                                                  | The complete stylesheet used by the reference pages                       |
+| `assets/img/`                                                                                                                      | All photographs and uniform images, cropped as used                       |
+| `assets/fonts/`                                                                                                                    | Open Sans variable font files and licence                                 |
 
 **Notes on the reference HTML:**
+
 - The reference pages are static. Dropdowns, the mobile menu and hover states are shown in specific files, or described in this document.
 - Class names in the reference are a guide, not a requirement. Implement them with the project's component standards.
 - Seed content in the reference is Sunland's. Placeholder values in brackets must be confirmed with the school before launch.
