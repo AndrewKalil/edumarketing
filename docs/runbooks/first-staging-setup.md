@@ -23,7 +23,7 @@ PLATFORM_EMAIL=
 PLATFORM_PASSWORD=
 SCHOOL_ADMIN_EMAIL=
 SCHOOL_ADMIN_PASSWORD=
-RESEND_API_KEY=
+BREVO_API_KEY=
 EMAIL_FROM=
 CONTACT_TO=
 CF_DEPLOY_HOOK_URL=
@@ -84,7 +84,7 @@ Follow-up: give `upload-seed-files.mjs` a `--remote` option so this is not a cop
 .\node_modules\.bin\supabase.cmd secrets set ALLOWED_ORIGINS=<admin url> APP_URL=<admin url> CONTACT_IP_SALT=<random 64 hex> --project-ref <ref>
 ```
 Generate the salt in PowerShell with `RandomNumberGenerator.Create().GetBytes()` into a 32-byte array and hex-encode it. (`[RandomNumberGenerator]::GetBytes` does not exist on Windows PowerShell 5.1; an empty salt sets the secret to the hash of an empty string.)
-Then set `RESEND_API_KEY`, `EMAIL_FROM`, `CONTACT_TO` and `CF_DEPLOY_HOOK_URL` once they exist. Supabase injects `SUPABASE_URL` and the keys itself.
+Then set `BREVO_API_KEY`, `EMAIL_FROM`, `CONTACT_TO` and `CF_DEPLOY_HOOK_URL` once they exist. Supabase injects `SUPABASE_URL` and the keys itself.
 Note: the code reads `EMAIL_FROM`; the "Supabase function secrets" list in `environments.md` says `CONTACT_FROM`. Check which is right when touching it.
 
 ## 8. Cloudflare Pages

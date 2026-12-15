@@ -31,7 +31,7 @@ Staging mirrors production. Merge to `main` deploys staging (`deploy-staging.yml
 | `production-backup` | none (holds the backup secrets; see `restore.md`) |
 
 ## Supabase function secrets (set per project)
-`RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO`, `CONTACT_IP_SALT`, `ALLOWED_ORIGINS`, `CF_DEPLOY_HOOK_URL`, `APP_URL`.
+`BREVO_API_KEY`, `CONTACT_FROM`, `CONTACT_TO`, `CONTACT_IP_SALT`, `ALLOWED_ORIGINS`, `CF_DEPLOY_HOOK_URL`, `APP_URL`.
 
 ## Supabase auth settings (set per project)
 Custom SMTP, `otp_expiry = 86400`, redirect URLs for the admin, sign-ups disabled.

@@ -31,7 +31,7 @@ Documented in `docs/runbooks/environments.md`:
 |---|---|
 | GitHub secret | `SUPABASE_ACCESS_TOKEN`, `STAGING_PROJECT_REF`, `STAGING_DB_PASSWORD`, `PROD_PROJECT_REF`, `PROD_DB_PASSWORD` |
 | GitHub variable | `STAGING_WEB_URL`, `STAGING_ADMIN_URL`, `PROD_WEB_URL`, `PROD_ADMIN_URL` |
-| Supabase function secrets (per project) | `RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO`, `CONTACT_IP_SALT`, `ALLOWED_ORIGINS`, `CF_DEPLOY_HOOK_URL`, `APP_URL` |
+| Supabase function secrets (per project) | `BREVO_API_KEY`, `CONTACT_FROM`, `CONTACT_TO`, `CONTACT_IP_SALT`, `ALLOWED_ORIGINS`, `CF_DEPLOY_HOOK_URL`, `APP_URL` |
 | Supabase auth settings (per project) | custom SMTP, `otp_expiry = 86400`, redirect URLs, sign-ups disabled |
 | Cloudflare Pages, admin | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_FUNCTIONS_URL`, `VITE_WEB_URL`, `VITE_APP_URL` |
 | Cloudflare Pages, site | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_SITE_URL` |

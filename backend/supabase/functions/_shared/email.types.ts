@@ -6,3 +6,8 @@ export interface SendEmailOptions {
 }
 
 export type SendEmail = (options: SendEmailOptions) => Promise<void>;
+
+export interface EmailAddress {
+  name?: string;
+  email: string;
+}

@@ -34,7 +34,7 @@ const handler = async (request: Request, deps: ContactDeps): Promise<Response> =
   return json({ ok: true });
 };
 ```
-Stored column is `body` (the request field stays `message`). Field errors: shared `validate` returns one string, so `schema.ts` exports `parseContact` that validates with `abortEarly: false` and returns a per-field map. Client IP: `cf-connecting-ip`, then first `x-forwarded-for`, then `unknown`. Email goes through `_shared/email.ts` (`EMAIL_FROM`, `RESEND_API_KEY`). Constants in `constants.ts`: `RATE_LIMIT_PER_HOUR = 5`, `MESSAGE_MAX_LENGTH = 5000`. The email HTML escapes every field (no raw user HTML) and shows the school name, topic, sender, phone and message.
+Stored column is `body` (the request field stays `message`). Field errors: shared `validate` returns one string, so `schema.ts` exports `parseContact` that validates with `abortEarly: false` and returns a per-field map. Client IP: `cf-connecting-ip`, then first `x-forwarded-for`, then `unknown`. Email goes through `_shared/email.ts` (`EMAIL_FROM`, `BREVO_API_KEY`). Constants in `constants.ts`: `RATE_LIMIT_PER_HOUR = 5`, `MESSAGE_MAX_LENGTH = 5000`. The email HTML escapes every field (no raw user HTML) and shows the school name, topic, sender, phone and message.
 
 ## `20260101006500_contact_support.sql`
 ```sql
@@ -56,7 +56,7 @@ Both are callable only with the service role (the function and the retry job).
 [functions.contact]
 verify_jwt = false
 ```
-Secrets: `RESEND_API_KEY`, `EMAIL_FROM` (shared), `CONTACT_TO` (fallback), `CONTACT_IP_SALT`, `ALLOWED_ORIGINS`. The retry job that resends `unsent_messages()` is built in ticket 28; this ticket ships only the RPC.
+Secrets: `BREVO_API_KEY`, `EMAIL_FROM` (shared), `CONTACT_TO` (fallback), `CONTACT_IP_SALT`, `ALLOWED_ORIGINS`. The retry job that resends `unsent_messages()` is built in ticket 28; this ticket ships only the RPC.
 
 ## Tests (paused: no `handler.test.ts` for now; list kept for when tests resume)
 - Honeypot filled → 200, `storeMessage` never called

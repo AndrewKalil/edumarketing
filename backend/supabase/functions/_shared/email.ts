@@ -1,15 +1,16 @@
 import {
+  BREVO_API_URL,
+  ENV_BREVO_API_KEY,
   ENV_EMAIL_FROM,
-  ENV_RESEND_API_KEY,
   ErrorCode,
   HTTP_SERVER_ERROR,
-  RESEND_API_URL,
 } from "./constants.ts";
 import type { SendEmail, SendEmailOptions } from "./email.types.ts";
+import { parseEmailAddress } from "./email.utils.ts";
 import { HttpError } from "./errors.ts";
 
 export const sendEmail: SendEmail = async (options: SendEmailOptions) => {
-  const apiKey = Deno.env.get(ENV_RESEND_API_KEY);
+  const apiKey = Deno.env.get(ENV_BREVO_API_KEY);
   const from = Deno.env.get(ENV_EMAIL_FROM);
   if (!apiKey || !from) {
     throw new HttpError(
@@ -18,21 +19,22 @@ export const sendEmail: SendEmail = async (options: SendEmailOptions) => {
       "Email is not configured",
     );
   }
-  const response = await fetch(RESEND_API_URL, {
+  const response = await fetch(BREVO_API_URL, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${apiKey}`,
+      "api-key": apiKey,
       "Content-Type": "application/json",
+      Accept: "application/json",
     },
     body: JSON.stringify({
-      from,
-      to: options.to,
+      sender: parseEmailAddress(from),
+      to: [{ email: options.to }],
       subject: options.subject,
-      html: options.html,
-      reply_to: options.replyTo,
+      htmlContent: options.html,
+      ...(options.replyTo && { replyTo: { email: options.replyTo } }),
     }),
   });
   if (!response.ok) {
-    throw new Error(`Resend responded ${response.status}`);
+    throw new Error(`Brevo responded ${response.status}`);
   }
 };
