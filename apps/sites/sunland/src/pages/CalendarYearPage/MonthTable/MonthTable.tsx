@@ -33,15 +33,15 @@ export const MonthTable = (props: MonthTableProps) => {
                   key={day.date ?? `blank-${index}`}
                 >
                   {day.date && (
-                    <>
+                    <div className={styles.cell} title={day.entries.map((entry) => entry.text).join("\n")}>
                       <span className={cn(styles.number, day.isPast && styles.past)}>
                         {day.dayNumber}
                         {day.isToday && <span className={styles.todayLabel}>{CALENDAR_YEAR_COPY.today}</span>}
                       </span>
                       {day.entries.map((entry) => (
-                        <EntryLabel entry={entry} isPast={day.isPast} key={entry.uid} />
+                        <EntryLabel entry={entry} isPast={day.isPast} isSingleLine key={entry.uid} />
                       ))}
-                    </>
+                    </div>
                   )}
                 </td>
               ))}

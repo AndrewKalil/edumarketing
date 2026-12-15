@@ -18,8 +18,13 @@
   }
 
   td {
-    @apply h-[96px] border border-solid border-line p-2 align-top;
+    @apply h-[128px] border border-solid border-line p-2 align-top;
   }
+}
+
+// Every day is the same size; what does not fit is clipped and shown in the tooltip.
+.cell {
+  @apply h-[112px] overflow-hidden;
 }
 
 .outside {
