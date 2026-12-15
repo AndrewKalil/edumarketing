@@ -69,6 +69,17 @@ schema_paths = []
 enabled = true
 # Specifies an ordered list of seed files to load during db reset.
 # Supports glob patterns relative to supabase directory: "./seeds/*.sql"
+# ORDER MATTERS. Each content seed deletes and re-inserts its own tables, and deleting a parent cascades to
+# its children, so never run one of these files alone against a seeded database; reset instead (pnpm db:reset).
+#   1. seed.dev.sql      schools, branding, dev accounts, school years (everything below needs the school row)
+#   2. people.sql        media, divisions, leaders, students. It wipes `people`, which also clears person_courses
+#                        and teams.coach_person_id, so it must come before athletics and teachers.
+#   3. athletics.sql     teams link to coaches from people.sql
+#   4. academics.sql     grades, courses, timetable. It wipes `courses`, which also clears person_courses,
+#                        so teachers.sql must come after it.
+#   5. teachers.sql      teachers, then their course links (needs people.sql and academics.sql)
+#   6. photos.sql        links division and hero images (needs divisions)
+#   7. gallery.sql       Life at school mosaic photos (needs the school year only)
 sql_paths = [
   "./seed.sql",
   "./seed.dev.sql",
@@ -87,6 +98,7 @@ sql_paths = [
   "../seed-assets/school/contact.sql",
   "../seed-assets/school/crest.sql",
   "../seed-assets/photos/photos.sql",
+  "../seed-assets/gallery/gallery.sql",
   "../seed-assets/documents/documents.sql",
 ]
 
