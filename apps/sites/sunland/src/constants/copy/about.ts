@@ -1,7 +1,7 @@
 export const ABOUT_COPY = {
   title: "About Sunland",
   crumb: "About us",
-  lede: "A Baptist school in Freeport, Grand Bahama, teaching children from pre-K to Grade 12 to work hard, live honestly and follow Christ.",
+  lede: "A Christian school in Freeport, Grand Bahama, teaching children from pre-K to Grade 12 to work hard, live honestly and follow Christ.",
   quote: "Soaring to excellence.",
   quoteSource: "A watchword of the Sunland family",
 };

@@ -2,7 +2,7 @@
 import { AppRoute } from "../routes";
 
 export const INTRO_COPY = {
-  heading: "A Baptist school for Freeport families, from pre-K to Grade 12",
+  heading: "A Christian school for Freeport families, from pre-K to Grade 12",
   lede: "Sunland Baptist Academy teaches discipline, Christian values and knowledge, the three words on our crest. Children can start with us in pre-K and stay until they graduate.",
   body: "Our elementary school covers pre-K to Grade 6, and our high school Grades 7 to 12. Every school day begins with devotions, and every student is known by name.",
   primaryAction: { label: "About Sunland", to: AppRoute.About },
@@ -19,7 +19,8 @@ export const QUICK_LINKS_COPY = {
 
 export const LEADERSHIP_COPY = {
   heading: "Student leadership",
-  intro: "Our head boy, head girl and deputies represent Sunland at school events and in the community.",
+  intro:
+    "Our head boy, head girl and deputies represent Sunland at school events and in the community.",
 };
 
 export const MOSAIC_COPY = {
