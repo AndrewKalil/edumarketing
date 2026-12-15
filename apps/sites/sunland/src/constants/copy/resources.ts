@@ -1,3 +1,5 @@
+import { DocumentType } from "@edumarketing/domain";
+
 import { AppRoute } from "~constants";
 
 export const RESOURCES_COPY = {
@@ -56,4 +58,9 @@ export const FORMS_COPY = {
   heading: "Forms",
   emptyTitle: "Forms",
   emptyText: "Forms are available from the school office.",
+};
+
+// Sunland's standalone document sections (see ResourcesPage DOCUMENT_SECTION_TYPES).
+export const DOCUMENT_SECTIONS_COPY: Partial<Record<DocumentType, { title: string; description: string }>> = {
+  [DocumentType.Handbook]: { title: "Handbooks", description: "Guides for students and parents." },
 };

@@ -32,10 +32,18 @@ export interface BookGrade {
   courses: BookCourse[];
 }
 
+export interface DocumentSectionData {
+  id: string;
+  title: string;
+  description: string;
+  documents: SchoolDocument[];
+}
+
 export interface ResourcesView {
   uniformGroups: UniformGroup[];
   bookGrades: BookGrade[];
   forms: SchoolDocument[];
+  documentSections: DocumentSectionData[];
   uniformGuide: SchoolDocument | null;
   lunchDocument: SchoolDocument | null;
   paymentMethods: PaymentMethod[];

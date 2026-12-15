@@ -1,5 +1,6 @@
 import { DocumentType, splitBookList } from "@edumarketing/domain";
 
+import { DOCUMENT_SECTIONS_COPY } from "~constants/copy/resources";
 import {
   getCourseGrades,
   getCourses,
@@ -13,8 +14,8 @@ import {
 import { findCurrentDocument, getVisibleGrades } from "~utils";
 import type { SchoolDocument } from "~services";
 
-import { FORM_DOCUMENT_TYPES } from "./ResourcesPage.constants";
-import type { BookGrade, ResourcesData, ResourcesView } from "./ResourcesPage.types";
+import { DOCUMENT_SECTION_TYPES, FORM_DOCUMENT_TYPES } from "./ResourcesPage.constants";
+import type { BookGrade, DocumentSectionData, ResourcesData, ResourcesView } from "./ResourcesPage.types";
 
 export const getResourcesPageData = async (): Promise<ResourcesData> => {
   const [documents, uniformGroups, lunchWeek, paymentMethods, divisions, grades, courses, courseGrades] = await Promise.all([
@@ -32,6 +33,14 @@ export const getResourcesPageData = async (): Promise<ResourcesData> => {
 
 const getForms = (documents: SchoolDocument[]): SchoolDocument[] =>
   FORM_DOCUMENT_TYPES.flatMap((type) => documents.filter((document) => document.type === type));
+
+// One section per listed type that has copy and at least one document; a type with no document is left out.
+const getDocumentSections = (documents: SchoolDocument[]): DocumentSectionData[] =>
+  DOCUMENT_SECTION_TYPES.flatMap((type) => {
+    const copy = DOCUMENT_SECTIONS_COPY[type];
+    const matches = documents.filter((document) => document.type === type);
+    return copy && matches.length > 0 ? [{ id: type, ...copy, documents: matches }] : [];
+  });
 
 // Grades in school order, each with the courses that have book text for it, in course order.
 // A grade with no book text is left out.
@@ -57,6 +66,7 @@ export const getResourcesView = (data: ResourcesData | undefined): ResourcesView
     paymentMethods: data?.paymentMethods ?? [],
     bookGrades: getBookGrades(data),
     forms: getForms(documents),
+    documentSections: getDocumentSections(documents),
     uniformGuide: findCurrentDocument(documents, DocumentType.UniformGuide),
     lunchDocument: findCurrentDocument(documents, DocumentType.LunchMenu),
   };

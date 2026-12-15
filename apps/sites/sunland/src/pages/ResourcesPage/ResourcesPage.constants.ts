@@ -16,5 +16,7 @@ export const FORM_DOCUMENT_TYPES: DocumentType[] = [
   DocumentType.MedicalForm,
   DocumentType.PermissionForm,
   DocumentType.AthleticsForm,
-  DocumentType.Handbook,
 ];
+
+// Document types shown as their own section after Fees and Forms. Sunland's choice: another school lists other types.
+export const DOCUMENT_SECTION_TYPES: DocumentType[] = [DocumentType.Handbook];
