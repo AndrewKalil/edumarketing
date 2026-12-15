@@ -1,0 +1,19 @@
+.entry {
+  @apply block break-words text-[13px] leading-[1.35] text-ink;
+}
+
+.event {
+  @apply font-normal;
+}
+
+.holiday {
+  @apply font-bold text-primary;
+}
+
+.term {
+  @apply rounded-[2px] bg-primary px-1.5 py-0.5 font-semibold text-white;
+}
+
+.past.event {
+  @apply text-muted;
+}

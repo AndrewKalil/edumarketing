@@ -1,0 +1,43 @@
+.bar {
+  @apply sticky top-[88px] z-30 border-0 border-b border-solid border-line bg-white narrow:top-[72px];
+}
+
+.inner {
+  @apply flex items-center justify-between gap-6 py-2;
+}
+
+.links {
+  @apply m-0 flex list-none gap-1 overflow-x-auto p-0;
+}
+
+.link {
+  @apply block whitespace-nowrap px-3 py-2 text-sm font-semibold text-primary no-underline;
+
+  &:hover {
+    @apply bg-tint-1;
+  }
+}
+
+.current {
+  @apply border-0 border-b-2 border-solid border-accent;
+}
+
+.legend {
+  @apply m-0 flex list-none gap-5 p-0 text-sm text-muted narrow:hidden;
+
+  li {
+    @apply flex items-center gap-2 whitespace-nowrap;
+  }
+}
+
+.swatch {
+  @apply inline-block h-3 w-3 border border-solid border-line;
+}
+
+.holidaySwatch {
+  @apply bg-tint-1;
+}
+
+.termSwatch {
+  @apply border-primary bg-primary;
+}

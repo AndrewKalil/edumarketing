@@ -2,6 +2,7 @@ export * from "./AchievementsPage";
 export * from "./AnnouncementDetailPage";
 export * from "./AnnouncementsPage";
 export * from "./CalendarPage";
+export * from "./CalendarYearPage";
 export * from "./ContactPage";
 export * from "./CoursePage";
 export * from "./CoursesPage";

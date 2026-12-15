@@ -1,0 +1,51 @@
+.table {
+  @apply narrow:hidden;
+}
+
+.heading {
+  @apply mb-3 mt-0 text-[28px] font-semibold leading-[1.3] text-primary;
+}
+
+.current {
+  @apply inline-block border-0 border-b-[3px] border-solid border-accent pb-1;
+}
+
+.grid {
+  @apply w-full table-fixed border-collapse;
+
+  th {
+    @apply border-0 border-b border-solid border-line px-2 py-2 text-left text-sm font-semibold text-muted;
+  }
+
+  td {
+    @apply h-[96px] border border-solid border-line p-2 align-top;
+  }
+}
+
+.outside {
+  @apply bg-tint-2;
+}
+
+.holiday {
+  @apply bg-tint-1;
+}
+
+.today {
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+
+.number {
+  @apply mb-1 flex items-baseline justify-between text-sm font-semibold text-ink;
+}
+
+.past {
+  @apply text-muted;
+}
+
+.todayLabel {
+  @apply text-xs font-semibold text-accent-dark;
+}
+
+.note {
+  @apply mb-0 mt-3 text-sm text-muted;
+}

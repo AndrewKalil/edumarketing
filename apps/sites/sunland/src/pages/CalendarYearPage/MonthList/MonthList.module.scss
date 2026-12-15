@@ -1,0 +1,47 @@
+.list {
+  @apply hidden narrow:block;
+}
+
+.heading {
+  @apply mb-3 mt-0 text-[24px] font-semibold leading-[1.3] text-primary;
+}
+
+.current {
+  @apply inline-block border-0 border-b-[3px] border-solid border-accent pb-1;
+}
+
+.days {
+  @apply m-0 list-none p-0;
+}
+
+.day {
+  @apply grid grid-cols-[84px_minmax(0,1fr)] gap-3 border-0 border-b border-solid border-line px-2 py-3;
+}
+
+.holiday {
+  @apply bg-tint-1;
+}
+
+.today {
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+
+.date {
+  @apply flex flex-col text-sm font-semibold text-ink;
+}
+
+.past {
+  @apply text-muted;
+}
+
+.todayLabel {
+  @apply text-xs font-semibold text-accent-dark;
+}
+
+.entries {
+  @apply flex flex-col gap-1;
+}
+
+.note {
+  @apply mb-0 mt-3 text-sm text-muted;
+}

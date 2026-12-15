@@ -13,6 +13,7 @@ import {
   AnnouncementsPage,
   AthleticsPage,
   CalendarPage,
+  CalendarYearPage,
   ContactPage,
   CoursePage,
   GalleryPage,
@@ -79,6 +80,12 @@ export const routes: RouteObject[] = [
             handle: { title: "Achievements" },
           },
           { path: AppRoute.Calendar, element: <CalendarPage />, loader: loadCalendarPage, handle: { title: "Calendar" } },
+          {
+            path: AppRoute.CalendarYear,
+            element: <CalendarYearPage />,
+            loader: loadCalendarPage,
+            handle: { title: "Calendar" },
+          },
           { path: AppRoute.Gallery, element: <GalleryPage />, loader: loadGalleryPage, handle: { title: "Gallery" } },
           {
             path: AppRoute.Resources,
@@ -116,6 +123,7 @@ const FIXED_PATHS: string[] = [
   AppRoute.Athletics,
   AppRoute.Achievements,
   AppRoute.Calendar,
+  AppRoute.CalendarYear,
   AppRoute.Gallery,
   AppRoute.Resources,
   AppRoute.Announcements,
