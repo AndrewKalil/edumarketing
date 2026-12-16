@@ -1,13 +1,13 @@
 import { Tag } from "antd";
 
 import { CardSection } from "~components";
+import { useMemberAccess } from "~hooks";
 
 import { ACCESS_CARD_COPY } from "./AccessCard.constants";
-import { useAccessCard } from "./AccessCard.hooks";
 
 // Read only: access is changed by a school admin in Users.
 export const AccessCard = () => {
-  const { roleLabel, sectionLabels, isAllSections } = useAccessCard();
+  const { roleLabel, sectionLabels, isAllSections } = useMemberAccess();
 
   return (
     <CardSection title={ACCESS_CARD_COPY.title} description={ACCESS_CARD_COPY.description}>

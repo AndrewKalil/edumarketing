@@ -48,3 +48,4 @@ export * from "./useGalleryPhotosNeedingDescription";
 export * from "./useGalleryCategories";
 export * from "./useScrollLockGuard";
 export * from "./useCloseAtDesktopWidth";
+export * from "./useMemberAccess";
