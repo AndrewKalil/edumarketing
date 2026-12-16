@@ -20,3 +20,6 @@ backend/seed-assets/
 # Supabase staging secrets
 backend/supabase/.env.staging
 .env.staging
+
+# test coverage reports
+coverage/
