@@ -6,9 +6,9 @@ A backup you have not restored is not a backup. Run the drill quarterly and afte
 
 ## Steps
 1. Decide: full restore (disaster) or partial (one table). Prefer partial.
-2. Create a new Supabase project, or use the scratch project. The database must be empty.
+2. Create a new Supabase project, or use a scratch one. The database must be empty, and its Postgres, Auth and Storage versions must be at least those of the backed-up project (older ones fail on unknown columns). Locally, copy `backend/supabase/.temp/{gotrue,postgres,storage}-version` and `storage-migration` into the scratch project first.
 3. Download the artifact from the Actions run. Decrypt with the offline key: `age -d -i key.txt data-<ts>.sql.age > data.sql` (do the same for roles and schema; delete the plaintext afterwards).
-4. Apply with `psql "$SCRATCH_DB_URL" -v ON_ERROR_STOP=1 -f` in this order: roles, schema, data.
+4. Apply with `psql "$SCRATCH_DB_URL" -v ON_ERROR_STOP=1 -f` in this order: roles, schema, data, then `scripts/backup/after-restore.sql` (cron jobs, auth triggers and Storage policies are not in the dump). On a local stack connect as `supabase_admin`; on a hosted project, if roles fails on a `GRANT SET ON PARAMETER` line, delete that line.
 5. Compare counts: `node scripts/backup/verify-counts.ts "$SOURCE_DB_URL" "$SCRATCH_DB_URL"`. It exits 1 on any difference.
 6. Re-upload Storage objects from R2: `node scripts/backup/storage-sync.ts --restore backup/manifest-<ts>.json` with `SUPABASE_URL` and `SERVICE_ROLE_KEY` of the target project and the R2 variables.
 7. Open 5 random files from `images` and `documents` in the target project.
@@ -28,4 +28,4 @@ A backup you have not restored is not a backup. Run the drill quarterly and afte
 ## Drill log
 | Date | Dump used | Result | Who |
 |---|---|---|---|
-| _none yet_ | | | |
+| 2026-12-16 | `db-backup-49838919579` (staging) into a local scratch stack | Passed: 55 tables match; `after-restore.sql` applied. Storage files not covered (no R2 yet). | Claude |

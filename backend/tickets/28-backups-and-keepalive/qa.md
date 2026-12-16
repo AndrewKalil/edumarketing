@@ -1,7 +1,7 @@
 # Ticket 28 — QA checklist
 
-- [ ] Running `backup-nightly` manually produces encrypted `.age` files and no plaintext `.sql`
-- [ ] Decrypting with the private key yields a dump that restores into an empty local database
+- [x] Running `backup-nightly` manually produces encrypted `.age` files and no plaintext `.sql`
+- [x] Decrypting with the private key yields a dump that restores into an empty local database
 - [ ] The storage sync copies new objects, skips existing ones and writes a manifest
 - [ ] The keep-alive workflow succeeds against staging and production
 - [ ] **Restore drill done:** latest dump restored into a scratch project, `verify-counts.ts` passes, 5 random files open; the date is recorded in `restore.md`

@@ -6,8 +6,8 @@
 - [x] Changing a column without regenerating types fails `check-types-drift`
 - [x] Unchanged schema passes `check-types-drift`
 - [ ] A lint warning fails the `static` job
-- [ ] Merge to `main` applies migrations to staging and deploys functions
-- [ ] The staging smoke step runs against the staging URLs
+- [x] Merge to `main` applies migrations to staging and deploys functions
+- [x] The staging smoke step runs against the staging URLs
 - [x] `smoke.sh` fails when `health` is unreachable
 - [ ] `promote-production` shows the dry-run plan artifact before asking for approval
 - [ ] Production cannot be changed without the reviewer approving the `production` environment
