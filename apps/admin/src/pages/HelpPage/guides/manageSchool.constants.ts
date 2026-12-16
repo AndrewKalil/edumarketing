@@ -16,7 +16,7 @@ export const MANAGE_SCHOOL_GUIDES: HelpGuide[] = [
     keywords: ["inbox", "contact", "email", "reply"],
     steps: [
       { text: "Open Messages." },
-      { text: "Open one and press “Reply by email”." },
+      { text: "Open one and press “Reply by email”.", image: { src: "/help/messages-2.webp", alt: "An open message with Reply by email and Mark as handled" } },
       { text: "Press “Mark as handled”." },
     ],
     tips: ["Old messages are deleted automatically."],
@@ -30,7 +30,7 @@ export const MANAGE_SCHOOL_GUIDES: HelpGuide[] = [
     keywords: ["user", "invitation", "account", "role"],
     steps: [
       { text: "Open Users and press “Invite someone”." },
-      { text: "Enter the email and choose a role and sections." },
+      { text: "Enter the email and choose a role and sections.", image: { src: "/help/invite-user-2.webp", alt: "The Invite someone window with email and role" } },
       { text: "Press “Send invitation”." },
     ],
     tips: ["The invitation lasts 24 hours. Use “Resend invitation” to send a new one."],
@@ -45,7 +45,7 @@ export const MANAGE_SCHOOL_GUIDES: HelpGuide[] = [
     keywords: ["role", "sections", "disable", "remove user"],
     steps: [
       { text: "Open Users and then the person." },
-      { text: "Change role or sections, or press “Turn off account”." },
+      { text: "Change role or sections, or press “Turn off account”.", image: { src: "/help/change-access-2.webp", alt: "A person open with their role and Turn off account" } },
     ],
     tips: ["A school needs at least one admin."],
     related: ["invite-user"],
@@ -59,7 +59,7 @@ export const MANAGE_SCHOOL_GUIDES: HelpGuide[] = [
     keywords: ["settings", "phone", "address", "bank", "portal"],
     steps: [
       { text: "Open Settings." },
-      { text: "Choose Contact details, Bank details, Athletics or Portals." },
+      { text: "Choose Contact details, Bank details, Athletics or Portals.", image: { src: "/help/school-details-2.webp", alt: "Contact details in Settings with the other settings listed at the side" } },
       { text: "Fill the fields, then publish from “Review changes”." },
     ],
     tips: ["Bank details are public once published."],
@@ -73,7 +73,7 @@ export const MANAGE_SCHOOL_GUIDES: HelpGuide[] = [
     summary: "The look of the website and this admin.",
     keywords: ["brand", "colors", "logo", "theme"],
     steps: [
-      { text: "Open Settings, then Branding for colours and logo." },
+      { text: "Open Settings, then Branding for colours and logo.", image: { src: "/help/branding-1.webp", alt: "Branding with the logo and brand colours" } },
       { text: "Open School year for the theme of the year." },
       { text: "Publish from “Review changes”." },
     ],
@@ -87,7 +87,7 @@ export const MANAGE_SCHOOL_GUIDES: HelpGuide[] = [
     summary: "Move the school to the next year.",
     keywords: ["rollover", "year", "september"],
     steps: [
-      { text: "Open Settings, School year, then “Start a new school year”." },
+      { text: "Open Settings, School year, then “Start a new school year”.", image: { src: "/help/new-school-year-1.webp", alt: "School year settings with the Start a new school year button" } },
       { text: "Follow the steps and press “Create draft”." },
       { text: "Review and publish." },
     ],

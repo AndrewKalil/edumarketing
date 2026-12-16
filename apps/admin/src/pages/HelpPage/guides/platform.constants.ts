@@ -13,7 +13,7 @@ export const PLATFORM_GUIDES: HelpGuide[] = [
     keywords: ["tenant", "school", "platform"],
     steps: [
       { text: "Open Schools and press “Create school”." },
-      { text: "Fill School details, Brand, First admin and the school year." },
+      { text: "Fill School details, Brand, First admin and the school year.", image: { src: "/help/create-school-2.webp", alt: "The School details step of Create school" } },
       { text: "Check and press “Create school”." },
     ],
   },
