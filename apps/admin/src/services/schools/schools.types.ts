@@ -20,6 +20,7 @@ export interface School extends SchoolSummary {
   plan: string;
   timezone: string;
   schoolBranding: SchoolBranding | null;
+  primaryHostname: string | null;
 }
 
 export interface SchoolBrandingRow {
@@ -41,4 +42,5 @@ export interface SchoolRow {
   plan: string;
   timezone: string;
   school_branding: SchoolBrandingRow | null;
+  school_domains: { hostname: string; is_primary: boolean }[];
 }

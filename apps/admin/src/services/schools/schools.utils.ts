@@ -30,4 +30,5 @@ export const toSchool = (row: SchoolRow): School => ({
   plan: row.plan,
   timezone: row.timezone,
   schoolBranding: row.school_branding ? toSchoolBranding(row.school_branding) : null,
+  primaryHostname: row.school_domains.find((domain) => domain.is_primary)?.hostname ?? null,
 });
