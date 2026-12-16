@@ -2,9 +2,11 @@
 import { AppRoute } from "../routes";
 
 export const INTRO_COPY = {
-  heading: "A Christian school for Freeport families, from pre-K to Grade 12",
-  lede: "Sunland Baptist Academy teaches discipline, Christian values and knowledge, the three words on our crest. Children can start with us in pre-K and stay until they graduate.",
-  body: "Our elementary school covers pre-K to Grade 6, and our high school Grades 7 to 12. Every school day begins with devotions, and every student is known by name.",
+  heading: "Welcome to Sunland Baptist Academy",
+  paragraphs: [
+    "Sunland Baptist Academy is a premier Christian educational institution in The Bahamas, dedicated to nurturing and empowering young minds through academic excellence, Christian values, and holistic development. We are committed to providing a supportive and enriching learning environment where children are encouraged to discover their God-given potential, develop strong character, and build a solid foundation for lifelong success.",
+    "At Sunland Baptist Academy, we believe in educating the whole child (academically, spiritually, socially, and morally) while preparing tomorrow’s leaders to make a positive impact in their communities and beyond.",
+  ],
   primaryAction: { label: "About Sunland", to: AppRoute.About },
   secondaryAction: { label: "Arrange a visit", to: AppRoute.Contact },
 };
@@ -21,6 +23,12 @@ export const LEADERSHIP_COPY = {
   heading: "Student leadership",
   intro:
     "Our head boy, head girl and deputies represent Sunland at school events and in the community.",
+};
+
+export const SCHOOL_LEADERS_COPY = {
+  heading: "Our school leadership",
+  intro: "The principal, senior mistresses and lead teachers who lead each part of the school.",
+  link: { label: "Meet the leadership team", to: `${AppRoute.About}#leadership` },
 };
 
 export const MOSAIC_COPY = {

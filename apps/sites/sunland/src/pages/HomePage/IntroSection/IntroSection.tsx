@@ -10,14 +10,17 @@ import type { IntroSectionProps } from "./IntroSection.types";
 
 export const IntroSection = (props: IntroSectionProps) => {
   const { band } = props;
-  const { heading, lede, body, primaryAction, secondaryAction } = INTRO_COPY;
+  const { heading, paragraphs, primaryAction, secondaryAction } = INTRO_COPY;
 
   return (
     <Section band={band} className={ui.split57}>
       <h2 className={ui.h2}>{heading}</h2>
       <div>
-        <p className={ui.lede}>{lede}</p>
-        <p className={styles.body}>{body}</p>
+        {paragraphs.map((paragraph) => (
+          <p className={styles.body} key={paragraph}>
+            {paragraph}
+          </p>
+        ))}
         <div className={cn(ui.buttons, styles.actions)}>
           <Link className={cn(ui.button, ui.buttonFill)} to={primaryAction.to}>
             {primaryAction.label}
