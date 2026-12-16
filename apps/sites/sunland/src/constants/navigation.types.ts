@@ -18,6 +18,8 @@ export interface NavigationGroupsParams {
   hasJoinSection: boolean;
   // Book lists exist, so the Resources menu links to them.
   hasBookLists: boolean;
+  // The About page lists founders and the ministry team, so the About menu links to them.
+  hasMinistry: boolean;
   // A handbook is uploaded, so the Resources menu links to its section.
   hasHandbooks: boolean;
   // One link per top-level division, to its section on the Academics page.
