@@ -17,6 +17,7 @@ export const PERSON_TITLE_TABLE: Record<PersonRole, TitleSet> = {
   [PersonRole.Teacher]: { female: "Teacher", male: "Teacher", unspecified: "Teacher" },
   [PersonRole.Coach]: { female: "Coach", male: "Coach", unspecified: "Coach" },
   [PersonRole.Founder]: { female: "Founder", male: "Founder", unspecified: "Founder" },
+  [PersonRole.Chairperson]: { female: "Chairwoman", male: "Chairman", unspecified: "Chairperson" },
   [PersonRole.SpiritualAdvisor]: {
     female: "Spiritual advisor",
     male: "Spiritual advisor",
@@ -40,6 +41,7 @@ export const STAFF_ROLES: readonly PersonRole[] = [
   PersonRole.Coach,
   PersonRole.Office,
   PersonRole.Founder,
+  PersonRole.Chairperson,
   PersonRole.SpiritualAdvisor,
   PersonRole.OperationsManager,
   PersonRole.Other,
@@ -48,6 +50,7 @@ export const STAFF_ROLES: readonly PersonRole[] = [
 // The founders and ministry team, in the order the About page lists them.
 export const MINISTRY_ROLES: readonly PersonRole[] = [
   PersonRole.Founder,
+  PersonRole.Chairperson,
   PersonRole.SpiritualAdvisor,
   PersonRole.OperationsManager,
 ];

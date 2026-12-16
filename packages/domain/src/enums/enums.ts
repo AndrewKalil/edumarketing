@@ -93,6 +93,7 @@ export enum PersonRole {
   Coach = "coach",
   Office = "office",
   Founder = "founder",
+  Chairperson = "chairperson",
   SpiritualAdvisor = "spiritual_advisor",
   OperationsManager = "operations_manager",
   Other = "other",
