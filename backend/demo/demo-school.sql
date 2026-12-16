@@ -258,4 +258,7 @@ begin
       'school_year_id', '50000000-0000-0000-0000-0000000000d1', 'sort_order', 1));
 end $$;
 
+-- Re-running deletes and re-inserts: keep that noise out of the Activity page.
+delete from activity_log where school_id = '10000000-0000-0000-0000-000000000002' and action = 'delete';
+
 commit;
