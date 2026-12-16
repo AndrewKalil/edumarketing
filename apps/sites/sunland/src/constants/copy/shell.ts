@@ -9,3 +9,8 @@ export const PORTAL_LINKS_COPY = {
   parent: "Parent Portal",
   teacher: "Teacher Portal",
 };
+
+export const MERCH_STORE_LINK = {
+  label: "Merch store",
+  url: "https://thecommissionapparel.com/catalog/sunland-baptist-academy",
+};

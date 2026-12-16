@@ -1,6 +1,6 @@
 
 import { ATHLETICS_FALLBACK_LABEL } from "~constants";
-import { FACEBOOK_LINK_LABEL } from "~constants/copy/shell";
+import { FACEBOOK_LINK_LABEL, MERCH_STORE_LINK } from "~constants/copy/shell";
 import { useNow } from "~hooks";
 import { useSchool } from "~providers";
 import ui from "~styles/ui.module.scss";
@@ -34,7 +34,13 @@ export const Footer = () => {
             )}
           </div>
           <FooterColumn links={getSchoolLinks(athleticsName ?? ATHLETICS_FALLBACK_LABEL)} title="School" />
-          <FooterColumn links={getParentLinks(hasBookLists)} title="Parents" />
+          <FooterColumn links={getParentLinks(hasBookLists)} title="Parents">
+            <li>
+              <a href={MERCH_STORE_LINK.url} rel="noreferrer" target="_blank">
+                {MERCH_STORE_LINK.label}
+              </a>
+            </li>
+          </FooterColumn>
           <FooterColumn links={CONTACT_LINKS} title="Contact">
             {facebookUrl && (
               <li>

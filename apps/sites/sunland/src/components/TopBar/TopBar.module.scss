@@ -26,6 +26,15 @@
   }
 }
 
+.merch {
+  @apply inline-flex items-center gap-1.5;
+}
+
+// The narrow bar swaps the teacher portal for the merch store.
+.links .teacher {
+  @apply narrow:hidden;
+}
+
 // With a portal link set, the narrow bar keeps the portal links and the phone number.
 .hasPortals .regular {
   @apply narrow:hidden;
