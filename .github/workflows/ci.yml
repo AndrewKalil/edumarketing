@@ -17,7 +17,11 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: "@kalortech"
       - run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.KALORTECH_PACKAGES_TOKEN }}
       - run: pnpm -r typecheck
       - run: pnpm -r lint
       - run: pnpm check:draft-constants
@@ -33,7 +37,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --filter edumarketing --filter @edumarketing/backend
       - uses: supabase/setup-cli@v1
         with:
           version: 2.122.1

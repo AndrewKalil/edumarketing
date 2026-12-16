@@ -9,6 +9,10 @@ on:
 jobs:
   ping:
     runs-on: ubuntu-latest
+    env:
+      PROD_PROJECT_REF: ${{ secrets.PROD_PROJECT_REF }}
+      STAGING_PROJECT_REF: ${{ secrets.STAGING_PROJECT_REF }}
     steps:
-      - run: curl --fail --silent --show-error "https://${{ secrets.PROD_PROJECT_REF }}.supabase.co/functions/v1/health"
-      - run: curl --fail --silent --show-error "https://${{ secrets.STAGING_PROJECT_REF }}.supabase.co/functions/v1/health"
+      - if: env.PROD_PROJECT_REF != ''
+        run: curl --fail --silent --show-error "https://$PROD_PROJECT_REF.supabase.co/functions/v1/health"
+      - run: curl --fail --silent --show-error "https://$STAGING_PROJECT_REF.supabase.co/functions/v1/health"

@@ -12,6 +12,7 @@ jobs:
     env:
       SUPABASE_URL: ${{ vars.PROD_SUPABASE_URL }}
       SERVICE_ROLE_KEY: ${{ secrets.PROD_SERVICE_ROLE_KEY }}
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -19,7 +20,8 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      # Root dependencies only: the private @kalortech packages are not needed here.
+      - run: pnpm install --frozen-lockfile --filter edumarketing
       - uses: supabase/setup-cli@v1
         with:
           version: 2.122.1
@@ -28,11 +30,15 @@ jobs:
         env:
           SUPABASE_DB_URL: ${{ secrets.PROD_DB_URL }}
           AGE_PUBLIC_KEY: ${{ vars.BACKUP_AGE_PUBLIC_KEY }}
-      - run: node scripts/backup/storage-sync.ts
+      - name: Copy Storage files to R2
+        if: env.R2_ENDPOINT != ''
+        run: node scripts/backup/storage-sync.ts
         env:
           R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
           R2_KEY: ${{ secrets.R2_KEY }}
           R2_SECRET: ${{ secrets.R2_SECRET }}
+      - if: env.R2_ENDPOINT == ''
+        run: echo "::warning::R2 is not configured, so Storage files are NOT backed up."
       - uses: actions/upload-artifact@v4
         with:
           name: db-backup-${{ github.run_id }}
