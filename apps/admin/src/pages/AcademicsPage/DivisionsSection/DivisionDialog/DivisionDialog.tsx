@@ -15,7 +15,7 @@ import type { DivisionDialogProps } from "./DivisionDialog.types";
 // One division, edited without leaving the chart. Every field autosaves into my draft, so the only button is Done.
 export const DivisionDialog = (props: DivisionDialogProps) => {
   const { view, divisions, divisionOptions, leaderOptions, isReadOnly, onClose } = props;
-  const { onArchiveHandler, onDeleteHandler } = useDivisionDialog(props);
+  const { onArchiveHandler, onDeleteHandler, onMoveEarlierHandler, onMoveLaterHandler } = useDivisionDialog(props);
 
   return (
     <Modal
@@ -24,7 +24,14 @@ export const DivisionDialog = (props: DivisionDialogProps) => {
       width={DIVISION_DIALOG_MAX_WIDTH}
       title={
         view && (
-          <DivisionDialogHeader view={view} isReadOnly={isReadOnly} onArchive={onArchiveHandler} onDelete={onDeleteHandler} />
+          <DivisionDialogHeader
+            view={view}
+            isReadOnly={isReadOnly}
+            onMoveEarlier={onMoveEarlierHandler}
+            onMoveLater={onMoveLaterHandler}
+            onArchive={onArchiveHandler}
+            onDelete={onDeleteHandler}
+          />
         )
       }
       onCancel={onClose}

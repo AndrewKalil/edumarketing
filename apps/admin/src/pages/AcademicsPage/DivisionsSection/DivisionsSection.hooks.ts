@@ -7,8 +7,8 @@ import { DIVISIONS_TABLE, toSnakeCaseKeys } from "~services";
 
 import { useDivisionLeaders } from "../hooks";
 import { DIVISIONS_COPY, NO_VALUE } from "./DivisionsSection.constants";
-import { getDivisionViews, getInsertPlan, getInsertTopLevel } from "./DivisionsSection.utils";
-import type { DivisionInsertPosition } from "./DivisionsSection.constants";
+import { getDivisionViews, getInsertPlan, getInsertTopLevel, getReorderUpdates } from "./DivisionsSection.utils";
+import type { DivisionInsertPosition, DivisionMoveDirection } from "./DivisionsSection.constants";
 import type { DivisionPlan } from "./DivisionsSection.types";
 
 // The leadership chart: live divisions plus my draft, the open dialog (its card stays highlighted), and every way to add one.
@@ -68,6 +68,25 @@ export const useDivisionsSection = () => {
     applyPlan(getInsertTopLevel({ divisions, newId: crypto.randomUUID() }));
   }, [divisions, isReadOnly, applyPlan]);
 
+  const onMoveHandler = useCallback(
+    (divisionId: string, direction: DivisionMoveDirection) => {
+      const division = divisions.find((candidate) => candidate.id === divisionId);
+      if (!division || isReadOnly) return;
+      const updates = getReorderUpdates({ divisions, division, direction });
+      if (updates.length === 0) return;
+      enqueue({
+        changes: updates.map((update) => ({
+          op: ChangeOp.Update,
+          tableName: DIVISIONS_TABLE,
+          rowId: update.id,
+          field: update.field,
+          value: update.value,
+        })),
+      });
+    },
+    [divisions, isReadOnly, enqueue],
+  );
+
   const onEditHandler = useCallback((divisionId: string) => setEditId(divisionId), []);
 
   const onCloseDialogHandler = useCallback(() => setEditId(null), []);
@@ -100,6 +119,7 @@ export const useDivisionsSection = () => {
     editView,
     onInsertHandler,
     onAddTopLevelHandler,
+    onMoveHandler,
     onEditHandler,
     onCloseDialogHandler,
     onArchiveHandler,

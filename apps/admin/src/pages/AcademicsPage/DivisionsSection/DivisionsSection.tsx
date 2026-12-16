@@ -27,6 +27,7 @@ export const DivisionsSection = () => {
     editView,
     onInsertHandler,
     onAddTopLevelHandler,
+    onMoveHandler,
     onEditHandler,
     onCloseDialogHandler,
     onArchiveHandler,
@@ -90,6 +91,7 @@ export const DivisionsSection = () => {
         leaderOptions={leaderOptions}
         isReadOnly={isReadOnly}
         onClose={onCloseDialogHandler}
+        onMove={onMoveHandler}
         onArchive={onArchiveHandler}
         onDelete={onDeleteHandler}
       />

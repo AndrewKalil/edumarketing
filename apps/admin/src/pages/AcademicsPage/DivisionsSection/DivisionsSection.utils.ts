@@ -8,7 +8,13 @@ import type { Division, DivisionNode, JsonValue } from "@edumarketing/domain";
 
 import { DivisionField } from "~services";
 
-import { DIVISION_INITIALS_LIMIT, DIVISIONS_COPY, DivisionInsertPosition, InsertSide } from "./DivisionsSection.constants";
+import {
+  DIVISION_INITIALS_LIMIT,
+  DIVISIONS_COPY,
+  DivisionInsertPosition,
+  DivisionMoveDirection,
+  InsertSide,
+} from "./DivisionsSection.constants";
 import type {
   DivisionInsertBesideParams,
   DivisionInsertParams,
@@ -18,6 +24,7 @@ import type {
   DivisionMoveParams,
   DivisionPlan,
   DivisionPlanUpdate,
+  DivisionReorderParams,
   DivisionTopLevelParams,
   DivisionView,
   GetDivisionViewsParams,
@@ -72,6 +79,8 @@ export const getDivisionViews = (params: GetDivisionViewsParams): Map<string, Di
       const subtreeIds = getDivisionDescendantIds(divisions, division.id);
       const subtreeGrades = grades.filter((grade) => subtreeIds.has(grade.divisionId));
       const directGradeCount = grades.filter((grade) => grade.divisionId === division.id).length;
+      const siblings = getSiblings(divisions, division.parentId);
+      const siblingIndex = siblings.findIndex((sibling) => sibling.id === division.id);
       const hasChildren = divisions.some((other) => other.parentId === division.id);
       const view: DivisionView = {
         division,
@@ -81,6 +90,8 @@ export const getDivisionViews = (params: GetDivisionViewsParams): Map<string, Di
         gradeRangeLabel: getGradeRangeLabel(subtreeGrades, grades),
         hasGradesInSubdivisions: subtreeGrades.length > directGradeCount,
         canRemove: !hasChildren && directGradeCount === 0,
+        canMoveEarlier: siblingIndex > 0,
+        canMoveLater: siblingIndex >= 0 && siblingIndex < siblings.length - 1,
         alsoLeads:
           leader === null
             ? []
@@ -166,4 +177,19 @@ export const getMoveUpdates = (params: DivisionMoveParams): DivisionPlanUpdate[]
     { id: division.id, field: DivisionField.ParentId, value: parentId },
     { id: division.id, field: DivisionField.SortOrder, value: getNextSortOrder(siblings) },
   ];
+};
+
+// Swaps a division with its neighbour. The siblings are renumbered 0, 1, 2... so the order is exact even when
+// two share a number. The site and the About page show divisions in this order.
+export const getReorderUpdates = (params: DivisionReorderParams): DivisionPlanUpdate[] => {
+  const { divisions, division, direction } = params;
+  const siblings = getSiblings(divisions, division.parentId);
+  const index = siblings.findIndex((sibling) => sibling.id === division.id);
+  const swapIndex = direction === DivisionMoveDirection.Earlier ? index - 1 : index + 1;
+  if (index < 0 || swapIndex < 0 || swapIndex >= siblings.length) return [];
+  const ordered = siblings.map((sibling) => sibling.id);
+  [ordered[index], ordered[swapIndex]] = [ordered[swapIndex], ordered[index]];
+  return siblings
+    .filter((sibling) => ordered.indexOf(sibling.id) !== sibling.sortOrder)
+    .map((sibling) => ({ id: sibling.id, field: DivisionField.SortOrder, value: ordered.indexOf(sibling.id) }));
 };

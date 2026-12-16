@@ -2,7 +2,7 @@ import type { Division, JsonValue } from "@edumarketing/domain";
 
 import type { DivisionField, Person } from "~services";
 
-import type { DivisionInsertPosition, InsertSide } from "./DivisionsSection.constants";
+import type { DivisionInsertPosition, DivisionMoveDirection, InsertSide } from "./DivisionsSection.constants";
 
 // A person row from the overlay; one made in my draft only carries the fields I set.
 export type LeaderSource = Pick<Person, "id"> & Partial<Person>;
@@ -27,6 +27,9 @@ export interface DivisionView {
   hasGradesInSubdivisions: boolean;
   // No live subdivisions and no live grades (the database refuses to archive otherwise).
   canRemove: boolean;
+  // It has an earlier / later sibling to swap places with.
+  canMoveEarlier: boolean;
+  canMoveLater: boolean;
   // Names of the other divisions the leader leads.
   alsoLeads: string[];
 }
@@ -70,6 +73,12 @@ export interface DivisionMoveParams {
   divisions: Division[];
   division: Division;
   parentId: string | null;
+}
+
+export interface DivisionReorderParams {
+  divisions: Division[];
+  division: Division;
+  direction: DivisionMoveDirection;
 }
 
 export interface DivisionListItem {

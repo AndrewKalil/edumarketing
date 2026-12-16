@@ -20,6 +20,12 @@ export enum InsertSide {
   After = "after",
 }
 
+// Which way a division moves among its siblings: earlier is left on the chart and up in the list.
+export enum DivisionMoveDirection {
+  Earlier = "earlier",
+  Later = "later",
+}
+
 export enum DivisionMenuAction {
   AddAbove = "add-above",
   AddBeside = "add-beside",
@@ -82,6 +88,8 @@ export const DIVISION_DIALOG_COPY = {
   removePhoto: "Remove photo",
   showOnSiteLabel: "Show on website",
   showOnSiteHelp: "Its subdivisions and grades are hidden too.",
+  moveEarlier: "Move left",
+  moveLater: "Move right",
   archive: "Archive",
   delete: "Delete",
   removeBlocked: "Move or archive its subdivisions and grades first",
