@@ -1,5 +1,5 @@
 import { PersonCategory, PersonRole } from "../enums";
-import { PERSON_TITLE_TABLE, STAFF_ROLES, STUDENT_ROLES } from "./people.constants";
+import { PERSON_PLURAL_TITLES, PERSON_TITLE_TABLE, STAFF_ROLES, STUDENT_ROLES } from "./people.constants";
 import type { PersonGender } from "../enums";
 import type {
   GetCoursesOfPersonOptions,
@@ -13,7 +13,8 @@ import type {
 // A manual title wins; blank text is ignored. Never guesses gender: unspecified uses the neutral wording.
 export const getPersonTitle = (person: PersonTitleSource): string => {
   const override = person.displayTitle?.trim();
-  return override ? override : PERSON_TITLE_TABLE[person.role][person.gender];
+  if (override) return override;
+  return person.isPlural ? PERSON_PLURAL_TITLES[person.role] : PERSON_TITLE_TABLE[person.role][person.gender];
 };
 
 export const getPersonDisplayName = (person: PersonNameSource): string =>

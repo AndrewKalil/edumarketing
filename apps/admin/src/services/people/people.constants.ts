@@ -9,6 +9,7 @@ export const PEOPLE_QUERY_KEYS = {
 export enum PersonField {
   Honorific = "honorific",
   FullName = "full_name",
+  IsPlural = "is_plural",
   Role = "role",
   Gender = "gender",
   DivisionId = "division_id",

@@ -330,6 +330,7 @@ erDiagram
     text display_title "manual override"
     text honorific "Mrs."
     text full_name
+    boolean is_plural "card for more than one person"
     uuid division_id FK "divisions row"
     uuid image_media_id FK
     uuid school_year_id FK "required for students"

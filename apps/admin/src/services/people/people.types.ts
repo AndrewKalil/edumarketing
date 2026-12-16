@@ -9,6 +9,8 @@ export interface Person {
   displayTitle: string | null;
   honorific: string | null;
   fullName: string;
+  // The card is for more than one person; fullName then holds every name, titles included.
+  isPlural: boolean;
   divisionId: string | null;
   gender: PersonGender;
   imageMediaId: string | null;

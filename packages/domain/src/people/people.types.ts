@@ -16,6 +16,7 @@ export interface PersonTitleSource {
   role: PersonRole;
   gender: PersonGender;
   displayTitle: string | null;
+  isPlural?: boolean;
 }
 
 export interface PersonNameSource {

@@ -1,9 +1,12 @@
+import cn from "classnames";
+
 import { CardSection, MarkdownField, SelectField, SwitchField, TextField } from "~components";
 import { PEOPLE_TABLE, PersonField } from "~services";
 
 import { PERSON_BIO_ROWS, PersonFocusField } from "../../PeoplePage.constants";
 import { getPersonInputId } from "../../PeoplePage.utils";
 import { PERSON_DIALOG_COPY } from "../PersonDialog.constants";
+import { PluralField } from "../PluralField";
 import { TitleOverrideField } from "../TitleOverrideField";
 import { useStaffFields } from "./StaffFields.hooks";
 import { TeacherCourses } from "./TeacherCourses";
@@ -16,29 +19,32 @@ export const StaffFields = (props: StaffFieldsProps) => {
 
   return (
     <CardSection isFlush title={PERSON_DIALOG_COPY.detailsTitle}>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-[8rem_minmax(0,1fr)]">
-        <SelectField<string>
-          label={PERSON_DIALOG_COPY.honorificLabel}
-          tableName={PEOPLE_TABLE}
-          rowId={person.id}
-          field={PersonField.Honorific}
-          effectiveValue={person.honorific ?? ""}
-          options={honorificOptions}
-        />
+      <PluralField person={person} />
+      <div className={cn("grid grid-cols-1 gap-5", !person.isPlural && "sm:grid-cols-[8rem_minmax(0,1fr)]")}>
+        {!person.isPlural && (
+          <SelectField<string>
+            label={PERSON_DIALOG_COPY.honorificLabel}
+            tableName={PEOPLE_TABLE}
+            rowId={person.id}
+            field={PersonField.Honorific}
+            effectiveValue={person.honorific ?? ""}
+            options={honorificOptions}
+          />
+        )}
         <div id={getPersonInputId(person.id, PersonFocusField.Name)}>
           <TextField
-            label={PERSON_DIALOG_COPY.nameLabel}
+            label={person.isPlural ? PERSON_DIALOG_COPY.pluralNamesLabel : PERSON_DIALOG_COPY.nameLabel}
             tableName={PEOPLE_TABLE}
             rowId={person.id}
             field={PersonField.FullName}
             inputId={getPersonInputId(person.id, PersonField.FullName)}
             effectiveValue={person.fullName}
-            placeholder={PERSON_DIALOG_COPY.namePlaceholder}
+            placeholder={person.isPlural ? PERSON_DIALOG_COPY.pluralNamesPlaceholder : PERSON_DIALOG_COPY.namePlaceholder}
             isRequired
           />
         </div>
       </div>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className={cn("grid grid-cols-1 gap-5", !person.isPlural && "sm:grid-cols-2")}>
         <div id={getPersonInputId(person.id, PersonFocusField.Role)} className="flex flex-col gap-1">
           <SelectField<string>
             label={PERSON_DIALOG_COPY.roleLabel}
@@ -50,14 +56,16 @@ export const StaffFields = (props: StaffFieldsProps) => {
           />
           {principalWarning && <p className="m-0 text-xs text-[color:var(--color-warning)]">{principalWarning}</p>}
         </div>
-        <SelectField<string>
-          label={PERSON_DIALOG_COPY.genderLabel}
-          tableName={PEOPLE_TABLE}
-          rowId={person.id}
-          field={PersonField.Gender}
-          effectiveValue={person.gender}
-          options={genderOptions}
-        />
+        {!person.isPlural && (
+          <SelectField<string>
+            label={PERSON_DIALOG_COPY.genderLabel}
+            tableName={PEOPLE_TABLE}
+            rowId={person.id}
+            field={PersonField.Gender}
+            effectiveValue={person.gender}
+            options={genderOptions}
+          />
+        )}
       </div>
       <TitleOverrideField person={person} />
       <SelectField<string>

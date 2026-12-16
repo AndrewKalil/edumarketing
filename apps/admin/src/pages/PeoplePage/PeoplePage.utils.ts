@@ -27,6 +27,7 @@ export const normalizePerson = (row: NormalizePersonInput): Person => ({
   displayTitle: row.displayTitle ?? null,
   honorific: row.honorific ?? null,
   fullName: row.fullName ?? "",
+  isPlural: row.isPlural ?? false,
   divisionId: row.divisionId ?? null,
   gender: row.gender ?? PersonGender.Unspecified,
   imageMediaId: row.imageMediaId ?? null,

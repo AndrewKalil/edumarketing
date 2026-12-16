@@ -32,6 +32,25 @@ export const PERSON_TITLE_TABLE: Record<PersonRole, TitleSet> = {
   [PersonRole.Other]: { female: "Staff", male: "Staff", unspecified: "Staff" },
 };
 
+// The wording for a card that is for more than one person.
+export const PERSON_PLURAL_TITLES: Record<PersonRole, string> = {
+  [PersonRole.SeniorMaster]: "Senior teachers",
+  [PersonRole.HeadPrefect]: "Head prefects",
+  [PersonRole.DeputyHeadPrefect]: "Deputy head prefects",
+  [PersonRole.Prefect]: "Prefects",
+  [PersonRole.Principal]: "Principals",
+  [PersonRole.VicePrincipal]: "Vice principals",
+  [PersonRole.LeadTeacher]: "Lead teachers",
+  [PersonRole.Teacher]: "Teachers",
+  [PersonRole.Coach]: "Coaches",
+  [PersonRole.Founder]: "Founders",
+  [PersonRole.Chairperson]: "Chairpersons",
+  [PersonRole.SpiritualAdvisor]: "Spiritual advisors",
+  [PersonRole.OperationsManager]: "Operations managers",
+  [PersonRole.Office]: "Office",
+  [PersonRole.Other]: "Staff",
+};
+
 export const STAFF_ROLES: readonly PersonRole[] = [
   PersonRole.Principal,
   PersonRole.VicePrincipal,
