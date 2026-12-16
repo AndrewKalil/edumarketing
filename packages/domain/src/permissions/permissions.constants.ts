@@ -38,6 +38,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
   { key: NavigationScreen.Users, label: "Users", group: NavigationGroup.Manage },
   { key: NavigationScreen.Settings, label: "Settings", group: NavigationGroup.Manage },
   { key: NavigationScreen.Activity, label: "Activity", group: NavigationGroup.Manage },
+  { key: NavigationScreen.Help, label: "Help", group: NavigationGroup.Manage },
   { key: NavigationScreen.PlatformSchools, label: "Schools", group: NavigationGroup.Platform },
 ];
 

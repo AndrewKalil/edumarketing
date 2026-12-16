@@ -85,6 +85,7 @@ const isNavigationItemVisible = (membership: Membership, item: NavigationItem): 
     case NavigationScreen.Dashboard:
       return !isSectionEditor(membership);
     case NavigationScreen.Activity:
+    case NavigationScreen.Help:
       return true;
     case NavigationScreen.Messages:
       return canSeeMessages(membership);

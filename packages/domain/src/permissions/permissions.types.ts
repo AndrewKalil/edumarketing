@@ -17,6 +17,7 @@ export enum NavigationScreen {
   Settings = "settings",
   Users = "users",
   PlatformSchools = "platform-schools",
+  Help = "help",
 }
 
 export enum NavigationGroup {
