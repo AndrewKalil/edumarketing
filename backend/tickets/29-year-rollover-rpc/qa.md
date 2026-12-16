@@ -1,7 +1,7 @@
 # Ticket 29 — QA checklist
 
 - [ ] `pnpm db:reset` applies `20260101007000` without error and `terms` accepts null dates
-- [ ] A term with only `starts_on` set is rejected
+- [x] A term with only `starts_on` set is rejected
 - [x] `editor_a` calling `start_school_year_to_draft` is forbidden
 - [x] `preview_school_year_rollover` counts match the seed (students of the current year, book lists, terms)
 - [x] After `start_school_year_to_draft`, no live row has changed yet

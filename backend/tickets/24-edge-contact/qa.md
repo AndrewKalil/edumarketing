@@ -6,7 +6,7 @@
 - [x] A topic not in the school's list returns 422
 - [x] The sixth post within an hour from the same IP returns 429
 - [x] With the email service unreachable: the response is still `{ ok: true }` and the row has `was_emailed = false`
-- [ ] `<script>alert(1)</script>` in the message is escaped in the email
+- [x] `<script>alert(1)</script>` in the message is escaped in the email
 - [x] The stored `ip_hash` is not the raw IP
-- [ ] A request from a non-allowed `Origin` gets no CORS allow header
+- [x] A request from a non-allowed `Origin` gets no CORS allow header
 - [x] `authenticated` cannot execute `contact_recent_count` or `unsent_messages`
