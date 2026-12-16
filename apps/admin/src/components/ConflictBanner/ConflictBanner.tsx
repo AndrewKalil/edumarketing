@@ -19,7 +19,7 @@ export const ConflictBanner = () => {
         title={title}
         action={
           <>
-            <Link to={`../${SchoolRoutePath.Conflicts}`}>{CONFLICT_COPY.seeClashes}</Link>
+            <Link to={SchoolRoutePath.Conflicts}>{CONFLICT_COPY.seeClashes}</Link>
             <Button size="small" onClick={onOpenHandler}>
               {CONFLICT_COPY.startOver}
             </Button>

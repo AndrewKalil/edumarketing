@@ -20,7 +20,7 @@ export const SchoolYearCard = (props: SchoolYearCardProps) => {
       title={SCHOOL_YEAR_CARD_COPY.title}
       description={SCHOOL_YEAR_CARD_COPY.startNewYearHint}
       action={
-        <Link to={`../${SchoolRoutePath.YearRollover}`}>
+        <Link to={`../../${SchoolRoutePath.YearRollover}`}>
           <Button type="primary">{SCHOOL_YEAR_CARD_COPY.startNewYear}</Button>
         </Link>
       }
