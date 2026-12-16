@@ -7,6 +7,7 @@ export * from "./formatDates";
 export * from "./formatFileSize";
 export * from "./getRouteTitle";
 export * from "./isImageDocument";
+export * from "./leadershipRows";
 export * from "./sortLeadership";
 export * from "./topDivisions";
 export * from "./pdfBranding";

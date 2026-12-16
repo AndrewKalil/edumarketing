@@ -1,6 +1,5 @@
 import type { AboutText, HistoryItem, PublicDivision } from "~services";
-
-import type { LeadershipRow } from "./LeadershipSection";
+import type { LeadershipRow } from "~utils";
 
 export interface AboutData {
   reasons: AboutText[];

@@ -1,6 +1,6 @@
 import { getAboutReasons, getDivisions, getHistoryItems, getPrinciples } from "~services";
+import { getLeadershipRows } from "~utils";
 
-import { getLeadershipRows } from "./LeadershipSection";
 import type { AboutData, AboutView } from "./AboutPage.types";
 
 export const getAboutPageData = async (): Promise<AboutData> => {
