@@ -9,6 +9,10 @@ export const ACTIVITY_PARAMS = {
 
 export const ACTIVITY_PUBLISH_ACTION: ActivityAction = "publish";
 
+// The publish summary is written by the database as "Published N changes".
+export const SINGLE_CHANGE_PATTERN = /\b1 changes\b/;
+export const SINGLE_CHANGE_TEXT = "1 change";
+
 export const ALL_FILTER_VALUE = "all";
 
 export const ACTIVITY_PAGE_COPY = {

@@ -25,4 +25,7 @@ export const VALUE_COMPONENTS: Record<ValueKind, ComponentType<ChangeValueProps>
 export const MEDIA_VALUE_FIELDS = ["image_media_id", "file_media_id", "crest_media_id", "hero_media_id", "share_image_media_id"];
 
 // Columns that point at another content row, and the table that row lives in.
-export const REFERENCE_VALUE_TABLES: Record<string, string> = { document_id: "documents" };
+export const REFERENCE_VALUE_TABLES: Record<string, string> = {
+  document_id: "documents",
+  school_year_id: "school_years",
+};

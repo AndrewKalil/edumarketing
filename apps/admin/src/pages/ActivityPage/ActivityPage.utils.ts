@@ -1,6 +1,13 @@
 import type { ActivityFilters, ActivitySection } from "~services";
 
-import { ACTIVITY_PAGE_COPY, ACTIVITY_PUBLISH_ACTION, ACTIVITY_SINGLETON_LABELS, ACTIVITY_VERBS } from "./ActivityPage.constants";
+import {
+  ACTIVITY_PAGE_COPY,
+  ACTIVITY_PUBLISH_ACTION,
+  ACTIVITY_SINGLETON_LABELS,
+  ACTIVITY_VERBS,
+  SINGLE_CHANGE_PATTERN,
+  SINGLE_CHANGE_TEXT,
+} from "./ActivityPage.constants";
 import type { BuildActivitySentenceOptions } from "./ActivityPage.types";
 
 const lowerFirst = (text: string): string => text.charAt(0).toLowerCase() + text.slice(1);
@@ -12,7 +19,7 @@ export const buildActivitySentence = (options: BuildActivitySentenceOptions): st
   // No user = the system acted (seed, migrations); a user whose profile cannot be read is "Someone".
   const person = userId ? (actorNames[userId] ?? ACTIVITY_PAGE_COPY.someone) : ACTIVITY_PAGE_COPY.system;
 
-  if (action === ACTIVITY_PUBLISH_ACTION && summary) return `${person} ${lowerFirst(summary)}`;
+  if (action === ACTIVITY_PUBLISH_ACTION && summary) return `${person} ${lowerFirst(summary).replace(SINGLE_CHANGE_PATTERN, SINGLE_CHANGE_TEXT)}`;
 
   const verb = ACTIVITY_VERBS[action];
   const singletonLabel = ACTIVITY_SINGLETON_LABELS[tableName];
