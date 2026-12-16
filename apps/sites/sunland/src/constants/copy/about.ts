@@ -18,6 +18,11 @@ export const REASONS_COPY = {
   emptyText: "Contact the office to arrange a visit.",
 };
 
+export const MINISTRY_COPY = {
+  heading: "Founders and ministry team",
+  lede: "The ministry that founded Sunland Baptist Academy and the people who support the school's mission.",
+};
+
 export const LEADERSHIP_COPY = {
   heading: "Leadership",
   lede: "The people responsible for each part of the school",

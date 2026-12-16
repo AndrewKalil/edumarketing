@@ -5,12 +5,13 @@ import ui from "~styles/ui.module.scss";
 import { useAboutPage } from "./AboutPage.hooks";
 import { HistorySection } from "./HistorySection";
 import { LeadershipSection } from "./LeadershipSection";
+import { MinistrySection } from "./MinistrySection";
 import { PrinciplesSection } from "./PrinciplesSection";
 import { ReasonsSection } from "./ReasonsSection";
 import { ThemeQuote } from "./ThemeQuote";
 
 export const AboutPage = () => {
-  const { reasons, leadership, history, principles } = useAboutPage();
+  const { reasons, ministry, leadership, history, principles } = useAboutPage();
 
   return (
     <>
@@ -25,6 +26,7 @@ export const AboutPage = () => {
         />
       </div>
       <ReasonsSection reasons={reasons} />
+      <MinistrySection people={ministry} />
       <LeadershipSection rows={leadership} />
       <HistorySection items={history} />
       <PrinciplesSection principles={principles} />

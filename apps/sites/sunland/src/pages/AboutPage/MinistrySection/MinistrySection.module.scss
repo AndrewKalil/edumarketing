@@ -1,0 +1,7 @@
+.lede {
+  @apply mb-12 mt-0 max-w-[36em] text-[21px] leading-[1.6] text-ink-2 narrow:text-[19px];
+}
+
+.list {
+  @apply m-0 grid list-none grid-cols-2 gap-x-12 gap-y-8 p-0 narrow:grid-cols-1;
+}
