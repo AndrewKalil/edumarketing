@@ -11,7 +11,7 @@ import type { PostCardProps } from "./PostCard.types";
 export const PostCard = (props: PostCardProps) => {
   const { entry, timezone, documentName } = props;
   const { announcement, status, hasPendingChanges, isNew } = entry;
-  const { title, bodyMd, imageMediaId, linkUrl, isPinned, isWelcome, publishAt } = announcement;
+  const { slug, title, bodyMd, imageMediaId, linkUrl, isPinned, isWelcome, publishAt } = announcement;
   const { photo, isArchived, canDelete, onOpenHandler, onArchiveToggleHandler, onWelcomeToggleHandler, onDeleteHandler } =
     usePostCard(props);
   const kind = getAnnouncementPostKind({ title, bodyMd }, imageMediaId !== null);
@@ -29,6 +29,7 @@ export const PostCard = (props: PostCardProps) => {
       <PostCardHeader
         publishAt={publishAt}
         timezone={timezone}
+        slug={slug}
         status={status}
         isPinned={isPinned}
         isWelcome={isWelcome}

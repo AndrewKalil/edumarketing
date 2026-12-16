@@ -2,7 +2,7 @@ import { formatShortDate } from "@edumarketing/domain";
 import { Button, Tag, Tooltip } from "antd";
 import { Archive, ArchiveRestore, House, Pencil, Trash2 } from "lucide-react";
 
-import { AnnouncementStatusBadge, ComposerAuthor, ListRowStatus, ListRowStatusKind } from "~components";
+import { AnnouncementStatusBadge, ComposerAuthor, FacebookShareButton, ListRowStatus, ListRowStatusKind } from "~components";
 import { AnnouncementDisplayStatus } from "~services";
 
 import { POST_CARD_COPY, POST_CARD_ICON_SIZE } from "../PostCard.constants";
@@ -16,6 +16,7 @@ export const PostCardHeader = (props: PostCardHeaderProps) => {
   const {
     publishAt,
     timezone,
+    slug,
     status,
     isPinned,
     isWelcome,
@@ -49,6 +50,7 @@ export const PostCardHeader = (props: PostCardHeaderProps) => {
         </div>
       </div>
       <div className={TOOLS_CLASS}>
+        <FacebookShareButton slug={slug} status={status} iconSize={POST_CARD_ICON_SIZE} />
         <Tooltip title={POST_CARD_COPY.edit}>
           <Button
             type="text"

@@ -3,6 +3,7 @@ import type { AnnouncementDisplayStatus } from "~services";
 export interface PostCardHeaderProps {
   publishAt: string;
   timezone: string;
+  slug: string;
   status: AnnouncementDisplayStatus;
   isPinned: boolean;
   isWelcome: boolean;

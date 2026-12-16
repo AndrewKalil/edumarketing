@@ -1,6 +1,7 @@
 import { Button, Tooltip } from "antd";
 import { Archive, ArchiveRestore, Copy, Trash2 } from "lucide-react";
 
+import { FacebookShareButton } from "../../FacebookShareButton";
 import { COMPOSER_ACTIONS_COPY } from "./ComposerActions.constants";
 import { useComposerActions } from "./ComposerActions.hooks";
 import type { ComposerActionsProps } from "./ComposerActions.types";
@@ -8,11 +9,13 @@ import type { ComposerActionsProps } from "./ComposerActions.types";
 const ICON_SIZE = 15;
 
 export const ComposerActions = (props: ComposerActionsProps) => {
+  const { announcement, status } = props;
   const { isArchived, canDelete, isDeletable, onArchiveToggleHandler, onDuplicateHandler, onDeleteHandler } =
     useComposerActions(props);
 
   return (
     <div className="flex items-center gap-1">
+      <FacebookShareButton slug={announcement.slug} status={status} iconSize={ICON_SIZE} placement="bottomRight" />
       <Tooltip title={isArchived ? COMPOSER_ACTIONS_COPY.restore : COMPOSER_ACTIONS_COPY.archive} placement="bottomRight">
         <Button
           type="text"

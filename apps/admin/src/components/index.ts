@@ -24,6 +24,7 @@ export * from "./fields";
 export * from "./ImageField";
 export * from "./FileField";
 export * from "./AnnouncementStatusBadge";
+export * from "./FacebookShareButton";
 export * from "./AnnouncementComposer";
 export * from "./EventStatusBadge";
 export * from "./SortableList";

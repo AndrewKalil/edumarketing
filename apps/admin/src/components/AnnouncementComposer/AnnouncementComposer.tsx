@@ -36,7 +36,7 @@ export const AnnouncementComposer = (props: AnnouncementComposerProps) => {
       onCancel={onCloseHandler}
       footer={
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          {entry !== null && <ComposerActions announcement={entry.announcement} isNew={entry.isNew} />}
+          {entry !== null && <ComposerActions announcement={entry.announcement} isNew={entry.isNew} status={entry.status} />}
           <div className="sm:flex-1">
             <DialogDoneFooter onDone={onCloseHandler} />
           </div>
