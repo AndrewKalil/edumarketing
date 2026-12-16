@@ -28,6 +28,10 @@ export const useUserMenu = () => {
         navigate(SchoolRoutePath.Profile);
         return;
       }
+      if (info.key === UserMenuKey.Help) {
+        navigate(SchoolRoutePath.Help);
+        return;
+      }
       void onSignOutHandler();
     },
     [navigate, onSignOutHandler],
@@ -37,6 +41,7 @@ export const useUserMenu = () => {
     () => ({
       items: [
         { key: UserMenuKey.Profile, label: USER_MENU_COPY.profile },
+        { key: UserMenuKey.Help, label: USER_MENU_COPY.help },
         { key: UserMenuKey.SignOut, label: USER_MENU_COPY.signOut, danger: true },
       ],
       onClick: onMenuClickHandler,

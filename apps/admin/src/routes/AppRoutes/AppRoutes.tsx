@@ -94,6 +94,8 @@ const PeoplePage = lazy(() => import("~pages").then((module) => ({ default: modu
 const MessagesPage = lazy(() => import("~pages").then((module) => ({ default: module.MessagesPage })));
 const ActivityPage = lazy(() => import("~pages").then((module) => ({ default: module.ActivityPage })));
 const ProfilePage = lazy(() => import("~pages").then((module) => ({ default: module.ProfilePage })));
+const HelpPage = lazy(() => import("~pages").then((module) => ({ default: module.HelpPage })));
+const HelpGuidePage = lazy(() => import("~pages").then((module) => ({ default: module.HelpGuidePage })));
 const UsersPage = lazy(() => import("~pages").then((module) => ({ default: module.UsersPage })));
 const DocumentsPage = lazy(() => import("~pages").then((module) => ({ default: module.DocumentsPage })));
 const LoginPage = lazy(() =>
@@ -367,6 +369,8 @@ export const AppRoutes = () => (
             />
             <Route path={SchoolRoutePath.Activity} element={<ActivityPage />} />
             <Route path={SchoolRoutePath.Profile} element={<ProfilePage />} />
+            <Route path={SchoolRoutePath.Help} element={<HelpPage />} />
+            <Route path={SchoolRoutePath.HelpGuide} element={<HelpGuidePage />} />
             {SCHOOL_SCREEN_ROUTES.map((screen) => (
               <Route
                 key={screen.path}

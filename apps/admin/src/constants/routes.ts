@@ -40,7 +40,11 @@ export enum SchoolRoutePath {
   Approvals = "approvals",
   Conflicts = "conflicts",
   YearRollover = "year-rollover",
+  Help = "help",
+  HelpGuide = "help/:guideId",
 }
+
+export const HELP_GUIDE_ID_PARAM = "guideId";
 
 export const SCHOOL_SLUG_PARAM = "schoolSlug";
 

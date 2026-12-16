@@ -33,3 +33,5 @@ export * from "./SchoolsPage";
 export * from "./CreateSchoolPage";
 export * from "./SchoolDetailPage";
 export * from "./GalleryPage";
+export * from "./HelpPage";
+export * from "./HelpGuidePage";

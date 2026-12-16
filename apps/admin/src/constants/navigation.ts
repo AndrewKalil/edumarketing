@@ -14,6 +14,7 @@ import {
   Images,
   Info,
   LayoutDashboard,
+  LifeBuoy,
   Megaphone,
   School,
   Settings,
@@ -53,6 +54,7 @@ export const NAVIGATION_ITEM_META: Record<NavigationKey, NavigationItemMeta> = {
   [NavigationScreen.Users]: { path: SchoolRoutePath.Users, icon: UserCog },
   [NavigationScreen.Settings]: { path: SchoolRoutePath.Settings, icon: Settings },
   [NavigationScreen.Activity]: { path: SchoolRoutePath.Activity, icon: History },
+  [NavigationScreen.Help]: { path: SchoolRoutePath.Help, icon: LifeBuoy },
   [NavigationScreen.Profile]: { path: SchoolRoutePath.Profile, icon: UserRound },
   [NavigationScreen.PlatformSchools]: { path: AppRoute.PlatformSchools, icon: School },
 };

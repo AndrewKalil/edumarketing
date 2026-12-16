@@ -109,12 +109,12 @@ Real tables keep the `admin-table` class (defined in `apps/admin/src/styles/glob
 Input fields in edit pages stack the label **above** the input (label-on-top). Use `FormControlLabel` from `@kalortech/shared-components` as the wrapper. This is the standard for all inputs across the app.
 
 ### Topbar interaction model
-- The topbar is the single surface for primary actions and lock state — these must never scroll away with the content.
+- The topbar is the single surface for primary actions and save/review state; these must never scroll away with the content.
 - **Primary actions** (e.g. "New event", "New announcement") go into the topbar via `useSetTopBarActions` called inside the page pattern (`ListPage`, `BoardPage`, etc.). Pages pass their `primaryAction` prop to the pattern; the pattern pushes it to the topbar. The create/add action is always a **themed-primary icon-only plus button** (`<Button type="primary" icon={<Plus/>}/>`) with the full label as a `Tooltip`. Never a text button.
 - **Edit-page item actions** (Archive/Restore, Duplicate, Delete) are **individual icon buttons** in the topbar — never grouped in an overflow/dropdown menu. Each action is a `Tooltip`-wrapped `Button type="text"` with a lucide icon (`Archive`/`ArchiveRestore`, `Copy`, `Trash2`). The disabled Delete button wraps in `<span>` so the Tooltip fires on hover. `canDelete` gates whether Delete is rendered at all.
 - **Status badges and counts** appear next to the breadcrumb's current label via `useSetTitleBadge` called inside the page pattern (`EditPage` pushes `statusBadge`).
-- **Lock state** (`LockIndicator` topbar widget): `Free` → pencil "Start editing"; `Mine` → check "Done editing" (countdown if expiring); `Other` → amber lock with holder name tooltip + admin take-over. `useIsReadOnly()` returns `true` for `Free` as well as `Other`/`Submitted`/`Conflicted` — fields are readonly by default until the user starts editing.
-- `MineLockBanner` and `OtherLockBanner` are retired from `DraftBanners`. Conflict/Submitted/SentBack banners remain in `DraftBanners`.
+- **No edit lock** (`apps/admin/tickets/35-remove-edit-lock`): every field is editable as soon as the page loads. There is no "Start editing", lock indicator or take-over, and `useIsReadOnly()` always returns `false`.
+- `DraftBanners` shows the Conflict, Submitted and SentBack banners.
 
 ### Sticky list headers
 List pages (`ListPage` pattern) keep the filter zone and table column headers visible while scrolling:
