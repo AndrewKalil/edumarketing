@@ -6,7 +6,7 @@ import { getImageSrcSet, getImageUrl } from "~services";
 import styles from "./LeaderCard.module.scss";
 import type { LeaderCardProps } from "./LeaderCard.types";
 
-// A small round portrait with the name and role centred underneath.
+// A small round portrait with the name and role centred underneath; on a narrow screen they sit beside it.
 export const LeaderCard = (props: LeaderCardProps) => {
   const { person } = props;
   const { imagePath, imageAlt, imagePosition, fullName, title } = person;

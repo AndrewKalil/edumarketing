@@ -19,24 +19,25 @@
 }
 
 .group {
-  @apply flex flex-col items-center gap-8;
+  @apply flex flex-col items-center gap-8 narrow:items-stretch narrow:gap-0;
 }
 
 // One column per division, side by side, each with its leader on top and her team below.
+// On a narrow screen this is one indented list, so a lower level never reads as ranked under the column above it.
 .branches {
-  @apply flex w-full items-start justify-center gap-16 narrow:flex-col narrow:items-center narrow:gap-10;
+  @apply flex w-full items-start justify-center gap-16 narrow:ml-7 narrow:w-auto narrow:flex-col narrow:items-stretch narrow:gap-3 narrow:border-0 narrow:border-l-2 narrow:border-solid narrow:border-line narrow:pl-3;
 }
 
 .branch {
-  @apply flex flex-col items-center gap-8;
+  @apply flex flex-col items-center gap-8 narrow:items-stretch narrow:gap-0;
 }
 
 .team {
-  @apply flex flex-wrap justify-center gap-7 narrow:gap-5;
+  @apply flex flex-wrap justify-center gap-7 narrow:ml-7 narrow:flex-col narrow:gap-0 narrow:border-0 narrow:border-l-2 narrow:border-solid narrow:border-line narrow:pl-3;
 }
 
 .leader {
-  @apply w-[200px] narrow:w-[calc(50%-10px)] narrow:max-w-[200px];
+  @apply w-[200px] narrow:w-full;
 }
 
 .more {

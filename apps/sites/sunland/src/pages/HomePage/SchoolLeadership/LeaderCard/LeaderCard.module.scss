@@ -1,15 +1,20 @@
 .card {
-  @apply flex flex-col items-center text-center;
+  @apply flex flex-col items-center text-center narrow:grid narrow:grid-cols-[56px_minmax(0,1fr)] narrow:gap-x-3 narrow:py-2 narrow:text-left;
 }
 
 .photo {
-  @apply mb-3 w-40 overflow-hidden rounded-full narrow:w-28;
+  @apply mb-3 w-40 overflow-hidden rounded-full narrow:row-span-2 narrow:mb-0 narrow:w-14;
 }
 
 .name {
-  @apply text-base font-semibold leading-[1.3] text-ink;
+  @apply text-base font-semibold leading-[1.3] text-ink narrow:self-end;
+
+  // No role title: the name takes both rows, level with the portrait.
+  &:last-child {
+    @apply narrow:row-span-2 narrow:self-center;
+  }
 }
 
 .role {
-  @apply mt-0.5 text-sm leading-[1.4] text-muted;
+  @apply mt-0.5 text-sm leading-[1.4] text-muted narrow:self-start;
 }
