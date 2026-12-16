@@ -1,0 +1,35 @@
+.page {
+  @apply mx-auto flex w-full max-w-3xl flex-col gap-3;
+}
+
+.back {
+  @apply flex items-center gap-1 self-start text-sm no-underline;
+}
+
+.sheet {
+  @apply flex flex-col gap-6 rounded-[var(--radius-sheet)] bg-[color:var(--color-white)] p-6;
+
+  @media (max-width: 960px) {
+    @apply p-4;
+  }
+}
+
+.summary {
+  @apply m-0 text-[color:var(--color-ink-2)];
+}
+
+.steps {
+  @apply m-0 flex list-none flex-col gap-5 p-0;
+}
+
+.heading {
+  @apply m-0 mb-2 text-base font-semibold text-[color:var(--color-ink)];
+}
+
+.tips {
+  @apply m-0 flex list-disc flex-col gap-1 pl-5 text-[color:var(--color-ink-2)];
+}
+
+.related {
+  @apply text-[color:var(--color-primary)] underline;
+}
