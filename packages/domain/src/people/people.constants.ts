@@ -16,6 +16,17 @@ export const PERSON_TITLE_TABLE: Record<PersonRole, TitleSet> = {
   [PersonRole.LeadTeacher]: { female: "Lead teacher", male: "Lead teacher", unspecified: "Lead teacher" },
   [PersonRole.Teacher]: { female: "Teacher", male: "Teacher", unspecified: "Teacher" },
   [PersonRole.Coach]: { female: "Coach", male: "Coach", unspecified: "Coach" },
+  [PersonRole.Founder]: { female: "Founder", male: "Founder", unspecified: "Founder" },
+  [PersonRole.SpiritualAdvisor]: {
+    female: "Spiritual advisor",
+    male: "Spiritual advisor",
+    unspecified: "Spiritual advisor",
+  },
+  [PersonRole.OperationsManager]: {
+    female: "Operations manager",
+    male: "Operations manager",
+    unspecified: "Operations manager",
+  },
   [PersonRole.Office]: { female: "Office", male: "Office", unspecified: "Office" },
   [PersonRole.Other]: { female: "Staff", male: "Staff", unspecified: "Staff" },
 };
@@ -28,7 +39,17 @@ export const STAFF_ROLES: readonly PersonRole[] = [
   PersonRole.Teacher,
   PersonRole.Coach,
   PersonRole.Office,
+  PersonRole.Founder,
+  PersonRole.SpiritualAdvisor,
+  PersonRole.OperationsManager,
   PersonRole.Other,
+];
+
+// The founders and ministry team, in the order the About page lists them.
+export const MINISTRY_ROLES: readonly PersonRole[] = [
+  PersonRole.Founder,
+  PersonRole.SpiritualAdvisor,
+  PersonRole.OperationsManager,
 ];
 
 // Mirrors the database check: students hold leadership roles only, staff never do.
@@ -44,4 +65,4 @@ export const PERSON_GENDER_LABELS: Record<PersonGender, string> = {
   [PersonGender.Unspecified]: "Prefer not to say",
 };
 
-export const PERSON_HONORIFICS: readonly string[] = ["Ms.", "Mrs.", "Mr.", "Dr.", "Rev.", "Pastor"];
+export const PERSON_HONORIFICS: readonly string[] = ["Ms.", "Mrs.", "Mr.", "Dr.", "Rev.", "Pastor", "Bishop", "Minister"];
