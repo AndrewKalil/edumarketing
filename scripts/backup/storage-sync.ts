@@ -20,8 +20,11 @@ interface ManifestEntry {
   bucket: string;
   path: string;
   size: number;
+  contentType?: string;
   etag: string | null;
 }
+
+type StoredObject = Pick<ManifestEntry, "path" | "size" | "contentType">;
 
 const required = (name: string): string => {
   const value = process.env[name];
@@ -40,8 +43,8 @@ const r2 = new S3Client({
 });
 
 // Walks a bucket folder by folder (Storage lists one level at a time).
-const listObjects = async (bucket: string, prefix = ""): Promise<{ path: string; size: number }[]> => {
-  const found: { path: string; size: number }[] = [];
+const listObjects = async (bucket: string, prefix = ""): Promise<StoredObject[]> => {
+  const found: StoredObject[] = [];
   for (let offset = 0; ; offset += PAGE_SIZE) {
     const { data, error } = await supabase.storage
       .from(bucket)
@@ -51,7 +54,9 @@ const listObjects = async (bucket: string, prefix = ""): Promise<{ path: string;
     for (const entry of data) {
       const path = prefix ? `${prefix}/${entry.name}` : entry.name;
       if (entry.id === null) found.push(...(await listObjects(bucket, path)));
-      else found.push({ path, size: Number(entry.metadata?.size ?? 0) });
+      else {
+        found.push({ path, size: Number(entry.metadata?.size ?? 0), contentType: entry.metadata?.mimetype });
+      }
     }
     if (data.length < PAGE_SIZE) break;
   }
@@ -85,7 +90,7 @@ const backup = async (): Promise<void> => {
       } else {
         skipped += 1;
       }
-      manifest.push({ bucket, path: object.path, size: object.size, etag });
+      manifest.push({ bucket, ...object, etag });
     }
   }
   const ts = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
@@ -103,10 +108,12 @@ const restore = async (manifestPath: string): Promise<void> => {
       new GetObjectCommand({ Bucket: R2_BUCKET, Key: `${entry.bucket}/${entry.path}` }),
     );
     const body = Buffer.from(await object.Body!.transformToByteArray());
+    // upsert: a restored database already holds the file's row, so a plain upload would be refused as a duplicate.
+    // contentType: without it Storage files everything as plain text.
     const { error } = await supabase.storage
       .from(entry.bucket)
-      .upload(entry.path, body, { upsert: false });
-    if (error && !/already exists|Duplicate/i.test(error.message)) throw error;
+      .upload(entry.path, body, { upsert: true, contentType: entry.contentType });
+    if (error) throw error;
   }
   console.log(`storage-sync: restored ${manifest.length} objects`);
 };
