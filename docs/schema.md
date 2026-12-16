@@ -461,7 +461,7 @@ Public views: `public_api.divisions` (leader name and photo only when the leader
 `gallery_categories` (`name`, `sort_order`, archivable; unique live name per school) and `gallery_photos` (`image_media_id`, `category_id`, `school_year_id`, `title`, `caption`, `taken_on`, `home_sort_order`, `sort_order`, archivable) are draft-managed tables of section `gallery` (`apply_content_policies`, `editable_tables`).
 
 - `school_year_id` null means evergreen. The public views show evergreen photos and photos of the current year.
-- `home_sort_order` not null pins a photo to the home mosaic. A deferred exclusion constraint keeps it unique per school; a deferred trigger allows at most `gallery_home_pin_limit()` (5) pinned, unarchived photos per school. `GALLERY_HOME_PIN_LIMIT` in `packages/domain` mirrors it.
+- `home_sort_order` not null pins a photo to the home mosaic. A deferred exclusion constraint keeps it unique per school; a deferred trigger allows at most `gallery_home_pin_limit()` (10, raised from 5 by migration 20260101012400) pinned, unarchived photos per school. `GALLERY_HOME_PIN_LIMIT` in `packages/domain` mirrors it.
 - Alt-pending: a deferred trigger refuses a live, unarchived photo whose media is still `alt_pending`, so publish fails with "Add a description to every gallery photo before publishing" unless the same publish sets the alt text.
 - Same-school guards on media, category and year (`assert_same_school_gallery_refs`).
 - Rollover: `start_school_year_to_draft` accepts `p_options.gallery = {keep: [id], evergreen: [id]}` (keep moves a photo to the new year, evergreen clears its year; ids from another school are rejected). `preview_school_year_rollover` adds `gallery_keep`, `gallery_evergreen`, `gallery_left_behind`.
