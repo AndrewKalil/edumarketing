@@ -1,7 +1,7 @@
 import { resolveBrandTheme } from "@edumarketing/domain";
 import type { ThemeTokens } from "@edumarketing/domain";
 
-import { PLATFORM_THEME_TOKENS } from "~constants";
+import { PLATFORM_THEME_TOKENS, THEME_TOKENS_STORAGE_KEY_PREFIX } from "~constants";
 
 import { DERIVED_THEME_WARNING, TOKEN_NAME_PATTERN, TOKEN_VALUE_PATTERN } from "./theme.constants";
 import type { ResolveThemeTokensInput } from "./theme.types";
@@ -30,4 +30,22 @@ export const applyCssVariables = (element: HTMLElement, tokens: ThemeTokens): ((
   const entries = Object.entries(tokens);
   entries.forEach(([name, value]) => element.style.setProperty(name, value));
   return () => entries.forEach(([name]) => element.style.removeProperty(name));
+};
+
+// The school's last colours, so a reload does not start in the neutral theme while the school is fetched.
+export const getRememberedThemeTokens = (schoolSlug: string): ThemeTokens | null => {
+  try {
+    const stored = localStorage.getItem(`${THEME_TOKENS_STORAGE_KEY_PREFIX}:${schoolSlug}`);
+    return stored ? toSafeTokens(JSON.parse(stored) as Record<string, string>) : null;
+  } catch {
+    return null;
+  }
+};
+
+export const saveRememberedThemeTokens = (schoolSlug: string, tokens: ThemeTokens): void => {
+  try {
+    localStorage.setItem(`${THEME_TOKENS_STORAGE_KEY_PREFIX}:${schoolSlug}`, JSON.stringify(tokens));
+  } catch {
+    // Storage unavailable: the next load starts in the neutral theme.
+  }
 };
