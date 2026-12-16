@@ -15,7 +15,6 @@ export const HistorySection = (props: HistorySectionProps) => {
     <Section className={ui.split48} id={AboutSectionId.History}>
       <div>
         <h2 className={ui.h2}>{HISTORY_COPY.heading}</h2>
-        {items.length > 0 && <p className={ui.muted}>{HISTORY_COPY.note}</p>}
       </div>
       {items.length > 0 ? (
         <ul className={ui.rows}>

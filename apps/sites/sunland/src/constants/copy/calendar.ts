@@ -34,7 +34,6 @@ export const PDF_COPY = {
 
 export const TERMS_COPY = {
   heading: "Term dates",
-  note: "[The school office should confirm these dates.]",
   columns: { term: "Term", begins: "Begins", midterm: "Mid-term break", ends: "Ends" },
   toBeConfirmed: "Dates to be confirmed",
   noMidterm: "—",

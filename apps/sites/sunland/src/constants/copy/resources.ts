@@ -12,7 +12,7 @@ export const UNIFORMS_COPY = {
   heading: "Uniforms",
   headingYearJoiner: "for",
   note: "Worn on non-PE days. Each grade group has two options to choose from.",
-  supplierNote: "Uniforms are sold at [store name and address], Freeport. Name labels should be sewn into every item.",
+  supplierNote: "Name labels should be sewn into every item.",
   guide: "Full uniform guide (PDF)",
   emptyTitle: "Uniform details coming soon",
   emptyTextPrefix: "Uniform information for",
@@ -29,7 +29,7 @@ export const BOOKS_COPY = {
   pdfFailed: "We couldn't make the PDF. Please try again.",
   pdfDocumentTitle: "book-lists",
   pdfPrinted: "Printed",
-  noteSuffix: "by grade. Available from [bookstores] in Freeport.",
+  noteSuffix: "by grade.",
 };
 
 export const LUNCH_COPY = {

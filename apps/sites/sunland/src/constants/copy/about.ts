@@ -30,7 +30,6 @@ export const LEADERSHIP_COPY = {
 
 export const HISTORY_COPY = {
   heading: "Our history",
-  note: "[The school office should supply founding details and milestones.]",
   emptyTitle: "Our history",
   emptyText: "The story of Sunland will be added here soon.",
 };

@@ -16,7 +16,6 @@ export const TermsSection = (props: TermsSectionProps) => {
     <Section className={ui.split48} id={CalendarSectionId.Terms} isAfterHead>
       <div>
         <h2 className={ui.h2}>{TERMS_COPY.heading}</h2>
-        {terms.length > 0 && <p className={ui.muted}>{TERMS_COPY.note}</p>}
       </div>
       {terms.length > 0 ? (
         <TermsTable terms={terms} />
