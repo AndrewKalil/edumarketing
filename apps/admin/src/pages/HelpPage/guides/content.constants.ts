@@ -17,11 +17,11 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     summary: "Write a news post with a photo, link or document.",
     keywords: ["news", "message", "post", "publish date"],
     steps: [
-      { text: "Press “Post an announcement”.", icon: Plus },
+      { text: "Press “Post an announcement”.", icon: Plus, image: { src: "/help/post-announcement-1.webp", alt: "The Announcements list with the plus button at the top" } },
       { text: "Add a headline if you like, and write “What is the news?”." },
       { text: "Use “Add to your post” for a photo, link or document." },
       { text: "Set “Publish” and “Hide after”." },
-      { text: "Check “As families will see it”, then press Done." },
+      { text: "Check “As families will see it”, then press Done.", image: { src: "/help/post-announcement-5.webp", alt: "The announcement editor with the “As families will see it” preview" } },
     ],
     tips: ["Left empty, “Hide after” is 30 days after publishing.", "“Pin to the top” keeps it first."],
     related: ["share-facebook"],
@@ -35,7 +35,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     keywords: ["social", "share", "facebook"],
     steps: [
       { text: "Find an announcement that is Live." },
-      { text: "Press “Share to Facebook”.", icon: Share2 },
+      { text: "Press “Share to Facebook”.", icon: Share2, image: { src: "/help/share-facebook-2.webp", alt: "A live announcement with the share button at its top right" } },
       { text: "Choose the school page in Facebook’s window." },
     ],
     tips: ["The button is off until the announcement is published."],
@@ -49,7 +49,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     summary: "Put a date on the school calendar.",
     keywords: ["calendar", "date", "sports", "trip"],
     steps: [
-      { text: "Press “Add an event” or click a day.", icon: Plus },
+      { text: "Press “Add an event” or click a day.", icon: Plus, image: { src: "/help/add-event-1.webp", alt: "The events calendar with the plus button at the top" } },
       { text: "Type a title and the start and end, then press Save." },
       { text: "Press “More options” for the description, team, link and photo." },
     ],
@@ -65,9 +65,9 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     steps: [
       { text: "Open Term dates and choose the school year." },
       { text: "Press “Add a term”.", icon: Plus },
-      { text: "Fill Term, Begins, Ends and the mid-term note." },
+      { text: "Fill Term, Begins, Ends and the mid-term note.", image: { src: "/help/term-dates-3.webp", alt: "Term dates with a row of fields for each term" } },
     ],
-    tips: ["“Copy from” brings the terms of another year."],
+    tips: ["A year with no terms yet offers “Copy from” the year before."],
   },
   {
     id: "lunch-week",
@@ -78,7 +78,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     keywords: ["canteen", "food", "menu", "price"],
     steps: [
       { text: "Pick the week." },
-      { text: "Press “Add item” under a day.", icon: Plus },
+      { text: "Press “Add item” under a day.", icon: Plus, image: { src: "/help/lunch-week-2.webp", alt: "A week of lunch menus with a plus button under each day" } },
       { text: "Fill name, kind, price and photo, then press Save." },
       { text: "Use “Mark as no lunch” for days without lunch." },
     ],
@@ -93,7 +93,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     summary: "Copy a week instead of typing it again.",
     keywords: ["copy", "repeat", "canteen", "menu"],
     steps: [
-      { text: "Press “Copy last week” or “Copy to next week”." },
+      { text: "Press “Copy last week” or “Copy to next week”.", image: { src: "/help/lunch-copy-1.webp", alt: "The lunch week with the copy and repeat buttons at the top" } },
       { text: "For several weeks, press “Repeat until a date”." },
     ],
     tips: ["Weeks that already have a menu are skipped."],
@@ -107,7 +107,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     summary: "Add a form, handbook or calendar.",
     keywords: ["pdf", "file", "form", "handbook"],
     steps: [
-      { text: "Press “Upload documents”.", icon: Upload },
+      { text: "Press “Upload documents”.", icon: Upload, image: { src: "/help/upload-document-1.webp", alt: "Documents with the plus button at the top" } },
       { text: "Drop PDFs or photos." },
       { text: "Fill Name, Type and School year." },
       { text: "Press Done." },
@@ -122,7 +122,10 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     title: "Replace a document’s file",
     summary: "Swap in a new version and keep the links.",
     keywords: ["update", "new version", "pdf"],
-    steps: [{ text: "Open the document." }, { text: "Press “Replace file” and choose the new one." }],
+    steps: [
+      { text: "Open the document." },
+      { text: "Press “Replace file” and choose the new one.", image: { src: "/help/replace-document-2.webp", alt: "The Edit document window with the Replace file button" } },
+    ],
     tips: ["Links use the new file after you publish."],
     related: ["upload-document"],
   },
@@ -135,7 +138,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     keywords: ["clothes", "dress code", "uniform guide"],
     steps: [
       { text: "Press “Add uniform group” or open a group.", icon: Plus },
-      { text: "Add options with a caption and photo." },
+      { text: "Add options with a caption and photo.", image: { src: "/help/uniforms-2.webp", alt: "An open uniform group with its options and the Add option tile" } },
       { text: "Write the rules." },
     ],
     tips: ["The uniform guide is kept in Documents. You can also use “Change” or “Upload” beside “Uniform guide” on the Uniforms page."],
@@ -149,7 +152,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     keywords: ["teacher", "people", "bio"],
     steps: [
       { text: "Open Academics, then People." },
-      { text: "Press “Add staff member”.", icon: Plus },
+      { text: "Press “Add staff member”.", icon: Plus, image: { src: "/help/add-staff-2.webp", alt: "The staff list with the plus button at the top" } },
       { text: "Fill in the name and role, and add a photo." },
       { text: "Drag to set the order." },
     ],
@@ -165,7 +168,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     steps: [
       { text: "In People, choose Students and the school year." },
       { text: "Press “Add student leader”.", icon: Plus },
-      { text: "Record parental consent." },
+      { text: "Record parental consent.", image: { src: "/help/student-leaders-3.webp", alt: "A student leader with the parental consent box" } },
     ],
     tips: ["Without consent the student is not shown. Keep consent forms in the school office."],
     related: ["add-staff"],
@@ -180,7 +183,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     steps: [
       { text: "Open Athletics, then Teams." },
       { text: "Press “Add team”.", icon: Plus },
-      { text: "Fill name, groups and coach, and add a photo." },
+      { text: "Fill name, groups and coach, and add a photo.", image: { src: "/help/athletics-teams-2.webp", alt: "A team open with its name, groups and coach" } },
     ],
   },
   {
@@ -193,7 +196,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     steps: [
       { text: "Open Athletics, then Honours." },
       { text: "Press “New honour”.", icon: Plus },
-      { text: "Add a title and year, then description and photo." },
+      { text: "Add a title and year, then description and photo.", image: { src: "/help/athletics-honours-2.webp", alt: "An honour open with its title, year and photo" } },
     ],
     tips: [`Up to ${HONOURS_FEATURED_MAX} can be featured.`],
   },
@@ -206,7 +209,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     keywords: ["apply", "enrol", "form"],
     steps: [
       { text: "Open Admissions, then How to apply." },
-      { text: "Add, edit or drag steps and the items to bring." },
+      { text: "Add, edit or drag steps and the items to bring.", image: { src: "/help/admissions-apply-2.webp", alt: "The How to apply steps with a plus button" } },
       { text: "Upload the application form (PDF).", icon: Upload },
     ],
     tips: ["Text in [square brackets] shows as a placeholder."],
@@ -221,7 +224,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     keywords: ["fees", "payment", "deadline", "price"],
     steps: [
       { text: "Open Key dates and press “Add a date”." },
-      { text: "Open Fees & payment and press “Add a fee” or “Add a payment method”." },
+      { text: "Open Fees & payment and press “Add a fee” or “Add a payment method”.", image: { src: "/help/admissions-dates-fees-2.webp", alt: "Fees and payment with a level and amount on each row" } },
     ],
     tips: ["Amounts show exactly as typed."],
     related: ["admissions-apply"],
@@ -234,7 +237,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     summary: "How the school is organised.",
     keywords: ["elementary", "high school", "leader", "principal"],
     steps: [
-      { text: "In Divisions, add a division and choose its leader." },
+      { text: "In Divisions, add a division and choose its leader.", image: { src: "/help/divisions-grades-1.webp", alt: "The leadership chart of divisions" } },
       { text: "In Grades, press “Add grade” under a division.", icon: Plus },
     ],
     tips: ["A division with subdivisions or grades cannot be removed."],
@@ -249,7 +252,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     keywords: ["subject", "books", "curriculum", "class"],
     steps: [
       { text: "In Courses, press “Add category” if needed." },
-      { text: "Press “Add course” under a category.", icon: Plus },
+      { text: "Press “Add course” under a category.", icon: Plus, image: { src: "/help/courses-2.webp", alt: "Courses grouped by category, each with an Add course button" } },
       { text: "On the course page pick its grades, book lists and curriculum." },
     ],
     tips: ["A course with “Show on website” off is hidden."],
@@ -264,7 +267,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     keywords: ["award", "prize", "success"],
     steps: [
       { text: "Open Academics, then Achievements." },
-      { text: "Press “New achievement”.", icon: Plus },
+      { text: "Press “New achievement”.", icon: Plus, image: { src: "/help/achievements-2.webp", alt: "The achievements list with the plus button at the top" } },
       { text: "Add title, year, description and photo." },
     ],
     tips: ["Athletic honours are under Athletics."],
@@ -278,7 +281,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     keywords: ["timetable", "hours", "schedule", "bell times"],
     steps: [
       { text: "Open Academics, then School day." },
-      { text: "Press “Add schedule”.", icon: Plus },
+      { text: "Press “Add schedule”.", icon: Plus, image: { src: "/help/school-day-2.webp", alt: "The school day schedule with its times and activities" } },
       { text: "Add each time and activity." },
     ],
   },
@@ -291,7 +294,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     keywords: ["why us", "history", "principles", "mission"],
     steps: [
       { text: "Open About." },
-      { text: "Choose Why us?, History or Principles." },
+      { text: "Choose Why us?, History or Principles.", image: { src: "/help/about-pages-2.webp", alt: "The History tab of the About page" } },
       { text: "Add or edit rows and drag to order." },
     ],
   },
@@ -305,7 +308,7 @@ export const CONTENT_GUIDES: HelpGuide[] = [
     steps: [
       { text: "Press “Add photos”.", icon: Plus },
       { text: "Open each photo and describe it." },
-      { text: `Press “Show on home” for up to ${GALLERY_HOME_PIN_LIMIT} photos.` },
+      { text: `Press “Show on home” for up to ${GALLERY_HOME_PIN_LIMIT} photos.`, image: { src: "/help/gallery-3.webp", alt: "The gallery with the photos shown on home" } },
       { text: "Use Categories to group them." },
     ],
     tips: ["A photo marked decorative needs no description."],
