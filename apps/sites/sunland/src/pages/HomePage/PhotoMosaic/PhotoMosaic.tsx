@@ -1,4 +1,6 @@
-import { Photo, PhotoCaption, Section } from "~components";
+import type { CSSProperties } from "react";
+
+import { Photo, PhotoRatio, Section } from "~components";
 import { MOSAIC_COPY } from "~constants/copy/home";
 import { getImageSrcSet, getImageUrl } from "~services";
 import ui from "~styles/ui.module.scss";
@@ -16,19 +18,22 @@ export const PhotoMosaic = (props: PhotoMosaicProps) => {
     <Section band={band}>
       <h2 className={ui.h2}>{MOSAIC_COPY.heading}</h2>
       <div className={styles.mosaic}>
-        {photos.map((photo, index) => (
-          <Photo
-            alt={photo.imageAlt ?? ""}
-            caption={photo.title || photo.caption ? <PhotoCaption caption={photo.caption} title={photo.title} /> : undefined}
-            className={layout[index].span}
-            key={photo.id}
-            position={photo.imagePosition}
-            ratio={layout[index].ratio}
-            sizes={MOSAIC_COPY.imageSizes}
-            src={getImageUrl(photo.imagePath)}
-            srcSet={getImageSrcSet(photo.imagePath)}
-          />
-        ))}
+        {layout.map((tile, index) => {
+          const photo = photos[index];
+          const tileStyle = { "--tile-column": tile.column, "--tile-row": tile.row } as CSSProperties;
+          return (
+            <div className={styles.tile} key={photo.id} style={tileStyle}>
+              <Photo
+                alt={photo.imageAlt ?? ""}
+                position={photo.imagePosition}
+                ratio={PhotoRatio.Fill}
+                sizes={MOSAIC_COPY.imageSizes}
+                src={getImageUrl(photo.imagePath)}
+                srcSet={getImageSrcSet(photo.imagePath)}
+              />
+            </div>
+          );
+        })}
       </div>
       <MosaicGalleryLink />
     </Section>

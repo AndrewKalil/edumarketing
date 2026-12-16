@@ -7,4 +7,5 @@ export const PHOTO_RATIO_CLASSES: Record<PhotoRatio, string> = {
   [PhotoRatio.Portrait]: styles.portrait,
   [PhotoRatio.Square]: styles.square,
   [PhotoRatio.Uniform]: styles.uniform,
+  [PhotoRatio.Fill]: styles.fill,
 };

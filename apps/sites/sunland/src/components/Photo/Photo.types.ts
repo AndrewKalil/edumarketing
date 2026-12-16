@@ -6,6 +6,8 @@ export enum PhotoRatio {
   Portrait = "portrait",
   Square = "square",
   Uniform = "uniform",
+  // Fills the height of its parent, for grid tiles that set their own size.
+  Fill = "fill",
 }
 
 export interface PhotoProps {

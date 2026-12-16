@@ -1,18 +1,33 @@
-import { PhotoRatio } from "~components";
-
-import styles from "./PhotoMosaic.module.scss";
 import type { MosaicTile } from "./PhotoMosaic.types";
 
-const WIDE_SEVEN: MosaicTile = { span: styles.span7, ratio: PhotoRatio.Wide };
-const WIDE_FIVE: MosaicTile = { span: styles.span5, ratio: PhotoRatio.Wide };
-const WIDE_SIX: MosaicTile = { span: styles.span6, ratio: PhotoRatio.Wide };
-const SQUARE_FOUR: MosaicTile = { span: styles.span4, ratio: PhotoRatio.Square };
+const tile = (column: string, row: string): MosaicTile => ({ column, row });
 
-// The tiles for each photo count, so a short list never leaves an empty slot.
+// Tile placements for each photo count on a four-column grid, so a short list never leaves an empty slot.
+// A count with no layout of its own uses the largest layout that fits (see getMosaicLayout).
 export const MOSAIC_LAYOUTS: Record<number, MosaicTile[]> = {
-  1: [{ span: styles.span12, ratio: PhotoRatio.Wide }],
-  2: [WIDE_SEVEN, WIDE_FIVE],
-  3: [SQUARE_FOUR, SQUARE_FOUR, SQUARE_FOUR],
-  4: [WIDE_SIX, WIDE_SIX, WIDE_SIX, WIDE_SIX],
-  5: [WIDE_SEVEN, WIDE_FIVE, SQUARE_FOUR, SQUARE_FOUR, SQUARE_FOUR],
+  1: [tile("1 / span 4", "1 / span 2")],
+  2: [tile("1 / span 2", "1 / span 2"), tile("3 / span 2", "1 / span 2")],
+  3: [tile("1 / span 2", "1 / span 2"), tile("3 / span 2", "1"), tile("3 / span 2", "2")],
+  4: [tile("1 / span 2", "1 / span 2"), tile("3 / span 2", "1"), tile("3", "2"), tile("4", "2")],
+  5: [tile("1", "1 / span 2"), tile("2 / span 2", "1"), tile("4", "1 / span 2"), tile("2", "2"), tile("3", "2")],
+  6: [
+    tile("1 / span 2", "1 / span 2"),
+    tile("3", "1"),
+    tile("4", "1 / span 2"),
+    tile("3", "2"),
+    tile("1", "3"),
+    tile("2 / span 3", "3"),
+  ],
+  10: [
+    tile("1", "1 / span 2"),
+    tile("2 / span 2", "1"),
+    tile("4", "1 / span 2"),
+    tile("2", "2"),
+    tile("3", "2 / span 2"),
+    tile("1", "3 / span 2"),
+    tile("2", "3"),
+    tile("4", "3"),
+    tile("2", "4"),
+    tile("3 / span 2", "4"),
+  ],
 };
