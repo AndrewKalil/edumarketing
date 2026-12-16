@@ -1,0 +1,32 @@
+.heading {
+  @apply m-0 border-0 border-b border-solid border-[color:var(--color-row-line)] px-4 pb-2 pt-4 text-base font-semibold text-[color:var(--color-ink-2)];
+}
+
+.list {
+  @apply m-0 list-none p-0;
+}
+
+.row {
+  @apply flex items-center gap-3 border-0 border-b border-solid border-[color:var(--color-row-line)] px-4 py-3 no-underline;
+
+  &:hover,
+  &:focus-visible {
+    @apply bg-[color:var(--color-row-hover)];
+  }
+}
+
+.text {
+  @apply flex min-w-0 flex-1 flex-col;
+}
+
+.title {
+  @apply font-medium text-[color:var(--color-ink)];
+}
+
+.summary {
+  @apply text-sm text-[color:var(--color-muted)];
+}
+
+.chevron {
+  @apply shrink-0 text-[color:var(--color-muted)];
+}

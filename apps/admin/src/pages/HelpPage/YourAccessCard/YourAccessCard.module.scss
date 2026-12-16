@@ -1,0 +1,11 @@
+.card {
+  @apply flex flex-col gap-2 rounded-[var(--radius-sheet)] bg-[color:var(--color-white)] p-4;
+}
+
+.title {
+  @apply m-0 text-sm font-semibold text-[color:var(--color-primary)];
+}
+
+.note {
+  @apply m-0 text-sm text-[color:var(--color-muted)];
+}

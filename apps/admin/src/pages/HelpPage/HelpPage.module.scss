@@ -1,0 +1,7 @@
+.page {
+  @apply mx-auto flex w-full max-w-3xl flex-col gap-4;
+}
+
+.sheet {
+  @apply overflow-hidden rounded-[var(--radius-sheet)] bg-[color:var(--color-white)];
+}
