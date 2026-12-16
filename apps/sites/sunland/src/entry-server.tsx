@@ -7,6 +7,7 @@ import { ROOT_ROUTE_ID } from "~constants";
 import { getDocumentHead, renderDocumentHead } from "~providers";
 import { createQueryClient, getRouteTitle } from "~utils";
 import type { School } from "~services";
+import type { RouteHandle } from "~types";
 import type { PageData } from "~utils";
 
 import { routes } from "./routes";
@@ -38,9 +39,12 @@ export const render = async (path: string) => {
   const pageTitle = getRouteTitle({ handle: match.route.handle, data: context.loaderData[match.route.id] });
   const hydration = JSON.stringify({ loaderData: context.loaderData }).replace(/</g, "\\u003c");
 
+  const { getSocialPreview } = (match.route.handle ?? {}) as RouteHandle;
+  const social = getSocialPreview?.(context.loaderData[match.route.id], school);
+
   return {
     html,
-    head: renderDocumentHead(getDocumentHead({ school, pageTitle })),
+    head: renderDocumentHead(getDocumentHead({ school, pageTitle, social })),
     hydration: `<script>window.__staticRouterHydrationData=${hydration}</script>`,
   };
 };

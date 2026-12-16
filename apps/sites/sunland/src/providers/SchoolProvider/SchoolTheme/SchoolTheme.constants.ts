@@ -8,3 +8,5 @@ export const DERIVED_THEME_WARNING = "No stored theme tokens; deriving the colou
 export const MISSING_BRAND_ERROR = "The school has no brand colour. Save its brand in the admin first.";
 // A school without a crest gets an empty icon, so the browser does not request a missing file.
 export const EMPTY_ICON_URL = "data:,";
+
+export const OPEN_GRAPH_TYPE = "article";

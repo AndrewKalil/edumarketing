@@ -48,7 +48,7 @@ In: the children below, in order. Out: Tier 3 integrations (payments, RenWeb, au
 | 16 | done | Platform schools / create school. List, 4-step wizard (crest dropped, see ticket), detail page (plan, domain, danger zone), `PlatformShell` + `PlatformRoute` built; lint, typecheck and `vite build` clean. All 8 QA items need a running admin with a platform admin account and role fixtures, left unticked. Backend side checked under 16a QA run 2026-12-16 against the local stack. | `apps/admin/tickets/32-platform-schools` |
 | 17 | partial | Staff training guide. Guide (Markdown + PDF) and 60-minute agenda written from the current UI copy. Left: screenshots from staging, a real trial with a non-technical person, help contact placeholder. Found: Announcements is missing from the sidebar and dashboard quick actions (domain commit `bcd1d52`); the lock indicator is not built, so the guide has no "Start editing" step | `apps/admin/tickets/79-staff-training-guide` |
 | 18 | partial | Share an announcement to Facebook (promised by the proposal; built in ticket 16, removed by ticket 91). Built, lint and typecheck clean, domain query checked on the local DB. All QA items need a check in a browser | `apps/admin/tickets/113-facebook-share` |
-| 19 | todo | Link preview (Open Graph tags) for announcement pages, so the shared post shows headline and photo | `apps/sites/sunland/tickets/44-announcement-link-preview` |
+| 19 | partial | Link preview (Open Graph tags) for announcement pages, so the shared post shows headline and photo. Built and seen in the local build. Left: crest fallback, escaping, and a Facebook Sharing Debugger check on staging | `apps/sites/sunland/tickets/44-announcement-link-preview` |
 
 ## QA run, 2026-12-16 (local stack)
 Still open:

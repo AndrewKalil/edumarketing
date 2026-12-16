@@ -1,6 +1,6 @@
 # Technical implementation
 
-1. `SchoolTheme.types.ts`: add
+1. `src/types/route.ts`: add `getSocialPreview` to `RouteHandle`, and
    ```ts
    export interface SocialPreview { title: string; description: string; imageUrl: string | null }
    ```

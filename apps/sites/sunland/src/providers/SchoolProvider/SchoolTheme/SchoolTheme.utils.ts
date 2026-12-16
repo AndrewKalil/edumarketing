@@ -3,11 +3,13 @@ import type { ThemeTokens } from "@edumarketing/domain";
 
 import { getImageUrl } from "~services";
 import type { School } from "~services";
+import type { SocialPreview } from "~types";
 
 import {
   DERIVED_THEME_WARNING,
   EMPTY_ICON_URL,
   MISSING_BRAND_ERROR,
+  OPEN_GRAPH_TYPE,
   THEME_STYLE_ID,
   TOKEN_NAME_PATTERN,
   TOKEN_VALUE_PATTERN,
@@ -34,18 +36,31 @@ export const getThemeTokens = (school: School): ThemeTokens => {
 };
 
 export const getDocumentHead = (input: DocumentHeadInput): DocumentHead => {
-  const { school, pageTitle } = input;
+  const { school, pageTitle, social } = input;
   const tokens = getThemeTokens(school);
   return {
     title: pageTitle ? `${pageTitle} | ${school.name}` : school.name,
     themeCss: toCssVariables(tokens),
     themeColor: tokens["--color-primary"],
     faviconUrl: school.crestPath ? getImageUrl(school.crestPath) : EMPTY_ICON_URL,
+    siteName: school.name,
+    social: social ?? null,
   };
 };
 
 const escapeHtml = (value: string): string =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const renderOpenGraph = (siteName: string, social: SocialPreview): string =>
+  Object.entries({
+    "og:type": OPEN_GRAPH_TYPE,
+    "og:site_name": siteName,
+    "og:title": social.title,
+    "og:description": social.description,
+    "og:image": social.imageUrl,
+  })
+    .map(([property, content]) => (content ? `<meta property="${property}" content="${escapeHtml(content)}">` : ""))
+    .join("");
 
 // The head of a pre-rendered page: colours are there before the first paint.
 export const renderDocumentHead = (head: DocumentHead): string =>
@@ -54,6 +69,7 @@ export const renderDocumentHead = (head: DocumentHead): string =>
     `<style id="${THEME_STYLE_ID}">${head.themeCss}</style>`,
     `<meta name="theme-color" content="${escapeHtml(head.themeColor)}">`,
     head.faviconUrl ? `<link rel="icon" href="${escapeHtml(head.faviconUrl)}">` : "",
+    head.social ? renderOpenGraph(head.siteName, head.social) : "",
   ].join("");
 
 // Browser only.
