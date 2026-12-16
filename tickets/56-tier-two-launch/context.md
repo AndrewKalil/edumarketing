@@ -11,6 +11,7 @@ The proposal promises staff accounts with per-section permissions, a working con
 - The contact form stores and emails messages; staff read them in Messages.
 - Publishing rebuilds the public site (search and Facebook previews stay fresh).
 - Staging and production deploy from CI with backups.
+- Staff share an announcement to Facebook in one step.
 - Office staff are trained and have a written guide.
 
 ## Scope
@@ -46,6 +47,8 @@ In: the children below, in order. Out: Tier 3 integrations (payments, RenWeb, au
 | 16a | partial | Create school RPCs (backend 31 was never built; prerequisite of row 16, missing from the original plan). Migration `20260101007100` applied and checked by hand in the local DB (create, duplicate slug/hostname atomic, off/on with public view and rebuild request, non-admin refused, overview). Ticket fixed: no site version 0, `set_school_active` raises FORBIDDEN and requests a rebuild. Left unticked: cross-school isolation, `db:reset` from scratch, `db:test` (paused) | `backend/tickets/31-create-school-rpc` |
 | 16 | done | Platform schools / create school. List, 4-step wizard (crest dropped, see ticket), detail page (plan, domain, danger zone), `PlatformShell` + `PlatformRoute` built; lint, typecheck and `vite build` clean. All 8 QA items need a running admin with a platform admin account and role fixtures, left unticked. Backend side checked under 16a QA run 2026-12-16 against the local stack. | `apps/admin/tickets/32-platform-schools` |
 | 17 | partial | Staff training guide. Guide (Markdown + PDF) and 60-minute agenda written from the current UI copy. Left: screenshots from staging, a real trial with a non-technical person, help contact placeholder. Found: Announcements is missing from the sidebar and dashboard quick actions (domain commit `bcd1d52`); the lock indicator is not built, so the guide has no "Start editing" step | `apps/admin/tickets/79-staff-training-guide` |
+| 18 | partial | Share an announcement to Facebook (promised by the proposal; built in ticket 16, removed by ticket 91). Built, lint and typecheck clean, domain query checked on the local DB. All QA items need a check in a browser | `apps/admin/tickets/113-facebook-share` |
+| 19 | todo | Link preview (Open Graph tags) for announcement pages, so the shared post shows headline and photo | `apps/sites/sunland/tickets/44-announcement-link-preview` |
 
 ## QA run, 2026-12-16 (local stack)
 Still open:
@@ -58,7 +61,7 @@ Still open:
 
 Rows 11b, 12 and 13 (live Preview) are deferred by owner decision: before launch staff check changes with the Review & publish before/after list and the staging site. Revisit after launch; if wanted, prefer a SQL-side draft overlay over the TypeScript snapshot mirror.
 
-Rows 1–6 block launch. 7–10 before go-live. 11–16 can follow launch (the proposal puts the admin and training at end of January). Row 17 can run any time after row 2.
+Rows 1–6 block launch. 7–10 before go-live. 11–16 can follow launch (the proposal puts the admin and training at end of January). Row 17 can run any time after row 2. Rows 18–19 ship with the admin (end of January).
 
 ## Go-live checklist (not code, owner does these)
 - [ ] School confirms every `[square bracket]` placeholder in the seed
