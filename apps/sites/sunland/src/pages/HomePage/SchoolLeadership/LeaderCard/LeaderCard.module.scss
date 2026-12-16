@@ -3,7 +3,7 @@
 }
 
 .photo {
-  @apply mb-3 w-28 overflow-hidden rounded-full;
+  @apply mb-3 w-40 overflow-hidden rounded-full narrow:w-28;
 }
 
 .name {

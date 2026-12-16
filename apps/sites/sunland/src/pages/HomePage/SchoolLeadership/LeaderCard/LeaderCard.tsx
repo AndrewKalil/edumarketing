@@ -19,7 +19,7 @@ export const LeaderCard = (props: LeaderCardProps) => {
           fallback={<StaffInitials fullName={fullName} />}
           position={imagePosition ?? DEFAULT_PORTRAIT_POSITION}
           ratio={PhotoRatio.Square}
-          sizes="112px"
+          sizes="160px"
           src={imagePath ? getImageUrl(imagePath) : null}
           srcSet={imagePath ? getImageSrcSet(imagePath) : undefined}
         />
