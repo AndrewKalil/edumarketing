@@ -5,6 +5,6 @@
 - [x] Each screenshot matches the step above it
 - [x] Every image has alt text describing what it shows
 - [x] At 390px images fit the screen width
-- [ ] Images load on the staging admin
+- [x] Images load on the staging admin (all 39 fetched from staging, identical to the repo; not viewed signed in)
 - [x] Opening the Help list downloads no screenshots
 - [x] `apps/admin/public/help` is under 6 MB
