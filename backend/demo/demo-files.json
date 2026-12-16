@@ -1,0 +1,98 @@
+[
+  {
+    "file": "library-2000.webp",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000100000001-library-2000.webp",
+    "bucket": "images",
+    "type": "image/webp"
+  },
+  {
+    "file": "library-1200.webp",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000100000001-library-1200.webp",
+    "bucket": "images",
+    "type": "image/webp"
+  },
+  {
+    "file": "garden-2000.webp",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000100000002-garden-2000.webp",
+    "bucket": "images",
+    "type": "image/webp"
+  },
+  {
+    "file": "garden-1200.webp",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000100000002-garden-1200.webp",
+    "bucket": "images",
+    "type": "image/webp"
+  },
+  {
+    "file": "science-2000.webp",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000100000003-science-2000.webp",
+    "bucket": "images",
+    "type": "image/webp"
+  },
+  {
+    "file": "science-1200.webp",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000100000003-science-1200.webp",
+    "bucket": "images",
+    "type": "image/webp"
+  },
+  {
+    "file": "sports-2000.webp",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000100000004-sports-2000.webp",
+    "bucket": "images",
+    "type": "image/webp"
+  },
+  {
+    "file": "sports-1200.webp",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000100000004-sports-1200.webp",
+    "bucket": "images",
+    "type": "image/webp"
+  },
+  {
+    "file": "music-2000.webp",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000100000005-music-2000.webp",
+    "bucket": "images",
+    "type": "image/webp"
+  },
+  {
+    "file": "music-1200.webp",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000100000005-music-1200.webp",
+    "bucket": "images",
+    "type": "image/webp"
+  },
+  {
+    "file": "lunch-2000.webp",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000100000006-lunch-2000.webp",
+    "bucket": "images",
+    "type": "image/webp"
+  },
+  {
+    "file": "lunch-1200.webp",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000100000006-lunch-1200.webp",
+    "bucket": "images",
+    "type": "image/webp"
+  },
+  {
+    "file": "demo-document.pdf",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000200000001-handbook.pdf",
+    "bucket": "documents",
+    "type": "application/pdf"
+  },
+  {
+    "file": "demo-document.pdf",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000200000002-uniform_guide.pdf",
+    "bucket": "documents",
+    "type": "application/pdf"
+  },
+  {
+    "file": "demo-document.pdf",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000200000003-application_form.pdf",
+    "bucket": "documents",
+    "type": "application/pdf"
+  },
+  {
+    "file": "demo-document.pdf",
+    "path": "10000000-0000-0000-0000-000000000002/2026/de000000-0000-4000-8000-000200000004-calendar.pdf",
+    "bucket": "documents",
+    "type": "application/pdf"
+  }
+]
