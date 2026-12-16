@@ -1,0 +1,44 @@
+.header {
+  @apply mb-12 text-center;
+}
+
+.heading {
+  @apply m-0;
+}
+
+.year {
+  @apply whitespace-nowrap;
+}
+
+.intro {
+  @apply mx-auto mb-0 mt-3 max-w-[40em] text-muted;
+}
+
+.groups {
+  @apply flex flex-col gap-12;
+}
+
+.group {
+  @apply flex flex-col items-center gap-8;
+}
+
+// One column per division, side by side, each with its leader on top and her team below.
+.branches {
+  @apply flex w-full items-start justify-center gap-16 narrow:flex-col narrow:items-center narrow:gap-10;
+}
+
+.branch {
+  @apply flex flex-col items-center gap-8;
+}
+
+.team {
+  @apply flex flex-wrap justify-center gap-7 narrow:gap-5;
+}
+
+.leader {
+  @apply w-[200px] narrow:w-[calc(50%-10px)] narrow:max-w-[200px];
+}
+
+.more {
+  @apply mb-0 mt-12 text-center;
+}
