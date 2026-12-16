@@ -15,4 +15,4 @@
 - [x] Related guides never link to a hidden guide
 - [x] The Profile page still shows role and sections
 - [x] At 390px both help screens have no sideways scroll
-- [ ] Every button named in a guide exists with that label on its screen
+- [x] Every button named in a guide exists with that label on its screen
