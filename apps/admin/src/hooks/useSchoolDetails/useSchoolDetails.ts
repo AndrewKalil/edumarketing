@@ -33,10 +33,42 @@ export const useSchoolDetails = (): UseSchoolDetailsResult => {
   const officeHours = profile?.officeHours ?? null;
   const address = profile?.address ?? null;
   const bankName = profile?.bankName ?? null;
+  const bankCode = profile?.bankCode ?? null;
+  const bankBranch = profile?.bankBranch ?? null;
+  const bankBranchCode = profile?.bankBranchCode ?? null;
+  const bankAccountName = profile?.bankAccountName ?? null;
   const bankAccountNumber = profile?.bankAccountNumber ?? null;
+  const businessOfficeHours = profile?.businessOfficeHours ?? null;
+  const businessOfficeEmail = profile?.businessOfficeEmail ?? null;
   const details = useMemo<SchoolDetails>(
-    () => ({ phone, email, officeHours, address, bankName, bankAccountNumber }),
-    [phone, email, officeHours, address, bankName, bankAccountNumber],
+    () => ({
+      phone,
+      email,
+      officeHours,
+      address,
+      bankName,
+      bankCode,
+      bankBranch,
+      bankBranchCode,
+      bankAccountName,
+      bankAccountNumber,
+      businessOfficeHours,
+      businessOfficeEmail,
+    }),
+    [
+      phone,
+      email,
+      officeHours,
+      address,
+      bankName,
+      bankCode,
+      bankBranch,
+      bankBranchCode,
+      bankAccountName,
+      bankAccountNumber,
+      businessOfficeHours,
+      businessOfficeEmail,
+    ],
   );
 
   const showRequirements = profile?.showAthleticsRequirements ?? false;
