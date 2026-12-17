@@ -1,4 +1,4 @@
-export * from "./BankDetailsSection";
+export * from "./BusinessOfficeSection";
 export * from "./BrandingSection";
 export * from "./ContactDetailsSection";
 export * from "./SchoolYearSection";

@@ -1,1 +1,1 @@
-export * from "./BankDetailsSection";
+export * from "./BusinessOfficeSection";

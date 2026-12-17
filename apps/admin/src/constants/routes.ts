@@ -78,12 +78,15 @@ export enum AboutSection {
   Principles = "principles",
 }
 
+// The old address of the Business office section; it forwards to the new one.
+export const LEGACY_SETTINGS_BANK_PATH = "bank";
+
 // The sections of Settings, nested under SchoolRoutePath.Settings.
 export enum SettingsSection {
   Contact = "contact",
   SchoolYear = "school-year",
   Branding = "branding",
-  Bank = "bank",
+  BusinessOffice = "business-office",
   Athletics = "athletics",
   Portals = "portals",
 }

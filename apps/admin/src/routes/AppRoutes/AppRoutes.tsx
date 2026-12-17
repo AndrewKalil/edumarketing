@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Capability, SectionKey } from "@edumarketing/domain";
 import { Spin } from "antd";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 
 import {
   ACADEMICS_COURSE_PATH,
@@ -12,6 +12,7 @@ import {
   AdmissionsSection,
   AthleticsSection,
   AppRoute,
+  LEGACY_SETTINGS_BANK_PATH,
   SchoolRoutePath,
 } from "~constants";
 
@@ -87,7 +88,9 @@ const SettingsIndexRedirect = lazy(() => import("~pages").then((module) => ({ de
 const ContactDetailsSection = lazy(() => import("~pages").then((module) => ({ default: module.ContactDetailsSection })));
 const SchoolYearSection = lazy(() => import("~pages").then((module) => ({ default: module.SchoolYearSection })));
 const BrandingSection = lazy(() => import("~pages").then((module) => ({ default: module.BrandingSection })));
-const BankDetailsSection = lazy(() => import("~pages").then((module) => ({ default: module.BankDetailsSection })));
+const BusinessOfficeSection = lazy(() =>
+  import("~pages").then((module) => ({ default: module.BusinessOfficeSection })),
+);
 const SettingsAthleticsSection = lazy(() => import("~pages").then((module) => ({ default: module.SettingsAthleticsSection })));
 const SettingsPortalsSection = lazy(() => import("~pages").then((module) => ({ default: module.SettingsPortalsSection })));
 const PeoplePage = lazy(() => import("~pages").then((module) => ({ default: module.PeoplePage })));
@@ -347,7 +350,8 @@ export const AppRoutes = () => (
               <Route path={SettingsSection.Contact} element={<ContactDetailsSection />} />
               <Route path={SettingsSection.SchoolYear} element={<SchoolYearSection />} />
               <Route path={SettingsSection.Branding} element={<BrandingSection />} />
-              <Route path={SettingsSection.Bank} element={<BankDetailsSection />} />
+              <Route path={SettingsSection.BusinessOffice} element={<BusinessOfficeSection />} />
+              <Route path={LEGACY_SETTINGS_BANK_PATH} element={<Navigate to={`../${SettingsSection.BusinessOffice}`} replace />} />
               <Route path={SettingsSection.Athletics} element={<SettingsAthleticsSection />} />
               <Route path={SettingsSection.Portals} element={<SettingsPortalsSection />} />
             </Route>

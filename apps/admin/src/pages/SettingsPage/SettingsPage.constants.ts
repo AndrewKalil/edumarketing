@@ -15,7 +15,7 @@ export const SETTINGS_SECTIONS: SectionItem[] = [
   { section: SettingsSection.Contact, label: "Contact details", icon: Mail },
   { section: SettingsSection.SchoolYear, label: "School year", icon: Calendar },
   { section: SettingsSection.Branding, label: "Branding", icon: Droplet },
-  { section: SettingsSection.Bank, label: "Bank details", icon: Wallet },
+  { section: SettingsSection.BusinessOffice, label: "Business office", icon: Wallet },
   { section: SettingsSection.Athletics, label: "Athletics", icon: Trophy },
   { section: SettingsSection.Portals, label: "Portals", icon: ExternalLink },
 ];
