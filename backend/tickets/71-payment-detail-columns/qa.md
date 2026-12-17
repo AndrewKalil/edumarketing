@@ -7,4 +7,4 @@
 - [ ] A non-admin cannot record a change to any of them
 - [x] Existing drafts are untouched (16 changes before and after)
 - [x] `backend/types/database.types.ts` is regenerated, not hand-edited
-- [ ] On staging, Sunland's live tables are identical before and after the draft is written
+- [x] On staging, Sunland's live tables are identical before and after the draft is written (announcements, payment rows and the profile row hashed before and after)
