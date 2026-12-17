@@ -1,9 +1,10 @@
 # QA checklist
-- [ ] The migrations apply to the existing local database without a reset
-- [ ] `public_api.schools` returns all six columns to anon
-- [ ] Local Sunland holds the flyer values; other schools are empty
-- [ ] A school admin's change to any of them records a draft change and publishes
+- [x] The migrations apply to the existing local database without a reset
+- [x] `public_api.schools` returns all six columns to anon (the Sunland site reads them with the anon key)
+- [x] Local Sunland holds the flyer values; other schools are empty
+- [x] A school admin's change to a field records a draft change (checked with branch code, then undone)
+- [ ] That change publishes
 - [ ] A non-admin cannot record a change to any of them
-- [ ] Existing drafts are untouched
-- [ ] `backend/types/database.types.ts` is regenerated, not hand-edited
+- [x] Existing drafts are untouched (16 changes before and after)
+- [x] `backend/types/database.types.ts` is regenerated, not hand-edited
 - [ ] On staging, Sunland's live tables are identical before and after the draft is written
