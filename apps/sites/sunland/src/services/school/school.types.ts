@@ -12,7 +12,13 @@ export interface School {
   email: string | null;
   officeHours: string | null;
   bankName: string | null;
+  bankCode: string | null;
+  bankBranch: string | null;
+  bankBranchCode: string | null;
+  bankAccountName: string | null;
   bankAccountNumber: string | null;
+  businessOfficeHours: string | null;
+  businessOfficeEmail: string | null;
   facebookUrl: string | null;
   mapEmbedUrl: string | null;
   contactTopics: string[] | null;
