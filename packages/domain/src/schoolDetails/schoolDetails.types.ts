@@ -9,6 +9,8 @@ export interface SchoolDetailDefinition {
   placeholderPattern: RegExp;
   // Words in a row that suggest an empty field is about this detail.
   keywordPattern: RegExp;
+  // True when the value is a short code or a common word, so finding it in a row proves nothing.
+  isSameValueIgnored?: boolean;
 }
 
 export interface ResolveSchoolDetailsOptions {

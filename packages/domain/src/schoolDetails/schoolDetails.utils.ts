@@ -37,6 +37,7 @@ const replaceBracket = (options: DetailRuleOptions): string | null => {
 
 const replaceSameValue = (options: DetailRuleOptions): string | null => {
   const { key, text, details } = options;
+  if (SCHOOL_DETAILS[key].isSameValueIgnored) return null;
   const value = getDetailValue(details, key);
   return value !== null && text.includes(value) ? text.replace(value, () => SCHOOL_DETAILS[key].token) : null;
 };

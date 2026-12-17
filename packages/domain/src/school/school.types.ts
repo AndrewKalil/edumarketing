@@ -5,7 +5,13 @@ export interface SchoolDetails {
   officeHours: string | null;
   address: string | null;
   bankName: string | null;
+  bankCode: string | null;
+  bankBranch: string | null;
+  bankBranchCode: string | null;
+  bankAccountName: string | null;
   bankAccountNumber: string | null;
+  businessOfficeHours: string | null;
+  businessOfficeEmail: string | null;
 }
 
 export interface SchoolProfile extends SchoolDetails {
