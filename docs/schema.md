@@ -154,7 +154,13 @@ erDiagram
     text email
     text office_hours
     text bank_name "optional"
+    text bank_code "optional"
+    text bank_branch "optional"
+    text bank_branch_code "optional"
+    text bank_account_name "optional"
     text bank_account_number "optional, public once published"
+    text business_office_hours "optional, payment hours"
+    text business_office_email "optional, receipts go here"
     text facebook_url
     text map_embed_url
     text_array contact_topics
